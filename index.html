@@ -163,9 +163,10 @@
 </div></div>
 </section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+<script type="module">
+// PDF.js 4.10.38 (Apache-2.0, Mozilla), self-hosted; byte-identical to the npm pdfjs-dist@4.10.38 build files.
+import * as pdfjsLib from "./assets/vendor/pdfjs-4.10.38/pdf.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs-4.10.38/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -261,6 +262,6 @@ $("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) 
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
 </div></footer>
-<script src="assets/fx.js?v=37c7bca7" defer></script>
+<script src="assets/fx.js?v=3e581210" defer></script>
 </body>
 </html>

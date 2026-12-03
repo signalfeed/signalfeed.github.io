@@ -134,7 +134,7 @@
   const bend = () => {
     for (const [i, p] of ribbons.entries()) {
       const box = p.ownerSVGElement.getBoundingClientRect();
-      const k = reduce ? 0 : (box.top + box.height / 2 - innerHeight / 2) / innerHeight;  // -1..1 across the viewport
+      const k = reduce || !innerHeight ? 0 : Math.max(-1, Math.min(1, (box.top + box.height / 2 - innerHeight / 2) / innerHeight));  // -1..1 across the viewport
       const amp = 70 * k * (i % 2 ? -1 : 1), off = i * 14;
       p.setAttribute("d", `M0 ${100 + off} C 300 ${100 + off + amp} 500 ${100 + off - amp * 1.4} 800 ${100 + off} S 1300 ${100 + off + amp} 1600 ${100 + off}`);
     }
