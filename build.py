@@ -152,7 +152,7 @@ def index():
     checker = (ROOT / "src/checker-script.html").read_text()
     cards = "".join(f'<a class="card reveal" href="{s}"><span class="tag">{k}</span><h3>{html.escape(t)}</h3><span class="more">Read the guide →</span></a>' for s, t, k in GUIDES)
     ribbon = '<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1600 200" preserveAspectRatio="none"><path fill="none" stroke="#8fb0ff" stroke-opacity=".35" stroke-width="1.2"/><path fill="none" stroke="#6ff0d2" stroke-opacity=".3" stroke-width="1.2"/><path fill="none" stroke="#8fb0ff" stroke-opacity=".2" stroke-width="1"/></svg></div>'
-    return head("SignalFeed.dev: Accessible PDFs, WCAG Audits and Clean Data",
+    return head("SignalFeed.dev: Accessible PDFs, Automated WCAG Checks and Clean Data",
                 "SignalFeed.dev rebuilds public documents as accessible, tagged PDFs and web pages, runs automated WCAG 2.2 AA website checks, and cleans messy data. Free in-browser PDF checker and plain-English guides.",
                 "index.html") + f'''<main id="main">
 <section class="hero-x" aria-labelledby="hero-title">
@@ -232,7 +232,7 @@ def index():
 <div class="section-head reveal"><p class="eyebrow">Services</p><h2 id="svc-title">From backlog to accessible, without the guesswork.</h2><p>Fixed quotes, a free sample first, and a report that says exactly what was checked and what wasn&#39;t.</p></div>
 <div class="grid">
 <div class="card reveal"><span class="num">01</span><h3>Accessible PDFs</h3><p>Documents rebuilt with real headings, reading order, table headers, alt text, title and language, as a tagged PDF plus an accessible web version.</p><p class="price">From $45 for 10 pages</p></div>
-<div class="card reveal"><span class="num">02</span><h3>Website WCAG audits</h3><p>Automated axe-core scans plus scripted browser checks for what scanners miss: keyboard, focus, zoom and reflow, and forms (no screen-reader testing). One prioritized fix list.</p><p class="price">From $60 for 5 key pages</p></div>
+<div class="card reveal"><span class="num">02</span><h3>Automated website WCAG checks</h3><p>Automated axe-core scans plus scripted browser checks for what scanners miss: keyboard, focus, zoom and reflow, and forms (no screen-reader testing). One prioritized fix list.</p><p class="price">From $60 for 5 key pages</p></div>
 <div class="card reveal"><span class="num">03</span><h3>Templates and clean data</h3><p>Word templates that export better PDFs by default, and messy spreadsheets deduplicated and standardized with a full change log.</p><p class="price">From $30</p></div>
 </div>
 </div>
