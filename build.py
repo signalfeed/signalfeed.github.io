@@ -153,7 +153,7 @@ def index():
     cards = "".join(f'<a class="card reveal" href="{s}"><span class="tag">{k}</span><h3>{html.escape(t)}</h3><span class="more">Read the guide →</span></a>' for s, t, k in GUIDES)
     ribbon = '<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1600 200" preserveAspectRatio="none"><path fill="none" stroke="#8fb0ff" stroke-opacity=".35" stroke-width="1.2"/><path fill="none" stroke="#6ff0d2" stroke-opacity=".3" stroke-width="1.2"/><path fill="none" stroke="#8fb0ff" stroke-opacity=".2" stroke-width="1"/></svg></div>'
     return head("SignalFeed.dev: Accessible PDFs, WCAG Audits and Clean Data",
-                "SignalFeed.dev rebuilds public documents as accessible, tagged PDFs and web pages, audits websites against WCAG 2.2 AA, and cleans messy data. Free in-browser PDF checker and plain-English guides.",
+                "SignalFeed.dev rebuilds public documents as accessible, tagged PDFs and web pages, runs automated WCAG 2.2 AA website checks, and cleans messy data. Free in-browser PDF checker and plain-English guides.",
                 "index.html") + f'''<main id="main">
 <section class="hero-x" aria-labelledby="hero-title">
 <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"
@@ -172,7 +172,7 @@ def index():
 <div class="wrap">
 <p class="eyebrow reveal">Document accessibility · WCAG 2.1 / 2.2 AA</p>
 <h1 id="hero-title" class="reveal">Every document, <span class="grad">readable by everyone.</span></h1>
-<p class="lede reveal">We rebuild agendas, notices, budgets, reports and patient handouts as tagged PDFs and accessible web pages, audit websites against WCAG, and clean the data behind them. Built for public bodies and online stores facing real deadlines.</p>
+<p class="lede reveal">We rebuild agendas, notices, budgets and reports as tagged PDFs and accessible web pages, run automated WCAG checks on websites, and clean the data behind them. Built for public bodies and online stores facing real deadlines.</p>
 <div class="cta-row reveal"><a class="btn btn-primary" href="mailto:{EMAIL}?subject=Free%202-page%20sample">Request a free 2-page sample</a><a class="btn btn-ghost" href="#checker">Check a PDF now</a></div><p class="email-alt">or email <span class="email-copy">{EMAIL}</span></p>
 </div>
 
