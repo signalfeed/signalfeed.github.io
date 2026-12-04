@@ -33,6 +33,7 @@ GUIDES = [  # slug, short title, kind
     ("rental-property-tracker-excel.html", "Rent and expenses for a rental property in Excel", "How-to"),
     ("pto-tracker-excel.html", "Employee PTO and leave in Excel", "How-to"),
     ("job-application-tracker-excel.html", "Job applications in Excel", "How-to"),
+    ("income-expense-tracker-excel.html", "Business income and expenses in Excel", "How-to"),
     ("local-government-website-platforms.html", "Website platforms of US cities and counties", "Data"),
     ("k12-district-platforms.html", "K-12 district website and board platforms", "Data"),
     ("pdf-backlog-sizing.html", "PDF backlog sizing for remediation bids", "Data"),
