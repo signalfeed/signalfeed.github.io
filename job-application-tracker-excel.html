@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Job Applications in Excel | SignalFeed.dev</title>
+<meta name="description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<link rel="canonical" href="https://signalfeed.dev/job-application-tracker-excel.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Track Job Applications in Excel | SignalFeed.dev">
+<meta property="og:description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://signalfeed.dev/job-application-tracker-excel.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/job-application-tracker-excel.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Track Job Applications in Excel | SignalFeed.dev: SignalFeed.dev card over a printing press">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Track Job Applications in Excel | SignalFeed.dev">
+<meta name="twitter:description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/job-application-tracker-excel.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=ba86f8e6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="./" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
+<nav class="nav" aria-label="Main">
+<a class="hide-sm" href="./#services">Services</a>
+<a class="hide-sm" href="./#checker">Free checker</a>
+<a class="hide-sm" href="./#guides">Guides</a>
+<a class="hide-sm" href="jobs/">Job data</a>
+<a class="btn btn-primary" href="mailto:aaron.signalfeed@gmail.com?subject=Free%202-page%20sample">Free sample</a>
+</nav></div></header>
+<main id="main">
+<div class="article-head cine">
+<video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1600&q=70&auto=format"><source src="https://videos.pexels.com/video-files/29906414/12837346_960_540_24fps.mp4" type="video/mp4"></video>
+<canvas id="field" aria-hidden="true"></canvas>
+<button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2a.7.7 0 0 0 0-1.2l-8-5.2c-.5-.4-1.2 0-1.2.6z"/></svg></button>
+<div class="wrap">
+<p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="./#guides">Guides</a> / How-to</p>
+<h1>How to track job applications in Excel</h1>
+<p class="article-meta">How-to · Last reviewed November 2026 · Sources linked inline</p>
+</div></div>
+<div class="wrap article">
+<article class="prose">
+<p>Once a job search passes a dozen applications, it gets hard to remember who you heard back from, which follow-ups are due and which job boards actually lead anywhere. One table in Excel and a few formulas answer all three. Here's how to set it up.</p>
+<h2>1. One table, one row per application</h2>
+<p>On a sheet named <strong>Applications</strong>, type these headers and turn the range into a table (<em>Insert &gt; Table</em>). Name it <strong>Apps</strong> (<em>Table Design &gt; Table Name</em>) so the formulas below can use column names.</p>
+<ul>
+<li>Company, Role, Link, Source, WorkMode, Location, SalaryMin, SalaryMax, DateApplied, Stage, LastContact, NextStep, NextStepDate, Contact, Notes, DaysSinceApplied, FollowUpDue</li>
+</ul>
+<p>Add dropdowns with <em>Data &gt; Data Validation &gt; List</em>: Stage (Saved, Applied, Screening, Interviewing, Offer, Accepted, Rejected, Withdrew, No response), Source (Company site, LinkedIn, Indeed, Referral, Recruiter, Job fair, Other) and WorkMode (Remote, Hybrid, On-site). Consistent values are what make the counts below work.</p>
+<h2>2. Days since you applied</h2>
+<p>In DaysSinceApplied, row 2 (DateApplied is column I):</p>
+<p><code>=IF(I2="","",TODAY()-I2)</code></p>
+<h2>3. Flag follow-ups that are due</h2>
+<p>In FollowUpDue, row 2 (Stage is column J, NextStepDate is column M):</p>
+<p><code>=IF(OR(J2="Accepted",J2="Rejected",J2="Withdrew"),"",IF(AND(M2&lt;&gt;"",M2&lt;=TODAY()),"Due",""))</code></p>
+<p>Closed applications never show as due. To highlight the whole row, select the table body, choose <em>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula</em>, and enter <code>=$Q2="Due"</code> with a yellow fill.</p>
+<h2>4. A small dashboard</h2>
+<p>On a Dashboard sheet, count applications by stage with one line per stage name in column A:</p>
+<p><code>=COUNTIF(Apps[Stage],A5)</code></p>
+<p>Applications actually sent (rows with a date applied):</p>
+<p><code>=COUNT(Apps[DateApplied])</code></p>
+<p>Applications that got any response, including a rejection:</p>
+<p><code>=SUM(COUNTIF(Apps[Stage],{"Screening","Interviewing","Offer","Accepted","Rejected"}))</code></p>
+<p>Divide that by applications sent for your response rate; do the same with <code>{"Interviewing","Offer","Accepted"}</code> for an interview rate. Follow-ups due now is <code>=COUNTIF(Apps[FollowUpDue],"Due")</code>, and applications in the last week is:</p>
+<p><code>=COUNTIFS(Apps[DateApplied],"&gt;="&amp;(TODAY()-7))</code></p>
+<h2>5. Which sources lead to interviews</h2>
+<p>With source names in column A, applications sent per source:</p>
+<p><code>=COUNTIFS(Apps[Source],A20,Apps[DateApplied],"&lt;&gt;")</code></p>
+<p>And how many reached an interview or later:</p>
+<p><code>=SUM(COUNTIFS(Apps[Source],A20,Apps[Stage],{"Interviewing","Offer","Accepted"}))</code></p>
+<p>After a few weeks this is the most useful number in the sheet: it shows where your time is paying off.</p>
+<h2>Limits worth knowing</h2>
+<ul>
+<li>These formulas work in Excel for Mac and Windows, including older versions, and in LibreOffice; none need XLOOKUP or dynamic arrays.</li>
+<li>The dashboard counts every row; only the "last 7 days" style lines filter by date.</li>
+<li>Saved jobs you never applied to don't count toward the rates, because they have no DateApplied.</li>
+</ul>
+<h2>Want it ready-made?</h2>
+<p>The finished workbook, with these formulas, the dropdowns, yellow follow-up highlighting, a dashboard (stages, response and interview rates, median salary midpoint, results by source) and a how-to sheet, is <a href="https://signalfeed.gumroad.com/l/job-application-tracker-excel">Job Application Tracker for Excel</a>, $12. Its columns match the layout above.</p>
+<p>This is a spreadsheet how-to, not career advice.</p>
+</article>
+<aside class="aside" aria-label="Related">
+<div class="card"><h2>Free tool</h2><p>Check any PDF for basic structural warning signs. It runs in your browser; nothing is uploaded.</p><a class="btn btn-ghost" href="./#checker">Open the checker</a></div>
+
+<div class="card"><h2>More guides</h2><ul><li><a href="title-ii-pdf-guide.html">ADA Title II and your PDFs</a></li><li><a href="public-universities-title-ii-pdfs.html">Public universities and the 2027 Title II deadline</a></li><li><a href="state-agencies-title-ii-pdfs.html">State agencies and the 2027 Title II deadline</a></li><li><a href="special-districts-title-ii-pdfs.html">Special districts and the 2028 Title II deadline</a></li><li><a href="section-504-patient-pdfs.html">HHS Section 504 and patient PDFs</a></li><li><a href="pdf-inventory-title-ii.html">How to inventory your PDFs before Title II</a></li><li><a href="accessible-word-to-pdf.html">Word to accessible PDF, step by step</a></li><li><a href="accessible-meeting-agendas.html">Accessible meeting agendas and minutes</a></li><li><a href="accessible-budget-tables.html">Accessible budget tables</a></li><li><a href="scanned-minutes-accessible.html">Making scanned minutes accessible</a></li><li><a href="verapdf-pdf-ua-errors.html">veraPDF PDF/UA errors, explained</a></li><li><a href="title-ii-accessibility-training.html">ADA Title II training for staff</a></li><li><a href="pdf-remediation-before-after.html">PDF remediation before and after</a></li><li><a href="remediation-partners.html">White-label remediation for agencies</a></li><li><a href="online-store-accessibility-checklist.html">Online store accessibility checklist</a></li><li><a href="title-ii-pdf-findings.html">Title II PDF findings across five kinds of public entities</a></li><li><a href="title-ii-pdf-backlog-index.html">Title II PDF Backlog Index: 657 US cities</a></li><li><a href="title-ii-pdf-backlog-special-districts.html">Title II PDF Backlog Index: special district websites</a></li><li><a href="title-ii-pdf-backlog-state-government.html">Title II PDF Backlog Index: state government websites</a></li><li><a href="title-ii-pdf-backlog-universities.html">Title II PDF Backlog Index: public universities</a></li><li><a href="title-ii-pdf-backlog-counties.html">Title II PDF Backlog Index: US counties</a></li><li><a href="pdf-remediation-cost.html">How much PDF remediation costs</a></li><li><a href="pdf-remediation-cost-estimator.html">PDF remediation cost estimator</a></li><li><a href="pdf-remediation-quote-check.html">Checking a PDF remediation quote</a></li><li><a href="tutoring-invoice-tracker-excel.html">Tutoring sessions and invoices in Excel</a></li><li><a href="rental-property-tracker-excel.html">Rent and expenses for a rental property in Excel</a></li><li><a href="pto-tracker-excel.html">Employee PTO and leave in Excel</a></li><li><a href="local-government-website-platforms.html">Website platforms of US cities and counties</a></li><li><a href="k12-district-platforms.html">K-12 district website and board platforms</a></li><li><a href="pdf-backlog-sizing.html">PDF backlog sizing for remediation bids</a></li><li><a href="mn-title-ii-pdf-readiness.html">Minnesota Title II PDF readiness</a></li><li><a href="book-formatting-sample.html">Ebook and paperback formatting sample</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, checked by a person, honestly reported.</p></div>
+<nav aria-label="Footer">
+<a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
+<a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Hire on Upwork</a><a href="accessibility.html">Accessibility</a><a href="mailto:aaron.signalfeed@gmail.com">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
+</nav>
+<p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
+</div></footer>
+<script src="assets/fx.js?v=3e581210" defer></script>
+</body>
+</html>
