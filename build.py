@@ -36,6 +36,7 @@ GUIDES = [  # slug, short title, kind
     ("income-expense-tracker-excel.html", "Business income and expenses in Excel", "How-to"),
     ("automatic-pdf-accessibility-rebuild.html", "Automatic PDF accessibility rebuild", "Data"),
     ("building-permit-fees-by-city.html", "Building permit fees by city", "Data"),
+    ("water-sewer-bills-by-city.html", "Water and sewer bills by city (2026)", "Data"),
     ("local-government-website-platforms.html", "Website platforms of US cities and counties", "Data"),
     ("k12-district-platforms.html", "K-12 district website and board platforms", "Data"),
     ("pdf-backlog-sizing.html", "PDF backlog sizing for remediation bids", "Data"),
