@@ -139,7 +139,7 @@ def article(a):
 <div class="wrap">
 <p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="./#guides">Guides</a> / {kind}</p>
 <h1>{a["h1"]}</h1>
-<p class="article-meta">{kind} · Last reviewed November 2026 · Sources linked inline</p>
+<p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
 </div></div>
 <div class="wrap article">
 <article class="prose">
