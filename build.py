@@ -38,6 +38,7 @@ GUIDES = [  # slug, short title, kind
     ("building-permit-fees-by-city.html", "Building permit fees by city", "Data"),
     ("public-sector-pay-ranges-by-job-title.html", "Public-sector pay ranges by job title (2026)", "Data"),
     ("water-sewer-bills-by-city.html", "Water and sewer bills by city (2026)", "Data"),
+    ("data-center-agenda-watch.html", "Data center proposals on local agendas, weekly", "Data"),
     ("local-government-website-platforms.html", "Website platforms of US cities and counties", "Data"),
     ("k12-district-platforms.html", "K-12 district website and board platforms", "Data"),
     ("pdf-backlog-sizing.html", "PDF backlog sizing for remediation bids", "Data"),
