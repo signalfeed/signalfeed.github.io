@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "signalfeed-data-portal",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "FIREBASE_PROJECT_ID": "signalfeed-be573",
+    "ALLOWED_ORIGIN": "https://signalfeed.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "signalfeed-title-ii-data",
+      "database_id": "ac66567a-1515-46a6-a596-c975da90d0f0",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

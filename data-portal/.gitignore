@@ -1,0 +1,6 @@
+.dev.vars
+.wrangler/
+import.sql
+*.local.json
+*.local.jsonc
+node_modules/

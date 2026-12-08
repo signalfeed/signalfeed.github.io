@@ -1,0 +1,270 @@
+const ASSET_ID = "title-ii-pdf-backlog-national";
+const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+const FIELDS = [
+  "city", "state", "population", "compliance_date", "days_to_compliance_date",
+  "website_measured", "main_issue_status", "pdf_links_found", "pdfs_analyzed",
+  "pdfs_estimated_total", "tagged_share", "document_language_share", "scanned_share",
+  "modified_2024_or_later_share", "verapdf_tested", "verapdf_passed",
+  "estimated_pages_failing_basic_checks", "rough_market_size_low_usd",
+  "rough_market_size_high_usd", "measured_on"
+];
+
+let firebaseJwks = null;
+let firebaseJwksExpiresAt = 0;
+
+function json(body, status, origin, extra = {}) {
+  const headers = new Headers({
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "private, no-store, max-age=0",
+    "vary": "Origin",
+    ...extra
+  });
+  if (origin) {
+    headers.set("access-control-allow-origin", origin);
+    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+    headers.set("access-control-allow-headers", "authorization, content-type");
+    headers.set("access-control-max-age", "600");
+  }
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+function corsOrigin(request, env) {
+  const origin = request.headers.get("Origin");
+  if (origin === env.ALLOWED_ORIGIN || origin === "https://www.signalfeed.dev") return origin;
+  if (env.ENVIRONMENT === "development" && /^https?:\/\/localhost(:\d+)?$/.test(origin || "")) return origin;
+  return null;
+}
+
+function fromB64url(value) {
+  const normalized = value.replaceAll("-", "+").replaceAll("_", "/");
+  const binary = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
+  return Uint8Array.from(binary, character => character.charCodeAt(0));
+}
+
+function fromHex(value) {
+  if (!/^(?:[0-9a-f]{2})+$/i.test(value)) return null;
+  return Uint8Array.from(value.match(/.{2}/g), pair => Number.parseInt(pair, 16));
+}
+
+async function signingKeys(forceRefresh = false) {
+  if (!forceRefresh && firebaseJwks && Date.now() < firebaseJwksExpiresAt) return firebaseJwks;
+  const response = await fetch(FIREBASE_JWKS_URL, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error("Identity verification is temporarily unavailable");
+  const body = await response.json();
+  if (!Array.isArray(body.keys) || body.keys.length === 0) throw new Error("Identity verification is temporarily unavailable");
+  const maxAge = Number(response.headers.get("cache-control")?.match(/max-age=(\d+)/i)?.[1] || 3600);
+  firebaseJwks = body.keys;
+  firebaseJwksExpiresAt = Date.now() + Math.max(60, Math.min(maxAge, 3600)) * 1000;
+  return firebaseJwks;
+}
+
+async function authenticate(request, env) {
+  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token || token.length > 8192) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const header = JSON.parse(new TextDecoder().decode(fromB64url(parts[0])));
+    const claims = JSON.parse(new TextDecoder().decode(fromB64url(parts[1])));
+    if (header.alg !== "RS256" || header.typ !== "JWT" || typeof header.kid !== "string") return null;
+    let keys = await signingKeys();
+    let jwk = keys.find(key => key.kid === header.kid && key.kty === "RSA" && key.alg === "RS256");
+    if (!jwk) {
+      keys = await signingKeys(true);
+      jwk = keys.find(key => key.kid === header.kid && key.kty === "RSA" && key.alg === "RS256");
+    }
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const validSignature = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, fromB64url(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+    const now = Math.floor(Date.now() / 1000);
+    if (!validSignature || claims.iss !== `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}` ||
+        claims.aud !== env.FIREBASE_PROJECT_ID || typeof claims.sub !== "string" ||
+        !/^[A-Za-z0-9_-]{1,128}$/.test(claims.sub) || claims.email_verified !== true ||
+        !Number.isInteger(claims.exp) || claims.exp <= now || !Number.isInteger(claims.iat) || claims.iat > now + 60) return null;
+    return { uid: claims.sub };
+  } catch {
+    return null;
+  }
+}
+
+async function stripeJson(path, env) {
+  if (!env.STRIPE_SECRET_KEY || !/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY)) throw new Error("Live Stripe read-only access is not configured");
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, accept: "application/json" },
+    signal: AbortSignal.timeout(5000)
+  });
+  if (response.status === 404 || response.status === 401 || response.status === 403) return null;
+  if (!response.ok) throw new Error("Payment verification is temporarily unavailable");
+  return response.json();
+}
+
+async function getPaidSession(sessionId, userId, env) {
+  if (!/^cs_live_[A-Za-z0-9]+$/.test(sessionId)) return null;
+  const session = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}`, env);
+  if (!session || session.id !== sessionId || session.client_reference_id !== userId ||
+      session.status !== "complete" || session.payment_status !== "paid" || session.mode !== "payment" ||
+      session.currency !== "usd" || !session.payment_link || !session.payment_intent) return null;
+
+  const asset = await env.DB.prepare(`SELECT asset_id, price_cents, stripe_payment_link_id, stripe_product_id, stripe_price_id
+    FROM dataset_assets WHERE stripe_payment_link_id = ? AND status = 'active' AND access_tier = 'paid'`)
+    .bind(session.payment_link).first();
+  if (!asset || !Number.isInteger(asset.price_cents) || asset.price_cents <= 0 ||
+      !Number.isInteger(session.amount_total) || session.amount_total < asset.price_cents ||
+      session.amount_subtotal !== asset.price_cents) return null;
+
+  const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
+  const intent = await stripeJson(`payment_intents/${encodeURIComponent(paymentIntentId)}?expand[]=latest_charge`, env);
+  const charge = intent?.latest_charge;
+  if (!intent || intent.id !== paymentIntentId || intent.status !== "succeeded" || !charge ||
+      charge.paid !== true || charge.refunded || charge.disputed || Number(charge.amount_refunded || 0) > 0) return null;
+
+  const items = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`, env);
+  const item = items?.data?.length === 1 ? items.data[0] : null;
+  const productId = typeof item?.price?.product === "string" ? item.price.product : item?.price?.product?.id;
+  if (!item || productId !== asset.stripe_product_id || item.price?.id !== asset.stripe_price_id ||
+      item.price?.type !== "one_time" || item.price?.currency !== "usd" ||
+      item.price?.unit_amount !== asset.price_cents || item.quantity !== 1 ||
+      item.amount_subtotal !== asset.price_cents) return null;
+  return { session, asset };
+}
+
+async function saveEntitlement(purchase, uid, env) {
+  const { session, asset } = purchase;
+  const existingSession = await env.DB.prepare("SELECT user_id FROM purchase_entitlements WHERE stripe_session_id = ?").bind(session.id).first();
+  if (existingSession && existingSession.user_id !== uid) return false;
+  await env.DB.prepare(`INSERT OR IGNORE INTO purchase_entitlements (stripe_session_id, user_id, asset_id, purchased_at, status)
+    VALUES (?, ?, ?, ?, 'active')`)
+    .bind(session.id, uid, asset.asset_id, new Date((session.created || Math.floor(Date.now() / 1000)) * 1000).toISOString()).run();
+  const confirmed = await env.DB.prepare("SELECT user_id FROM purchase_entitlements WHERE stripe_session_id = ?").bind(session.id).first();
+  if (!confirmed || confirmed.user_id !== uid) return false;
+  return true;
+}
+
+async function webhookSignatureValid(rawBody, header, secret) {
+  if (!secret || !header) return false;
+  const values = Object.fromEntries(header.split(",").map(part => {
+    const [key, ...rest] = part.trim().split("=");
+    return key ? [key, rest.join("=")] : ["", ""];
+  }).filter(([key]) => key));
+  const timestamp = Number(values.t);
+  if (!Number.isInteger(timestamp) || Math.abs(Date.now() / 1000 - timestamp) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const signedPayload = new TextEncoder().encode(`${timestamp}.${rawBody}`);
+  const signatures = header.split(",").map(part => part.trim())
+    .filter(part => part.startsWith("v1="))
+    .map(part => part.slice(3))
+    .filter(value => /^[0-9a-f]{64}$/i.test(value));
+  for (const signature of signatures) {
+    const bytes = fromHex(signature);
+    if (bytes && await crypto.subtle.verify("HMAC", key, bytes, signedPayload)) return true;
+  }
+  return false;
+}
+
+async function handleWebhook(request, env) {
+  const rawBody = await request.text();
+  if (rawBody.length > 1024 * 1024 || !await webhookSignatureValid(rawBody, request.headers.get("Stripe-Signature"), env.STRIPE_WEBHOOK_SECRET)) {
+    return new Response("Invalid webhook signature", { status: 400 });
+  }
+  let event;
+  try { event = JSON.parse(rawBody); } catch { return new Response("Invalid event body", { status: 400 }); }
+  if (!event.id || !event.type || event.livemode !== true) return new Response("Unexpected event", { status: 400 });
+  if (!new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]).has(event.type)) return new Response(null, { status: 200 });
+  const sessionId = event.data?.object?.id;
+  const uid = event.data?.object?.client_reference_id;
+  if (typeof sessionId !== "string" || typeof uid !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) return new Response("Invalid checkout reference", { status: 400 });
+  try {
+    const priorEvent = await env.DB.prepare("SELECT event_id FROM processed_stripe_events WHERE event_id = ?").bind(event.id).first();
+    if (priorEvent) return new Response(null, { status: 200 });
+    const purchase = await getPaidSession(sessionId, uid, env);
+    if (purchase && !await saveEntitlement(purchase, uid, env)) return new Response("Checkout reference already belongs to another account", { status: 409 });
+    await env.DB.prepare("INSERT OR IGNORE INTO processed_stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)")
+      .bind(event.id, event.type, new Date().toISOString()).run();
+    return new Response(null, { status: 200 });
+  } catch {
+    return new Response("Webhook processing failed; Stripe should retry", { status: 500 });
+  }
+}
+
+function convertRow(row) {
+  return {
+    city: row.city, state: row.state, population: row.population,
+    complianceDate: row.compliance_date, daysToComplianceDate: row.days_to_compliance_date,
+    website: row.website_measured, mainIssue: row.main_issue_status,
+    pdfLinksFound: row.pdf_links_found, pdfsAnalyzed: row.pdfs_analyzed,
+    pdfsEstimated: row.pdfs_estimated_total, taggedShare: row.tagged_share,
+    languageShare: row.document_language_share, scannedShare: row.scanned_share,
+    modified2024Share: row.modified_2024_or_later_share,
+    veraPdfTested: row.verapdf_tested, veraPdfPassed: row.verapdf_passed,
+    pagesFlagged: row.estimated_pages_failing_basic_checks,
+    marketSizeLow: row.rough_market_size_low_usd, marketSizeHigh: row.rough_market_size_high_usd,
+    measuredOn: row.measured_on
+  };
+}
+
+async function route(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return handleWebhook(request, env);
+
+  const origin = corsOrigin(request, env);
+  if (request.method === "OPTIONS") return new Response(null, { status: origin ? 204 : 403, headers: origin ? {
+    "access-control-allow-origin": origin, "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "authorization, content-type", "access-control-max-age": "600", "vary": "Origin"
+  } : {} });
+  if (!origin) return json({ error: "Origin not allowed" }, 403, null);
+
+  if (url.pathname === "/api/access" && request.method === "POST") {
+    const identity = await authenticate(request, env);
+    if (!identity) return json({ error: "Sign in with a verified SignalFeed account to connect your purchase." }, 401, origin);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Send a checkout session ID." }, 400, origin); }
+    const sessionId = String(body?.sessionId || "");
+    try {
+      const purchase = await getPaidSession(sessionId, identity.uid, env);
+      if (!purchase) return json({ error: "No completed purchase for this account was found." }, 403, origin);
+      if (!await saveEntitlement(purchase, identity.uid, env)) return json({ error: "This purchase is already connected to a different account." }, 403, origin);
+      return json({ connected: true, assetId: purchase.asset.asset_id }, 200, origin);
+    } catch {
+      return json({ error: "We could not verify the payment right now. Please retry in a moment." }, 503, origin);
+    }
+  }
+
+  if (url.pathname === "/api/records" && request.method === "GET") {
+    const identity = await authenticate(request, env);
+    if (!identity) return json({ error: "Sign in with a verified SignalFeed account to view this data." }, 401, origin);
+    const assetId = url.searchParams.get("asset_id") || ASSET_ID;
+    if (!/^[a-z0-9][a-z0-9_-]{0,100}$/i.test(assetId)) return json({ error: "Invalid data asset identifier." }, 400, origin);
+    try {
+      const entitlements = await env.DB.prepare("SELECT stripe_session_id, asset_id FROM purchase_entitlements WHERE user_id = ? AND asset_id = ? AND status = 'active' ORDER BY purchased_at DESC LIMIT 10")
+        .bind(identity.uid, assetId).all();
+      if (!entitlements.results?.length) return json({ error: "This account has no active purchase for the national city index." }, 403, origin);
+      let validPurchase = false;
+      for (const entitlement of entitlements.results) {
+        const purchase = await getPaidSession(entitlement.stripe_session_id, identity.uid, env);
+        if (purchase && purchase.asset.asset_id === entitlement.asset_id) { validPurchase = true; break; }
+        await env.DB.prepare("UPDATE purchase_entitlements SET status = 'revoked' WHERE stripe_session_id = ? AND user_id = ?")
+          .bind(entitlement.stripe_session_id, identity.uid).run();
+      }
+      if (!validPurchase) return json({ error: "No active purchase for this data asset was found." }, 403, origin);
+      const asset = await env.DB.prepare(`SELECT asset_id, title, version, data_as_of, source_name, source_url, methodology_url, record_count, usable_measurements, state_count, schema_version FROM dataset_assets WHERE asset_id = ? AND status = 'active' AND access_tier = 'paid'`)
+        .bind(assetId).first();
+      if (!asset) throw new Error("Dataset asset metadata is unavailable");
+      const result = await env.DB.prepare(`SELECT ${FIELDS.join(", ")} FROM city_index WHERE asset_id = ? ORDER BY state COLLATE NOCASE, city COLLATE NOCASE`).bind(assetId).all();
+      const records = (result.results || []).map(convertRow);
+      if (records.length !== asset.record_count) throw new Error("Dataset asset row count does not match its catalog entry");
+      return json({ asset, dataAsOf: asset.data_as_of, targetedCities: asset.record_count,
+        usableMeasurements: asset.usable_measurements, measuredStates: asset.state_count,
+        records, access: "paid", entitlement: "active" }, 200, origin);
+    } catch {
+      return json({ error: "The data portal is temporarily unavailable. Please retry in a moment." }, 503, origin);
+    }
+  }
+  return json({ error: "Not found" }, 404, origin);
+}
+
+export default {
+  async fetch(request, env) {
+    try { return await route(request, env); }
+    catch { return json({ error: "The data portal is temporarily unavailable." }, 500, corsOrigin(request, env)); }
+  }
+};

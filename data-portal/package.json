@@ -1,0 +1,19 @@
+{
+  "name": "signalfeed-title-ii-data-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Private, first-party access API for the SignalFeed Title II PDF Backlog Index",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create signalfeed-title-ii-data",
+    "db:migrate:local": "wrangler d1 migrations apply signalfeed-title-ii-data --local",
+    "db:migrate:remote": "wrangler d1 migrations apply signalfeed-title-ii-data --remote",
+    "db:seed:remote": "wrangler d1 execute signalfeed-title-ii-data --remote --file=import.sql",
+    "secret:stripe": "wrangler secret put STRIPE_SECRET_KEY",
+    "secret:webhook": "wrangler secret put STRIPE_WEBHOOK_SECRET"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

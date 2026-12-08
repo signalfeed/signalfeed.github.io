@@ -7,6 +7,7 @@
 <meta name="description" content="Search an interactive sample of SignalFeed's city-level Title II PDF backlog index. Filter city records and export the visible sample to CSV or Excel.">
 <link rel="canonical" href="https://signalfeed.dev/data/">
 <meta name="theme-color" content="#f7f6f2">
+<meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Browse the Title II PDF backlog index | SignalFeed">
 <meta property="og:description" content="Search a source-linked sample of city measurements. Filter the rows and export your view to CSV or Excel.">
 <meta property="og:url" content="https://signalfeed.dev/data/">
@@ -22,6 +23,11 @@
 @media(max-width:800px){.shell{padding:0 22px}.topbar{height:auto;min-height:68px}.topbar .shell{min-height:68px}.nav{gap:16px}.nav a.hide-small{display:none}.hero{padding:45px 0 35px}.section{padding:30px 0 56px}.section-head{display:block}.section-head h2{margin-bottom:9px}.filter-grid{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.filter-grid .reset{grid-column:1/-1;justify-self:start}.explain{grid-template-columns:1fr}.table-wrap{max-height:unset}.access{align-items:flex-start}.access .button{width:100%}.access .button-primary{min-width:0}.table-cue{display:block}}
 @media(max-width:520px){.shell{padding:0 16px}.brand{font-size:17px}.brand-mark{width:30px;height:30px}.nav{gap:12px}.nav a{font-size:13px}.nav .nav-cta{padding:9px 11px}.hero h1{font-size:42px}.lede{font-size:16px}.snapshot{gap:8px}.snapshot span{font-size:12px}.section-head h2{font-size:27px}.controls{padding:16px 14px}.filter-grid{grid-template-columns:1fr}.field.search{grid-column:auto}.filter-grid .reset{grid-column:auto}.export-actions .button{flex:1}.result-count{width:100%;margin:4px 0 0}.access{padding:20px 17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.filter-grid{grid-template-columns:minmax(220px,1.6fr) minmax(135px,1fr) minmax(155px,1fr) minmax(145px,1fr) auto}.table-wrap table{min-width:1080px}.access-state{padding:12px 16px;margin:0 0 14px;border:1px solid #c5d1d2;border-left:4px solid var(--teal);background:#eff4f2;color:var(--body);font-size:13px}.access-state[hidden],.access-tools[hidden],.pager[hidden]{display:none}.access-tools{display:flex;align-items:center;gap:10px;margin-top:10px}.pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#fbfcfa}.pager span{min-width:112px;text-align:center;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.account-card{margin:0 0 20px;padding:22px 24px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:var(--shadow)}.account-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}.account-head h2{margin:0;font:600 24px/1.2 var(--serif)}.account-head p{margin:0;color:var(--muted);font-size:13px}.account-message{margin:0 0 14px;color:var(--body);font-size:14px}.account-form{display:grid;grid-template-columns:minmax(200px,1fr) minmax(180px,1fr) auto auto;gap:10px;align-items:end}.account-form .field input{height:44px}.account-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.account-actions[hidden],.account-form[hidden],.buy-link[hidden]{display:none}.account-identity{margin:0 0 10px;color:var(--body);font-size:14px}.account-identity strong{color:var(--ink)}.account-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.buy-link{margin-left:auto}.account-foot{margin:14px 0 0;color:var(--muted);font-size:12px}.account-card .button[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:800px){.filter-grid{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}}
+@media(max-width:800px){.account-form{grid-template-columns:1fr 1fr}.account-head{display:block}.account-head h2{margin-bottom:6px}}
+@media(max-width:520px){.filter-grid{grid-template-columns:1fr}.field.search{grid-column:auto}.account-card{padding:18px 16px}.account-form{grid-template-columns:1fr}.account-actions .button,.account-form .button{width:100%}.buy-link{width:100%;margin-left:0}}
 </style>
 <script defer src="../assets/vendor/xlsx.full.min.js"></script>
 </head>
@@ -34,61 +40,27 @@
 <main id="main">
 <section class="hero"><div class="shell"><p class="eyebrow">SignalFeed · National Title II PDF Backlog Index</p><h1>Find the city rows you need.</h1><p class="lede">Browse a real, source-linked preview of our city measurements. Filter it like a spreadsheet, then export the rows on screen to CSV or Excel.</p><div class="snapshot" aria-label="Dataset scope"><span><b>303 of 657</b> cities with usable measurements</span><span><b>42 states</b> represented</span><span><b>As of Nov 26, 2026</b> measurement date</span></div></div></section>
 <section class="section"><div class="shell"><div class="section-head"><h2>Explore the sample</h2><p>This is a deliberately selected 12-row preview, not a random sample or a live feed. The complete workbook lists all targeted cities and marks which measurements are usable.</p></div>
-<div class="panel"><div class="controls"><div class="filter-grid">
+<section class="account-card" aria-labelledby="account-title"><div class="account-head"><h2 id="account-title">Member access</h2><p>Sign in to reach data you’ve purchased, from any device.</p></div><p id="account-message" class="account-message" role="status" aria-live="polite">Account registration is being configured. The public sample is available below.</p>
+<form id="account-form" class="account-form" hidden><div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="username" required></div><div class="field"><label for="account-password">Password</label><input id="account-password" type="password" autocomplete="current-password" required></div><button class="button button-primary" id="register" type="button">Create account</button><button class="button" id="sign-in" type="submit">Sign in</button></form>
+<div id="account-actions" class="account-actions" hidden><div><p class="account-identity">Signed in as <strong id="account-email-display"></strong></p><div id="verification-actions" class="account-tools"><button class="button" id="verify-email" type="button">Resend verification email</button><button class="button" id="refresh-verification" type="button">I verified my email</button></div></div><button class="button buy-link" id="buy-link" type="button" hidden>Get full dataset · $199</button><button class="button" id="reset-password" type="button">Reset password</button><button class="button" id="google-link-account" type="button" hidden>Link Google</button><button class="button" id="sign-out" type="button">Sign out</button></div>
+<div id="signed-out-actions" class="account-actions" hidden><button class="button" id="google-sign-in" type="button" hidden>Continue with Google</button><button class="button" id="forgot-password" type="button">Forgot password?</button></div>
+<p class="account-foot">Firebase handles sign-in and password recovery. SignalFeed stores your account ID and purchase record, not your password or payment details. Access follows your account when you sign in again.</p></section>
+<div class="panel"><p class="access-state" id="access-state" role="status" aria-live="polite">Loading the public sample…</p><div class="controls"><div class="filter-grid">
 <div class="field search"><label for="search">Search city or state</label><input id="search" type="search" placeholder="For example, Mobile or Alabama" autocomplete="off"></div>
 <div class="field"><label for="state">State</label><select id="state"><option value="">All sample states</option></select></div>
 <div class="field"><label for="min-sample">Minimum PDFs analyzed</label><select id="min-sample"><option value="0">Any sample size</option><option value="20">20 or more</option><option value="40">40 or more</option><option value="55">55 or more</option></select></div>
 <button class="button reset" id="reset" type="button">Clear filters</button>
-</div><div class="export-actions"><button class="button" id="csv" type="button">Download filtered rows · CSV</button><button class="button" id="xlsx" type="button">Download filtered rows · Excel</button><span class="result-count" id="count" aria-live="polite">Loading sample…</span></div></div>
-<p class="table-cue">On a phone, swipe the table sideways to see all fields.</p><div class="table-wrap" role="region" aria-label="Filterable city sample table" tabindex="0"><table><caption>Selected city-level measurements from the National Title II PDF Backlog Index, data as of November 26, 2026.</caption><thead><tr><th scope="col">City</th><th scope="col">State</th><th scope="col" class="num">PDFs analyzed</th><th scope="col" class="num">Estimated pages flagged</th><th scope="col" class="num">Tagged</th><th scope="col" class="num">Scanned</th><th scope="col">Measured</th><th scope="col">City website</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Loading the sample records…</td></tr></tbody></table></div>
+</div><div class="export-actions"><button class="button" id="csv" type="button">Download filtered rows · CSV</button><button class="button" id="xlsx" type="button">Download filtered rows · Excel</button><button class="button" id="retry-access" type="button" hidden>Retry access check</button><span class="result-count" id="count" aria-live="polite">Loading sample…</span></div></div>
+<p class="table-cue">On a phone, swipe the table sideways to see all fields.</p><div class="table-wrap" role="region" aria-label="Filterable city data table" tabindex="0"><table><caption>Selected city-level measurements from the National Title II PDF Backlog Index, data as of November 26, 2026.</caption><thead><tr><th scope="col">City</th><th scope="col">State</th><th scope="col" class="num">PDFs analyzed</th><th scope="col" class="num">Estimated pages flagged</th><th scope="col" class="num">Tagged</th><th scope="col" class="num">Scanned</th><th scope="col">Measured</th><th scope="col">City website</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Loading the sample records…</td></tr></tbody></table></div><div class="pager" id="pager" hidden><button class="button" id="page-prev" type="button">Previous</button><span id="page-label" aria-live="polite">Page 1 of 1</span><button class="button" id="page-next" type="button">Next</button></div>
 <p class="table-note">Estimated pages flag basic PDF structure checks. They do not show a city’s budget, active contract, qualified buyer, or intent to purchase. Always verify procurement activity in official records.</p></div>
 <div class="explain"><article class="note-card"><h3>What the full workbook adds</h3><p>The paid national workbook includes all 657 target cities, sample counts, estimated PDF totals, document-language and scan signals, estimated pages flagged, and coverage limits. Usable measurements are available for 303 cities.</p></article><article class="note-card"><h3>How to read the sample</h3><p>“Tagged” and “scanned” are shares in the analyzed sample. Page estimates are extrapolations, not counts of pages already reviewed. A low measurement sample may miss documents on other parts of a city website.</p></article></div>
-<div class="access"><div><h2>Need the full city-level dataset?</h2><p>The national workbook is listed at $199 one-time. Ask for current purchase and delivery details; we’ll confirm the version and scope before taking payment.</p></div><a class="button button-primary" href="mailto:aaron.signalfeed@gmail.com?subject=National%20Title%20II%20PDF%20Backlog%20Index%20%24%20199">Ask for full dataset access</a></div>
+<div class="access"><div><h2>Need the full city-level dataset?</h2><p>Buy version 1.0 once for $199, then access the complete 657-city workbook through your SignalFeed account. Filter all rows and export to CSV or Excel. The index is licensed under CC BY 4.0; the purchase pays for the prepared workbook and first-party portal access, not exclusive rights or future updates. Create and verify your account before checkout; after payment, you’ll return here to open the data.</p></div><a class="button button-primary" href="#account-title">Create an account to continue</a></div>
 <p style="margin:18px 0 0;color:var(--muted);font-size:13px">Read the <a href="../title-ii-pdf-backlog-index.html">coverage and methodology</a> or the <a href="../florida-territory-priority-sample.html">worked Florida territory sample</a>.</p>
 </div></section>
 </main>
 <footer class="foot"><div class="shell"><span>SignalFeed · Source-linked public-sector data</span><span><a href="../data-terms.html">Data terms</a> · <a href="mailto:aaron.signalfeed@gmail.com">Contact</a></span></div></footer>
-<script>
-(() => {
-  const tableBody=document.getElementById('rows'), search=document.getElementById('search'), state=document.getElementById('state'), minSample=document.getElementById('min-sample'), count=document.getElementById('count');
-  let dataset=null, visible=[];
-  const n = v => new Intl.NumberFormat('en-US').format(v);
-  const pct = v => `${(v*100).toFixed(1)}%`;
-  function render(){
-    if(!dataset)return;
-    const term=search.value.trim().toLowerCase(), selectedState=state.value, min=Number(minSample.value);
-    visible=dataset.sampleRows.filter(r=>(!term||`${r.city} ${r.state}`.toLowerCase().includes(term))&&(!selectedState||r.state===selectedState)&&r.pdfsAnalyzed>=min);
-    visible.sort((a,b)=>a.state.localeCompare(b.state)||a.city.localeCompare(b.city));
-    tableBody.replaceChildren();
-    if(!visible.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.className='empty';td.textContent='No sample rows match these filters. Clear a filter or search another city.';tr.append(td);tableBody.append(tr)}
-    for(const r of visible){
-      const tr=document.createElement('tr');
-      const cells=[r.city,r.state,n(r.pdfsAnalyzed),n(r.pagesFlagged),pct(r.taggedShare),pct(r.scannedShare),r.measuredOn];
-      for(let i=0;i<cells.length;i++){const td=document.createElement('td');td.textContent=cells[i];if(i>=2)td.className='num';tr.append(td)}
-      const td=document.createElement('td'),a=document.createElement('a');a.className='site-link';a.href=r.website;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open site';a.setAttribute('aria-label',`Open ${r.city}, ${r.state} website`);td.append(a);tr.append(td);tableBody.append(tr);
-    }
-    count.textContent=`${n(visible.length)} of ${n(dataset.sampleRows.length)} sample records shown`;
-    document.getElementById('csv').disabled=visible.length===0;document.getElementById('xlsx').disabled=visible.length===0;
-  }
-  function exportRows(){return visible.map(r=>({City:r.city,State:r.state,Population:r.population,'PDF links found':r.pdfLinksFound,'PDFs analyzed':r.pdfsAnalyzed,'Estimated PDFs':r.pdfsEstimated,'Tagged share':r.taggedShare,'Document language share':r.languageShare,'Scanned share':r.scannedShare,'Estimated pages flagged':r.pagesFlagged,'Website measured':r.website,'Measured on':r.measuredOn,'Data as of':dataset.dataAsOf}));}
-  function safeCell(value){const s=String(value??'');return /^[=+@\-\t\r]/.test(s)?`'${s}`:s}
-  document.getElementById('csv').addEventListener('click',()=>{
-    const rows=exportRows(),keys=Object.keys(rows[0]||{});if(!keys.length)return;
-    const lines=[keys.join(','),...rows.map(r=>keys.map(k=>`"${safeCell(r[k]).replaceAll('"','""')}"`).join(','))];
-    const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});download(blob,'signalfeed-title-ii-city-sample.csv');
-  });
-  document.getElementById('xlsx').addEventListener('click',()=>{
-    if(!window.XLSX){count.textContent='Excel export is still loading. Please try again.';return}
-    const ws=XLSX.utils.json_to_sheet(exportRows());ws['!autofilter']={ref:ws['!ref']};ws['!cols']=[{wch:22},{wch:20},{wch:14},{wch:18},{wch:15},{wch:24},{wch:24},{wch:18},{wch:18},{wch:23},{wch:42},{wch:16},{wch:16}];
-    const range=XLSX.utils.decode_range(ws['!ref']);for(let row=1;row<=range.e.r;row++){for(const col of [6,7,8]){const cell=XLSX.utils.encode_cell({r:row,c:col});if(ws[cell])ws[cell].z='0.0%'}}
-    const about=XLSX.utils.aoa_to_sheet([['SignalFeed · National Title II PDF Backlog Index'],['Sample data as of',dataset.dataAsOf],['Rows in source preview',dataset.sampleRows.length],['Rows in this export',visible.length],['Scope','Selected preview rows only; this is not the full paid workbook.'],['Interpretation','Estimated pages flag basic PDF structure checks; they do not establish budget, procurement activity or buyer intent.'],['Source scope',`${dataset.usableMeasurements} of ${dataset.targetedCities} target cities have usable measurements across ${dataset.measuredStates} states.`]]);
-    about['!cols']=[{wch:26},{wch:95}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'City sample');XLSX.utils.book_append_sheet(wb,about,'Read me');XLSX.writeFile(wb,'signalfeed-title-ii-city-sample.xlsx');
-  });
-  document.getElementById('reset').addEventListener('click',()=>{search.value='';state.value='';minSample.value='0';render();search.focus()});
-  for(const el of [search,state,minSample])el.addEventListener('input',render);
-  function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  fetch('./sample.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{dataset=data;[...new Set(data.sampleRows.map(r=>r.state))].sort().forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;state.append(o)});render()}).catch(()=>{tableBody.innerHTML='<tr><td colspan="8" class="empty">The sample could not load. Please refresh this page or contact SignalFeed.</td></tr>';count.textContent='Sample unavailable'});
-})();
-</script>
+<script src="./firebase-config.js"></script>
+<script>window.SIGNALFEED_DATA_API="https://signalfeed-data-portal.aaron-signalfeed.workers.dev";window.SIGNALFEED_PAYMENT_LINK="https://buy.stripe.com/cNieVdcdl6e61wwcr23ks01";window.SIGNALFEED_ASSET_ID="title-ii-pdf-backlog-national";</script>
+<script type="module" src="./portal.js"></script>
 </body>
 </html>
