@@ -95,7 +95,7 @@ def head(title, desc, slug, extra="", og=None):
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, checked by a person, honestly reported.</p></div>
+<div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
 <a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="mailto:{EMAIL}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
@@ -216,8 +216,8 @@ def index():
 <div class="row" style="--i:3">Headings <em>H1 → H2</em></div>
 <div class="row" style="--i:4">Table headers <em>3 / 3</em></div>
 <div class="row" style="--i:5">Alt text <em>1 / 1</em></div>
-<div class="row" style="--i:6">Reading order <em class="r">manual ✓</em></div>
-<div class="score">Report ready · manual checks listed</div>
+<div class="row" style="--i:6">Reading order <em class="r">not assessed</em></div>
+<div class="score">Automated signals · not an accessibility audit</div>
 </div>
 </div>
 </div></div><div class="base"></div></div>
@@ -266,11 +266,11 @@ def index():
 {ribbon}
 <div class="wrap split">
 <div class="reveal"><p class="eyebrow">How we work</p><h2 id="how-title" style="font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 14px">Careful work, honestly reported.</h2>
-<p class="lede" style="font-size:18px">We use AI-assisted tools, and a person checks every delivery before it goes out. We never sell overlays or &ldquo;compliance certificates&rdquo;.</p></div>
+<p class="lede" style="font-size:18px">We use AI-assisted tools and automated checks. No human accessibility review is included, and results are not a conformance certification.</p></div>
 <ol class="steps reveal">
 <li><strong>Free 2-page sample</strong>Send your hardest public document (no personal, student or medical information). Check our result in your own checker before you pay.</li>
 <li><strong>Fixed quote</strong>Priced by pages and complexity, agreed up front.</li>
-<li><strong>Rebuild and validate</strong>Every PDF is validated against PDF/UA-1 with veraPDF (you get the report), then reviewed against a WCAG checklist with AI-assisted tools.</li>
+<li><strong>Rebuild and report</strong>We run veraPDF checks and an AI-assisted WCAG checklist, then report the results and unresolved items. This is not a human accessibility audit or conformance guarantee.</li>
 <li><strong>Clear report</strong>What passed, what needs your input, and anything we couldn&#39;t fix.</li>
 </ol>
 </div>
