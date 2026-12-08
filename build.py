@@ -1,5 +1,6 @@
 """Build the SignalFeed site from src/*.json articles + the landing page. Run: python3 build.py"""
 import json, html, re
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -134,8 +135,21 @@ def state_card(a):
     items = "".join(f'<li><a href="{sl}">{html.escape(name)}: {label}</a></li>' for sl, label in links)
     return f'<div class="card"><h2>More on {html.escape(name)}</h2><ul>{items}</ul></div>'
 
+def first_party_offer_links(body):
+    # Keep future generated articles off third-party storefronts until each offer
+    # has matching first-party Stripe checkout and automated delivery.
+    pattern = re.compile(r'<a\b(?:(?!</a>).)*?href=["\']https://signalfeed\.gumroad\.com/l/([^"\']+)["\'](?:(?!</a>).)*?</a>', re.I | re.S)
+    def replace(match):
+        block = match.group(0)
+        slug = match.group(1).split("?")[0]
+        inner = block.split(">", 1)[1].rsplit("</a>", 1)[0]
+        label = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", inner)).split())[:140]
+        target = f"{BASE}data/access.html?offer={quote(slug, safe='')}&name={quote(label, safe='')}"
+        return re.sub(r"https://signalfeed\.gumroad\.com/l/[^\"']+", target, block, count=1, flags=re.I)
+    return pattern.sub(replace, body)
+
 def article(a):
-    body = a["body"].replace("https://signalfeed.gumroad.com/l/title-ii-backlog-national", "data/")
+    body = first_party_offer_links(a["body"])
     kind = a.get("kind") or next((k for s, _, k in GUIDES if s == a["slug"]), "Guide")
     others = "".join(f'<li><a href="{s}">{html.escape(t)}</a></li>' for s, t, _ in GUIDES if s != a["slug"])
     return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", ""), og=a.get("og")) + f'''<main id="main">

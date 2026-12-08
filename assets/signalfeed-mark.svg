@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100" role="img" aria-label="SignalFeed mark">
+  <rect x="7" y="7" width="86" height="86" rx="25" fill="#fff" stroke="#77a9a6" stroke-width="6"/>
+  <path d="M20 61c9-19 17-19 26 0s17 19 34-24" fill="none" stroke="#285c91" stroke-width="7" stroke-linecap="round"/>
+</svg>
