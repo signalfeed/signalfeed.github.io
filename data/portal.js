@@ -38,6 +38,8 @@ const verificationActions = document.getElementById("verification-actions");
 const googleButton = document.getElementById("google-sign-in");
 const googleLinkButton = document.getElementById("google-link-account");
 const buyButton = document.getElementById("buy-link");
+const researchCostInput = document.getElementById("research-cost");
+const breakEvenResult = document.getElementById("break-even-result");
 const pageSize = 50;
 let records = [];
 let asset = null;
@@ -420,6 +422,15 @@ retry.addEventListener("click", async () => {
   if (sessionId && currentUser?.emailVerified) await connectCheckout(currentUser, sessionId);
   else if (currentUser?.emailVerified) await loadPaidData(currentUser);
   else setStatus("Sign in with your verified SignalFeed account to check purchase access.", true);
+});
+
+researchCostInput?.addEventListener("input", () => {
+  const hourlyCost = Number(researchCostInput.value);
+  if (!researchCostInput.value || !Number.isFinite(hourlyCost) || hourlyCost < 1 || hourlyCost > 10000) {
+    breakEvenResult.textContent = "Enter an hourly cost from $1 to $10,000.";
+    return;
+  }
+  breakEvenResult.textContent = `${(199 / hourlyCost).toFixed(2)} research hours to equal $199`;
 });
 
 start();
