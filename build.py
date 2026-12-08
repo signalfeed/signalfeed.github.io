@@ -89,6 +89,7 @@ def head(title, desc, slug, extra="", og=None):
 <a class="hide-sm" href="./#services">Services</a>
 <a class="hide-sm" href="./#checker">Free checker</a>
 <a class="hide-sm" href="./#guides">Guides</a>
+<a class="hide-sm" href="data/">Data browser</a>
 <a class="hide-sm" href="jobs/">Job data</a>
 <a class="btn btn-primary" href="mailto:{EMAIL}?subject=Free%202-page%20sample">Free sample</a>
 </nav></div></header>
@@ -97,7 +98,7 @@ def head(title, desc, slug, extra="", og=None):
 FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
-<a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
+<a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="data/">Data browser</a><a href="jobs/">Job data</a>
 <a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="mailto:{EMAIL}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
