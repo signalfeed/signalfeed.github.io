@@ -293,7 +293,7 @@ function renderSignedOut() {
   googleButton.hidden = !firebaseReady || !googleAuthEnabled;
   googleLinkButton.hidden = true;
   if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The public sample is available below.");
-  else setAccountMessage("Create an account with your email and password. Verify your email address to enable checkout and paid access.");
+  else setAccountMessage("Create or sign in with email and password or Google. Email/password accounts must verify their address before checkout; Google accounts can continue after sign-in.");
   buyButton.hidden = true;
 }
 
