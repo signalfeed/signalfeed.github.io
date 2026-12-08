@@ -26,6 +26,7 @@ GUIDES = [  # slug, short title, kind
     ("online-store-accessibility-checklist.html", "Online store accessibility checklist", "Checklist"),
     ("title-ii-pdf-findings.html", "Title II PDF findings across five kinds of public entities", "Data"),
     ("title-ii-pdf-backlog-index.html", "Title II PDF Backlog Index: 657 US cities", "Data"),
+    ("accessibility-bid-price-comparison.html", "Reading a public PDF-remediation bid", "Data"),
     ("pdf-remediation-cost.html", "How much PDF remediation costs", "Data"),
     ("pdf-remediation-cost-estimator.html", "PDF remediation cost estimator", "Tool"),
     ("pdf-remediation-quote-check.html", "Checking a PDF remediation quote", "How-to"),
