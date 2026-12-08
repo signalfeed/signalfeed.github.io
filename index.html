@@ -24,16 +24,17 @@
 <meta name="theme-color" content="#071e23">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261208-live-design">
+<link rel="stylesheet" href="/assets/site.css?v=23dfdf70">
 </head>
 <body class="home home-signal">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="./" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
+<a class="brand" href="/" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
 <nav class="nav" aria-label="Main">
-<a href="offerings.html">All offerings</a>
-<a href="#services">Services</a>
-<a href="guides.html">Guides</a>
+<a href="/offerings.html">All offerings</a>
+<a href="/#services">Services</a>
+<a href="/guides.html">Guides</a>
+<a href="/jobs/">Jobs</a>
 <a class="btn btn-primary" href="/data/">Preview city data</a>
 </nav></div></header>
 <main id="main" tabindex="-1">
@@ -100,16 +101,25 @@
 <p class="eyebrow">National Title II PDF Backlog Index</p>
 <h2 id="data-products-title">Compare local PDF backlogs</h2>
 <p>For remediation firms and consultants comparing territories, and public agencies benchmarking peers. The workbook contains 657 local-government records and marks the 303 with usable measurements.</p>
-<dl class="coverage-facts"><div><dt>303 / 657</dt><dd>records with usable measurements</dd></div><div><dt>Nov 26, 2026</dt><dd>data collection date</dd></div><div><dt>CSV &amp; Excel</dt><dd>filtered exports from the portal</dd></div></dl>
+<figure class="workbook-evidence" id="workbook-evidence" aria-labelledby="workbook-evidence-title">
+<figcaption><p class="evidence-kicker">Florida worked example</p><h3 id="workbook-evidence-title">Where would you look first?</h3><p>Estimated pages flagged in sampled public PDFs</p></figcaption>
+<ul class="evidence-bars">
+<li><div><strong>Miramar</strong><b>7,521</b></div><span class="evidence-track" aria-hidden="true"><span style="--measure:100%"></span></span><small>56 PDFs sampled</small></li>
+<li><div><strong>Melbourne</strong><b>3,596</b></div><span class="evidence-track" aria-hidden="true"><span style="--measure:47.81%"></span></span><small>46 PDFs sampled</small></li>
+<li><div><strong>Pompano Beach</strong><b>1,499</b></div><span class="evidence-track" aria-hidden="true"><span style="--measure:19.93%"></span></span><small>38 PDFs sampled</small></li>
+</ul>
+<p class="evidence-note">Compare estimated workloads, then verify procurement activity in public records.</p>
+<a href="florida-territory-priority-sample.html">See how the comparison was made <span aria-hidden="true">↗</span></a>
+</figure>
 <p class="note">Sample counts, estimated pages flagged, scan and language signals, and coverage limits. Separately hosted PDFs may fall outside the sample. Use the estimates for initial research and verify purchasing and accessibility questions from their own sources.</p>
-<p class="inline-links"><a href="florida-territory-priority-sample.html">Worked Florida example</a><a href="title-ii-pdf-backlog-index.html">Coverage &amp; methods</a><a href="downloads/backlog-index/state-rollup.csv">Free state rollup · CSV</a><a href="title-ii-pdf-backlog-index.html#get">Other data scope</a></p>
+<p class="inline-links"><a href="title-ii-pdf-backlog-index.html">Coverage &amp; methods</a><a href="downloads/backlog-index/state-rollup.csv">Free state rollup · CSV</a><a href="title-ii-pdf-backlog-index.html#get">Other data scope</a></p>
 </div>
 <aside class="workbook-purchase" aria-label="National workbook purchase overview">
-<p class="tag">Version 1.0 · prepared snapshot</p>
-<p class="workbook-price">$199 <span>one-time</span></p>
-<p>Full 657-record workbook in your SignalFeed account. Filter rows and export the view you need.</p>
+<p class="tag">Version 1.0 · November 2026 snapshot</p>
+<p class="workbook-price">$199 <span>one payment</span></p>
+<p>Filter all 657 records in your SignalFeed account and export your selection to CSV or Excel.</p>
 <a class="btn btn-primary" href="/data/">Preview the workbook</a>
-<p class="note">Explore 12 selected rows without an account. Sign in before checkout. No subscription or automatic updates.</p>
+<p class="note">Try 12 selected rows without an account. Sign in before checkout. No subscription or automatic updates.</p>
 <a href="data-terms.html">Read the data terms</a>
 </aside>
 </div>
@@ -333,6 +343,17 @@ $("file").addEventListener("change", async e => {
   }
 });
 $("file").disabled = false;
+</script>
+<script>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const evidence = document.getElementById('workbook-evidence');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    evidence.dataset.visible = '';
+    observer.disconnect();
+  }, { threshold: 0.25 });
+  observer.observe(evidence);
+}
 </script>
 <footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="footer-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#footer-logo)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#footer-logo)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a><p>Source-linked public-sector research. AI-assisted measurements, transparent methods and coverage limits.</p></div>

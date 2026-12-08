@@ -1,24 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignalFeed | Data access</title>
 <meta name="description" content="SignalFeed's first-party data access and current self-serve product.">
 <link rel="canonical" href="https://signalfeed.dev/data/access.html">
-<meta name="theme-color" content="#f5f4ef">
+<meta name="theme-color" content="#071e23">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=23dfdf70">
 <style>
 :root{color-scheme:light;--ink:#1f364c;--body:#46596d;--muted:#687d91;--blue:#2c629f;--teal:#4b8982;--line:#d6dfdd;--paper:#f5f4ef;--surface:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--body);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}.topbar{height:68px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.topbar .shell{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:19px;font-weight:700;text-decoration:none;letter-spacing:-.03em}.mark{width:34px;height:34px}.topbar nav{display:flex;gap:24px;align-items:center}.topbar nav a{color:var(--body);font-size:14px;font-weight:600;text-decoration:none}.topbar nav a:last-child{padding:9px 15px;border-radius:6px;background:var(--blue);color:white}.main{min-height:calc(100vh - 145px);padding:clamp(54px,9vw,104px) 0}.card{max-width:820px;margin:auto;padding:clamp(28px,6vw,62px);border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 14px 38px rgba(31,54,76,.07)}.eyebrow{margin:0 0 15px;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:25px;height:1px;margin:0 10px 4px 0;background:currentColor}h1,h2{color:var(--ink);font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.035em}h1{max-width:17ch;margin:0 0 15px;font-size:clamp(36px,6vw,58px);line-height:1.04}p{margin:0 0 16px}.product-name{margin:0 0 20px;padding:12px 15px;border-left:3px solid var(--teal);background:#f3f7f6;color:var(--ink);font-weight:600}.notice{margin:24px 0;padding:18px 20px;border:1px solid #d6dfdd;border-radius:7px;background:#fafbf9}.notice strong{display:block;margin-bottom:5px;color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border:1px solid var(--blue);border-radius:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}.button.secondary{background:transparent;color:var(--blue)}.fine{margin-top:20px;color:var(--muted);font-size:13px}.foot{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot a{color:var(--body)}@media(max-width:560px){.shell{width:min(100% - 28px,1120px)}.topbar nav{gap:12px}.topbar nav a{font-size:12px}.topbar nav a:first-child{display:none}.main{padding:28px 0}.card{padding:27px 21px}.actions .button{width:100%}}
 </style>
 </head>
-<body>
-<header class="topbar"><div class="shell"><a class="brand" href="../" aria-label="SignalFeed home"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1.5" y="1.5" width="33" height="33" rx="10" fill="none" stroke="#77a9a6" stroke-width="2"/><path d="M7 22c3.5-7.3 6.3-7.3 9.8 0s6.4 7.3 12.2-9" fill="none" stroke="#285c91" stroke-width="2.6" stroke-linecap="round"/></svg><span>SignalFeed</span></a><nav aria-label="Main navigation"><a href="../#guides">Research</a><a href="./">Data portal</a></nav></div></header>
-<main class="main"><div class="shell"><article class="card">
+<body class="portal-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/offerings.html">All offerings</a>
+<a href="/#services">Services</a>
+<a href="/guides.html">Guides</a>
+<a href="/jobs/">Jobs</a>
+<a class="btn btn-primary" href="/data/">Preview city data</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<header class="access-intro"><div class="shell">
 <p class="eyebrow">SignalFeed · data access</p>
 <h1>Our data access is moving onto SignalFeed.</h1>
+</div></header>
+<div class="main"><div class="shell"><article class="card">
 <p>You followed a link to a SignalFeed dataset. We’re bringing checkout and ongoing access onto our own site, with Stripe handling payment and the data portal handling delivery.</p>
 <p class="product-name" id="offer-name">Requested SignalFeed dataset</p>
 <div class="notice"><strong>This item is not available for self-service checkout yet.</strong><span>We’ll make an offer purchasable here only when its Stripe checkout, product terms and immediate access are matched and working.</span></div>
@@ -26,7 +40,7 @@
 <p>The National Title II PDF Backlog Index — City Workbook is available through our first-party portal. It includes the 657-city national snapshot, with usable measurements for 303 cities, and supports filtering plus CSV and Excel exports.</p>
 <div class="actions"><a class="button" href="./">Explore the data portal</a><a class="button secondary" href="mailto:aaron.signalfeed@gmail.com?subject=SignalFeed%20data%20availability">Ask about this dataset</a></div>
 <p class="fine">The portal’s city workbook is a separate product from other datasets linked across the site. It does not include automatic updates.</p>
-</article></div></main>
+</article></div></div></main>
 <footer class="foot"><div class="shell">SignalFeed · Source-linked public-sector data · <a href="../data-terms.html">Data terms</a></div></footer>
 <script>const p=new URLSearchParams(location.search);const n=p.get('name');if(n)document.getElementById('offer-name').textContent=n.replace(/\s+/g,' ').trim();</script>
 </body>
