@@ -6,7 +6,7 @@ First-party access for the National Title II PDF Backlog Index. Cloudflare Worke
 
 - Cloudflare Worker: `signalfeed-data-portal` (`workers.dev`)
 - D1 database: `signalfeed-title-ii-data`
-- Firebase project: `signalfeed-be573`; email/password auth with email verification is enabled. Google sign-in remains disabled and hidden in the portal because Firebase only offers the signed-in personal account as the project support email; do not expose it without the owner's direction. Once Google is enabled with an approved support address, set `window.SIGNALFEED_GOOGLE_AUTH_ENABLED = true` in `data/index.html` to display the buttons.
+- Firebase project: `signalfeed-be573`; email/password auth with email verification and Google sign-in are enabled. The portal displays Google sign-in through the `SIGNALFEED_GOOGLE_AUTH_ENABLED` flag in `data/firebase-config.js`. Google OAuth currently uses the owner's personal Gmail as the support/contact address because no business support email was available. Users can still use email/password. A successful live Google login has not yet been verified.
 - Stripe: one-time $199 National Title II PDF Backlog Index, with redirect back to `/data/` and Firebase account ID passed as the Checkout client reference.
 - Production D1 contains 657 city rows; 303 have usable measurements across 42 states.
 - The public GitHub repository publishes aggregate files under CC BY 4.0, not the per-city rows. The purchase is for a prepared workbook and first-party portal access; it does not claim exclusivity or promise future updates.
