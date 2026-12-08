@@ -135,6 +135,7 @@ def state_card(a):
     return f'<div class="card"><h2>More on {html.escape(name)}</h2><ul>{items}</ul></div>'
 
 def article(a):
+    body = a["body"].replace("https://signalfeed.gumroad.com/l/title-ii-backlog-national", "data/")
     kind = a.get("kind") or next((k for s, _, k in GUIDES if s == a["slug"]), "Guide")
     others = "".join(f'<li><a href="{s}">{html.escape(t)}</a></li>' for s, t, _ in GUIDES if s != a["slug"])
     return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", ""), og=a.get("og")) + f'''<main id="main">
@@ -149,7 +150,7 @@ def article(a):
 </div></div>
 <div class="wrap article">
 <article class="prose">
-{a["body"]}
+{body}
 </article>
 <aside class="aside" aria-label="Related">
 <div class="card"><h2>Free tool</h2><p>Check any PDF for basic structural warning signs. It runs in your browser; nothing is uploaded.</p><a class="btn btn-ghost" href="./#checker">Open the checker</a></div>
