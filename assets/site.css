@@ -447,6 +447,13 @@ th, td { border-color: var(--line); }
 .data-hero-copy { max-width: 610px; }
 .data-hero h1 { max-width: 20ch; font-size: clamp(38px, 3.7vw, 50px); line-height: 1.08; margin: 14px 0 18px; }
 .data-hero .lede { max-width: 58ch; font-size: 17px; margin-bottom: 24px; }
+.research-flow { display: flex; align-items: stretch; max-width: 590px; margin: 0 0 25px; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.research-flow-step { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.research-flow-num { display: grid; place-items: center; flex: 0 0 27px; width: 27px; height: 27px; border: 1px solid #a8c4bf; border-radius: 50%; color: var(--accent-2); font: 700 10px/1 var(--mono); }
+.research-flow-step strong, .research-flow-step small { display: block; white-space: nowrap; }
+.research-flow-step strong { color: var(--ink); font-size: 11px; line-height: 1.2; letter-spacing: .01em; }
+.research-flow-step small { margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.2; }
+.research-flow-line { display: block; flex: 1 1 18px; align-self: center; min-width: 12px; height: 1px; margin: 0 10px; background: linear-gradient(90deg, var(--line-strong), #9ec9c0); }
 .hero-proof { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
 .data-preview { display: block; padding: 26px 28px 22px; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(23,38,59,.08); transition: border-color .18s, box-shadow .18s, transform .18s; }
 .data-preview:hover { color: var(--ink); border-color: #8ea8c6; box-shadow: 0 16px 38px rgba(23,38,59,.12); transform: translateY(-2px); }
@@ -530,6 +537,12 @@ h1, h2, .section-head h2, .article-head h1, .prose h2, .prose h3, .card h3 { fon
   .preview-chart figcaption span { display: block; margin-top: 4px; }
   .chart-row { grid-template-columns: minmax(86px, .95fr) minmax(58px, 1fr) 45px; gap: 7px; font-size: 11px; }
   .chart-row small { grid-column: 1 / -1; margin-top: -5px; text-align: left; }
+  .research-flow { align-items: flex-start; gap: 8px; padding: 13px 0; }
+  .research-flow-step { align-items: flex-start; gap: 6px; flex: 1 1 0; }
+  .research-flow-num { flex-basis: 23px; width: 23px; height: 23px; font-size: 9px; }
+  .research-flow-step strong { white-space: normal; font-size: 10px; }
+  .research-flow-step small { white-space: normal; font-size: 9px; }
+  .research-flow-line { min-width: 5px; margin: 12px 0 0; }
 }
 @media (max-width: 760px) {
   html, body { max-width: 100%; }
