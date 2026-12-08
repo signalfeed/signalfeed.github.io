@@ -1,9 +1,11 @@
 {
   "name": "signalfeed-title-ii-data-portal",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "Private, first-party access API for the SignalFeed Title II PDF Backlog Index",
   "scripts": {
+    "test:payment-gating": "node --test test/payment-gating.test.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:create": "wrangler d1 create signalfeed-title-ii-data",

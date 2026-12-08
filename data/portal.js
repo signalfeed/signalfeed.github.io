@@ -9,6 +9,7 @@ import {
 const api = String(window.SIGNALFEED_DATA_API || "").replace(/\/$/, "");
 const paymentLink = String(window.SIGNALFEED_PAYMENT_LINK || "");
 const assetId = String(window.SIGNALFEED_ASSET_ID || "title-ii-pdf-backlog-national");
+const googleAuthEnabled = window.SIGNALFEED_GOOGLE_AUTH_ENABLED === true;
 const firebaseConfig = window.SIGNALFEED_FIREBASE_CONFIG;
 const firebaseReady = Boolean(firebaseConfig?.apiKey && firebaseConfig?.authDomain && firebaseConfig?.projectId && firebaseConfig?.appId);
 const auth = firebaseReady ? getAuth(initializeApp(firebaseConfig)) : null;
@@ -287,7 +288,7 @@ function renderSignedOut() {
   accountForm.hidden = !firebaseReady;
   accountActions.hidden = true;
   signedOutActions.hidden = !firebaseReady;
-  googleButton.hidden = true;
+  googleButton.hidden = !firebaseReady || !googleAuthEnabled;
   googleLinkButton.hidden = true;
   if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The public sample is available below.");
   else setAccountMessage("Create an account with your email and password. Verify your email address to enable checkout and paid access.");
@@ -302,7 +303,7 @@ async function handleUser(user) {
   signedOutActions.hidden = true;
   emailDisplay.textContent = user.email || "Account";
   verificationActions.hidden = Boolean(user.emailVerified);
-  googleLinkButton.hidden = !user.emailVerified || !user.providerData.some(provider => provider.providerId === "password");
+  googleLinkButton.hidden = !googleAuthEnabled || !user.emailVerified || !user.providerData.some(provider => provider.providerId === "password");
   buyButton.hidden = true;
   if (!user.emailVerified) {
     setAccountMessage("Verify your email before checkout or opening paid data. Use the link Firebase sent, then return and select “I verified my email.”");

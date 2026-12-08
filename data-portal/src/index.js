@@ -93,7 +93,7 @@ async function stripeJson(path, env) {
     headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, accept: "application/json" },
     signal: AbortSignal.timeout(5000)
   });
-  if (response.status === 404 || response.status === 401 || response.status === 403) return null;
+  if (response.status === 404) return null;
   if (!response.ok) throw new Error("Payment verification is temporarily unavailable");
   return response.json();
 }
