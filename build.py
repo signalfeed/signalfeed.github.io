@@ -8,6 +8,7 @@ def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
 EMAIL = "aaron.signalfeed@gmail.com"
+CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
     ("public-universities-title-ii-pdfs.html", "Public universities and the 2027 Title II deadline", "Regulation"),
@@ -102,8 +103,10 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="mailto:{EMAIL}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
+<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p>
 </div></footer>
 <script src="assets/fx.js?v={ver('assets/fx.js')}" defer></script>
+{CLOUDFLARE_ANALYTICS}
 </body>
 </html>
 '''
