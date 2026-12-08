@@ -478,3 +478,18 @@ th, td { border-color: var(--line); }
   .preview-head { font-size: 9px; }
   .preview-top h2 { font-size: 19px; }
 }
+@media (max-width: 760px) {
+  html, body { max-width: 100%; }
+  .wrap, .article, .prose, .aside { min-width: 0; max-width: 100%; }
+  .site-header .wrap { width: 100%; }
+  .site-header .nav { min-width: 0; }
+  .site-header .nav .btn { max-width: 150px; padding: 7px 10px; font-size: 13px; text-align: center; }
+  .article { grid-template-columns: minmax(0, 1fr); }
+  .article-head h1, .prose h2, .prose h3 { overflow-wrap: anywhere; }
+  .article-meta, .crumbs { overflow-wrap: anywhere; }
+  .prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose th, .prose td { overflow-wrap: anywhere; }
+  .statbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .statbar div { min-width: 0; padding: 18px 14px; }
+  .statbar b { font-size: 23px; }
+}
