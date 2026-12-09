@@ -24,6 +24,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=23dfdf70">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Building permit and development fees by city (2026)", "description": "What cities charge to build the same new 2,000 sq ft home, all-in: building permit, plan review, impact, water and sewer connection and school fees, from each 2026 schedule with page-level sources. Up to $68,738 in Santa Barbara, CA; permit-only comparisons for 30 places and 3 project types.", "url": "https://signalfeed.dev/building-permit-fees-by-city.html", "creator": {"@type": "Organization", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}, "license": "https://signalfeed.dev/data-terms.html", "isAccessibleForFree": true, "keywords": ["building permit fees", "impact fees", "water and sewer connection fees", "school impact fees", "development fees", "home building", "2026"], "temporalCoverage": "2026", "spatialCoverage": {"@type": "Place", "name": "United States"}, "variableMeasured": ["All-in fees for a new 2,000 sq ft home (permit, plan review, impact, water and sewer connection, school)", "Building permit and plan review fee, new 2,000 sq ft home", "Building permit and plan review fee, $50,000 kitchen remodel", "Building permit and plan review fee, $500,000 retail tenant build-out"]}</script>
+<style>
+.permit-fee-scroll-hint { display: none; }
+@media (max-width: 760px) {
+  .prose .permit-fee-scroll { max-width: 100%; overflow-x: auto; }
+  .prose .permit-fee-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .prose .permit-fee-scroll table { display: table; min-width: var(--permit-fee-table-width); max-width: none; }
+  .prose .permit-fee-scroll th, .prose .permit-fee-scroll td { overflow-wrap: normal; }
+  .prose .permit-fee-scroll-hint { display: block; margin: 0 0 4px; font-size: .875rem; color: var(--muted); }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +61,8 @@
 <p>The building permit is the small part of what a city charges to build a house. We added up everything the city, its utility and its school district publish for the <strong>same new 2,000 sq ft home</strong>: building permit and plan review, permit surcharges, impact and development fees, water and sewer connection charges, and school fees. In Santa Barbara, CA the all-in total is $68,738, of which the building permit, plan review and permit surcharges are $35,670. Every figure cites the page and row of the jurisdiction's own 2026 or 2026&ndash;27 document.</p>
 <h2>All-in cost of a new 2,000 sq ft home</h2>
 <p>For 10 of the 30 places we found development fees in 2026-dated documents; the rest are listed below with permit fees only. Totals are sorted highest first. &ldquo;Not found&rdquo; means we searched and found no 2026-dated source, so the total is a floor, not the full cost; &ldquo;complete&rdquo; means all three fee groups are counted.</p>
+<p class="permit-fee-scroll-hint">Scroll sideways to see all columns.</p>
+<div class="permit-fee-scroll" role="region" aria-label="All-in new-home fees" tabindex="0" style="--permit-fee-table-width: 800px">
 <table><caption>All-in fees for the same new 2,000 sq ft home, highest to lowest (2026 schedules)</caption><thead><tr><th scope="col">Jurisdiction</th><th scope="col">All-in total</th><th scope="col">Permit + plan review + surcharges</th><th scope="col">Impact / development</th><th scope="col">Water &amp; sewer connection</th><th scope="col">School</th><th scope="col">Coverage</th><th scope="col">Effective dates</th></tr></thead><tbody>
 <tr><th scope="row"><a href="permit-fees-santa-barbara-ca.html">Santa Barbara, CA</a></th><td><strong>$68,738</strong></td><td>$35,670</td><td>$3,633</td><td>$19,095</td><td>$10,340</td><td>complete</td><td>2026-05-08; 2026-07-01</td></tr>
 <tr><th scope="row"><a href="permit-fees-boulder-co.html">Boulder, CO</a></th><td><strong>$54,526</strong></td><td>$3,639</td><td>$14,357</td><td>$36,530</td><td>not found</td><td>partial</td><td>2026</td></tr>
@@ -63,6 +75,7 @@
 <tr><th scope="row"><a href="permit-fees-dekalb-county-unincorporated-ga.html">DeKalb County (unincorporated), GA</a></th><td><strong>$4,119</strong></td><td>$2,307</td><td>not found</td><td>$1,812</td><td>not found</td><td>partial</td><td>2026-06-08</td></tr>
 <tr><th scope="row"><a href="permit-fees-bullhead-city-az.html">Bullhead City, AZ</a></th><td><strong>$3,033</strong></td><td>$2,438</td><td>not found</td><td>$595</td><td>not found</td><td>partial</td><td>2026-07-01</td></tr>
 </tbody></table>
+</div>
 <aside class="cta" style="border:1px solid currentColor;border-radius:10px;padding:14px 16px;margin:16px 0"><p><strong>Need cities that aren't here?</strong> Get a custom all-in comparison for up to 10 US cities or counties you name: permit, plan review, impact, water and sewer connection and school fees, with a source link and effective date on every line, as Excel and PDF, $79. Missing fees are marked &ldquo;not found&rdquo;, never estimated.</p><p><a href="https://signalfeed.dev/data/access.html?offer=custom-new-home-fee-comparison&name=Get%20a%20custom%20comparison">Get a custom comparison</a> &middot; <a href="downloads/samples/new-home-fee-comparison-sample.pdf">See a sample (PDF, 3 places)</a> &middot; <a href="https://signalfeed.dev/data/access.html?offer=building-permit-fees-by-city&name=Free%20CSV%20of%20this%20page">Free CSV of this page</a></p></aside>
 <p class="newsletter"><small>Get one sourced local-government table a week, free &rarr; <a href="https://signalfeeddev.substack.com/subscribe">Subscribe</a></small></p>
 <h3>What each total includes</h3><ul><li><strong>Permit + plan review + surcharges:</strong> the building permit, plan review or plan check, issuance or application fees, and technology, records or state surcharges the schedule adds to every permit. Separate electrical, plumbing and mechanical permits are not counted.</li><li><strong>Impact / development:</strong> one-time city fees on new homes, such as park, transportation, capital facility, growth-management and systems development charges.</li><li><strong>Water &amp; sewer connection:</strong> capacity, plant investment, access or impact fees, plus meter, tap and connection charges from the city or water district.</li><li><strong>School:</strong> school district developer or impact fees, where the district publishes a rate.</li><li><strong>Standard site</strong> for fees that depend on the lot or meter: 3 bedrooms; smallest standard single-family meter (5/8&quot; where offered, else 3/4&quot;); 7,500 sq ft lot; 2,000 sq ft irrigated landscape; 3,000 sq ft new impervious area; one service unit/ERU.</li><li><strong>Not counted anywhere:</strong> sales and use tax on materials, private-utility (power, gas) fees, subdivision and platting fees, and fees for off-site improvements.</li></ul>
@@ -73,6 +86,8 @@
 </ul>
 <p>The two tables below compare <strong>permit and plan review only</strong>, which we can compute for all 30 places. <strong>Counted:</strong> the building permit and plan review or plan check, plus any application or issuance fee charged on every permit. <strong>Not counted:</strong> separate electrical, plumbing and mechanical permits (except where a city bundles them, flagged below) and state surcharges. Where a city adds technology, records or similar surcharges, we show a second &ldquo;with surcharges&rdquo; figure. Where a jurisdiction sets its own valuation (Sioux Falls, Bullhead City, DeKalb County, Cherokee County), we used its figure.</p>
 <h2>New 2,000 sq ft home: permit and plan review</h2>
+<p class="permit-fee-scroll-hint">Scroll sideways to see all columns.</p>
+<div class="permit-fee-scroll" role="region" aria-label="New-home permit fees" tabindex="0" style="--permit-fee-table-width: 640px">
 <table><caption>Building permit plus plan review for a new 2,000 sq ft home, lowest to highest (30 jurisdictions, 2026 schedules)</caption><thead><tr><th scope="col">Jurisdiction</th><th scope="col">Permit + plan review</th><th scope="col">With surcharges</th><th scope="col">All-in found</th><th scope="col">Source</th></tr></thead><tbody>
 <tr><th scope="row"><a href="permit-fees-sioux-falls-sd.html">Sioux Falls, SD</a></th><td>$823</td><td>&ndash;</td><td>&ndash;</td><td><a href="https://www.siouxfalls.gov/files/assets/public/v/3/2026-fee-schedule-01012026.pdf">2026 Fee Schedule (eff. Jan 1, 2026)</a></td></tr>
 <tr><th scope="row"><a href="permit-fees-frisco-tx.html">Frisco, TX</a></th><td>$1,300</td><td>&ndash;</td><td>&ndash;</td><td><a href="https://www.friscotexas.gov/DocumentCenter/View/864/Permit-Fee-Schedule-Eff-0619-PDF">Consolidated Fee Schedule (eff. Oct 1, 2026)</a></td></tr>
@@ -105,8 +120,11 @@
 <tr><th scope="row"><a href="permit-fees-westlake-village-ca.html">Westlake Village, CA</a></th><td>$20,194</td><td>&ndash;</td><td>$40,308</td><td><a href="https://dpw.lacounty.gov/bsd/lib/fp/fees/Contract%20Cities/Westlake%20Village/2026-27%20City%20of%20Westlake%20Village%20Building%20Valuation%20Fee%20Table.pdf">2026-27 Building Valuation Fee Table (LA County Public Works, eff. Jul 1, 2026)</a></td></tr>
 <tr><th scope="row"><a href="permit-fees-santa-barbara-ca.html">Santa Barbara, CA</a></th><td>$33,028</td><td>$35,670</td><td>$68,738</td><td><a href="https://santabarbaraca.gov/sites/default/files/2026-08/FY27%20B%26S%20Fee%20Schedule%20-%20Print%20Ready%20FINAL_AOD.pdf">FY27 Building &amp; Safety Fee Schedule (eff. Jul 1, 2026)</a></td></tr>
 </tbody></table>
+</div>
 <p>* Irvine's per-square-foot fees include plumbing, mechanical and electrical, which the others charge separately. All-in found: permit with surcharges plus the development fees counted above; &ndash; means none found yet.</p>
 <h2>Kitchen remodel and retail tenant build-out</h2>
+<p class="permit-fee-scroll-hint">Scroll sideways to see all columns.</p>
+<div class="permit-fee-scroll" role="region" aria-label="Remodel and retail permit fees" tabindex="0" style="--permit-fee-table-width: 560px">
 <table><caption>Building permit plus plan review for a $50,000 kitchen remodel and a $500,000, 5,000 sq ft retail build-out, sorted by kitchen remodel fee</caption><thead><tr><th scope="col">Jurisdiction</th><th scope="col">Kitchen remodel ($50k)</th><th scope="col">Retail build-out ($500k)</th><th scope="col">Source</th></tr></thead><tbody>
 <tr><th scope="row"><a href="permit-fees-philadelphia-pa.html">Philadelphia, PA</a></th><td>$76</td><td>$2,953</td><td><a href="https://www.phila.gov/media/20260729134349/PG_012_INF_Summary-of-construction-permit-fees-Eff-1.1.2025-Rev-7.2026.pdf">PG-012 Summary of construction permit fees (eff. Oct 1, 2026)</a></td></tr>
 <tr><th scope="row"><a href="permit-fees-st-cloud-fl.html">St. Cloud, FL</a></th><td>$196</td><td>$1,631</td><td><a href="https://www.stcloudfl.gov/DocumentCenter/View/37321/Building-Fee-Schedule-Update-2026-048R---Master---ADA">Building Department Fee Schedule, Resolution 2026-048R Exhibit A</a></td></tr>
@@ -139,6 +157,7 @@
 <tr><th scope="row"><a href="permit-fees-dekalb-county-unincorporated-ga.html">DeKalb County (unincorporated), GA</a></th><td>n/a</td><td>n/a</td><td><a href="https://dekalbcountyga.gov/sites/default/files/2026-09/2026%20-%20Fee%20Schedule%20Revised%20Updated-%20final.1.pdf">Building Permit Fee Schedule (last update 6/8/2026)</a></td></tr>
 <tr><th scope="row"><a href="permit-fees-lexington-county-unincorporated-sc.html">Lexington County (unincorporated), SC</a></th><td>n/a</td><td>$2,266</td><td><a href="https://lex-co.sc.gov/sites/lexco/files/Documents/Lexington%20County/Departments/Community%20Dev/Development%20and%20Permit%20fees%2026-27.pdf">Development Review and Permit Fees (eff. Jul 1, 2026)</a></td></tr>
 </tbody></table>
+</div>
 <h2>What stands out</h2><ul>
 <li>The same new house costs $823 to permit in Sioux Falls, SD and $33,028 in Santa Barbara, CA, a 40&times; spread.</li>
 <li>The kitchen remodel ranges from $76 (Philadelphia, PA) to $4,938 (Westlake Village, CA); the retail build-out from $1,631 (St. Cloud, FL) to $25,446 (Westlake Village, CA).</li>
