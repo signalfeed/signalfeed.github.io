@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order request · SignalFeed.dev</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://signalfeed.dev/order.html">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .order-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
+  .order-card{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:26px}
+  .order-item{font-size:1.35rem;font-weight:700;margin:.2em 0 .1em}
+  .order-price{font-size:1.1rem;opacity:.85;margin:0 0 1em}
+  .order-steps{margin:1.2em 0;padding-left:1.1em}
+  .order-steps li{margin:.45em 0}
+  .order-cta{display:inline-block;padding:14px 22px;border-radius:10px;background:#0b6b52;color:#fff;text-decoration:none;font-weight:700}
+  .order-note{margin-top:1.4em;font-size:.95rem;opacity:.85}
+  .order-missing{color:#a33}
+</style>
+</head>
+<body>
+<main class="order-wrap">
+  <p><a href="./">SignalFeed.dev</a> · orders · <a href="offerings.html">all offerings</a></p>
+  <div class="order-card">
+    <h1>Order request</h1>
+    <p class="order-item" id="item">Loading…</p>
+    <p class="order-price" id="price"></p>
+
+    <p id="intro">This page does not take a card. It sends us your order request, and we
+    answer with a payment link and the file.</p>
+
+    <ol class="order-steps">
+      <li>Press the button. Your mail app opens with the order details filled in.</li>
+      <li>Send the message. Nothing is charged at any point on this page.</li>
+      <li>We reply from SignalFeed with a payment link and the delivery details for this item.</li>
+    </ol>
+
+    <p><a class="order-cta" id="cta" href="#">Email this order request</a></p>
+
+    <p class="order-note" id="note">
+      You are asking to buy the item above at the price shown on its page. We confirm the
+      price and what you receive before you pay. If the item is not a match, we say so.
+    </p>
+    <p class="order-note order-missing" id="missing" hidden></p>
+    <noscript>
+      <p class="order-note">
+        JavaScript is off, so the button cannot fill in the details. Email
+        <a href="mailto:aaron.signalfeed@gmail.com?subject=Order%20request">the SignalFeed order inbox</a>
+        and say which item and the price shown on its page. We reply with a payment link.
+      </p>
+    </noscript>
+  </div>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var name = (p.get('item') || '').trim();
+  var price = (p.get('price') || '').trim();
+  var itemEl = document.getElementById('item');
+  var priceEl = document.getElementById('price');
+  var cta = document.getElementById('cta');
+  var missing = document.getElementById('missing');
+
+  function clean(s) {
+    return s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  }
+
+  if (!name) {
+    itemEl.textContent = 'No item was named in the link.';
+    cta.hidden = true;
+    missing.hidden = false;
+    missing.textContent = 'Go back to the page for the item you want, and use the order link there.';
+    return;
+  }
+
+  name = clean(name);
+  itemEl.textContent = name;
+  if (price) {
+    priceEl.textContent = '$' + price.replace(/[^0-9.]/g, '') + ' — the price shown on its page';
+  } else {
+    priceEl.textContent = 'Price as shown on the item page';
+  }
+
+  var subject = 'Order request: ' + name + (price ? ' ($' + price + ')' : '');
+  var body = [
+    'I would like to order:',
+    '',
+    'Item: ' + name,
+    price ? 'Price shown: $' + price : 'Price: as shown on your page',
+    '',
+    'Please send the payment link and what I will receive.',
+    '',
+    'Name:',
+    'Use for (optional):',
+    'Questions:'
+  ].join('\n');
+
+  cta.href = 'mailto:aaron.signalfeed@gmail.com'
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+})();
+</script>
+</body>
+</html>
