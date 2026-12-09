@@ -23,6 +23,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=4d15b713">
+<style>
+.prose .quote-comparison caption {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  line-height: 1.45;
+}
+.prose .quote-comparison :is(th, td) { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .prose .quote-comparison :is(th, td):first-child { padding-inline-start: 12px; }
+  .prose .quote-comparison :is(th, td):last-child { padding-inline-end: 12px; }
+}
+@media (max-width: 430px) {
+  .prose .quote-comparison tbody :is(th, td) { font-size: .875rem; }
+  .prose .quote-comparison thead th { font-size: .75rem; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,9 +71,9 @@
 <li>After an inventory, about 40% turn out to be archived or old documents nobody uses to apply for or access a service, which the ADA Title II rule's exceptions may cover. That leaves about 5,760 pages in scope. (Whether a document qualifies is a judgment for your own staff or counsel.)</li>
 </ul>
 <h2>What three quotes really cost</h2>
-<table><caption>Total cost of the example's pages at three per-page prices</caption>
-<thead><tr><th scope="col">Quote</th><th scope="col">All pages</th><th scope="col">Cost, all pages</th><th scope="col">Pages in scope</th><th scope="col">Cost, in scope</th></tr></thead>
-<tbody><tr><td>$3.00 per page</td><td>9,600</td><td>$28,800</td><td>5,760</td><td>$17,280</td></tr><tr><td>$8.00 per page</td><td>9,600</td><td>$76,800</td><td>5,760</td><td>$46,080</td></tr><tr><td>$15.00 per page</td><td>9,600</td><td>$144,000</td><td>5,760</td><td>$86,400</td></tr></tbody></table>
+<table class="quote-comparison"><caption>Example costs at three per-page rates</caption>
+<thead><tr><th scope="col">Per page</th><th scope="col">All pages</th><th scope="col">Cost, all pages</th><th scope="col">Pages in scope</th><th scope="col">Cost, in scope</th></tr></thead>
+<tbody><tr><th scope="row">$3.00</th><td>9,600</td><td>$28,800</td><td>5,760</td><td>$17,280</td></tr><tr><th scope="row">$8.00</th><td>9,600</td><td>$76,800</td><td>5,760</td><td>$46,080</td></tr><tr><th scope="row">$15.00</th><td>9,600</td><td>$144,000</td><td>5,760</td><td>$86,400</td></tr></tbody></table>
 <p>The spread between the cheapest and dearest quote is five times, and counting what's in scope before signing cuts every column by 40%. Public contract prices for ordinary pages cluster around $3.50 to $6 per page, with complex, form and scanned pages costing more (<a href="pdf-remediation-cost.html">sources and percentiles</a>).</p>
 <h2>Questions to ask before you sign</h2>
 <ul>
