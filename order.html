@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="">
+<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="" data-pay-12="" data-pay-24="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -94,6 +94,15 @@
       <p class="order-status" id="copy-status" role="status" aria-live="polite"></p>
       <p class="order-note">Another email app? Press <strong>Copy order and address</strong>, open a
       new message, put the first line in the To box, and send the rest as the message.</p>
+    </div>
+
+    <div class="order-pay" id="pay-block" hidden>
+      <h2>Pay for this item now</h2>
+      <p>The button below goes to Stripe's own page, which takes the card. This is the only page
+      in the order step where money moves.</p>
+      <a class="order-cta" id="pay-link">Pay on Stripe</a>
+      <p class="order-note" id="pay-note">Stripe takes the card. SignalFeed sends the item to the
+      email address on the receipt.</p>
     </div>
 
     <ul class="order-badges">
@@ -327,6 +336,19 @@
   });
 
   refresh();
+
+  var PAY = {
+    '12': (document.documentElement.getAttribute('data-pay-12') || '').trim(),
+    '24': (document.documentElement.getAttribute('data-pay-24') || '').trim()
+  };
+  var payKey = price ? price.replace(/[^0-9.]/g, '') : '';
+  var payUrl = PAY[payKey] || '';
+  if (payUrl) {
+    var payLink = document.getElementById('pay-link');
+    payLink.href = payUrl;
+    payLink.textContent = 'Pay ' + price + ' on Stripe';
+    document.getElementById('pay-block').hidden = false;
+  }
 
   if (INTAKE) {
     cta.textContent = 'Send the order request';
