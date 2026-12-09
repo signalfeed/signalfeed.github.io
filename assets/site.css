@@ -554,7 +554,10 @@ h1, h2, .section-head h2, .article-head h1, .prose h2, .prose h3, .card h3 { fon
   .article-head h1, .prose h2, .prose h3 { overflow-wrap: anywhere; }
   .article-meta, .crumbs { overflow-wrap: anywhere; }
   .prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .prose th, .prose td { overflow-wrap: anywhere; }
+  /* Let the table scroll before breaking a heading or numeric value mid-word. */
+  .prose table :is(th, td) { overflow-wrap: normal; word-break: normal; }
+  .prose table:not(:is(.table-scroll table, .table-wrap table, .permit-fee-scroll table)) :is(th, td) { padding-inline: 7px; }
+  .prose table:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .statbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statbar div { min-width: 0; padding: 18px 14px; }
   .statbar b { font-size: 23px; }
