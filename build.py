@@ -140,7 +140,10 @@ def first_party_offer_links(body):
         slug = match.group(1).split("?")[0]
         inner = block.split(">", 1)[1].rsplit("</a>", 1)[0]
         label = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", inner)).split())[:140]
-        target = f"{BASE}data/access.html?offer={quote(slug, safe='')}&name={quote(label, safe='')}"
+        # Send a rewritten storefront link to the order step, not to the access page
+        # that says the item has no checkout. The order step takes the request and
+        # names the item the buyer came from.
+        target = f"/order.html?item={quote(label, safe='')}&offer={quote(slug, safe='')}"
         return re.sub(r"https://signalfeed\.gumroad\.com/l/[^\"']+", target, block, count=1, flags=re.I)
     return pattern.sub(replace, body)
 
@@ -219,3 +222,13 @@ for _p in list(ROOT.glob("*.html")) + list((ROOT / "data").glob("*.html")) + lis
 if _priv:
     raise SystemExit("QA guard: address found in page text:\n  " + "\n  ".join(_priv[:20]))
 print("QA guard: no address in page text")
+# QA guard: a priced page must not send the buyer to the access page, which says
+# the item has no checkout. The order step takes the request instead.
+_stuck = []
+for _p in ROOT.glob("*.html"):
+    _t = _p.read_text(errors="replace")
+    if "data/access.html?offer=" in _t or "access.html?offer=" in _t:
+        _stuck.append(_p.name)
+if _stuck:
+    raise SystemExit("QA guard: page links to the access page instead of the order step:\n  " + "\n  ".join(_stuck[:20]))
+print("QA guard: no page sends a buyer to the access page")
