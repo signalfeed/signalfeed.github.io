@@ -25,6 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=23dfdf70">
+<style>
+.home-signal .signal-stage[data-motion="static"] .signal-graphic * { animation: none; }
+</style>
 </head>
 <body class="home home-signal">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,42 +50,17 @@
 <div class="cta-row"><a class="btn btn-primary" href="#offerings-preview">Explore our work <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#checker">Try the PDF check <span aria-hidden="true">↗</span></a></div>
 
 </div>
-<div class="signal-stage" id="signal-stage" data-motion="paused" role="group" aria-labelledby="signal-stage-title" aria-describedby="signal-stage-caption">
+<div class="signal-stage" id="signal-stage" data-motion="static" role="group" aria-labelledby="signal-stage-title" aria-describedby="signal-stage-caption">
 <h2 id="signal-stage-title" class="signal-sr-only">Accessibility, data and tools, connected to their sources</h2>
 <svg class="signal-graphic" id="signal-graphic" viewBox="0 0 600 580" aria-hidden="true" focusable="false"><g class="field-mesh"><path d="M65 20 C200 155 -60 355 75 555"/><path d="M97 20 C232 155 -28 355 107 555"/><path d="M129 20 C264 155 4 355 139 555"/><path d="M161 20 C296 155 36 355 171 555"/><path d="M193 20 C328 155 68 355 203 555"/><path d="M225 20 C360 155 100 355 235 555"/><path d="M257 20 C392 155 132 355 267 555"/><path d="M289 20 C424 155 164 355 299 555"/><path d="M321 20 C456 155 196 355 331 555"/><path d="M353 20 C488 155 228 355 363 555"/><path d="M385 20 C520 155 260 355 395 555"/><path d="M417 20 C552 155 292 355 427 555"/><path d="M449 20 C584 155 324 355 459 555"/><path d="M481 20 C616 155 356 355 491 555"/><path d="M513 20 C648 155 388 355 523 555"/></g><image class="field-points" href="assets/img/signal-field.svg" width="600" height="580"/><g class="signal-routes"><path class="signal-route" pathLength="1" d="M135 290 C230 290 220 120 420 100"/><path class="signal-route route-two" pathLength="1" d="M135 290 C265 210 350 300 430 425"/><path class="signal-route route-three" pathLength="1" d="M420 100 C505 190 320 260 430 425"/></g><circle class="flow-bead bead-one" r="3"/><circle class="flow-bead bead-two" r="2.6"/><circle class="flow-bead bead-three" r="2.2"/><g class="route-anchors"><circle cx="135" cy="290" r="6"/><circle cx="420" cy="100" r="6"/><circle cx="430" cy="425" r="6"/></g></svg>
 <a class="signal-node node-data" href="/data/"><span class="node-kicker">LOCAL GOVERNMENT / SNAPSHOT</span><strong class="node-number">303 <span>/ 657</span></strong><span class="node-detail">records with usable measurements</span><span class="node-link">Explore the sample <b aria-hidden="true">↗</b></span></a>
 <a class="signal-node node-documents" href="pdf-remediation-before-after.html"><span class="node-kicker">DOCUMENT ACCESSIBILITY</span><strong class="node-title">See the<br>before &amp; after.</strong><span class="node-detail">3 public-document samples<br>with automated reports</span><span class="node-link">Inspect the work <b aria-hidden="true">↗</b></span></a>
 <a class="signal-node node-tools" href="#checker"><span class="node-kicker">BROWSER TOOLS</span><strong class="node-title">Start with<br>a PDF check.</strong><span class="node-detail">Basic structure signals.<br>Your file stays on your device.</span><span class="node-link">Open the free tool <b aria-hidden="true">↗</b></span></a>
-<div class="signal-motion-controls"><button class="motion-toggle" id="motion-toggle" type="button" aria-controls="signal-graphic" hidden>Pause motion</button><span id="motion-static-note" hidden>Static view · reduced motion</span></div>
 <p class="signal-stage-caption" id="signal-stage-caption">Selected examples · illustrated workflow</p>
 </div>
 </div>
 <div class="wrap"><ol class="signal-process"><li><span class="process-number">01</span><div><strong>Find the source.</strong><p>Public records or the document you bring.</p></div><span class="process-arrow" aria-hidden="true">→</span></li><li><span class="process-number">02</span><div><strong>Make it clearer.</strong><p>Structured data, document work and explicit limits.</p></div><span class="process-arrow" aria-hidden="true">→</span></li><li><span class="process-number">03</span><div><strong>Put it to work.</strong><p>Explore the evidence. Choose the next step.</p></div></li></ol></div>
 </section>
-<script>
-(() => {
-  const stage = document.getElementById('signal-stage');
-  const button = document.getElementById('motion-toggle');
-  const note = document.getElementById('motion-static-note');
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused = false;
-  let inView = true;
-  function updateMotion() {
-    const active = !userPaused && !preference.matches && inView && !document.hidden;
-    stage.dataset.motion = active ? 'running' : 'paused';
-    button.hidden = preference.matches;
-    note.hidden = !preference.matches;
-    button.textContent = userPaused ? 'Play motion' : 'Pause motion';
-  }
-  button.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
-  preference.addEventListener('change', updateMotion);
-  document.addEventListener('visibilitychange', updateMotion);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateMotion(); }, {threshold: .05}).observe(stage);
-  }
-  updateMotion();
-})();
-</script>
 
 <section class="block offering-overview" id="offerings-preview" aria-labelledby="offerings-preview-title">
 <div class="wrap offering-overview-layout">
