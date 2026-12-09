@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d">
+<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,12 +43,13 @@
     <p class="order-item" id="item">Loading the item…</p>
     <p class="order-price" id="price"></p>
 
-    <p id="intro">This page does not take a card. It sends us your order request. We reply from
+    <p id="intro">This page does not take a card, and it does not send anything by itself. It
+    writes your order request into your email, and you press send there. We reply from
     SignalFeed with a Stripe payment link for the price shown and the details of what you get.</p>
 
     <ol class="order-steps">
       <li>Fill in the three boxes below. They fill in the message for you.</li>
-      <li>Press <strong>Open email with this order</strong> and send the message. Nothing is charged here. If no email app opens, use the webmail buttons below.</li>
+      <li>Press <strong>Open email with this order</strong>, then press send in your email. Nothing is charged here. If no email window opens, this page says so and you use the webmail buttons below.</li>
       <li>We reply with a Stripe payment link for the stated price and the delivery details.</li>
       <li>You pay by card on Stripe's page. Then we send the file to the address you wrote from.</li>
     </ol>
@@ -79,10 +80,10 @@
 
     <div class="order-fallback" id="fallback">
       <h2>No email app on this computer?</h2>
-      <p>Send the same order from your webmail instead. These buttons open a new
-      message with the order already written and the SignalFeed order inbox in the
-      To line. Nothing is sent until you press send in your own email, and nothing
-      is charged here.</p>
+      <p><strong>Then nothing has been sent yet.</strong> Send the same order from your webmail:
+      these buttons open a new message with the order already written and the SignalFeed
+      order inbox in the To line. Nothing is sent until you press send in your own email,
+      and nothing is charged here.</p>
       <textarea id="order-text" readonly aria-label="Order text to copy"></textarea>
       <div class="order-actions">
         <button class="order-copy" id="open-gmail" type="button">Open in Gmail</button>
@@ -150,6 +151,7 @@
   var item = text(p.get('item')).slice(0, 160);
   var price = money(p.get('price'));
   var ref = 'SF-' + Date.now().toString(36).toUpperCase().slice(-5);
+  var INTAKE = (document.documentElement.getAttribute('data-intake') || '').trim();
 
   var itemEl = document.getElementById('item');
   var priceEl = document.getElementById('price');
@@ -159,6 +161,7 @@
   var statusEl = document.getElementById('status');
   var copyStatus = document.getElementById('copy-status');
   var orderText = document.getElementById('order-text');
+  var fallbackEl = document.getElementById('fallback');
   var missing = document.getElementById('missing');
   var fields = {
     name: document.getElementById('f-name'),
@@ -236,6 +239,57 @@
   document.getElementById('open-o365').addEventListener('click', function () { openWebmail('o365'); });
   document.getElementById('open-outlook').addEventListener('click', function () { openWebmail('outlook'); });
 
+  function orderFields() {
+    return {
+      item: item,
+      price: price || '',
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      org: fields.org.value.trim(),
+      note: fields.note.value.trim(),
+      offer: p.get('offer') || '',
+      ref: ref
+    };
+  }
+
+  // Opens the buyer's own email. Nothing reaches SignalFeed until they press send there,
+  // so the page checks whether a window took focus and says plainly when it did not.
+  function openMail() {
+    refresh();
+    statusEl.textContent = 'Opening your email app with the order ready to send. Nothing has been sent yet.';
+    location.href = mailto();
+    window.setTimeout(function () {
+      if (document.hasFocus()) {
+        statusEl.textContent = 'No email window opened, so your order has not been sent. Use one of the buttons below to send it.';
+        if (fallbackEl) fallbackEl.scrollIntoView({ block: 'center' });
+        var first = document.getElementById('open-gmail');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      } else {
+        statusEl.textContent = 'Your email window opened with the order ready. Press send there and it reaches SignalFeed.';
+      }
+    }, 1500);
+  }
+
+  // Used only when the page carries an intake endpoint. The owner pastes the endpoint
+  // into data-intake on <html>; until then this path is never taken.
+  function postOrder() {
+    var data = orderFields();
+    statusEl.textContent = 'Sending the order…';
+    fetch(INTAKE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      statusEl.textContent = 'Order ' + ref + ' sent. We reply to ' + data.email
+        + ' with the payment link for ' + (price || 'the stated price') + '.';
+      cta.disabled = true;
+    }).catch(function () {
+      statusEl.textContent = 'The order did not send. Send it from your email with the buttons below, or try again.';
+      if (fallbackEl) fallbackEl.scrollIntoView({ block: 'center' });
+    });
+  }
+
   form.addEventListener('submit', function (event) {
     var name = fields.name.value.trim();
     var email = fields.email.value.trim();
@@ -255,9 +309,7 @@
     }
 
     formError.hidden = true;
-    refresh();
-    statusEl.textContent = 'Your email app should open with the order ready to send. If it did not open, use the webmail buttons below.';
-    location.href = mailto();
+    if (INTAKE) { postOrder(); } else { openMail(); }
   });
 
   document.getElementById('copy').addEventListener('click', function () {
@@ -275,6 +327,16 @@
   });
 
   refresh();
+
+  if (INTAKE) {
+    cta.textContent = 'Send the order request';
+    var introEl = document.getElementById('intro');
+    if (introEl) {
+      introEl.textContent = 'This page does not take a card. It sends your order request to SignalFeed '
+        + 'and shows you the result. We reply with a Stripe payment link for the price shown '
+        + 'and the details of what you get.';
+    }
+  }
 })();
 </script>
 </body>

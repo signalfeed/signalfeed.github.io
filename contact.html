@@ -27,7 +27,7 @@
   <p class="contact-crumbs"><a href="./">SignalFeed.dev</a> · contact</p>
   <div class="contact-card">
     <h1>Contact SignalFeed</h1>
-    <p>This page reaches one inbox. Use it for an order, a correction to a published page, or a question about the data.</p>
+    <p>Messages from this page go to one inbox. Use it for an order, a correction to a published page, or a question about the data.</p>
     <p><strong>Buying something?</strong> Start on the item page, not here, so the order carries the item name and its price. The order page sends the request and explains the payment step.</p>
 
     <form class="contact-fields" id="contact-form" novalidate>
@@ -105,8 +105,17 @@
 
   document.getElementById('contact-form').addEventListener('submit', function (event) {
     event.preventDefault();
-    statusEl.textContent = 'Your email app should open with the address filled in. If it did not open, press Copy message.';
+    statusEl.textContent = 'Opening your email app with the address filled in. Nothing has been sent yet.';
     location.href = mailto();
+    window.setTimeout(function () {
+      if (document.hasFocus()) {
+        statusEl.textContent = 'No email window opened, so nothing has been sent. Use the webmail buttons, or press Copy message.';
+        var first = document.getElementById('c-gmail');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      } else {
+        statusEl.textContent = 'Your email window opened with the address filled in. Press send there.';
+      }
+    }, 1500);
   });
 
   document.getElementById('c-copy').addEventListener('click', function () {
