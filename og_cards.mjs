@@ -1,6 +1,6 @@
 // Render 1200x630 share cards: a real frame of the hero press footage + brand + page title. Run: node og_cards.mjs
 import fs from "node:fs";
-import puppeteer from "/Users/aaron/Library/Application Support/Claude/scratch-workspaces/4b4926b4-c1d7-4113-86c2-3aa98b44a83c/737bc7b7-ca9f-4ea3-a9e9-839dc5802c65/scratch-2026-10-29-9fe393/tools/a11y-audit/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js";
+import puppeteer from "puppeteer";
 const pages = JSON.parse(fs.readFileSync("og_pages.json", "utf8"));
 const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
 const p = await b.newPage(); await p.setViewport({ width: 1200, height: 630 });

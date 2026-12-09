@@ -8,7 +8,7 @@ import hashlib
 def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
-EMAIL = "aaron.signalfeed@gmail.com"
+CONTACT = "contact.html"  # public contact page; the address is filled in by script, never printed
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
@@ -97,7 +97,7 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="data/">Data browser</a><a href="jobs/">Job data</a>
-<a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="mailto:{EMAIL}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
+<a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
 <p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p>
@@ -190,7 +190,7 @@ for f in sorted((ROOT / "src").glob("*.json")):
         continue
     a = json.loads(f.read_text())
     (ROOT / a["slug"]).write_text(article(a))
-for a in readiness.pages(ROOT / "src/mn-readiness.json", EMAIL):
+for a in readiness.pages(ROOT / "src/mn-readiness.json", CONTACT):
     (ROOT / a["slug"]).write_text(article(a))
 print("built", len(list((ROOT / "src").glob("*.json"))), "article sources")
 # QA guard: refuse to finish if any page has an empty or placeholder link (caught a live bug on 2026-11-27).

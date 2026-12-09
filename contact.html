@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact SignalFeed</title>
+<meta name="description" content="How to reach SignalFeed about an order, a correction or a question. The address is filled in by the button, not printed on the page.">
+<link rel="canonical" href="https://signalfeed.dev/contact.html">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .contact-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
+  .contact-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:26px}
+  .contact-card h1{margin-top:0}
+  .contact-fields{display:grid;gap:12px;margin:18px 0 6px}
+  .contact-fields label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+  .contact-fields input,.contact-fields textarea{width:100%;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;background:#fff;color:inherit}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+  .contact-cta{padding:13px 22px;border:0;border-radius:10px;background:#0b6b52;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+  .contact-cta:hover{background:#095c46}
+  .contact-copy{padding:9px 16px;border-radius:8px;border:1px solid rgba(31,54,76,.35);background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+  .contact-status{font-size:.9rem;margin:6px 0 0}
+  .contact-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
+</style>
+</head>
+<body>
+<main class="contact-wrap" id="main">
+  <p class="contact-crumbs"><a href="./">SignalFeed.dev</a> · contact</p>
+  <div class="contact-card">
+    <h1>Contact SignalFeed</h1>
+    <p>This page reaches one inbox. Use it for an order, a correction to a published page, or a question about the data.</p>
+    <p><strong>Buying something?</strong> Start on the item page, not here, so the order carries the item name and its price. The order page sends the request and explains the payment step.</p>
+
+    <form class="contact-fields" id="contact-form" novalidate>
+      <div>
+        <label for="c-subject">Subject</label>
+        <input id="c-subject" type="text" autocomplete="off">
+      </div>
+      <div>
+        <label for="c-body">Message <span style="font-weight:400;opacity:.75">Include the page address or the item you mean.</span></label>
+        <textarea id="c-body" rows="7"></textarea>
+      </div>
+      <div class="contact-actions">
+        <button class="contact-cta" id="c-open" type="submit">Open email to SignalFeed</button>
+        <button class="contact-copy" id="c-copy" type="button">Copy message</button>
+      </div>
+      <p class="contact-status" id="c-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>How this works</h2>
+    <ul>
+      <li>The button opens your own email app with the SignalFeed address already filled in. Nothing is sent until you press send.</li>
+      <li>The address is not printed on this page, so address collectors cannot copy it. It is filled in the moment you press the button.</li>
+      <li>If your browser has no email app, press <strong>Copy message</strong> and send it from your own email to the address the button would have filled in.</li>
+      <li>Do not send personal, student or medical information. We do not need it, and we do not store it.</li>
+    </ul>
+
+    <p class="contact-note">Orders are covered by our <a href="data-terms.html">Data Terms</a>. We do not take card details by email.</p>
+    <noscript><p class="contact-note">This page needs JavaScript to fill in the address. Turn it on, or reply to the last email SignalFeed sent you.</p></noscript>
+  </div>
+</main>
+<script>
+(function () {
+  function inbox() {
+    var hex = document.documentElement.getAttribute('data-inbox') || '';
+    var out = '';
+    for (var i = 0; i + 1 < hex.length; i += 2) {
+      out += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+    }
+    return out;
+  }
+  var subjectEl = document.getElementById('c-subject');
+  var bodyEl = document.getElementById('c-body');
+  var statusEl = document.getElementById('c-status');
+  var params = new URLSearchParams(location.search);
+  var preset = params.get('subject');
+  if (preset) subjectEl.value = preset.replace(/<[^>]*>/g, '').replace(/&amp;/gi, '&').slice(0, 150);
+
+  function mailto() {
+    var subject = subjectEl.value.trim() || 'SignalFeed enquiry';
+    return 'mailto:' + inbox() + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(bodyEl.value.trim());
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    statusEl.textContent = 'Your email app should open with the address filled in. If it did not open, press Copy message.';
+    location.href = mailto();
+  });
+
+  document.getElementById('c-copy').addEventListener('click', function () {
+    var text = 'Subject: ' + (subjectEl.value.trim() || 'SignalFeed enquiry') + '\n\n' + bodyEl.value.trim();
+    bodyEl.focus(); bodyEl.select();
+    var done = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {}, function () {});
+    }
+    try { done = document.execCommand('copy') || done; } catch (e) {}
+    statusEl.textContent = done
+      ? 'Message copied. Send it from your own email to the address the button fills in.'
+      : 'Select the text and copy it, then send it from your own email.';
+  });
+})();
+</script>
+</body>
+</html>

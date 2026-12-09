@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,6 @@
   .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
   .order-copy{padding:9px 16px;border-radius:8px;border:1px solid rgba(31,54,76,.35);background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer}
   .order-status{font-size:.9rem;margin:6px 0 0}
-  .order-addr{font-weight:700;word-break:break-word}
   .order-badges{margin:0;padding:0;list-style:none;font-size:.9rem}
   .order-badges li{margin:.25em 0}
 </style>
@@ -80,12 +79,13 @@
 
     <div class="order-fallback" id="fallback">
       <h2>No email app on this computer?</h2>
-      <p>Copy the order below and send it from your own email to
-      <span class="order-addr" id="addr">aaron.signalfeed@gmail.com</span>.</p>
+      <p>Copy the order below and send it from your own email to SignalFeed. The
+      button above fills in the address for you. This page does not print the
+      address, so address collectors cannot copy it.</p>
       <textarea id="order-text" readonly aria-label="Order text to copy"></textarea>
       <div class="order-actions">
         <button class="order-copy" id="copy" type="button">Copy order text</button>
-        <a class="order-copy" id="mail-link" href="#">Open in email instead</a>
+        <a class="order-copy" id="mail-link" href="contact.html">Use the contact page instead</a>
       </div>
       <p class="order-status" id="copy-status" role="status" aria-live="polite"></p>
     </div>
@@ -102,15 +102,23 @@
     <p class="order-note order-missing" id="missing" hidden></p>
 
     <noscript>
-      <p class="order-note">JavaScript is off, so this page cannot build the message. Email
-      <a href="mailto:aaron.signalfeed@gmail.com?subject=Order%20request">aaron.signalfeed@gmail.com</a>
-      and name the item and the price shown on its page. We reply with a payment link.</p>
+      <p class="order-note">JavaScript is off, so this page cannot build the message.
+      Open the <a href="contact.html">contact page</a> with JavaScript turned on, or write to
+      SignalFeed and name the item and the price shown on its page. We reply with a payment link.</p>
     </noscript>
   </div>
 </main>
 <script>
 (function () {
-  var ORDER_INBOX = 'aaron.signalfeed@gmail.com';
+  function orderInbox() {
+    var hex = document.documentElement.getAttribute('data-inbox') || '';
+    var out = '';
+    for (var i = 0; i + 1 < hex.length; i += 2) {
+      out += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+    }
+    return out;
+  }
+  var ORDER_INBOX = orderInbox();
   var p = new URLSearchParams(location.search);
 
   function text(value) {
@@ -195,7 +203,7 @@
 
   function refresh() {
     var body = message();
-    orderText.value = 'To: ' + ORDER_INBOX + '\nSubject: ' + subject() + '\n\n' + body;
+    orderText.value = 'Subject: ' + subject() + '\n\n' + body;
     mailLink.href = mailto();
   }
 
@@ -239,8 +247,8 @@
     }
     try { done = document.execCommand('copy') || done; } catch (e) {}
     copyStatus.textContent = done
-      ? 'Order copied. Send it to ' + ORDER_INBOX + ' from your email.'
-      : 'Select the text above and copy it, then send it to ' + ORDER_INBOX + '.';
+      ? 'Order copied. Send it from your email to the SignalFeed order inbox; the button above fills in the address.'
+      : 'Select the text above and copy it, then send it from your email to the SignalFeed order inbox.';
   });
 
   refresh();

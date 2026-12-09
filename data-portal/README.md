@@ -10,7 +10,7 @@ First-party access for the National Title II PDF Backlog Index. Cloudflare Worke
 - Stripe: one-time $199 National Title II PDF Backlog Index, with redirect back to `/data/` and Firebase account ID passed as the Checkout client reference.
 - Production D1 contains 657 city rows; 303 have usable measurements across 42 states.
 - The public GitHub repository publishes aggregate files under CC BY 4.0, not the per-city rows. The purchase is for a prepared workbook and first-party portal access; it does not claim exclusivity or promise future updates.
-- A live Stripe webhook is configured at `https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/stripe-webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Production Worker secrets `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are present. The endpoint verifies signatures and re-reads the Checkout session before granting access. No real paid checkout or end-to-end signed Stripe event has been run, so delivery and entitlement recovery remain unverified in production.
+- A live Stripe webhook is configured at `https://signalfeed-data-portal.<account>.workers.dev/api/stripe-webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Production Worker secrets `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are present. The endpoint verifies signatures and re-reads the Checkout session before granting access. No real paid checkout or end-to-end signed Stripe event has been run, so delivery and entitlement recovery remain unverified in production.
 
 ## API
 

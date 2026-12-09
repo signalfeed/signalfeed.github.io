@@ -99,10 +99,10 @@ def city_page(c, email):
                 + (f'<h2>Largest documents failing a basic check</h2><p>These are examples, not a complete list.</p><ul>{ex}</ul>' if ex else ""))
     body = (core
             + f'<h2>Free sample</h2><p>{OFFER}</p>'
-              f'<p><a class="btn btn-primary" href="mailto:{email}?subject={quote_subj}">Request a free 2-page sample</a></p>'
+              f'<p><a class="btn btn-primary" href="{email}?subject={quote_subj}">Request a free 2-page sample</a></p>'
             + METHOD
             + f'<h2>Corrections</h2><p>If a number here is wrong, a document is exempt or already replaced, or you would like this page taken down, '
-              f'<a href="mailto:{email}?subject={subj}">email {email}</a> and we will correct or remove it.</p>'
+              f'<a href="{email}?subject={subj}">email SignalFeed</a> and we will correct or remove it.</p>'
             + f'<p><a href="{INDEX}">All 20 Minnesota cities</a></p>')
     return {"slug": f"mn-readiness-{c['slug']}.html", "kind": "Data", "og": "title-ii-pdf-guide",
             "title": f"{name}, MN: Title II PDF Readiness | SignalFeed.dev",
@@ -133,9 +133,9 @@ def index_page(rows, email):
             f'<th scope="col">Tagged</th><th scope="col">Language set</th><th scope="col">Scanned</th><th scope="col">Est. pages to remediate</th></tr></thead>'
             f'<tbody>{trs}</tbody></table></div>'
             f'<h2>Free sample</h2><p>{OFFER}</p>'
-            f'<p><a class="btn btn-primary" href="mailto:{email}?subject={quote("Free 2-page sample")}">Request a free 2-page sample</a></p>'
+            f'<p><a class="btn btn-primary" href="{email}?subject={quote("Free 2-page sample")}">Request a free 2-page sample</a></p>'
             + METHOD
-            + f'<h2>Corrections</h2><p>City staff can ask for a correction or removal at <a href="mailto:{email}?subject={quote("Correction or removal: MN readiness")}">{email}</a>.</p>')
+            + f'<h2>Corrections</h2><p>City staff can ask for a correction or removal at <a href="{email}?subject={quote("Correction or removal: MN readiness")}>the SignalFeed contact page</a>.</p>')
     return {"slug": INDEX, "kind": "Data", "og": "title-ii-pdf-guide",
             "title": "Minnesota Title II PDF Readiness: 20 Cities | SignalFeed.dev",
             "description": "Automated ADA Title II PDF checks of 20 Minnesota city websites: how many PDFs are tagged, have a language set or are scanned, with method and limits.",
