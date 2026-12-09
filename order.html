@@ -5,100 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order request · SignalFeed.dev</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Send SignalFeed an order request for the item and price shown on its page. This page does not take a card.">
 <link rel="canonical" href="https://signalfeed.dev/order.html">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  .order-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
-  .order-card{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:26px}
+  :root{color-scheme:light}
+  .order-wrap{max-width:720px;margin:0 auto;padding:44px 20px 72px}
+  .order-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:26px}
+  .order-crumbs{font-size:.9rem;opacity:.8;margin:0 0 18px}
   .order-item{font-size:1.35rem;font-weight:700;margin:.2em 0 .1em}
-  .order-price{font-size:1.1rem;opacity:.85;margin:0 0 1em}
-  .order-steps{margin:1.2em 0;padding-left:1.1em}
+  .order-price{font-size:1.1rem;margin:0 0 1em;font-weight:600}
+  .order-steps{margin:1.2em 0;padding-left:1.2em}
   .order-steps li{margin:.45em 0}
-  .order-cta{display:inline-block;padding:14px 22px;border-radius:10px;background:#0b6b52;color:#fff;text-decoration:none;font-weight:700}
-  .order-note{margin-top:1.4em;font-size:.95rem;opacity:.85}
+  .order-cta{display:inline-block;padding:14px 22px;border:0;border-radius:10px;background:#0b6b52;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+  .order-cta:hover{background:#095c46}
+  .order-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
   .order-missing{color:#a33}
+  .order-fields{display:grid;gap:12px;margin:18px 0 6px}
+  .order-fields label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+  .order-fields input,.order-fields textarea{width:100%;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;background:#fff;color:inherit}
+  .order-fields .hint{display:block;font-weight:400;font-size:.85rem;opacity:.75}
+  .order-error{color:#a33;font-size:.9rem;margin:.4em 0 0}
+  .order-fallback{margin-top:22px;padding-top:18px;border-top:1px solid rgba(31,54,76,.18)}
+  .order-fallback textarea{width:100%;min-height:190px;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:inherit}
+  .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+  .order-copy{padding:9px 16px;border-radius:8px;border:1px solid rgba(31,54,76,.35);background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+  .order-status{font-size:.9rem;margin:6px 0 0}
+  .order-addr{font-weight:700;word-break:break-word}
+  .order-badges{margin:0;padding:0;list-style:none;font-size:.9rem}
+  .order-badges li{margin:.25em 0}
 </style>
 </head>
 <body>
-<main class="order-wrap">
-  <p><a href="./">SignalFeed.dev</a> · orders · <a href="offerings.html">all offerings</a></p>
+<main class="order-wrap" id="main">
+  <p class="order-crumbs"><a href="./">SignalFeed.dev</a> · order request · <a href="offerings.html">all offerings</a></p>
   <div class="order-card">
     <h1>Order request</h1>
-    <p class="order-item" id="item">Loading…</p>
+    <p class="order-item" id="item">Loading the item…</p>
     <p class="order-price" id="price"></p>
 
-    <p id="intro">This page does not take a card. It sends us your order request, and we
-    answer with a payment link and the file.</p>
+    <p id="intro">This page does not take a card. It sends us your order request. We reply from
+    SignalFeed with a Stripe payment link for the price shown and the details of what you get.</p>
 
     <ol class="order-steps">
-      <li>Press the button. Your mail app opens with the order details filled in.</li>
-      <li>Send the message. Nothing is charged at any point on this page.</li>
-      <li>We reply from SignalFeed with a payment link and the delivery details for this item.</li>
+      <li>Fill in the three boxes below. They fill in the message for you.</li>
+      <li>Press <strong>Open email with this order</strong> and send the message. Nothing is charged here.</li>
+      <li>We reply with a Stripe payment link for the stated price and the delivery details.</li>
+      <li>You pay by card on Stripe's page. Then we send the file to the address you wrote from.</li>
     </ol>
 
-    <p><a class="order-cta" id="cta" href="#">Email this order request</a></p>
+    <form class="order-fields" id="order-form" novalidate>
+      <div>
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="f-email">Your email <span class="hint">We reply here, and the file goes here.</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="f-org">Organization or city <span class="hint">Optional.</span></label>
+        <input id="f-org" name="org" type="text" autocomplete="organization">
+      </div>
+      <div>
+        <label for="f-note">One question or a detail we need <span class="hint">Optional. Do not send personal, student or medical information.</span></label>
+        <textarea id="f-note" name="note" rows="3"></textarea>
+      </div>
+      <p class="order-error" id="form-error" role="alert" hidden></p>
+      <div>
+        <button class="order-cta" id="cta" type="submit">Open email with this order</button>
+      </div>
+      <p class="order-status" id="status" role="status" aria-live="polite"></p>
+    </form>
 
-    <p class="order-note" id="note">
-      You are asking to buy the item above at the price shown on its page. We confirm the
-      price and what you receive before you pay. If the item is not a match, we say so.
-    </p>
+    <div class="order-fallback" id="fallback">
+      <h2>No email app on this computer?</h2>
+      <p>Copy the order below and send it from your own email to
+      <span class="order-addr" id="addr">aaron.signalfeed@gmail.com</span>.</p>
+      <textarea id="order-text" readonly aria-label="Order text to copy"></textarea>
+      <div class="order-actions">
+        <button class="order-copy" id="copy" type="button">Copy order text</button>
+        <a class="order-copy" id="mail-link" href="#">Open in email instead</a>
+      </div>
+      <p class="order-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <ul class="order-badges">
+      <li>Nothing is charged on this page, and no card details are collected here.</li>
+      <li>We never ask for card details by email. Payment runs on Stripe's own page.</li>
+      <li>The price is one-time and the same as the price on the item page.</li>
+    </ul>
+
+    <p class="order-note">Data orders are covered by our <a href="data-terms.html">Data Terms</a>.
+    If the item is not a match for what you need, we say so before you pay.</p>
+
     <p class="order-note order-missing" id="missing" hidden></p>
+
     <noscript>
-      <p class="order-note">
-        JavaScript is off, so the button cannot fill in the details. Email
-        <a href="mailto:aaron.signalfeed@gmail.com?subject=Order%20request">the SignalFeed order inbox</a>
-        and say which item and the price shown on its page. We reply with a payment link.
-      </p>
+      <p class="order-note">JavaScript is off, so this page cannot build the message. Email
+      <a href="mailto:aaron.signalfeed@gmail.com?subject=Order%20request">aaron.signalfeed@gmail.com</a>
+      and name the item and the price shown on its page. We reply with a payment link.</p>
     </noscript>
   </div>
 </main>
 <script>
 (function () {
+  var ORDER_INBOX = 'aaron.signalfeed@gmail.com';
   var p = new URLSearchParams(location.search);
-  var name = (p.get('item') || '').trim();
-  var price = (p.get('price') || '').trim();
+
+  function text(value) {
+    return String(value || '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function money(value) {
+    var raw = String(value || '').replace(/[^0-9.]/g, '');
+    if (!raw) return '';
+    var n = Number(raw);
+    if (!isFinite(n) || n <= 0) return '';
+    return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  var item = text(p.get('item')).slice(0, 160);
+  var price = money(p.get('price'));
+  var ref = 'SF-' + Date.now().toString(36).toUpperCase().slice(-5);
+
   var itemEl = document.getElementById('item');
   var priceEl = document.getElementById('price');
+  var form = document.getElementById('order-form');
   var cta = document.getElementById('cta');
+  var formError = document.getElementById('form-error');
+  var statusEl = document.getElementById('status');
+  var copyStatus = document.getElementById('copy-status');
+  var orderText = document.getElementById('order-text');
+  var mailLink = document.getElementById('mail-link');
   var missing = document.getElementById('missing');
+  var fields = {
+    name: document.getElementById('f-name'),
+    email: document.getElementById('f-email'),
+    org: document.getElementById('f-org'),
+    note: document.getElementById('f-note')
+  };
 
-  function clean(s) {
-    return s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
-  }
-
-  if (!name) {
+  if (!item) {
+    item = 'SignalFeed item';
     itemEl.textContent = 'No item was named in the link.';
-    cta.hidden = true;
+    priceEl.textContent = '';
     missing.hidden = false;
-    missing.textContent = 'Go back to the page for the item you want, and use the order link there.';
-    return;
-  }
-
-  name = clean(name);
-  itemEl.textContent = name;
-  if (price) {
-    priceEl.textContent = '$' + price.replace(/[^0-9.]/g, '') + ' — the price shown on its page';
+    missing.textContent = 'Go back to the page for the item you want and use the order there, or write to us with the item name and the price on its page.';
   } else {
-    priceEl.textContent = 'Price as shown on the item page';
+    itemEl.textContent = item;
+    priceEl.textContent = price
+      ? price + ' one-time — the price shown on the item page'
+      : 'Price: as shown on the item page';
   }
 
-  var subject = 'Order request: ' + name + (price ? ' ($' + price + ')' : '');
-  var body = [
-    'I would like to order:',
-    '',
-    'Item: ' + name,
-    price ? 'Price shown: $' + price : 'Price: as shown on your page',
-    '',
-    'Please send the payment link and what I will receive.',
-    '',
-    'Name:',
-    'Use for (optional):',
-    'Questions:'
-  ].join('\n');
+  function message() {
+    var lines = ['Order request ' + ref, ''];
+    lines.push('Item: ' + item);
+    lines.push(price ? 'Price shown: ' + price + ' (one-time)' : 'Price: as shown on your page');
+    lines.push('Name: ' + (fields.name.value.trim() || '(please fill in)'));
+    lines.push('Email: ' + (fields.email.value.trim() || '(please fill in)'));
+    if (fields.org.value.trim()) lines.push('Organization: ' + fields.org.value.trim());
+    if (fields.note.value.trim()) {
+      lines.push('');
+      lines.push('Question: ' + fields.note.value.trim());
+    }
+    lines.push('', 'Please send the Stripe payment link for this item and confirm what I will receive.');
+    return lines.join('\n');
+  }
 
-  cta.href = 'mailto:aaron.signalfeed@gmail.com'
-    + '?subject=' + encodeURIComponent(subject)
-    + '&body=' + encodeURIComponent(body);
+  function subject() {
+    return 'Order request ' + ref + ': ' + item + (price ? ' (' + price + ')' : '');
+  }
+
+  function mailto() {
+    return 'mailto:' + ORDER_INBOX
+      + '?subject=' + encodeURIComponent(subject())
+      + '&body=' + encodeURIComponent(message());
+  }
+
+  function refresh() {
+    var body = message();
+    orderText.value = 'To: ' + ORDER_INBOX + '\nSubject: ' + subject() + '\n\n' + body;
+    mailLink.href = mailto();
+  }
+
+  ['input', 'change'].forEach(function (eventName) {
+    form.addEventListener(eventName, function () {
+      refresh();
+      formError.hidden = true;
+    });
+  });
+
+  form.addEventListener('submit', function (event) {
+    var name = fields.name.value.trim();
+    var email = fields.email.value.trim();
+    event.preventDefault();
+
+    if (!name) {
+      formError.hidden = false;
+      formError.textContent = 'Add your name so the reply reaches the right person.';
+      fields.name.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      formError.hidden = false;
+      formError.textContent = 'Add an email address we can reply to.';
+      fields.email.focus();
+      return;
+    }
+
+    formError.hidden = true;
+    refresh();
+    statusEl.textContent = 'Your email app should open with the order ready to send. If it did not open, use the copy box below.';
+    location.href = mailto();
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    orderText.focus();
+    orderText.select();
+    var done = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(orderText.value).then(function () { done = true; }, function () {});
+    }
+    try { done = document.execCommand('copy') || done; } catch (e) {}
+    copyStatus.textContent = done
+      ? 'Order copied. Send it to ' + ORDER_INBOX + ' from your email.'
+      : 'Select the text above and copy it, then send it to ' + ORDER_INBOX + '.';
+  });
+
+  refresh();
 })();
 </script>
 </body>
