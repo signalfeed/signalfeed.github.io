@@ -678,9 +678,26 @@ h1, h2, .section-head h2, .article-head h1, .prose h2, .prose h3, .card h3 { fon
 .offerings-page .catalog-section h2 { margin: 0 0 10px; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; }
 .offerings-page .catalog-section .catalog-description { max-width: 36ch; margin: 0; color: var(--muted); font-size: 14px; }
 .offerings-page .catalog-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.offerings-page .catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.offerings-page .catalog-list a { color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 560; line-height: 1.25; text-decoration: none; }
-.offerings-page .catalog-list a:hover { color: var(--accent); text-decoration: underline; }
+.offerings-page .catalog-list li { border-bottom: 1px solid var(--line); }
+.offerings-page .catalog-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.offerings-page .catalog-title { font: 560 20px/1.25 var(--display); }
+.offerings-page .catalog-arrow { color: var(--accent); font-size: 18px; }
+.offerings-page .catalog-item:is(:focus-visible, :active) { background: var(--bg-soft); }
+.offerings-page .catalog-item:focus-visible { outline-offset: -3px; border-radius: 0; }
+.offerings-page .catalog-item:focus-visible .catalog-title { text-decoration: underline; }
+@media (hover: hover) {
+  .offerings-page .catalog-item:hover { background: var(--bg-soft); box-shadow: inset 3px 0 var(--accent-2); }
+  .offerings-page .catalog-item:hover .catalog-title { color: var(--accent); text-decoration: underline; }
+}
 .offerings-page .catalog-list p { margin: 5px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
 .offerings-page .catalog-status { color: var(--muted); font: 500 11px var(--mono); text-align: right; white-space: nowrap; }
 .offerings-page .catalog-contact { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 34px 0; }
@@ -701,8 +718,9 @@ h1, h2, .section-head h2, .article-head h1, .prose h2, .prose h3, .card h3 { fon
   .offerings-page .catalog-hero h1 { font-size: clamp(38px, 11vw, 52px); }
   .offerings-page .catalog-nav { gap: 0 16px; }
   .offerings-page .catalog-section { padding: 34px 0; }
-  .offerings-page .catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .offerings-page .catalog-status { text-align: left; }
+  .offerings-page .catalog-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .offerings-page .catalog-status { grid-column: 1; text-align: left; white-space: normal; }
+  .offerings-page .catalog-arrow { grid-column: 2; grid-row: 1 / span 2; }
   .offerings-page .catalog-contact { display: block; }
   .offerings-page .catalog-contact .btn { margin-top: 16px; }
 }
@@ -740,7 +758,7 @@ main[id], .prose [id] { scroll-margin-top: 86px; }
 @media (max-width: 760px) {
   .site-header .wrap { height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
   main[id], .prose [id], .offerings-page .catalog-section { scroll-margin-top: 130px; }
-  .offerings-page .catalog-nav a, .offerings-page .catalog-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .offerings-page .catalog-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* Homepage, catalog, and guide entry points */
