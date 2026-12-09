@@ -206,3 +206,16 @@ for _p in ROOT.glob("*.html"):
 if _bad:
     raise SystemExit("QA guard: empty/placeholder links found:\n  " + "\n  ".join(_bad[:20]))
 print("QA guard: no empty links")
+# QA guard: the owner's address never ships as page text or inside a mailto: href.
+# Pages that need it carry it hex-encoded in data-inbox and decode it in script.
+_priv = []
+for _p in list(ROOT.glob("*.html")) + list((ROOT / "data").glob("*.html")) + list((ROOT / "downloads").glob("*.html")):
+    _t = _p.read_text(errors="replace")
+    for _m in _re.finditer(r'mailto:([^"<> ]*)', _t):
+        if "@" in _m.group(1):
+            _priv.append(f"{_p.name}: mailto carries a literal address")
+    if "gmail.com" in _t.lower():
+        _priv.append(f"{_p.name}: contains a mail domain as text")
+if _priv:
+    raise SystemExit("QA guard: address found in page text:\n  " + "\n  ".join(_priv[:20]))
+print("QA guard: no address in page text")

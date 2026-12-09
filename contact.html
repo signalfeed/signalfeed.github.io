@@ -41,6 +41,9 @@
       </div>
       <div class="contact-actions">
         <button class="contact-cta" id="c-open" type="submit">Open email to SignalFeed</button>
+        <button class="contact-copy" id="c-gmail" type="button">Open in Gmail</button>
+        <button class="contact-copy" id="c-o365" type="button">Open in Microsoft 365</button>
+        <button class="contact-copy" id="c-outlook" type="button">Open in Outlook</button>
         <button class="contact-copy" id="c-copy" type="button">Copy message</button>
       </div>
       <p class="contact-status" id="c-status" role="status" aria-live="polite"></p>
@@ -49,8 +52,9 @@
     <h2>How this works</h2>
     <ul>
       <li>The button opens your own email app with the SignalFeed address already filled in. Nothing is sent until you press send.</li>
-      <li>The address is not printed on this page, so address collectors cannot copy it. It is filled in the moment you press the button.</li>
-      <li>If your browser has no email app, press <strong>Copy message</strong> and send it from your own email to the address the button would have filled in.</li>
+      <li>No email app on this computer? The Gmail, Microsoft 365 and Outlook buttons open the same message in your webmail.</li>
+      <li>The address is not printed on this page, so address collectors cannot copy it. It is filled in the moment you press a button.</li>
+      <li>If your webmail is not one of those, press <strong>Copy message</strong>. It copies the address on the first line, ready to paste into the To box.</li>
       <li>Do not send personal, student or medical information. We do not need it, and we do not store it.</li>
     </ul>
 
@@ -81,6 +85,24 @@
       + '&body=' + encodeURIComponent(bodyEl.value.trim());
   }
 
+  function webmailUrl(kind) {
+    var to = encodeURIComponent(inbox());
+    var su = encodeURIComponent(subjectEl.value.trim() || 'SignalFeed enquiry');
+    var bd = encodeURIComponent(bodyEl.value.trim());
+    if (kind === 'gmail') return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + bd;
+    if (kind === 'o365') return 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bd;
+    return 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bd;
+  }
+
+  ['gmail', 'o365', 'outlook'].forEach(function (kind) {
+    document.getElementById('c-' + kind).addEventListener('click', function () {
+      var win = window.open(webmailUrl(kind), '_blank', 'noopener');
+      statusEl.textContent = win
+        ? 'Your webmail should open in a new tab with the message ready. Nothing is sent until you press send.'
+        : 'The new tab was blocked. Allow pop-ups for this page, or press Copy message.';
+    });
+  });
+
   document.getElementById('contact-form').addEventListener('submit', function (event) {
     event.preventDefault();
     statusEl.textContent = 'Your email app should open with the address filled in. If it did not open, press Copy message.';
@@ -88,7 +110,7 @@
   });
 
   document.getElementById('c-copy').addEventListener('click', function () {
-    var text = 'Subject: ' + (subjectEl.value.trim() || 'SignalFeed enquiry') + '\n\n' + bodyEl.value.trim();
+    var text = 'To: ' + inbox() + '\nSubject: ' + (subjectEl.value.trim() || 'SignalFeed enquiry') + '\n\n' + bodyEl.value.trim();
     bodyEl.focus(); bodyEl.select();
     var done = false;
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -96,8 +118,8 @@
     }
     try { done = document.execCommand('copy') || done; } catch (e) {}
     statusEl.textContent = done
-      ? 'Message copied. Send it from your own email to the address the button fills in.'
-      : 'Select the text and copy it, then send it from your own email.';
+      ? 'Message copied, with the address on the first line. Open a new message in your email, put that line in the To box, and send the rest.'
+      : 'Select the text in the box above and copy it. The first line is the address to send to.';
   });
 })();
 </script>
