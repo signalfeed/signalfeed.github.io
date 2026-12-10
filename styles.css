@@ -1297,6 +1297,8 @@ mark, .mark {
   color: var(--paper);
   padding-block: 56px 26px;
 }
+.foot > .footer-note { width: min(var(--max), 100% - (2 * var(--pad))); margin: 18px auto 0; font-size: 12px; line-height: 1.5; color: inherit; }
+.foot > .footer-note a { color: inherit; }
 .foot-grid {
   display: grid;
   grid-template-columns: 1.6fr repeat(3, 1fr);

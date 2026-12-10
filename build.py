@@ -88,8 +88,13 @@ SITE_HEADER = (ROOT / "src/site-header.html").read_text().strip()
 PDF_PROOF = (ROOT / "src/pdf-remediation-proof.html").read_text().strip()
 
 
+
+def og_image(og):
+    """Use the named card only if the file exists; otherwise the site brand card."""
+    return og if (ROOT / f"assets/og/{og}.jpg").exists() else "signalfeed-data-vendor-20261208"
+
 def head(title, desc, slug, extra="", og=None, og_alt=None):
-    og = og or slug.replace(".html", "")
+    og = og_image(og or slug.replace(".html", ""))
     img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -129,7 +134,7 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
-<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
+<p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
 {CLOUDFLARE_ANALYTICS}
 </body>
@@ -241,7 +246,7 @@ def product_ld(body, slug):
         "@type": "Product",
         "name": p["name"],
         "description": p["description"],
-        "image": f"{BASE}assets/og/{p.get('image', key)}.jpg",
+        "image": f"{BASE}assets/og/{og_image(p.get('image', key))}.jpg",
         "brand": {"@type": "Brand", "name": "SignalFeed.dev"},
         "offers": {
             "@type": "Offer",
@@ -568,10 +573,11 @@ for _offer, _meta in _inv.items():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071e23">
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
 <link rel="canonical" href="https://signalfeed.dev/order/{_offer}.html">
-<style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a}}</style>
+<style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a;outline:2px solid #0b6b52;outline-offset:2px}}</style>
 {GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -587,7 +593,7 @@ for _offer, _meta in _inv.items():
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Invoice%20request%3A%20{quote(_LABEL[_offer])}%20(%24{_price})">Request an invoice</a></p>
 {_backup}<p><a href="/contact.html">Ask a question</a></p>
 </main>
-<footer><p style="font-size:12px;color:#555">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p></footer>
+<footer><p class="footer-note" style="max-width:680px">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p></footer>
 </body>
 </html>
 '''

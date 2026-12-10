@@ -123,6 +123,11 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-soft); bo
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 .site-footer a { color: var(--ink-2); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-note { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #3a4f49; }
+.footer-note a { color: #245541; }
+.site-footer .wrap > .footer-note { flex-basis: 100%; }
+.site-footer > .footer-note { max-width: var(--maxw); margin-left: auto; margin-right: auto; padding: 0 24px; }
+footer:not(.site-footer):not(.foot) > .footer-note { max-width: var(--readw); margin-left: auto; margin-right: auto; padding: 0 20px; }
 
 /* ---------- Futuristic layer ---------- */
 body { background: var(--bg); }
