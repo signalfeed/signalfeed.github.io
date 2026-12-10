@@ -71,8 +71,9 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("$4 a page", (ROOT / "automatic-pdf-accessibility-rebuild.html").read_text())
         self.assertIn("$40 minimum", (ROOT / "automatic-pdf-accessibility-rebuild.html").read_text())
         self.assertIn("FROM $40 / 10 PAGES", (ROOT / "offerings.html").read_text())
-        self.assertIn("$2,500", (ROOT / "inventory-sample.html").read_text())
-        self.assertIn("$2,500", (ROOT / "offerings.html").read_text())
+        self.assertIn("$1,495", (ROOT / "inventory-sample.html").read_text())
+        self.assertIn("$149 sizing fee is credited", (ROOT / "inventory-sample.html").read_text())
+        self.assertIn("$1,495", (ROOT / "offerings.html").read_text())
         self.assertNotIn("FROM $45 / 10 PAGES", (ROOT / "offerings.html").read_text())
 
     def test_tag_on_every_root_page(self):
