@@ -397,9 +397,6 @@ if set(_inv) != _expected:
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
         raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
-    _offer_price = re.search(r"'" + re.escape(_offer) + r"': \{\s*price: '(\d+)'", _order)
-    if _offer_price and int(_offer_price.group(1)) != _meta["price"]:
-        raise SystemExit(f"QA guard: checkout inventory price for {_offer} is {_meta['price']}, page says {_offer_price.group(1)}")
     _card = str(_meta.get("card") or "")
     if not _card.startswith("https://buy.stripe.com/"):
         raise SystemExit(f"QA guard: checkout inventory card link for {_offer} is not a Stripe link")
@@ -418,6 +415,18 @@ for _offer, _meta in _inv.items():
             print(f"QA guard warning: could not reach alternate checkout for {_offer}: {_err}")
 if "alt" in _inv.get("qfybb", {}):
     raise SystemExit("QA guard: the $24 pack has no alternate checkout product")
+for _offer, _meta in _inv.items():
+    _prices = set()
+    for _page in ROOT.glob("*.html"):
+        _txt = _page.read_text()
+        for _m in re.finditer(r"order\.html\?[^\"'<>]*offer=" + re.escape(_offer) + r"[^\"'<>]*", _txt):
+            _pm = re.search(r"[&?]price=(\d+)", _m.group(0))
+            if _pm:
+                _prices.add(int(_pm.group(1)))
+    if not _prices:
+        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
+    if _prices != {_meta["price"]}:
+        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
 print("QA guard: paid offers have links and unpriced offers have a request path")
 print("QA guard: checkout inventory, prices and alternate links are valid")
 
