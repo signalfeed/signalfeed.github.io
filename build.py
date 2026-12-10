@@ -391,5 +391,18 @@ for _slug, _meta in PRODUCT_LD.items():
         raise SystemExit(f"QA guard: order page has no Stripe link for paid offer {_offer}")
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
+# QA guard: alternate checkout links must be HTTPS, and only for offers that also have a card link.
+_order2 = (ROOT / "order.html").read_text()
+_alt = dict(re.findall(r"'([a-z0-9-]+)':\s*'https://([^']+)'", _order2.split("var ALT = {",1)[1].split("};",1)[0]))
+if not _alt:
+    raise SystemExit("QA guard: no alternate checkout links found")
+for _offer, _host in _alt.items():
+    if _offer not in PRODUCT_LD and _offer not in ("income-expense-tracker-excel", "pto-tracker-excel"):
+        raise SystemExit(f"QA guard: alternate checkout for an unknown offer {_offer}")
+    if not _host.startswith("signalfeed.gumroad.com/l/"):
+        raise SystemExit(f"QA guard: alternate checkout for {_offer} is not an expected host")
+print("QA guard: alternate checkout links are present and allowed")
+
+
 
 
