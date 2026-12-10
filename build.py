@@ -16,6 +16,21 @@ _inv_src = re.search(r'<script type="application/json" id="checkout-inventory">(
 if not _inv_src:
     raise SystemExit("QA guard: order page has no checkout inventory")
 CHECKOUT = json.loads(_inv_src.group(1))
+# The pages that are already in the tree must agree with the inventory before the build
+# rewrites anything, so a price tamper is compared with the committed offer pages.
+for _offer, _meta in CHECKOUT.items():
+    _prices = set()
+    for _page in ROOT.glob("*.html"):
+        _txt = _page.read_text()
+        for _m in re.finditer(r"(?:/order\.html\?[^\"'<>]*offer=" + re.escape(_offer) + r"|/order/" + re.escape(_offer) + r"\.html)[^\"'<>]*", _txt):
+            _pm = re.search(r"[&?]price=(\d+)", _m.group(0))
+            if _pm:
+                _prices.add(int(_pm.group(1)))
+    if not _prices:
+        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
+    if _prices != {_meta["price"]}:
+        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
+print("QA guard: paid offers have links and unpriced offers have a request path")
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
@@ -426,19 +441,6 @@ if "signalfeed.gumroad.com" in _order_txt.split("<!-- checkout:noscript:start --
 _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
     raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
-for _offer, _meta in _inv.items():
-    _prices = set()
-    for _page in ROOT.glob("*.html"):
-        _txt = _page.read_text()
-        for _m in re.finditer(r"(?:/order\.html\?[^\"'<>]*offer=" + re.escape(_offer) + r"|/order/" + re.escape(_offer) + r"\.html)[^\"'<>]*", _txt):
-            _pm = re.search(r"[&?]price=(\d+)", _m.group(0))
-            if _pm:
-                _prices.add(int(_pm.group(1)))
-    if not _prices:
-        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
-    if _prices != {_meta["price"]}:
-        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
-print("QA guard: paid offers have links and unpriced offers have a request path")
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
         raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
