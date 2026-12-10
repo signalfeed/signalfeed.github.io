@@ -353,6 +353,15 @@ for _p in ROOT.glob("*.html"):
 if _bad:
     raise SystemExit("QA guard: empty/placeholder links found:\n  " + "\n  ".join(_bad[:20]))
 print("QA guard: no empty links")
+# QA guard: every generated veraPDF report page must carry a language tag, a
+# document description and alt text for every image. The generator is
+# scripts/verapdf_reports.py; this guard stops a stale report page from shipping.
+from scripts.verapdf_reports import check_reports as _check_report_pages
+_report_page_problems = _check_report_pages(ROOT)
+if _report_page_problems:
+    raise SystemExit("QA guard: veraPDF report page metadata problems:\n  "
+                     + "\n  ".join(_report_page_problems[:20]))
+print("QA guard: veraPDF report pages have lang, description and image alt text")
 # QA guard: no page ships the owner's address in plain text, inside a mailto: href,
 # or as a hex string that decodes to one. The order page and the contact page carry no
 # address at all: payment runs on Stripe, and contact runs through Upwork or a reply to

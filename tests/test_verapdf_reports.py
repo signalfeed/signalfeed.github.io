@@ -1,0 +1,44 @@
+import unittest
+from pathlib import Path
+
+from scripts.verapdf_reports import (
+    REPORTS,
+    check_reports,
+    check_text,
+    normalize,
+    report_paths,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class VerapdfReportPageTests(unittest.TestCase):
+    def test_all_six_report_pages_are_found(self):
+        pages = {path.relative_to(ROOT).as_posix() for path in report_paths(ROOT)}
+        self.assertEqual(pages, set(REPORTS))
+        self.assertEqual(len(pages), 6)
+
+    def test_every_page_has_language_description_and_image_alt(self):
+        self.assertEqual(check_reports(ROOT), [])
+
+    def test_normalizer_fills_missing_metadata(self):
+        page = (
+            '<!DOCTYPE HTML><html><head><title>Report</title></head>'
+            '<body><img src="data:image/png;base64,abc"></body></html>'
+        )
+        result = normalize(page, title="Report title", description="A report description.")
+        self.assertIn('<html lang="en">', result)
+        self.assertIn('name="description" content="A report description."', result)
+        self.assertRegex(result, r'<img[^>]*\balt="[^"]+"')
+        self.assertEqual(check_text(result), [])
+
+    def test_checker_rejects_missing_metadata(self):
+        problems = check_text("<html><head><title></title></head><body><img src='x'></body></html>")
+        self.assertTrue(any("lang" in problem for problem in problems))
+        self.assertTrue(any("description" in problem for problem in problems))
+        self.assertTrue(any("title" in problem for problem in problems))
+        self.assertTrue(any("alt" in problem for problem in problems))
+
+
+if __name__ == "__main__":
+    unittest.main()
