@@ -36,6 +36,24 @@ for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
+GA4 = r'''<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFZY0PMM7Q"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LFZY0PMM7Q',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+(function(){
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/buy\.stripe\.com|gumroad\.com/.test(h))ev('begin_checkout',{link_url:h});
+    else if(/docs\.google\.com\/forms/.test(h))ev('form_open',{link_url:h});
+    else if(/^mailto:/.test(h))ev('contact_click',{method:'email'});
+    else if(/upwork\.com/.test(h))ev('upwork_click',{});
+    else if(/substack\.com/.test(h))ev('newsletter_click',{});
+  },true);
+})();
+</script>'''
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
     ("public-universities-title-ii-pdfs.html", "Public universities and the 2027 Title II deadline", "Regulation"),
@@ -114,7 +132,7 @@ def head(title, desc, slug, extra="", og=None, og_alt=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
-{extra}</head>
+{extra}{GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {SITE_HEADER}
@@ -124,10 +142,10 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
-<a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><span>Hero footage: Everett Bumstead via Pexels</span>
+<a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
-<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p></div></footer>
+<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views without cookies. Google Analytics 4 (G-LFZY0PMM7Q) measures page views and events with cookies; ad personalization is off. <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
 {CLOUDFLARE_ANALYTICS}
 </body>
@@ -556,7 +574,7 @@ for _offer, _meta in _inv.items():
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
 <link rel="canonical" href="https://signalfeed.dev/order/{_offer}.html">
 <style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}</style>
-</head>
+{GA4}</head>
 <body>
 <p><a href="/{_PAGE[_offer]}">Back to the item page</a></p>
 <h1>{_LABEL[_offer]}</h1>

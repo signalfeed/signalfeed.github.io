@@ -23,7 +23,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=4d15b713">
-</head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFZY0PMM7Q"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LFZY0PMM7Q',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+(function(){
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/buy\.stripe\.com|gumroad\.com/.test(h))ev('begin_checkout',{link_url:h});
+    else if(/docs\.google\.com\/forms/.test(h))ev('form_open',{link_url:h});
+    else if(/^mailto:/.test(h))ev('contact_click',{method:'email'});
+    else if(/upwork\.com/.test(h))ev('upwork_click',{});
+    else if(/substack\.com/.test(h))ev('newsletter_click',{});
+  },true);
+})();
+</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
@@ -85,10 +102,10 @@
 <div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><span>Hero footage: Everett Bumstead via Pexels</span>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
-<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p></div></footer>
+<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views without cookies. Google Analytics 4 (G-LFZY0PMM7Q) measures page views and events with cookies; ad personalization is off. <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2708d16146e24f04be8754759e05e1df"}'></script>
 </body>

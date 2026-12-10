@@ -7,7 +7,24 @@
 <meta name="description" content="Pay $12 for Income & Expense Tracker for Excel. Payment runs on Stripe's own page.">
 <link rel="canonical" href="https://signalfeed.dev/order/income-expense-tracker-excel.html">
 <style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}.buy{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}.note{color:#444}</style>
-</head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFZY0PMM7Q"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LFZY0PMM7Q',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+(function(){
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/buy\.stripe\.com|gumroad\.com/.test(h))ev('begin_checkout',{link_url:h});
+    else if(/docs\.google\.com\/forms/.test(h))ev('form_open',{link_url:h});
+    else if(/^mailto:/.test(h))ev('contact_click',{method:'email'});
+    else if(/upwork\.com/.test(h))ev('upwork_click',{});
+    else if(/substack\.com/.test(h))ev('newsletter_click',{});
+  },true);
+})();
+</script></head>
 <body>
 <p><a href="/income-expense-tracker-excel.html">Back to the item page</a></p>
 <h1>Income & Expense Tracker for Excel</h1>
