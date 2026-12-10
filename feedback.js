@@ -98,6 +98,8 @@ $("feedback-form").addEventListener("submit", e => {
   const url = formUrl(messageFor());
   $("feedback-reopen").href = url;
   $("feedback-form").hidden = true;
+  $("feedback-card-title").hidden = true;
+  $("feedback-source").hidden = true;
   const done = $("feedback-done");
   done.hidden = false;
   done.focus();
@@ -107,6 +109,8 @@ $("feedback-form").addEventListener("submit", e => {
 $("feedback-edit").addEventListener("click", () => {
   $("feedback-done").hidden = true;
   $("feedback-form").hidden = false;
+  $("feedback-card-title").hidden = false;
+  if (SOURCES[from]) $("feedback-source").hidden = false;
   $("feedback-card-title").scrollIntoView({block: "start"});
   const first = document.querySelector('input[name="purpose"]');
   if (first) first.focus();
