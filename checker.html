@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -68,7 +68,7 @@
     <div class="wrap">
       <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Free tool · Runs in your browser</span></p>
       <h1 id="checker-title">PDF quick check.</h1>
-      <p class="lede">Look for basic structural warning signs: missing tags, language, title, headings, alt text and table headers, and pages that may be scans. Your file is read by your own browser and never uploaded.</p>
+      <p class="lede">Look for basic structural warning signs: missing tags, language, title, headings, alt text and table headers, and pages that may be scans. Check one file or a batch of up to 10 and compare them in one list. Your files are read by your own browser and never uploaded.</p>
     </div>
   </section>
 
@@ -80,11 +80,11 @@
           <span class="checker-badge">0 uploads</span>
         </div>
         <div class="checker-body">
-          <h2 id="checker-card-title">Choose a PDF to check.</h2>
-          <p class="checker-limits" id="checker-limits">Up to 50 MB · first 300 pages · processed on your device</p>
+          <h2 id="checker-card-title">Check one PDF or a batch.</h2>
+          <p class="checker-limits" id="checker-limits">Up to 10 files · 50 MB each · first 300 pages each · processed on your device</p>
           <div class="checker-actions">
-            <input type="file" id="file" accept="application/pdf,.pdf" aria-describedby="checker-limits" disabled>
-            <label class="btn btn-primary" for="file">Choose a PDF</label>
+            <input type="file" id="file" accept="application/pdf,.pdf" multiple aria-describedby="checker-limits" disabled>
+            <label class="btn btn-primary" for="file">Choose PDFs</label>
             <button class="btn btn-ghost" id="cancel-check" type="button" hidden>Cancel check</button>
             <a class="btn btn-ghost" id="view-results" href="#results" hidden>View results</a>
           </div>
@@ -104,6 +104,7 @@
           <li>Figure alt text</li>
           <li>Table header tags</li>
           <li>Pages that may be scans</li>
+          <li>One file or a batch of up to 10</li>
         </ul>
         <p class="checker-note">These are basic signals, not a conformance test. Reading order, tag correctness and descriptions need a person and a screen reader.</p>
         <p class="checker-note">Want the full check? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below">Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send the report free.</p>
@@ -154,6 +155,6 @@
 </footer>
 
 <script src="app.js?v=2"></script>
-<script type="module" src="checker.js?v=2"></script>
+<script type="module" src="checker.js?v=3"></script>
 </body>
 </html>

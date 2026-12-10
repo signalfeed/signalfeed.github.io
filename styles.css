@@ -1557,6 +1557,74 @@ mark, .mark {
   font: 12px/1.5 var(--mono);
   resize: vertical;
 }
+/* Batch results ----------------------------------------------------------- */
+.batch-list { display: grid; gap: 10px; margin-top: 16px; }
+.batch-item {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.batch-item summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  gap: 2px 12px;
+  padding: 13px 15px;
+  cursor: pointer;
+  list-style: none;
+}
+.batch-item summary::-webkit-details-marker { display: none; }
+.batch-item summary::after {
+  content: "+";
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.1;
+}
+.batch-item[open] summary::after { content: "−"; }
+.batch-item[open] summary { border-bottom: 1px solid var(--line); }
+.batch-name {
+  grid-column: 1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.batch-meta,
+.batch-top {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.batch-top { color: var(--ink-soft); }
+.batch-body { padding: 4px 15px 16px; }
+.checker-results .batch-note { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.batch-body .result-table { margin-top: 8px; }
+.batch-body .fix-plan { margin-top: 14px; }
+.summary-preview { margin-top: 16px; }
+.summary-preview summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.summary-preview pre {
+  max-height: 300px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink-soft);
+  font: 12px/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 /* Backlog finder ---------------------------------------------------------- */
 .sr-only {

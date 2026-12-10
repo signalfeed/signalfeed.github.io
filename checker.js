@@ -11,8 +11,18 @@ function loadPdfEngine() {
   });
   return pdfjsPromise;
 }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const plain = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+const MAX_BATCH = 10;
+const MAX_BYTES = 50 * 1024 * 1024;
+const ICON = {ok: "Found", bad: "Problem", warn: "Review"};
+const count = (n, one, many) => n + " " + (n === 1 ? one : (many || one + "s"));
+const reviewLine = n => n === 1 ? "1 item needs review." : n + " items need review.";
+
 let currentCheck = null;
-let lastResult = null;
+let view = {list: [], batch: false};
+
 const FIX = {
   "Structure tags": ["Rebuild the tag tree so every page has structure.", "automatic-pdf-accessibility-rebuild.html"],
   "Marked as tagged": ["Set the Marked flag and add tags to the pages that need them.", "automatic-pdf-accessibility-rebuild.html"],
@@ -25,6 +35,16 @@ const FIX = {
   "Figure alt text": ["Add alt text to informative images and mark decorative ones.", "accessible-word-to-pdf.html"],
   "Table header tags": ["Tag header cells and set their scope.", "accessible-budget-tables.html"]
 };
+
+function fixItems(rows) {
+  return rows.filter(r => r[1] !== "ok")
+    .sort((a, b) => (a[1] === "bad" ? 0 : 1) - (b[1] === "bad" ? 0 : 1))
+    .map(r => {
+      const f = FIX[r[0]] || ["Review this item before delivery.", "title-ii-pdf-guide.html"];
+      return {label: r[0], state: r[1], action: f[0], url: f[1]};
+    });
+}
+
 function releaseCheck(run) {
   if (run.task && !run.cleanup) run.cleanup = run.task.destroy().catch(() => {});
   return run.cleanup;
@@ -37,8 +57,6 @@ function finishCheck(run) {
   $("check-progress").hidden = true;
   $("results").setAttribute("aria-busy", "false");
 }
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function walk(node, out) {
   if (!node) return;
@@ -63,7 +81,7 @@ function findLang(bytes) {
   return m[1];
 }
 
-async function check(file, run) {
+async function analyze(file, run, batch, label) {
   $("status").textContent = "Loading the checker for " + file.name + "...";
   const pdfjsLib = await loadPdfEngine();
   if (run.cancelled) return;
@@ -81,11 +99,14 @@ async function check(file, run) {
   const out = {roles: {}, figures: 0, alts: 0, tables: 0, tablesWithTH: 0, langs: new Set()};
   let taggedPages = 0, lowTextImage = [], noTextPages = [], images = 0;
   const pages = Math.min(doc.numPages, 300);
-  $("check-progress").max = pages;
-  $("check-progress").hidden = false;
+  if (!batch) {
+    $("check-progress").max = pages;
+    $("check-progress").hidden = false;
+    $("check-progress").setAttribute("aria-label", "PDF pages checked");
+  }
   for (let i = 1; i <= pages; i++) {
     if (run.cancelled) return;
-    $("status").textContent = "Checking page " + i + " of " + pages + "...";
+    $("status").textContent = (label ? label + ": " : "") + "checking page " + i + " of " + pages + "...";
     const page = await doc.getPage(i);
     const tree = await page.getStructTree().catch(() => null);
     if (tree && tree.children && tree.children.length) { taggedPages++; walk(tree, out); }
@@ -97,7 +118,7 @@ async function check(file, run) {
     if (hasImg && words <= 20) lowTextImage.push(i);
     else if (words === 0) noTextPages.push(i);
     if (run.cancelled) return;
-    $("check-progress").value = i;
+    if (!batch) $("check-progress").value = i;
   }
   if (run.cancelled) return;
   const list = a => (a.length > 1 ? "Pages " : "Page ") + a.slice(0, 20).join(", ") + (a.length > 20 ? "..." : "");
@@ -123,44 +144,123 @@ async function check(file, run) {
   add("Table header tags", out.tables ? (out.tablesWithTH === out.tables ? "warn" : "bad") : "ok",
       out.tables ? out.tablesWithTH + " of " + out.tables + " table(s) contain header cell tags." + (out.tablesWithTH < out.tables ? " Tables without headers need fixing." : "") + " Header-to-cell relationships need manual review."
       : "No table tags detected.");
-  const icon = {ok: "Found", bad: "Problem", warn: "Review"};
   const fails = rows.filter(r => r[1] === "bad").length, reviews = rows.filter(r => r[1] === "warn").length;
-  const fixes = rows.filter(r => r[1] !== "ok")
-    .sort((a, b) => (a[1] === "bad" ? 0 : 1) - (b[1] === "bad" ? 0 : 1))
-    .map(r => {
-      const f = FIX[r[0]] || ["Review this item before delivery.", "title-ii-pdf-guide.html"];
-      return "<li><strong>" + esc(r[0]) + ".</strong> " + esc(f[0]) + " <a href='" + f[1] + "'>How to fix it</a></li>";
-    });
-  lastResult = {name: file.name, pages: doc.numPages, checked: pages, fails, reviews, rows};
-  $("results").innerHTML = "<h2>Results for " + esc(file.name) + "</h2><p>" + doc.numPages + " page(s)" + (doc.numPages > pages ? ", first " + pages + " checked" : "") + ". " +
-    "<span class='" + (fails ? "bad" : "ok") + "'>" + fails + " potential problem(s) flagged.</span> " + reviews + " item(s) need review. " +
-    "These basic signals do not establish that the PDF is accessible; reading order, tag correctness and descriptions need a person and a screen reader." +
-    "</p><p class='result-scroll-note note'>Swipe or scroll sideways to see all table columns.</p><table class='result-table'><caption class='note' style='text-align:left'>Basic structural signals</caption><thead><tr><th scope='col'>Signal</th><th scope='col'>Result</th><th scope='col'>Details</th></tr></thead><tbody>" +
-    rows.map(r => "<tr><th scope='row'>" + r[0] + "</th><td class='" + r[1] + "'>" + icon[r[1]] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody></table>" +
-    "<div class='fix-plan'><h3>Fix in this order</h3>" + (fixes.length
-      ? "<p class='fix-intro'>Start with the problems, then the items to review. Each link opens a short guide.</p><ol>" + fixes.join("") + "</ol>"
-      : "<p class='fix-intro'>No structural problems were flagged. The manual checks below still apply.</p>") + "</div>" +
-    "<div class='result-actions'><button class='btn btn-primary' id='copy-summary' type='button'>Copy summary</button><button class='btn btn-ghost' id='check-another' type='button'>Check another PDF</button><p class='copy-status' id='copy-status' role='status' aria-live='polite'></p></div>" +
-    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
-  $("view-results").hidden = false;
-  $("status").textContent = "Done: " + file.name + ". Results are below; use View results to read them.";
+  return {name: file.name, pages: doc.numPages, checked: pages, fails, reviews, rows, fixes: fixItems(rows)};
 }
-const plain = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+
+function signalTable(rows, caption) {
+  return "<table class='result-table'><caption class='note' style='text-align:left'>" + esc(caption) + "</caption><thead><tr><th scope='col'>Signal</th><th scope='col'>Result</th><th scope='col'>Details</th></tr></thead><tbody>" +
+    rows.map(r => "<tr><th scope='row'>" + r[0] + "</th><td class='" + r[1] + "'>" + ICON[r[1]] + "</td><td>" + r[2] + "</td></tr>").join("") +
+    "</tbody></table>";
+}
+
+function fixPlan(fixes) {
+  return "<div class='fix-plan'><h3>Fix in this order</h3>" + (fixes.length
+    ? "<p class='fix-intro'>Start with the problems, then the items to review. Each link opens a short guide.</p><ol>" +
+      fixes.map(f => "<li><strong>" + esc(f.label) + ".</strong> " + esc(f.action) + " <a href='" + f.url + "'>How to fix it</a></li>").join("") + "</ol>"
+    : "<p class='fix-intro'>No structural problems were flagged. The manual checks below still apply.</p>") + "</div>";
+}
+
+function actionsHTML(extra) {
+  return "<div class='result-actions'><button class='btn btn-primary' id='copy-summary' type='button'>Copy summary</button>" + (extra || "") +
+    "<button class='btn btn-ghost' id='check-another' type='button'>Check another PDF</button>" +
+    "<p class='copy-status' id='copy-status' role='status' aria-live='polite'></p></div>";
+}
+
+function summaryPreview(text) {
+  return "<details class='summary-preview'><summary>Summary text</summary><pre id='summary-text' tabindex='0'>" + esc(text) + "</pre></details>";
+}
+
 function summaryText() {
-  if (!lastResult) return "";
-  const r = lastResult;
-  const lines = [
-    "SignalFeed PDF quick check",
-    "File: " + r.name,
-    "Checked: " + new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"}),
-    "Pages: " + r.pages + (r.pages > r.checked ? " (first " + r.checked + " checked)" : ""),
-    "Potential problems: " + r.fails + " | Need review: " + r.reviews,
-    ""
-  ];
-  r.rows.forEach(row => lines.push(plain(row[0]) + " — " + ({ok: "Found", bad: "Problem", warn: "Review"}[row[1]]) + " — " + plain(row[2])));
-  lines.push("", "This is a basic structural check, not a PDF/UA conformance test.", "https://signalfeed.dev/checker.html");
+  const list = view.list || [];
+  if (!list.length) return "";
+  const date = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
+  const lines = ["SignalFeed PDF quick check", "Checked: " + date];
+  if (!view.batch && list.length === 1) {
+    const r = list[0];
+    lines.push("File: " + r.name, "Pages: " + r.pages + (r.pages > r.checked ? " (first " + r.checked + " checked)" : ""),
+      "Potential problems: " + r.fails + " | Need review: " + r.reviews, "", "Signals");
+    r.rows.forEach(row => lines.push(plain(row[0]) + " — " + ICON[row[1]] + " — " + plain(row[2])));
+    lines.push("", "Fix in this order");
+    r.fixes.forEach((f, i) => lines.push((i + 1) + ". " + f.label + ": " + f.action, "   Guide: " + f.url));
+  } else {
+    lines.push("Files: " + list.length, "");
+    list.forEach(r => {
+      lines.push(r.name + " — " + count(r.pages, "page") + " — " + count(r.fails, "problem") + ", " + r.reviews + " to review");
+      if (r.fixes.length) {
+        lines.push("  Fix in this order:");
+        r.fixes.forEach((f, i) => lines.push("  " + (i + 1) + ". " + f.label + ": " + f.action, "     Guide: " + f.url));
+      } else {
+        lines.push("  No structural problems flagged.");
+      }
+      lines.push("");
+    });
+  }
+  lines.push("This is a basic structural check, not a PDF/UA conformance test.", "https://signalfeed.dev/checker.html");
   return lines.join("\n");
 }
+
+function renderSingle(r) {
+  view = {list: [r], batch: false};
+  $("results").innerHTML = "<h2>Results for " + esc(r.name) + "</h2><p>" + count(r.pages, "page") + (r.pages > r.checked ? ", first " + r.checked + " checked" : "") + ". " +
+    "<span class='" + (r.fails ? "bad" : "ok") + "'>" + count(r.fails, "potential problem") + " flagged.</span> " + reviewLine(r.reviews) + " " +
+    "These basic signals do not establish that the PDF is accessible; reading order, tag correctness and descriptions need a person and a screen reader." +
+    "</p><p class='result-scroll-note note'>Swipe or scroll sideways to see all table columns.</p>" +
+    signalTable(r.rows, "Basic structural signals") +
+    fixPlan(r.fixes) +
+    actionsHTML("") +
+    summaryPreview(summaryText()) +
+    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
+  $("view-results").hidden = false;
+}
+
+function renderBatch(results) {
+  const good = results.filter(r => !r.error);
+  view = {list: good, batch: true};
+  const problems = good.reduce((n, r) => n + r.fails, 0);
+  const reviews = good.reduce((n, r) => n + r.reviews, 0);
+  const withProblems = good.filter(r => r.fails).length;
+  const items = results.map((r, i) => {
+    if (r.error) {
+      return "<details class='batch-item' id='batch-" + i + "'" + (i === 0 ? " open" : "") + "><summary><span class='batch-name'>" + esc(r.name) + "</span>" +
+        "<span class='batch-meta'>Not checked</span><span class='batch-top'>" + esc(r.error) + "</span></summary></details>";
+    }
+    const top = r.fixes.length ? r.fixes[0].label : "No structural problems";
+    return "<details class='batch-item' id='batch-" + i + "'" + (i === 0 ? " open" : "") + "><summary><span class='batch-name'>" + esc(r.name) + "</span>" +
+      "<span class='batch-meta'>" + count(r.pages, "page") + " &middot; " + count(r.fails, "problem") + " &middot; " + r.reviews + " to review</span>" +
+      "<span class='batch-top'>Start with: " + esc(top) + "</span></summary>" +
+      "<div class='batch-body'><p class='batch-note'>" + (r.pages > r.checked ? "First " + r.checked + " pages checked. " : "") +
+      count(r.fails, "potential problem") + " flagged; " + reviewLine(r.reviews) + "</p>" +
+      signalTable(r.rows, "Basic structural signals") +
+      fixPlan(r.fixes) + "</div></details>";
+  }).join("");
+  $("results").innerHTML = "<h2>Results for " + results.length + " PDFs</h2><p>" +
+    (good.length === results.length ? count(good.length, "file") + " checked. " : good.length + " of " + count(results.length, "file") + " checked. ") +
+    "<span class='" + (problems ? "bad" : "ok") + "'>" + count(problems, "potential problem") + " flagged</span> across " + count(withProblems, "file") + ". " +
+    reviewLine(reviews) + " Open a file to see its signals and fix plan.</p>" +
+    "<p class='note'>On a phone, open a file and swipe its table sideways.</p>" +
+    "<div class='batch-list'>" + items + "</div>" +
+    actionsHTML("<button class='btn btn-ghost' id='batch-csv' type='button'>Download results &middot; CSV</button>") +
+    summaryPreview(summaryText()) +
+    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the files</a> and we will run veraPDF (PDF/UA-1) and send the report free, with a plain-English list of what to fix.</p>";
+  $("view-results").hidden = false;
+}
+
+function downloadBatch() {
+  const rows = [["file", "pages", "problems", "review", "signal", "result", "details"].join(",")];
+  view.list.forEach(r => r.rows.forEach(row => rows.push([
+    r.name, r.pages, r.fails, r.reviews, plain(row[0]), ICON[row[1]], plain(row[2])
+  ].map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(","))));
+  const blob = new Blob([rows.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "signalfeed-pdf-check.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
   catch (err) {
@@ -177,6 +277,7 @@ async function copyText(text) {
     return ok;
   }
 }
+
 function showCopyFallback(text) {
   const status = $("copy-status");
   if (!status) return;
@@ -192,9 +293,19 @@ function showCopyFallback(text) {
   ta.focus();
   ta.select();
 }
+
+function friendlyError(err) {
+  if (err.name === "PasswordException") return "Password protected; not checked.";
+  if (err.name === "InvalidPDFException") return "Not a readable PDF; not checked.";
+  if (err.message && err.message.startsWith("The checker could not load")) return err.message;
+  return "The check could not finish this file; not checked.";
+}
+
 $("results").addEventListener("click", async e => {
-  if (e.target.closest("#copy-summary")) {
+  const copy = e.target.closest("#copy-summary");
+  if (copy) {
     const text = summaryText();
+    copy.dataset.copied = text;
     const ok = await copyText(text);
     const status = $("copy-status");
     if (status) {
@@ -202,14 +313,16 @@ $("results").addEventListener("click", async e => {
       else showCopyFallback(text);
     }
   }
+  if (e.target.closest("#batch-csv")) downloadBatch();
   if (e.target.closest("#check-another")) {
-    lastResult = null;
+    view = {list: [], batch: false};
     $("results").replaceChildren();
     $("view-results").hidden = true;
     $("status").textContent = "Choose a PDF when you are ready.";
     $("file").focus();
   }
 });
+
 $("cancel-check").addEventListener("click", () => {
   const run = currentCheck;
   if (!run) return;
@@ -219,33 +332,67 @@ $("cancel-check").addEventListener("click", () => {
   $("status").textContent = "Check cancelled. Choose a PDF when you are ready.";
   $("file").focus();
 });
+
 $("file").addEventListener("change", async e => {
-  const file = e.target.files[0];
-  if (!file || currentCheck) return;
-  e.target.value = ""; // Allow choosing the same file again after a check or error.
-  lastResult = null;
+  const chosen = Array.from(e.target.files || []);
+  if (!chosen.length || currentCheck) return;
+  e.target.value = ""; // Allow choosing the same files again after a check or error.
+  view = {list: [], batch: false};
   $("results").replaceChildren();
   $("view-results").hidden = true;
-  if (!file.size || file.size > 50 * 1024 * 1024) {
-    $("status").textContent = file.size ? "This file is larger than 50 MB. Choose a smaller PDF." : "This file is empty. Choose a PDF with content.";
-    return;
+  const files = chosen.slice(0, MAX_BATCH);
+  const skipped = chosen.length - files.length;
+
+  if (files.length === 1) {
+    const only = files[0];
+    if (!only.size) { $("status").textContent = "This file is empty. Choose a PDF with content."; return; }
+    if (only.size > MAX_BYTES) { $("status").textContent = "This file is larger than 50 MB. Choose a smaller PDF."; return; }
   }
+
   const run = {cancelled: false, task: null, cleanup: null};
   currentCheck = run;
+  const batch = files.length > 1;
   $("file").disabled = true;
   $("cancel-check").hidden = false;
-  $("check-progress").value = 0;
   $("results").setAttribute("aria-busy", "true");
-  try { await check(file, run); }
-  catch (err) {
-    if (!run.cancelled) {
-      $("status").textContent = err.name === "PasswordException"
-        ? "This PDF is password protected. Choose an unlocked copy that you are allowed to use."
-        : err.name === "InvalidPDFException"
-          ? "This file could not be opened as a PDF. Choose another file or export a fresh PDF."
-          : err.message.startsWith("The checker could not load")
-            ? err.message
-            : "The checker could not finish this PDF. Choose another file or reload the page and try again.";
+  if (batch) {
+    $("check-progress").max = files.length;
+    $("check-progress").value = 0;
+    $("check-progress").hidden = false;
+    $("check-progress").setAttribute("aria-label", "PDFs checked");
+  }
+  const results = [];
+  try {
+    for (let i = 0; i < files.length; i++) {
+      if (run.cancelled) return;
+      const f = files[i];
+      if (!f.size) { results.push({name: f.name, error: "Empty file; not checked."}); continue; }
+      if (f.size > MAX_BYTES) { results.push({name: f.name, error: "Larger than 50 MB; not checked."}); continue; }
+      $("status").textContent = "Checking " + (i + 1) + " of " + files.length + ": " + f.name;
+      try {
+        results.push(await analyze(f, run, batch, batch ? "File " + (i + 1) + " of " + files.length : ""));
+      } catch (err) {
+        results.push({name: f.name, error: friendlyError(err)});
+      } finally {
+        await releaseCheck(run);
+        run.task = null;
+        run.cleanup = null;
+        if (batch) $("check-progress").value = i + 1;
+      }
+    }
+    if (run.cancelled) return;
+    if (results.length === 1 && results[0].error) {
+      $("status").textContent = results[0].error + " " + (results[0].error.indexOf("The checker could not load") === 0 ? "" : "Choose another file.");
+      return;
+    }
+    if (!batch) {
+      renderSingle(results[0]);
+      $("status").textContent = "Done: " + results[0].name + ". Results are below; use View results to read them.";
+    } else {
+      renderBatch(results);
+      const errors = results.filter(r => r.error).length;
+      $("status").textContent = "Done: " + results.length + " files" + (errors ? ", " + errors + " not checked" : "") +
+        (skipped ? " (first " + MAX_BATCH + " of " + chosen.length + ")" : "") + ". Results are below; use View results to read them.";
     }
   } finally {
     finishCheck(run);
