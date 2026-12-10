@@ -586,6 +586,7 @@ for _offer, _meta in _inv.items():
 <p>If your office cannot pay by card, request a Stripe invoice. It can be paid by card or bank transfer (ACH), and the download link is sent once it is paid.</p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Invoice%20request%3A%20{quote(_LABEL[_offer])}%20(%24{_price})">Request an invoice</a></p>
 {_backup}<p><a href="/contact.html">Ask a question</a></p>
+<p style="font-size:12px;color:#555">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p>
 </body>
 </html>
 '''
