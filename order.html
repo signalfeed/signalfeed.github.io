@@ -75,7 +75,7 @@
     <ul class="order-badges">
       <li>Nothing is charged on this page, and no card details are collected here.</li>
       <li>We never ask for card details by email. Payment runs on Stripe's own page.</li>
-      <li>The price is one-time and the same as the price on the item page.</li>
+      <li>The price is the same as the price on the item page.</li>
     </ul>
 
     <p class="order-note">Data orders are covered by our <a href="data-terms.html">Data Terms</a>.</p>
@@ -183,7 +183,7 @@
   } else {
     itemEl.textContent = item;
     priceEl.textContent = price
-      ? price + ' one-time — the price shown on the item page'
+      ? price + (/monthly/.test(offer || '') ? ' per month' : ' one-time') + ' — the price shown on the item page'
       : 'Price: as shown on the item page';
     if (known && known.includes) {
       includesEl.textContent = 'Includes ' + known.includes;
