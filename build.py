@@ -367,6 +367,12 @@ if _report_page_problems:
     raise SystemExit("QA guard: veraPDF report page metadata problems:\n  "
                      + "\n  ".join(_report_page_problems[:20]))
 print("QA guard: veraPDF report pages have lang, description and image alt text")
+from scripts.verapdf_reports import check_artifacts as _check_artifacts
+_artifact_problems = _check_artifacts(ROOT)
+if _artifact_problems:
+    raise SystemExit("QA guard: generated PDF artifact problems:\n  "
+                     + "\n  ".join(_artifact_problems[:20]))
+print("QA guard: all generated report artifacts have language, description and meaningful alt text")
 # QA guard: no page ships the owner's address in plain text, inside a mailto: href,
 # or as a hex string that decodes to one. The order page and the contact page carry no
 # address at all: payment runs on Stripe, and contact runs through Upwork or a reply to

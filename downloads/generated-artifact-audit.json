@@ -1,0 +1,402 @@
+[
+  {
+    "file": "simple_berkeley_2026_12_01_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_berkeley_2026_11_17_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_berkeley_2026_10_27_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_berkeley_2026_10_13_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_berkeley_2026_09_29_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_berkeley_2026_09_15_annotated.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_madison_capex_summary.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Madison. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 9,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "simple_madison_capital_guidance.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Madison. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 9,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_port_angeles.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Port Angeles. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 757,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_simpsonville.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Simpsonville Annual Budget, Fiscal Year 2026–27. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_south_bend.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of CITY OF SOUTH BEND. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 5,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_colorado_springs.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of 2026 Budget. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 87,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_albert_lea.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Albert Lea. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 62,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_bellingham.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of 2026 Adopted Budget. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 53,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_madison_capital.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Madison. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 24,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_budget_madison_capital_requests.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Madison. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 36,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_albuquerque.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Agenda. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_galesburg.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City Council Meeting Agenda. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_richmond.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Richmond. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 2,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_cologne.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Cologne. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 7,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_brandon.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Brandon. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_mendota.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of 3-26-24 City Council Meeting Agenda (WJH Edits) (01765979).DOCX. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 169,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_memphis.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Memphis. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_berkeley_1215.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 596,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_berkeley_1201.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Berkeley. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 172,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "complex_agenda_spokane.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Spokane City Council December 2, 2026 Legislative Agenda. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 897,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1992_01_21.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 15,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1992_03_24.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 27,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1992_07_28.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 23,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1993_10_26.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 16,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1994_02_15.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 18,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1994_04_26.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 19,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_fresno_1994_09_27.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Fresno. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 21,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_01_24.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 45,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_02_14.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 42,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_02_28.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 32,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_04_11.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 21,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_04_25.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 40,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_06_27.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 29,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "scanned_cache_1995_12_12.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Cache County. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 21,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_orange_tx_building_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Orange. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 3,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_east_gull_lake_land_use.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Land Use Permit Application. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 2,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_elk_grove_building_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Application for Permit. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_crosby_residential_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Crosby. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_lackawanna_building_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Lackawanna. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_madison_sd_building_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Madison. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 2,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_sacramento_building_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Sacramento. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_countryside_general_permit.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of City of Countryside. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 1,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_irs_1040.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of 2026 Form 1040. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  },
+  {
+    "file": "form_uscis_i9.pdf",
+    "language": "en-US",
+    "description": "Accessible rebuild of Form I-9, Employment Eligibility Verification. The source page layout, text, images, links and form fields are kept; figure descriptions come from nearby captions and labels.",
+    "figures": 0,
+    "bad_alt": 0,
+    "ok": true
+  }
+]

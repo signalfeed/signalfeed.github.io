@@ -40,5 +40,32 @@ class VerapdfReportPageTests(unittest.TestCase):
         self.assertTrue(any("alt" in problem for problem in problems))
 
 
+class GeneratedArtifactAuditTests(unittest.TestCase):
+    def test_pipeline_audit_is_present_and_clean(self):
+        from scripts.verapdf_reports import check_artifacts
+
+        self.assertEqual(check_artifacts(ROOT), [])
+
+    def test_audit_rejects_a_bad_figure(self):
+        import json
+        import tempfile
+        from scripts.verapdf_reports import check_artifacts
+
+        entries = [
+            {"file": f"file-{i}.pdf", "language": "en-US",
+             "description": "A report.", "figures": 1, "bad_alt": 0, "ok": True}
+            for i in range(50)
+        ]
+        entries[7]["bad_alt"] = 1
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "downloads"
+            path.mkdir()
+            (path / "generated-artifact-audit.json").write_text(json.dumps(entries))
+            problems = check_artifacts(temp)
+        self.assertTrue(any("file-7.pdf" in problem and "bad alt" in problem
+                            for problem in problems), problems)
+
+
+
 if __name__ == "__main__":
     unittest.main()

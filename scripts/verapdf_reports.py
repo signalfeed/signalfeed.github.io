@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
@@ -218,6 +219,39 @@ def check_reports(root: Path = ROOT) -> List[str]:
             continue
         for problem in check_text(path.read_text(encoding="utf-8", errors="replace")):
             problems.append(f"{path.relative_to(root)}: {problem}")
+    return problems
+
+
+ARTIFACT_AUDIT = "downloads/generated-artifact-audit.json"
+
+
+def check_artifacts(root: Path = ROOT) -> List[str]:
+    """Check the pipeline's audit of every generated PDF artifact."""
+    path = Path(root) / ARTIFACT_AUDIT
+    if not path.exists():
+        return [f"{ARTIFACT_AUDIT}: audit file is missing"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return [f"{ARTIFACT_AUDIT}: invalid JSON: {exc}"]
+    if not isinstance(data, list):
+        return [f"{ARTIFACT_AUDIT}: audit must be a list"]
+    if len(data) != 50:
+        return [f"{ARTIFACT_AUDIT}: expected 50 artifacts, found {len(data)}"]
+    problems: List[str] = []
+    for index, item in enumerate(data, start=1):
+        if not isinstance(item, dict):
+            problems.append(f"artifact {index}: not an object")
+            continue
+        name = item.get("file") or f"artifact {index}"
+        if not item.get("ok"):
+            problems.append(f"{name}: audit did not pass")
+        if not str(item.get("language") or "").strip():
+            problems.append(f"{name}: missing language")
+        if not str(item.get("description") or "").strip():
+            problems.append(f"{name}: missing description")
+        if int(item.get("bad_alt") or 0) != 0:
+            problems.append(f"{name}: {item.get('bad_alt')} figure(s) have bad alt text")
     return problems
 
 
