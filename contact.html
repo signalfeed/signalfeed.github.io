@@ -20,6 +20,7 @@
   <p class="contact-crumbs"><a href="./">SignalFeed.dev</a> · contact</p>
   <div class="contact-card">
     <h1>Contact SignalFeed</h1>
+    <p id="subject-note" class="contact-note" hidden></p>
     <p>Use one of these channels. No account is needed, and no address is printed on this page. The form asks for an email so we can reply.</p>
 
     <h2>Buying something</h2>
@@ -56,5 +57,18 @@
     <p class="contact-note">Orders are covered by our <a href="data-terms.html">Data Terms</a>. We do not take card details by email.</p>
   </div>
 </main>
+<script>
+(function () {
+  var subject = new URLSearchParams(location.search).get('subject');
+  if (!subject) return;
+  var note = document.getElementById('subject-note');
+  note.textContent = 'Your note is about: ' + subject;
+  note.hidden = false;
+  var form = document.querySelector('a[href*="viewform"]');
+  if (form) {
+    form.href += '&entry.1343052519=' + encodeURIComponent(subject);
+  }
+})();
+</script>
 </body>
 </html>
