@@ -9,6 +9,25 @@ def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
 CONTACT = "contact.html"  # public contact page; the address is filled in by script, never printed
+
+# Pre-build guard (2026-12-10): do not write a page that sends a buyer to data/access.html,
+# the page that says the item has no checkout. Many sources still carry that link, so a plain
+# rebuild would put a dead checkout back on the live site. Stop before any file is written.
+import sys as _sys
+_stale = [f.name for f in sorted((ROOT / "src").glob("*.json"))
+          if "access.html?offer=" in f.read_text(errors="replace")]
+if _stale and "--force" not in _sys.argv:
+    raise SystemExit(
+        "Build stopped: %d source file(s) still send a buyer to data/access.html instead of\n"
+        "the order step. A rebuild would put that dead link back on the live site.\n"
+        "Examples: %s\n"
+        "Point each one at /order.html?item=<item>&offer=<offer>&price=<price> first.\n"
+        "To build anyway: python3 build.py --force"
+        % (len(_stale), ", ".join(_stale[:5]))
+    )
+if _stale:
+    print("Pre-build guard bypassed with --force: %d source file(s) still link the access page"
+          % len(_stale))
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
