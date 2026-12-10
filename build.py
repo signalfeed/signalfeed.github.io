@@ -163,6 +163,58 @@ def first_party_offer_links(body):
         return re.sub(r"https://signalfeed\.gumroad\.com/l/[^\"']+", target, block, count=1, flags=re.I)
     return pattern.sub(replace, body)
 
+# Product structured data for the five pages that take payment. Same names, prices and
+# order steps as the buy boxes on those pages; nothing here is invented.
+PRODUCT_LD = {
+    "pto-tracker-excel": {
+        "name": "PTO & Leave Tracker for Excel",
+        "description": "A finished Excel workbook for vacation, sick and personal days, pending requests, a who's-out view, dropdowns and a how-to sheet.",
+        "price": "12", "item": "PTO & Leave Tracker for Excel", "offer": "pto-tracker-excel",
+    },
+    "income-expense-tracker-excel": {
+        "name": "Income & Expense Tracker for Excel",
+        "description": "A finished Excel workbook with a dashboard: yearly totals and margin, monthly running net, income and expenses by category, and an incomplete-row check.",
+        "price": "12", "item": "Income & Expense Tracker for Excel", "offer": "income-expense-tracker-excel",
+    },
+    "title-ii-pdf-guide": {
+        "name": "Full template pack",
+        "description": "Agenda, minutes, notice and budget templates for public meetings, with the free ADA Title II guide and checklist on the page.",
+        "price": "24", "item": "full template pack", "offer": "qfybb",
+    },
+    "accessible-budget-tables": {
+        "name": "Full template pack",
+        "description": "Agenda, minutes, notice and budget templates for public meetings, including the budget table template.",
+        "price": "24", "item": "full template pack", "offer": "qfybb",
+    },
+    "scanned-minutes-accessible": {
+        "name": "Full template pack",
+        "description": "Agenda, minutes, notice and budget templates for public meetings, including the minutes template.",
+        "price": "24", "item": "full template pack", "offer": "qfybb",
+    },
+}
+
+def product_ld(slug):
+    key = slug[:-5] if slug.endswith(".html") else slug
+    p = PRODUCT_LD.get(key)
+    if not p:
+        return ""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p["name"],
+        "description": p["description"],
+        "image": f"{BASE}assets/og/{key}.jpg",
+        "brand": {"@type": "Brand", "name": "SignalFeed.dev"},
+        "offers": {
+            "@type": "Offer",
+            "url": f"{BASE}order.html?item={quote(p['item'], safe='')}&offer={quote(p['offer'], safe='')}&price={p['price']}",
+            "price": p["price"],
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+        },
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+
 def article(a):
     body = first_party_offer_links(a["body"])
     kind = a.get("kind") or next((k for s, _, k in GUIDES if s == a["slug"]), "Guide")
@@ -198,7 +250,7 @@ def article(a):
 <h1>{a["h1"]}</h1>
 <p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
 </div></div>'''
-    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", ""), og=a.get("og"),
+    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", "") + product_ld(a["slug"]), og=a.get("og"),
                 og_alt=a.get("og_alt")) + f'''<main id="main" tabindex="-1">
 {head_block}
 <div class="wrap article">
