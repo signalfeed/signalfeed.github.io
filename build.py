@@ -362,3 +362,21 @@ if _dl:
     raise SystemExit("QA guard: delivery payload problem:\n  " + "\n  ".join(_dl[:20]))
 print("QA guard: every delivery page has its file and no payload names the old store")
 
+# QA guard: an order link must name its item, and a price in the link must match the price
+# printed next to it on the page. This caught 105 national-workbook links priced $49 under a
+# $199 label.
+_bad_price = []
+for _p in ROOT.glob("*.html"):
+    _t = _p.read_text()
+    for _m in re.finditer(r'<li>\s*<a[^>]*href="(/order\.html\?[^"]*)"[^>]*>(.*?)</a>:?\s*\$(\d{2,3})', _t, re.S):
+        _q, _shown = _m.group(1), _m.group(3)
+        if "item=" not in _q:
+            _bad_price.append(f"{_p.name}: order link without item")
+        _priced = re.search(r"price=(\d+)", _q)
+        if _priced and _priced.group(1) != _shown:
+            _bad_price.append(f"{_p.name}: link says ${_priced.group(1)}, page says ${_shown}")
+if _bad_price:
+    raise SystemExit("QA guard: order link price mismatch:\n  " + "\n  ".join(_bad_price[:20]))
+print("QA guard: order link prices match the page")
+
+

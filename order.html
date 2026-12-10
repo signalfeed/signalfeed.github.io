@@ -50,6 +50,14 @@
       page opens with the file, and Stripe emails the receipt.</p>
     </div>
 
+    <div class="order-pay" id="request-block" hidden>
+      <h2>How to get this item</h2>
+      <p id="request-copy">There is no card checkout for this item right now. Nothing is charged on this page.</p>
+      <p><a class="order-cta" id="request-link" href="contact.html">Ask about this item</a></p>
+      <p class="order-note">Tell us the item and the price you saw, and we will answer with availability.
+      The free city-data preview stays open at <a href="/data/">the workbook sample</a>.</p>
+    </div>
+
     <p id="intro">This page does not take a card. Payment runs on Stripe's own page, and the
     download page opens when payment clears.</p>
 
@@ -187,6 +195,7 @@
     payLink.href = payUrl;
     payLink.textContent = 'Pay ' + price + ' on Stripe';
     payBlock.hidden = false;
+    document.getElementById('request-block').hidden = true;
     introEl.textContent = 'Pay by card on Stripe\'s page. Stripe takes the card on its own page. '
       + 'When payment clears, the download page opens with the file, and Stripe emails the receipt.';
     var paySteps = [
@@ -201,8 +210,20 @@
     }));
   } else {
     payBlock.hidden = true;
-    introEl.textContent = 'This item has no card checkout on this page. Go back to the page for the item you want and use the order button there.';
     stepsEl.hidden = true;
+    var requestBlock = document.getElementById('request-block');
+    var requestCopy = document.getElementById('request-copy');
+    var requestLink = document.getElementById('request-link');
+    if (item) {
+      requestCopy.textContent = 'There is no card checkout for ' + item + ' on this page'
+        + (price ? ' right now; the published price is ' + price : '')
+        + '. Nothing is charged here.';
+      requestLink.href = 'contact.html?subject=' + encodeURIComponent('Availability: ' + item);
+      requestBlock.hidden = false;
+      introEl.textContent = 'This item is not on sale through this page right now. Use the button above to ask about availability.';
+    } else {
+      introEl.textContent = 'This link does not name an item. Open the page for the item you want and use the order button there.';
+    }
   }
 })();
 </script>
