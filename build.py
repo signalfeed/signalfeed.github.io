@@ -379,4 +379,16 @@ if _bad_price:
     raise SystemExit("QA guard: order link price mismatch:\n  " + "\n  ".join(_bad_price[:20]))
 print("QA guard: order link prices match the page")
 
+# QA guard: the order page must keep a path for items without a card checkout, and every
+# offer that claims a card checkout must carry its Stripe link.
+_order = (ROOT / "order.html").read_text()
+if 'id="request-block"' not in _order:
+    raise SystemExit("QA guard: order page lost its no-checkout request path")
+for _slug, _meta in PRODUCT_LD.items():
+    _offer = _meta.get("offer", _slug)
+    if f'data-pay-{_offer}="' not in _order:
+        raise SystemExit(f"QA guard: order page has no Stripe link for paid offer {_offer}")
+print("QA guard: paid offers have links and unpriced offers have a request path")
+
+
 
