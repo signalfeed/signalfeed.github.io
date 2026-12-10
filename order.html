@@ -144,16 +144,23 @@
     'income-expense-tracker-excel': {
       price: '12',
       item: 'Income & Expense Tracker for Excel',
+      items: ['Income & Expense Tracker for Excel'],
       includes: 'the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.'
     },
     'pto-tracker-excel': {
       price: '12',
       item: 'PTO & Leave Tracker for Excel',
+      items: ['PTO & Leave Tracker for Excel'],
       includes: 'yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.'
     },
     'qfybb': {
       price: '24',
       item: 'full template pack',
+      items: [
+        'full template pack',
+        'accessible meeting template pack',
+        'accessible meeting templates for small public bodies'
+      ],
       includes: 'the agenda, minutes, notice and budget templates.'
     }
   };
@@ -181,7 +188,10 @@
   }
 
   var urlPrice = money(p.get('price'));
-  var item = text(p.get('item')).slice(0, 160) || (known ? known.item : '');
+  var requestedItem = text(p.get('item')).slice(0, 160);
+  var allowedItems = known && known.items ? known.items : [];
+  var itemAllowed = requestedItem && (!allowedItems.length || allowedItems.indexOf(requestedItem) !== -1);
+  var item = itemAllowed ? requestedItem : (known ? known.item : requestedItem);
   var price = known ? money(known.price) : urlPrice;
   var priceMismatch = Boolean(known && urlPrice && urlPrice !== price);
   var ref = 'SF-' + Date.now().toString(36).toUpperCase().slice(-5);
