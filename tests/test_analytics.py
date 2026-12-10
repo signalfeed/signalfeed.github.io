@@ -47,8 +47,14 @@ class AnalyticsAssetTest(unittest.TestCase):
         for page in ("title-ii-pdf-guide.html", "pdf-remediation-cost.html", "verapdf-pdf-ua-errors.html"):
             self.assertIn('href="preflight.html"', (ROOT / page).read_text(), page)
 
+    def test_preflight_funnel_links(self):
+        self.assertIn('href="preflight-intake.html"', (ROOT / "offerings.html").read_text())
+        self.assertIn('href="preflight-received.html"', (ROOT / "preflight-intake.html").read_text())
+
     def test_preflight_intake_form(self):
         html = (ROOT / "preflight-intake.html").read_text()
+        self.assertNotIn('name="robots" content="noindex"', html)
+        self.assertIn('rel="canonical" href="https://signalfeed.dev/preflight-intake.html"', html)
         self.assertIn('action="https://formsubmit.co/1454ef10ae5c317041bde90277e8f747"', html)
         for field in ("email", "stripe_receipt", "file_url", "page_count", "notes"):
             self.assertIn('name="%s"' % field, html)
@@ -56,7 +62,8 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("Payment claimed — $49 pre-flight intake", html)
         self.assertNotIn("docs.google.com/forms", html)
         received = (ROOT / "preflight-received.html").read_text()
-        self.assertIn("noindex", received)
+        self.assertNotIn('name="robots" content="noindex"', received)
+        self.assertIn('rel="canonical" href="https://signalfeed.dev/preflight-received.html"', received)
         self.assertIn("two business days", received)
         self.assertIn("$49", received)
 

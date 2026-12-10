@@ -19,7 +19,8 @@ class SeoTest(unittest.TestCase):
         self.assertGreaterEqual(len(locs), 280)
         for path in ("preflight.html", "contact.html", "inventory-sample.html", "checker.html", "offerings.html"):
             self.assertIn(SITE + path, locs)
-        self.assertNotIn(SITE + "preflight-intake.html", locs)
+        for path in ("preflight-intake.html", "preflight-received.html"):
+            self.assertIn(SITE + path, locs)
         self.assertTrue(all(loc.startswith(SITE) for loc in locs))
 
     def test_preflight_has_service_offer(self):
