@@ -135,7 +135,7 @@ def index_page(rows, email):
             f'<h2>Free sample</h2><p>{OFFER}</p>'
             f'<p><a class="btn btn-primary" href="{email}?subject={quote("Free 2-page sample")}">Request a free 2-page sample</a></p>'
             + METHOD
-            + f'<h2>Corrections</h2><p>City staff can ask for a correction or removal at <a href="{email}?subject={quote("Correction or removal: MN readiness")}>the SignalFeed contact page</a>.</p>')
+            + f'<h2>Corrections</h2><p>City staff can ask for a correction or removal at <a href="{email}?subject={quote("Correction or removal: MN readiness")}">the SignalFeed contact page</a>.</p>')
     return {"slug": INDEX, "kind": "Data", "og": "title-ii-pdf-guide",
             "title": "Minnesota Title II PDF Readiness: 20 Cities | SignalFeed.dev",
             "description": "Automated ADA Title II PDF checks of 20 Minnesota city websites: how many PDFs are tagged, have a language set or are scanned, with method and limits.",

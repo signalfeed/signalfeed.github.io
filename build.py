@@ -61,11 +61,13 @@ SITE_HEADER = (ROOT / "src/site-header.html").read_text().strip()
 PDF_PROOF = (ROOT / "src/pdf-remediation-proof.html").read_text().strip()
 
 
-def head(title, desc, slug, extra="", og=None):
+def head(title, desc, slug, extra="", og=None, og_alt=None):
     og = og or slug.replace(".html", "")
+    img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -78,13 +80,12 @@ def head(title, desc, slug, extra="", og=None):
 <meta property="og:url" content="{BASE}{'' if slug == 'index.html' else slug}">
 <meta property="og:image" content="{BASE}assets/og/{og}.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{html.escape(title)}: SignalFeed.dev card over a printing press">
+<meta property="og:image:alt" content="{html.escape(img_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{BASE}assets/og/{og}.jpg">
 <meta name="theme-color" content="#071e23">
-<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
@@ -97,13 +98,12 @@ def head(title, desc, slug, extra="", og=None):
 FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
-<a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="data/">Data browser</a><a href="jobs/">Job data</a>
+<a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
 <a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
-<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p>
-</div></footer>
-<script src="assets/fx.js?v={ver('assets/fx.js')}" defer></script>
+<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p></div></footer>
+
 {CLOUDFLARE_ANALYTICS}
 </body>
 </html>
@@ -156,20 +156,36 @@ def article(a):
     proof = PDF_PROOF if is_pdf_sample else ""
     proof_class = " proof-intro" if is_pdf_sample else ""
     proof_pitch = (
-        '<p class="proof-lede">Open the original files, inspect the tagged PDFs, and see what the automated checks covered.</p>'
+        '<p class="proof-lede">Open the original files, inspect the tagged PDFs, and see what the automated checks covered.</p>\n'
         '<a class="proof-next" href="/#services">Explore PDF rebuild services <span aria-hidden="true">&nbsp;↗</span></a>'
         if is_pdf_sample else ""
     )
-    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", ""), og=a.get("og")) + f'''<main id="main" tabindex="-1">
-<div class="article-head brand-intro{proof_class}">
-<div class="wrap"><div>
+    # The published pages carry two article-head shapes: the sample page keeps the inner
+    # wrapper and a root-relative home link, every other article uses the shorter form.
+    if is_pdf_sample:
+        head_block = f'''<div class="article-head brand-intro{proof_class}">
+<div class="wrap">
+<div>
 <p class="crumbs"><a href="/">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / {kind}</p>
 <h1>{a["h1"]}</h1>
 {proof_pitch}
 <p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
 </div>
 {proof}
-</div></div>
+</div></div>'''
+    else:
+        head_block = f'''<div class="article-head brand-intro{proof_class}">
+
+{proof_pitch}
+
+<div class="wrap">
+<p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / {kind}</p>
+<h1>{a["h1"]}</h1>
+<p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
+</div></div>'''
+    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", ""), og=a.get("og"),
+                og_alt=a.get("og_alt")) + f'''<main id="main" tabindex="-1">
+{head_block}
 <div class="wrap article">
 <article class="prose">
 {body}
