@@ -95,6 +95,46 @@ class TitleAndAssetTest(unittest.TestCase):
                 continue
             self.assertIn('property="og:image"', page.read_text(errors="replace"), str(page))
 
+    def test_every_page_requests_the_versioned_stylesheet(self):
+        import hashlib
+        digest = hashlib.sha1((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts:
+                continue
+            text = page.read_text(errors="replace")
+            if "site.css" not in text:
+                continue
+            self.assertNotIn('/assets/site.css"', text, f"{page}: unversioned site.css")
+            for version in re.findall(r'site\.css\?v=([a-f0-9]{8})', text):
+                self.assertEqual(version, digest, str(page))
+
+    def test_every_page_has_a_favicon(self):
+        for page in ROOT.rglob("*.html"):
+            if page.name.startswith("google") or "downloads" in page.parts or "src" in page.parts:
+                continue
+            self.assertIn('rel="icon"', page.read_text(errors="replace"), str(page))
+
+    def test_descriptions_fit_search_results(self):
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts:
+                continue
+            match = re.search(r'<meta name="description" content="([^"]*)"', page.read_text(errors="replace"))
+            if match:
+                self.assertLessEqual(len(match.group(1)), 160, f"{page}: {len(match.group(1))} chars")
+
+    def test_pages_carry_valid_structured_data(self):
+        import json
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts or "src" in page.parts or "d" in page.parts:
+                continue
+            if page.name in ("404.html",) or page.name.startswith("google"):
+                continue
+            text = page.read_text(errors="replace")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+            self.assertTrue(blocks, f"{page}: no structured data")
+            for block in blocks:
+                json.loads(block)
+
     def test_og_images_point_at_files(self):
         for page in ROOT.rglob("*.html"):
             if "downloads" in page.parts:

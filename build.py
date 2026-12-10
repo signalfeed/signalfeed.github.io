@@ -107,8 +107,16 @@ def fit_title(t):
     t = t.replace("U.S. Virgin Islands State Government:", "U.S. Virgin Islands:")
     return t
 
+def web_ld(title, desc, slug):
+    url = BASE + ("" if slug == "index.html" else slug)
+    data = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc,
+            "url": url, "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": BASE}}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+
 def head(title, desc, slug, extra="", og=None, og_alt=None):
     title = fit_title(title)
+    if "application/ld+json" not in extra:
+        extra = web_ld(title, desc, slug) + extra
     og = og_image(og or slug.replace(".html", ""))
     img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
     return f'''<!DOCTYPE html>
@@ -590,11 +598,17 @@ for _offer, _meta in _inv.items():
 <p><a href="{_meta["alt"]}" target="_blank" rel="noopener">Pay ${_price} at the alternate checkout</a></p>
 <p class="note">The alternate checkout takes the card on its own page and emails the receipt.</p>
 '''
+    _offer_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": _LABEL[_offer],
+        "description": f"Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.",
+        "image": f"https://signalfeed.dev/assets/og/{_OG[_offer]}", "brand": {"@type": "Brand", "name": "SignalFeed.dev"},
+        "offers": {"@type": "Offer", "url": f"https://signalfeed.dev/order/{_offer}.html", "price": str(_price),
+                   "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
     _page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="theme-color" content="#071e23">
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
@@ -612,6 +626,7 @@ for _offer, _meta in _inv.items():
 <meta name="twitter:description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/{_OG[_offer]}">
 <style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a;outline:2px solid #0b6b52;outline-offset:2px}}</style>
+<script type="application/ld+json">{_offer_ld}</script>
 {GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
