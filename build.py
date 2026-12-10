@@ -93,7 +93,22 @@ def og_image(og):
     """Use the named card only if the file exists; otherwise the site brand card."""
     return og if (ROOT / f"assets/og/{og}.jpg").exists() else "signalfeed-data-vendor-20261208"
 
+
+def fit_title(t):
+    """Keep the query words, drop the brand suffix and the counted tail, so the title fits a SERP."""
+    t = t.replace(" | SignalFeed.dev", "")
+    t = t.replace(" (WCAG 2.1 AA)", "")
+    t = re.sub(r", \d+ Measured$", "", t)
+    t = re.sub(r": \d+ Cities Measured$", "", t)
+    t = t.replace("State Government Websites", "State Government")
+    t = t.replace("Public Universities", "Universities")
+    t = t.replace("Special District Websites", "Special Districts")
+    t = t.replace("District of Columbia State Government:", "District of Columbia:")
+    t = t.replace("U.S. Virgin Islands State Government:", "U.S. Virgin Islands:")
+    return t
+
 def head(title, desc, slug, extra="", og=None, og_alt=None):
+    title = fit_title(title)
     og = og_image(og or slug.replace(".html", ""))
     img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
     return f'''<!DOCTYPE html>

@@ -42,3 +42,57 @@ class SeoTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Width of ASCII 32-126 at 20px Arial, measured in headless Chrome. Used to
+# check that a title fits the 600px result box, which a character count cannot.
+ARIAL_20 = [5.59, 5.59, 7.13, 11.1, 11.1, 17.83, 13.37, 3.81, 6.65, 6.65, 7.78, 11.67, 5.59, 6.65, 5.59, 5.59, 11.1, 11.1, 11.1, 11.1, 11.1, 11.1, 11.1, 11.1, 11.1, 11.1, 5.59, 5.59, 11.67, 11.67, 11.67, 11.1, 20.34, 13.37, 13.37, 14.42, 14.42, 13.37, 12.24, 15.56, 14.42, 5.59, 9.97, 13.37, 11.1, 16.69, 14.42, 15.56, 13.37, 15.56, 14.42, 13.37, 12.24, 14.42, 13.37, 18.88, 13.37, 13.37, 12.24, 5.59, 5.59, 5.59, 9.4, 11.1, 6.65, 11.1, 11.1, 9.97, 11.1, 11.1, 5.59, 11.1, 11.1, 4.46, 4.46, 9.97, 4.46, 16.69, 11.1, 11.1, 11.1, 11.1, 6.65, 9.97, 5.59, 11.1, 9.97, 14.42, 9.97, 9.97, 9.97, 6.73, 5.19, 6.73, 11.67]
+
+def title_px(title):
+    total = 0.0
+    for ch in title:
+        code = ord(ch)
+        total += ARIAL_20[code - 32] if 32 <= code <= 126 else 20.0
+    return total
+
+
+class TitleAndAssetTest(unittest.TestCase):
+    def test_titles_fit_search_results(self):
+        for page in ROOT.glob("*.html"):
+            if page.name.startswith("google") or page.name == "404.html":
+                continue
+            match = re.search(r"<title>(.*?)</title>", page.read_text(errors="replace"), re.S)
+            self.assertIsNotNone(match, page.name)
+            self.assertLessEqual(len(match.group(1)), 65, f"{page.name}: {len(match.group(1))} chars")
+            width = title_px(match.group(1))
+            self.assertLessEqual(width, 600, f"{page.name}: title is {width:.0f}px at 20px Arial, over the 600px box")
+
+    def test_site_css_version_matches_the_file(self):
+        import hashlib
+        digest = hashlib.sha1((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts:
+                continue
+            for version in re.findall(r'site\.css\?v=([a-f0-9]{8})', page.read_text(errors="replace")):
+                self.assertEqual(version, digest, str(page))
+
+    def test_og_images_point_at_files(self):
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts:
+                continue
+            for url in re.findall(r'og:image" content="https://signalfeed\.dev/([^"]+)"', page.read_text(errors="replace")):
+                self.assertTrue((ROOT / url).exists(), f"{page}: {url}")
+
+    def test_sitemap_locs_have_files(self):
+        locs = re.findall(r"<loc>https://signalfeed\.dev/([^<]*)</loc>", (ROOT / "sitemap.xml").read_text())
+        for loc in locs:
+            if loc.startswith("jobs") or loc == "":
+                continue
+            target = ROOT / loc
+            if loc.endswith("/"):
+                target = target / "index.html"
+            self.assertTrue(target.exists(), f"sitemap entry has no file: {loc}")
+
+
+if __name__ == "__main__":
+    unittest.main()
