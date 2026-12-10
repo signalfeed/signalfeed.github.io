@@ -11,6 +11,11 @@ BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
 PROJECT = "https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform"  # SignalFeed inquiry form (Google Form on the brand account; no account needed)
 CONTACT = "contact.html"  # public contact page; no address is published
+ORDER_SRC = (ROOT / "order.html").read_text()
+_inv_src = re.search(r'<script type="application/json" id="checkout-inventory">(.*?)</script>', ORDER_SRC, re.S)
+if not _inv_src:
+    raise SystemExit("QA guard: order page has no checkout inventory")
+CHECKOUT = json.loads(_inv_src.group(1))
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
@@ -140,18 +145,23 @@ def first_party_offer_links(body):
     access = re.compile(
         r'<a\b(?:(?!</a>).)*?href=["\'](?:https://signalfeed\.dev/)?(?:\.\./)?(?:data/)?access\.html\?offer=([^"\'&]+)(?:&(?:amp;)?name=([^"\']*))?["\'](?:(?!</a>).)*?</a>',
         re.I | re.S)
-    known_price = {"qfybb": "24", "pto-tracker-excel": "12", "income-expense-tracker-excel": "12"}
+    known_price = {k: str(v["price"]) for k, v in CHECKOUT.items()}
     def replace_access(match):
         block = match.group(0)
         offer = unquote(match.group(1))
         item = unquote(match.group(2) or "").strip()
+        if offer in known_price:
+            target = f"/order/{quote(offer, safe='')}.html?price={known_price[offer]}"
+            return re.sub(r'href=["\'][^"\']*["\']', f'href="{target}"', block, count=1)
         target = f"/order.html?offer={quote(offer, safe='')}"
         if item:
             target += f"&item={quote(item, safe='')}"
-        if offer in known_price:
-            target += f"&price={known_price[offer]}"
         return re.sub(r'href=["\'][^"\']*["\']', f'href="{target}"', block, count=1)
     body = access.sub(replace_access, body)
+    def replace_order(match):
+        offer = unquote(match.group(1))
+        return f'href="/order/{offer}.html?price={known_price[offer]}"'
+    body = re.sub(r'href="/order\.html\?[^"]*?offer=(' + "|".join(re.escape(k) for k in known_price) + r')[^"]*"', replace_order, body)
     pattern = re.compile(r'<a\b(?:(?!</a>).)*?href=["\']https://signalfeed\.gumroad\.com/l/([^"\']+)["\'](?:(?!</a>).)*?</a>', re.I | re.S)
     def replace(match):
         block = match.group(0)
@@ -201,6 +211,8 @@ def product_ld(body, slug):
     if not p:
         return ""
     link = re.search(r'href="(/order\.html\?[^"]*?offer=' + re.escape(p["offer"]) + r'(?:&amp;|&)[^"]*?price=(\d+)[^"]*)"', body)
+    if not link:
+        link = re.search(r'href="(/order/' + re.escape(p["offer"]) + r'\.html\?price=(\d+))"', body)
     if not link:
         raise SystemExit(f"QA guard: {slug} has no order link for offer {p['offer']}, so its structured data would be wrong")
     href, price = link.group(1), link.group(2)
@@ -388,11 +400,7 @@ _order_txt = _order_path.read_text()
 _order = _order_txt
 if 'id="request-block"' not in _order:
     raise SystemExit("QA guard: order page lost its no-checkout request path")
-import json as _json
-_inv_match = re.search(r'<script type="application/json" id="checkout-inventory">(.*?)</script>', _order, re.S)
-if not _inv_match:
-    raise SystemExit("QA guard: order page has no checkout inventory")
-_inv = _json.loads(_inv_match.group(1))
+_inv = CHECKOUT
 _labels = {
     "pto-tracker-excel": "PTO & Leave Tracker for Excel",
     "income-expense-tracker-excel": "Income & Expense Tracker for Excel",
@@ -419,6 +427,19 @@ _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
     raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
 for _offer, _meta in _inv.items():
+    _prices = set()
+    for _page in ROOT.glob("*.html"):
+        _txt = _page.read_text()
+        for _m in re.finditer(r"(?:/order\.html\?[^\"'<>]*offer=" + re.escape(_offer) + r"|/order/" + re.escape(_offer) + r"\.html)[^\"'<>]*", _txt):
+            _pm = re.search(r"[&?]price=(\d+)", _m.group(0))
+            if _pm:
+                _prices.add(int(_pm.group(1)))
+    if not _prices:
+        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
+    if _prices != {_meta["price"]}:
+        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
+print("QA guard: paid offers have links and unpriced offers have a request path")
+for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
         raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
     _card = str(_meta.get("card") or "")
@@ -433,25 +454,71 @@ for _offer, _meta in _inv.items():
             with urllib.request.urlopen(_req, timeout=10) as _resp:
                 if _resp.status != 200:
                     raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_resp.status}")
+            _wreq = urllib.request.Request(_alt + "?wanted=true", headers={"User-Agent": "SignalFeedBuild/1.0"})
+            with urllib.request.urlopen(_wreq, timeout=15) as _wresp:
+                _final = _wresp.geturl()
+            _ppm = re.search(r"[?&]price=(\d+)", _final)
+            if not _ppm:
+                raise SystemExit(f"QA guard: alternate checkout for {_offer} did not show a price")
+            if int(_ppm.group(1)) != _meta["price"] * 100:
+                raise SystemExit(f"QA guard: alternate checkout for {_offer} charges {int(_ppm.group(1))//100}, not ${_meta['price']}")
         except urllib.error.HTTPError as _err:
             raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_err.code}")
         except Exception as _err:
             print(f"QA guard warning: could not reach alternate checkout for {_offer}: {_err}")
 if "alt" in _inv.get("qfybb", {}):
     raise SystemExit("QA guard: the $24 pack has no alternate checkout product")
+
+# Static order pages: one file per offer, built from the same inventory. Each page works with
+# JavaScript off and shows only its own item, price, card link and (where one exists) backup.
+_STATIC = ROOT / "order"
+_STATIC.mkdir(exist_ok=True)
+_PAGE = {"pto-tracker-excel": "pto-tracker-excel.html", "income-expense-tracker-excel": "income-expense-tracker-excel.html", "qfybb": "title-ii-pdf-guide.html"}
+_LABEL = {"pto-tracker-excel": "PTO & Leave Tracker for Excel", "income-expense-tracker-excel": "Income & Expense Tracker for Excel", "qfybb": "Full template pack"}
+_INCLUDES = {"pto-tracker-excel": "yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.",
+             "income-expense-tracker-excel": "the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.",
+             "qfybb": "the agenda, minutes, notice and budget templates."}
 for _offer, _meta in _inv.items():
-    _prices = set()
-    for _page in ROOT.glob("*.html"):
-        _txt = _page.read_text()
-        for _m in re.finditer(r"order\.html\?[^\"'<>]*offer=" + re.escape(_offer) + r"[^\"'<>]*", _txt):
-            _pm = re.search(r"[&?]price=(\d+)", _m.group(0))
-            if _pm:
-                _prices.add(int(_pm.group(1)))
-    if not _prices:
-        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
-    if _prices != {_meta["price"]}:
-        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
-print("QA guard: paid offers have links and unpriced offers have a request path")
+    _price = _meta["price"]
+    _backup = ""
+    if "alt" in _meta:
+        _backup = f'''<h2>Another way to pay</h2>
+<p>If the card page does not work, this item also sells at the same price. That copy is an earlier version of the same workbook.</p>
+<p><a href="{_meta["alt"]}">Pay ${_price} at the alternate checkout</a></p>
+<p class="note">The alternate checkout takes the card on its own page and emails the receipt.</p>
+'''
+    _page = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
+<meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
+<link rel="canonical" href="https://signalfeed.dev/order/{_offer}.html">
+<style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}</style>
+</head>
+<body>
+<p><a href="/{_PAGE[_offer]}">Back to the item page</a></p>
+<h1>{_LABEL[_offer]}</h1>
+<p><strong>${_price} one-time</strong></p>
+<p>Includes {_INCLUDES[_offer]}</p>
+<p><a class="buy" href="{_meta["card"]}">Pay ${_price} on Stripe</a></p>
+<p class="note">Stripe takes the card on its own page and emails the receipt. The download page opens when payment clears.</p>
+{_backup}<p><a href="/contact.html">Ask a question</a></p>
+</body>
+</html>
+'''
+    _sp = _STATIC / f"{_offer}.html"
+    if not _sp.exists() or _sp.read_text() != _page:
+        _sp.write_text(_page)
+    _check = _sp.read_text()
+    if _meta["card"] not in _check:
+        raise SystemExit(f"QA guard: static order page for {_offer} lost its card link")
+    if "alt" in _meta and _meta["alt"] not in _check:
+        raise SystemExit(f"QA guard: static order page for {_offer} lost its backup link")
+    if _offer == "qfybb" and "gumroad.com" in _check:
+        raise SystemExit("QA guard: the pack order page names an alternate checkout")
+print("QA guard: static order pages match the inventory")
 print("QA guard: checkout inventory, prices and alternate links are valid")
 
 
