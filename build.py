@@ -577,6 +577,7 @@ _STATIC = ROOT / "order"
 _STATIC.mkdir(exist_ok=True)
 _PAGE = {"pto-tracker-excel": "pto-tracker-excel.html", "income-expense-tracker-excel": "income-expense-tracker-excel.html", "qfybb": "title-ii-pdf-guide.html"}
 _LABEL = {k: v["name"] for k, v in _inv.items()}
+_OG = {"pto-tracker-excel": "pto-tracker-excel.jpg", "income-expense-tracker-excel": "income-expense-tracker-excel.jpg", "qfybb": "full-template-pack.jpg"}
 _INCLUDES = {"pto-tracker-excel": "yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.",
              "income-expense-tracker-excel": "the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.",
              "qfybb": "the agenda, minutes, notice and budget templates."}
@@ -598,6 +599,18 @@ for _offer, _meta in _inv.items():
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
 <link rel="canonical" href="https://signalfeed.dev/order/{_offer}.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="{_LABEL[_offer]} — ${_price}">
+<meta property="og:description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/order/{_offer}.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/{_OG[_offer]}">
+<meta property="og:image:alt" content="{_LABEL[_offer]}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{_LABEL[_offer]} — ${_price}">
+<meta name="twitter:description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/{_OG[_offer]}">
 <style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a;outline:2px solid #0b6b52;outline-offset:2px}}</style>
 {GA4}</head>
 <body>

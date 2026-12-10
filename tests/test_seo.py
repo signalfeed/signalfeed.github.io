@@ -88,6 +88,13 @@ class TitleAndAssetTest(unittest.TestCase):
             for version in re.findall(r'analytics\.js\?v=([a-f0-9]{8})', text):
                 self.assertEqual(version, digest, str(page))
 
+
+    def test_pages_that_can_be_shared_have_an_image(self):
+        for page in list(ROOT.glob("*.html")) + list((ROOT / "order").glob("*.html")):
+            if page.name in ("404.html",) or page.name.startswith("google"):
+                continue
+            self.assertIn('property="og:image"', page.read_text(errors="replace"), str(page))
+
     def test_og_images_point_at_files(self):
         for page in ROOT.rglob("*.html"):
             if "downloads" in page.parts:
