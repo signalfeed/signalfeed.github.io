@@ -444,10 +444,16 @@ if "signalfeed.gumroad.com" in _order_txt.split("<!-- checkout:noscript:start --
 _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
     raise SystemExit(f"QA guard: order.html checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
+def _norm_name(value):
+    text = re.sub(r"[^a-z0-9]+", " ", str(value).lower().replace("signalfeed", " "))
+    return " ".join(text.split())
+
 _cards = {}
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
         raise SystemExit(f"QA guard: order.html checkout inventory has no price for {_offer}")
+    if not str(_meta.get("name") or "").strip():
+        raise SystemExit(f"QA guard: order.html checkout inventory has no item name for {_offer}")
     _card = str(_meta.get("card") or "")
     if not _card.startswith("https://buy.stripe.com/"):
         raise SystemExit(f"QA guard: order.html checkout inventory card link for {_offer} is not a Stripe link")
@@ -471,6 +477,12 @@ for _offer, _meta in _inv.items():
         raise SystemExit(f"QA guard: order.html could not read the Stripe total for {_offer}; refusing to pass")
     if _currency != "usd" or _total != _meta["price"] * 100:
         raise SystemExit(f"QA guard: order.html Stripe checkout for {_offer} charges {_total // 100} {_currency.upper()}, not ${_meta['price']} USD")
+    _lines = (_session.get("line_item_group") or {}).get("line_items") or []
+    _actual = str((_lines[0] if _lines else {}).get("name") or "")
+    if not _actual:
+        raise SystemExit(f"QA guard: order.html could not read the Stripe line item for {_offer}; refusing to pass")
+    if _norm_name(_actual) != _norm_name(_meta["name"]):
+        raise SystemExit(f'QA guard: order.html Stripe line item for {_offer} is "{_actual}", not "{_meta["name"]}"')
     if "alt" in _meta:
         _alt = str(_meta["alt"])
         if not _alt.startswith("https://signalfeed.gumroad.com/l/"):
@@ -500,7 +512,7 @@ if "alt" in _inv.get("qfybb", {}):
 _STATIC = ROOT / "order"
 _STATIC.mkdir(exist_ok=True)
 _PAGE = {"pto-tracker-excel": "pto-tracker-excel.html", "income-expense-tracker-excel": "income-expense-tracker-excel.html", "qfybb": "title-ii-pdf-guide.html"}
-_LABEL = {"pto-tracker-excel": "PTO & Leave Tracker for Excel", "income-expense-tracker-excel": "Income & Expense Tracker for Excel", "qfybb": "Full template pack"}
+_LABEL = {k: v["name"] for k, v in _inv.items()}
 _INCLUDES = {"pto-tracker-excel": "yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.",
              "income-expense-tracker-excel": "the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.",
              "qfybb": "the agenda, minutes, notice and budget templates."}
