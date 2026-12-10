@@ -27,6 +27,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* Logo returns to the hero --------------------------------------------- */
+  var heroTop = document.getElementById("top");
+  if (heroTop) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll('a.brand[href="#top"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        heroTop.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", "#top");
+      });
+    });
+  }
+
   /* Mobile menu ---------------------------------------------------------- */
   function setMenu(open) {
     if (!menuBtn || !mobileNav) return;
