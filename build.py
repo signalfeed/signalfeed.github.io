@@ -1,5 +1,6 @@
 """Build SignalFeed research articles from src/*.json. Run: python3 build.py"""
 import json, html, re
+import urllib.request, urllib.error
 from urllib.parse import quote, unquote
 from pathlib import Path
 
@@ -385,23 +386,41 @@ print("QA guard: order link prices match the page")
 _order = (ROOT / "order.html").read_text()
 if 'id="request-block"' not in _order:
     raise SystemExit("QA guard: order page lost its no-checkout request path")
-for _slug, _meta in PRODUCT_LD.items():
-    _offer = _meta.get("offer", _slug)
-    if f'data-pay-{_offer}="' not in _order:
-        raise SystemExit(f"QA guard: order page has no Stripe link for paid offer {_offer}")
+import json as _json
+_inv_match = re.search(r'<script type="application/json" id="checkout-inventory">(.*?)</script>', _order, re.S)
+if not _inv_match:
+    raise SystemExit("QA guard: order page has no checkout inventory")
+_inv = _json.loads(_inv_match.group(1))
+_expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
+if set(_inv) != _expected:
+    raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
+for _offer, _meta in _inv.items():
+    if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
+        raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
+    _offer_price = re.search(r"'" + re.escape(_offer) + r"': \{\s*price: '(\d+)'", _order)
+    if _offer_price and int(_offer_price.group(1)) != _meta["price"]:
+        raise SystemExit(f"QA guard: checkout inventory price for {_offer} is {_meta['price']}, page says {_offer_price.group(1)}")
+    _card = str(_meta.get("card") or "")
+    if not _card.startswith("https://buy.stripe.com/"):
+        raise SystemExit(f"QA guard: checkout inventory card link for {_offer} is not a Stripe link")
+    if "alt" in _meta:
+        _alt = str(_meta["alt"])
+        if not _alt.startswith("https://signalfeed.gumroad.com/l/"):
+            raise SystemExit(f"QA guard: alternate checkout for {_offer} is not an expected host")
+        try:
+            _req = urllib.request.Request(_alt, method="HEAD", headers={"User-Agent": "SignalFeedBuild/1.0"})
+            with urllib.request.urlopen(_req, timeout=10) as _resp:
+                if _resp.status != 200:
+                    raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_resp.status}")
+        except urllib.error.HTTPError as _err:
+            raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_err.code}")
+        except Exception as _err:
+            print(f"QA guard warning: could not reach alternate checkout for {_offer}: {_err}")
+if "alt" in _inv.get("qfybb", {}):
+    raise SystemExit("QA guard: the $24 pack has no alternate checkout product")
 print("QA guard: paid offers have links and unpriced offers have a request path")
+print("QA guard: checkout inventory, prices and alternate links are valid")
 
-# QA guard: alternate checkout links must be HTTPS, and only for offers that also have a card link.
-_order2 = (ROOT / "order.html").read_text()
-_alt = dict(re.findall(r"'([a-z0-9-]+)':\s*'https://([^']+)'", _order2.split("var ALT = {",1)[1].split("};",1)[0]))
-if not _alt:
-    raise SystemExit("QA guard: no alternate checkout links found")
-for _offer, _host in _alt.items():
-    if _offer not in PRODUCT_LD and _offer not in ("income-expense-tracker-excel", "pto-tracker-excel"):
-        raise SystemExit(f"QA guard: alternate checkout for an unknown offer {_offer}")
-    if not _host.startswith("signalfeed.gumroad.com/l/"):
-        raise SystemExit(f"QA guard: alternate checkout for {_offer} is not an expected host")
-print("QA guard: alternate checkout links are present and allowed")
 
 
 

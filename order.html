@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-pay-income-expense-tracker-excel="https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02" data-pay-pto-tracker-excel="https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04" data-pay-qfybb="https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,30 +91,39 @@
           <li><a href="https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02">Income &amp; Expense Tracker for Excel &mdash; pay $12 on Stripe</a></li>
           <li><a href="https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03">Full template pack &mdash; pay $24 on Stripe</a></li>
         </ul>
+        <p>If a card page does not work, these pages sell the same items at the same price:</p>
+        <ul>
+          <li><a href="https://signalfeed.gumroad.com/l/pto-tracker-excel">PTO &amp; Leave Tracker for Excel &mdash; $12</a></li>
+          <li><a href="https://signalfeed.gumroad.com/l/income-expense-tracker-excel">Income &amp; Expense Tracker for Excel &mdash; $12</a></li>
+        </ul>
         <p class="order-note">Nothing is charged on this page, and no card details are collected here.</p>
       </div>
     </noscript>
   </div>
 </main>
+<script type="application/json" id="checkout-inventory">
+{
+  "pto-tracker-excel": {"price": 12, "card": "https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04", "alt": "https://signalfeed.gumroad.com/l/pto-tracker-excel"},
+  "income-expense-tracker-excel": {"price": 12, "card": "https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02", "alt": "https://signalfeed.gumroad.com/l/income-expense-tracker-excel"},
+  "qfybb": {"price": 24, "card": "https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03"}
+}
+</script>
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
   var offer = (p.get('offer') || '').trim();
   var OFFERS = {
     'income-expense-tracker-excel': {
-      price: '12',
       item: 'Income & Expense Tracker for Excel',
       items: ['Income & Expense Tracker for Excel'],
       includes: 'the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.'
     },
     'pto-tracker-excel': {
-      price: '12',
       item: 'PTO & Leave Tracker for Excel',
       items: ['PTO & Leave Tracker for Excel'],
       includes: 'yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.'
     },
     'qfybb': {
-      price: '24',
       item: 'full template pack',
       items: [
         'full template pack',
@@ -125,6 +134,8 @@
     }
   };
   var known = OFFERS[offer] || null;
+  var CHECKOUTS = JSON.parse(document.getElementById('checkout-inventory').textContent);
+  var checkout = known ? (CHECKOUTS[offer] || null) : null;
 
   function text(value) {
     return String(value || '')
@@ -152,7 +163,7 @@
   var allowedItems = known && known.items ? known.items : [];
   var itemAllowed = requestedItem && (!allowedItems.length || allowedItems.indexOf(requestedItem) !== -1);
   var item = itemAllowed ? requestedItem : (known ? known.item : requestedItem);
-  var price = known ? money(known.price) : urlPrice;
+  var price = checkout ? money(checkout.price) : urlPrice;
   var priceMismatch = Boolean(known && urlPrice && urlPrice !== price);
 
   var itemEl = document.getElementById('item');
@@ -182,17 +193,7 @@
     }
   }
 
-  var PAY = {
-    'income-expense-tracker-excel': (document.documentElement.getAttribute('data-pay-income-expense-tracker-excel') || '').trim(),
-    'pto-tracker-excel': (document.documentElement.getAttribute('data-pay-pto-tracker-excel') || '').trim(),
-    'qfybb': (document.documentElement.getAttribute('data-pay-qfybb') || '').trim()
-  };
-  // The two $12 items need separate links: one $12 checkout cannot say which file to send.
-  var ALT = {
-    'income-expense-tracker-excel': 'https://signalfeed.gumroad.com/l/income-expense-tracker-excel',
-    'pto-tracker-excel': 'https://signalfeed.gumroad.com/l/pto-tracker-excel'
-  };
-  var payUrl = known ? (PAY[offer] || '') : '';
+  var payUrl = checkout ? checkout.card : '';
   var payBlock = document.getElementById('pay-block');
   var introEl = document.getElementById('intro');
   var stepsEl = document.getElementById('steps');
@@ -203,8 +204,10 @@
     payLink.textContent = 'Pay ' + price + ' on Stripe';
     var altNote = document.getElementById('alt-pay-note');
     var altLink = document.getElementById('alt-pay');
-    if (ALT[offer]) {
-      altLink.href = ALT[offer];
+    if (checkout && checkout.alt) {
+      altLink.href = checkout.alt;
+      altLink.target = '_blank';
+      altLink.rel = 'noopener';
       altNote.hidden = false;
     } else {
       altNote.hidden = true;
