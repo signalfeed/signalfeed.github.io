@@ -167,6 +167,10 @@ function actionsHTML(extra) {
     "<p class='copy-status' id='copy-status' role='status' aria-live='polite'></p></div>";
 }
 
+function preflightCTA() {
+  return "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the written report? The $49 pre-flight check adds the PDF/UA-1 result, tag counts, title and language, headings, alt text, tables, forms and scans, with a rebuild fit call. <a href='https://signalfeed.dev/preflight.html' data-ga-event='preflight_checker_result'>Check one PDF — $49</a>.</p>";
+}
+
 function summaryPreview(text) {
   return "<details class='summary-preview'><summary>Summary text</summary><pre id='summary-text' tabindex='0'>" + esc(text) + "</pre></details>";
 }
@@ -211,14 +215,14 @@ function renderSingle(r) {
   view = {list: [r], batch: false};
   $("results").innerHTML = "<h2>Results for " + esc(r.name) + "</h2><p>" + count(r.pages, "page") + (r.pages > r.checked ? ", first " + r.checked + " checked" : "") + ". " +
     "<span class='" + (r.fails ? "bad" : "ok") + "'>" + count(r.fails, "potential problem") + " flagged.</span> " + reviewLine(r.reviews) + " " +
-    "These basic signals do not establish that the PDF is accessible; reading order, tag correctness and descriptions need a person and a screen reader." +
+    "These basic signals do not establish that the PDF is accessible; they do not test reading order, tag correctness or whether every description is meaningful." +
     "</p><p class='result-scroll-note note'>Swipe or scroll sideways to see all table columns.</p>" +
     signalTable(r.rows, "Basic structural signals") +
     fixPlan(r.fixes) +
     actionsHTML("") +
     summaryPreview(summaryText()) +
     feedbackPrompt("this check") +
-    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
+    preflightCTA();
   $("view-results").hidden = false;
 }
 
@@ -251,7 +255,7 @@ function renderBatch(results) {
     actionsHTML("<button class='btn btn-ghost' id='batch-csv' type='button'>Download results &middot; CSV</button>") +
     summaryPreview(summaryText()) +
     feedbackPrompt("this batch") +
-    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the files</a> and we will run veraPDF (PDF/UA-1) and send the report free, with a plain-English list of what to fix.</p>";
+    preflightCTA();
   $("view-results").hidden = false;
 }
 

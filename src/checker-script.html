@@ -81,10 +81,10 @@ async function check(file) {
   const fails = rows.filter(r => r[1] === "bad").length, reviews = rows.filter(r => r[1] === "warn").length;
   $("results").innerHTML = "<h2>Results for " + esc(file.name) + "</h2><p>" + doc.numPages + " page(s)" + (doc.numPages > pages ? ", first " + pages + " checked" : "") + ". " +
     "<span class='" + (fails ? "bad" : "ok") + "'>" + fails + " potential problem(s) flagged.</span> " + reviews + " item(s) need review. " +
-    "These basic signals do not establish that the PDF is accessible; reading order, tag correctness and descriptions need a person and a screen reader." +
+    "These basic signals do not establish that the PDF is accessible; they do not test reading order, tag correctness or whether every description is meaningful." +
     "</p><table><caption class='note' style='text-align:left'>Basic structural signals</caption><thead><tr><th scope='col'>Signal</th><th scope='col'>Result</th><th scope='col'>Details</th></tr></thead><tbody>" +
     rows.map(r => "<tr><th scope='row'>" + r[0] + "</th><td class='" + r[1] + "'>" + icon[r[1]] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody></table>" +
-    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
+    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the written report? The $49 pre-flight check adds the PDF/UA-1 result, tag counts, title and language, headings, alt text, tables, forms and scans, with a rebuild fit call. <a href='https://signalfeed.dev/preflight.html'>Check one PDF — $49</a>.</p>";
   $("status").textContent = "Done: " + file.name + ".";
 }
 $("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) check(f).catch(err => { $("status").textContent = "Something went wrong: " + err.message; }); });
