@@ -1,0 +1,52 @@
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class AnalyticsAssetTest(unittest.TestCase):
+    def setUp(self):
+        self.js = (ROOT / "analytics.js").read_text()
+
+    def test_measurement_id(self):
+        self.assertIn("G-LFZY0PMM7Q", self.js)
+        self.assertEqual(self.js.count("G-LFZY0PMM7Q"), 1)
+
+    def test_click_events(self):
+        for name in ("begin_checkout", "form_open", "contact_click", "upwork_click", "newsletter_click"):
+            self.assertIn("ev('%s'" % name, self.js)
+
+    def test_named_event_branch(self):
+        self.assertIn("data-ga-event", self.js)
+        self.assertIn("preflight_request", (ROOT / "preflight.html").read_text())
+
+    def test_purchase_map(self):
+        for product, value in (
+            ("44955a8d014a2ecd83597f9607bcc288", 24),
+            ("cc03783737fdd1d10c53dacf29e44e57", 12),
+            ("e5924686d7b14ea27196b489c89747b0", 12),
+        ):
+            self.assertIn(product, self.js)
+            self.assertIn("'%s'" % product.split("'")[0], self.js)
+        self.assertEqual(self.js.count("ev('purchase'"), 1)
+        self.assertIn("value: it[2]", self.js)
+
+    def test_tag_on_every_root_page(self):
+        pages = sorted(ROOT.glob("*.html"))
+        self.assertGreaterEqual(len(pages), 280)
+        missing, duplicate = [], []
+        for page in pages:
+            text = page.read_text(errors="replace")
+            if "<head" not in text:
+                continue
+            n = text.count('src="/analytics.js"')
+            if n == 0:
+                missing.append(page.name)
+            elif n > 1:
+                duplicate.append(page.name)
+        self.assertEqual(missing, [])
+        self.assertEqual(duplicate, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

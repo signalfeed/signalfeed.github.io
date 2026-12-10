@@ -16,7 +16,9 @@
     var a = t.closest('a');
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (/buy\.stripe\.com|gumroad\.com/.test(h)) ev('begin_checkout', { link_url: h });
+    var named = a.getAttribute('data-ga-event');
+    if (named) ev(named, { link_url: h });
+    else if (/buy\.stripe\.com|gumroad\.com/.test(h)) ev('begin_checkout', { link_url: h });
     else if (/docs\.google\.com\/forms/.test(h)) ev('form_open', { link_url: h });
     else if (/^mailto:/.test(h)) ev('contact_click', { method: 'email' });
     else if (/upwork\.com/.test(h)) ev('upwork_click', {});

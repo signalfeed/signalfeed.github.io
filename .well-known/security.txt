@@ -1,0 +1,4 @@
+Contact: https://signalfeed.dev/contact.html?subject=Security
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://signalfeed.dev/.well-known/security.txt
