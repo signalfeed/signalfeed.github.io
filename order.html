@@ -257,10 +257,11 @@
       requestBlock.hidden = false;
       introEl.textContent = 'This report is ordered through the form. We confirm the scope before payment.';
     } else if (item) {
+      var shownPrice = price ? (offer === 'title-ii-backlog-monthly' ? price + '/month' : price) : '';
       requestCopy.textContent = 'There is no card checkout for ' + item + ' on this page'
-        + (price ? ' right now; the published price is ' + price : '')
+        + (shownPrice ? ' right now; the published price is ' + shownPrice : '')
         + '. Nothing is charged here.';
-      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Availability and price: ' + item + (price ? ' (' + price + ')' : ''));
+      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Availability and price: ' + item + (shownPrice ? ' (' + shownPrice + ')' : ''));
       requestNote.textContent = 'Use the form to ask about availability. Nothing is charged here.';
       requestBlock.hidden = false;
       introEl.textContent = 'This item is not on sale through this page right now. Use the button above to ask about availability.';
