@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send feedback — SignalFeed</title>
+<meta name="description" content="Four short questions about your visit to SignalFeed, about one minute. Your answers go to the SignalFeed inbox and help decide what to build and fix next.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="canonical" href="https://signalfeed.dev/feedback.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Send feedback — SignalFeed">
+<meta property="og:description" content="Four short questions, about one minute. Tell us what to fix next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/feedback.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-data-vendor-20261208.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="sf-mark" viewBox="0 0 32 32">
+    <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="SignalFeed.dev home">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+      <span class="word">SignalFeed</span><span class="dev">.dev</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#services">What we do</a>
+      <a href="index.html#evidence">Evidence</a>
+      <a href="index.html#deadline">The deadline</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#guides">Guides</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="index.html#services">What we do</a>
+    <a href="index.html#evidence">Evidence</a>
+    <a href="index.html#deadline">The deadline</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="checker.html">Free PDF check <span aria-hidden="true">↗</span></a>
+    <a href="find.html">Backlog finder <span aria-hidden="true">↗</span></a>
+    <a href="feedback.html">Feedback <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="checker-hero feedback-hero" aria-labelledby="feedback-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Feedback · 4 questions · about 1 minute</span></p>
+      <h1 id="feedback-title">Tell us what to fix.</h1>
+      <p class="lede">Your answers go to the SignalFeed inbox and help us decide what to build and fix next. No list, no marketing, and no answers stored on this page.</p>
+    </div>
+  </section>
+
+  <section class="section feedback-section" aria-labelledby="feedback-card-title">
+    <div class="wrap feedback-grid">
+      <div class="feedback-card">
+        <div class="checker-head">
+          <span>FEEDBACK / SIGNALFEED</span>
+          <span class="checker-badge">About 1 minute</span>
+        </div>
+
+        <h2 class="feedback-card-title" id="feedback-card-title">Four short questions.</h2>
+        <p class="feedback-source" id="feedback-source" hidden></p>
+
+        <noscript>
+          <style>#feedback-form { display: none; }</style>
+          <p class="feedback-noscript">The survey needs JavaScript to fill the form. You can <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">open the SignalFeed form</a> and write your feedback there.</p>
+        </noscript>
+
+        <form class="feedback-body" id="feedback-form" novalidate>
+          <div class="feedback-error" id="feedback-error" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset class="q" id="q-purpose" aria-describedby="purpose-error">
+            <legend>What brought you here today? <span class="req">Required</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="purpose" value="Check a PDF"><span>Check a PDF</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="Find data about a place"><span>Find data about a place</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="Buy a template or dataset"><span>Buy a template or dataset</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="Hire SignalFeed"><span>Hire SignalFeed</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="Something else"><span>Something else</span></label>
+            </div>
+            <p class="field-error" id="purpose-error" hidden>Choose what brought you here.</p>
+          </fieldset>
+
+          <fieldset class="q" id="q-found" aria-describedby="found-error">
+            <legend>Did you find what you needed? <span class="req">Required</span></legend>
+            <div class="opts opts-short">
+              <label class="opt"><input type="radio" name="found" value="Yes"><span>Yes</span></label>
+              <label class="opt"><input type="radio" name="found" value="Partly"><span>Partly</span></label>
+              <label class="opt"><input type="radio" name="found" value="No"><span>No</span></label>
+              <label class="opt"><input type="radio" name="found" value="Prefer not to say"><span>Prefer not to say</span></label>
+            </div>
+            <p class="field-error" id="found-error" hidden>Choose an answer.</p>
+          </fieldset>
+
+          <fieldset class="q" id="q-ease" aria-describedby="ease-error">
+            <legend>How easy was it to use? <span class="req">Required</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="ease" value="Very easy"><span>Very easy</span></label>
+              <label class="opt"><input type="radio" name="ease" value="Easy"><span>Easy</span></label>
+              <label class="opt"><input type="radio" name="ease" value="Neither easy nor hard"><span>Neither easy nor hard</span></label>
+              <label class="opt"><input type="radio" name="ease" value="Hard"><span>Hard</span></label>
+              <label class="opt"><input type="radio" name="ease" value="Very hard"><span>Very hard</span></label>
+            </div>
+            <p class="field-error" id="ease-error" hidden>Choose an answer.</p>
+          </fieldset>
+
+          <div class="q">
+            <label class="q-label" for="more">What would make this site more useful? <span class="opt-tag">Optional</span></label>
+            <textarea id="more" name="more" rows="4" maxlength="2000" placeholder="For example: a state we do not cover, a clearer price, a faster check."></textarea>
+          </div>
+
+          <div class="q">
+            <label class="q-label" for="email">Email, so we can reply <span class="req">Required</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-note email-error" required>
+            <p class="field-note" id="email-note">We use it only to reply. We do not add you to a list or share it.</p>
+            <p class="field-error" id="email-error" hidden>Enter an email address so we can reply.</p>
+          </div>
+
+          <div class="feedback-submit">
+            <button class="btn btn-primary" type="submit">Open the form to send <span class="arrow" aria-hidden="true">↗</span></button>
+            <p class="feedback-step">Your answers open in the SignalFeed form in a new tab, already filled in. Press <strong>Send</strong> there to finish. Nothing is sent from this page.</p>
+          </div>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="feedback-done" id="feedback-done" hidden tabindex="-1">
+          <h2>One more step.</h2>
+          <p>Your answers opened in a new tab, filled in. Press <strong>Send</strong> there to finish. Nothing is sent until you do.</p>
+          <p class="feedback-done-actions">
+            <a class="btn btn-primary" id="feedback-reopen" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform" target="_blank" rel="noopener">Open the form again</a>
+            <button class="btn btn-ghost" id="feedback-edit" type="button">Change my answers</button>
+          </p>
+          <p class="field-note">If no tab opened, your browser may have blocked it. Use the button above.</p>
+        </div>
+      </div>
+
+      <aside class="feedback-aside">
+        <h2>Why we ask</h2>
+        <ul>
+          <li>Your answers decide what we build and fix next.</li>
+          <li>We ask for an email only so we can reply.</li>
+          <li>We do not add you to a list, and we do not share your answers.</li>
+          <li>No answers are stored on this page. The form does the sending.</li>
+        </ul>
+        <p class="checker-note">Short by design: four questions, every scale point labeled, and no question about you that we do not need.</p>
+        <p class="checker-note">Need a quote instead? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="index.html" aria-label="SignalFeed.dev home">
+          <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+          <span class="word">SignalFeed</span><span class="dev">.dev</span>
+        </a>
+        <p>Public information, made useful. Documents, data and tools — checked, source-linked, honestly reported.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <h2>What we do</h2>
+        <a href="index.html#services">Documents</a>
+        <a href="index.html#services">Data</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#partner">Partner desk</a>
+      </nav>
+      <nav class="foot-col" aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="https://signalfeed.dev/offerings.html">All offerings</a>
+        <a href="index.html#guides">Guides</a>
+        <a href="checker.html">Free PDF check</a>
+        <a href="find.html">Backlog finder</a>
+        <a href="https://signalfeed.dev/data/">City data</a>
+      </nav>
+      <nav class="foot-col" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="contact.html">Contact us</a>
+        <a href="feedback.html" aria-current="page">Feedback</a>
+        <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Upwork</a>
+        <a href="https://signalfeeddev.substack.com/subscribe">Newsletter</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> SignalFeed.dev</p>
+      <p>General information, not legal advice. We don’t issue compliance certificates; we report exactly what was checked.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=2"></script>
+<script type="module" src="feedback.js?v=1"></script>
+</body>
+</html>

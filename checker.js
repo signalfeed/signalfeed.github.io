@@ -171,6 +171,13 @@ function summaryPreview(text) {
   return "<details class='summary-preview'><summary>Summary text</summary><pre id='summary-text' tabindex='0'>" + esc(text) + "</pre></details>";
 }
 
+function feedbackPrompt(phrase) {
+  return "<div class='feedback-strip'><p><strong>Did " + phrase + " help?</strong> <span class='feedback-hint'>One click opens a short survey with your answer filled in, in a new tab.</span></p><div class='feedback-answers'>" +
+    [["yes", "Yes"], ["partly", "Partly"], ["no", "No"]].map(([key, label]) =>
+      "<a href='feedback.html?from=checker&helpful=" + key + "' target='_blank' rel='noopener' aria-label='" + label + ", " + phrase + " helped'>" + label + "</a>").join("") +
+    "</div></div>";
+}
+
 function summaryText() {
   const list = view.list || [];
   if (!list.length) return "";
@@ -210,6 +217,7 @@ function renderSingle(r) {
     fixPlan(r.fixes) +
     actionsHTML("") +
     summaryPreview(summaryText()) +
+    feedbackPrompt("this check") +
     "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
   $("view-results").hidden = false;
 }
@@ -242,6 +250,7 @@ function renderBatch(results) {
     "<div class='batch-list'>" + items + "</div>" +
     actionsHTML("<button class='btn btn-ghost' id='batch-csv' type='button'>Download results &middot; CSV</button>") +
     summaryPreview(summaryText()) +
+    feedbackPrompt("this batch") +
     "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the files</a> and we will run veraPDF (PDF/UA-1) and send the report free, with a plain-English list of what to fix.</p>";
   $("view-results").hidden = false;
 }
