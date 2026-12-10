@@ -6,6 +6,13 @@
 <title>Contact SignalFeed</title>
 <meta name="description" content="How to reach SignalFeed about an order, a correction or a question.">
 <link rel="canonical" href="https://signalfeed.dev/contact.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Contact SignalFeed">
+<meta property="og:description" content="How to reach SignalFeed about an order, a correction or a question.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/contact.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-data-vendor-20261208.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .contact-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
@@ -66,7 +73,9 @@
   note.hidden = false;
   var form = document.querySelector('a[href*="viewform"]');
   if (form) {
-    form.href += '&entry.1343052519=' + encodeURIComponent(subject);
+    var url = new URL(form.href);
+    url.searchParams.set('entry.1343052519', subject);
+    form.href = url.href;
   }
 })();
 </script>
