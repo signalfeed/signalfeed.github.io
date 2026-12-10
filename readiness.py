@@ -23,8 +23,8 @@ FIX = {
 
 
 OFFER = ("If this is useful, send us one public document from your site (an agenda, minutes, a budget or a report, not a completed form or anything holding "
-         "personal information) and we will return 2 pages rebuilt as a tagged PDF with a veraPDF report, free. A person reviews every sample by hand before it goes back. "
-         "Larger jobs are quoted only after we have reviewed the actual files, because scanned pages, complex tables and forms are priced separately.")
+         "personal information) and we will return 2 pages rebuilt as a tagged PDF with a veraPDF report, free. An automated pipeline rebuilds the sample and checks how many words and images it kept, plus PDF/UA-1 structure, and the report names anything that did not pass. "
+         "Larger jobs are quoted from page counts and document types, which our tools measure automatically.")
 
 
 def pct(v):
