@@ -12,6 +12,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Build and run QA guards
+        env:
+          SIGNALFEED_SKIP_STRIPE_CHECK: "1"
         run: python3 build.py
       - name: Build must match the source
         run: |

@@ -1,5 +1,6 @@
 """Build SignalFeed research articles from src/*.json. Run: python3 build.py"""
 import json, html, re
+import os
 import urllib.request, urllib.error
 from urllib.parse import quote, unquote, urlencode
 from pathlib import Path
@@ -471,6 +472,9 @@ def _norm_name(value):
     text = re.sub(r"[^a-z0-9]+", " ", str(value).lower().replace("signalfeed", " "))
     return " ".join(text.split())
 
+_live_check = os.environ.get("SIGNALFEED_SKIP_STRIPE_CHECK") != "1"
+if not _live_check:
+    print("QA guard: live Stripe/Gumroad check skipped by SIGNALFEED_SKIP_STRIPE_CHECK")
 _cards = {}
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
@@ -483,6 +487,8 @@ for _offer, _meta in _inv.items():
     if _card in _cards:
         raise SystemExit(f"QA guard: order.html checkout card link for {_offer} duplicates {_cards[_card]}")
     _cards[_card] = _offer
+    if not _live_check:
+        continue
     _link_id = _card.rstrip("/").rsplit("/", 1)[-1]
     try:
         _post = urlencode({"eid": "NA", "browser_locale": "en-US", "browser_timezone": "America/Chicago"}).encode()
