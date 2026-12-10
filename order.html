@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order · SignalFeed.dev</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Order the item and price shown on its page. Payment runs on Stripe's own page, and the download page opens when payment clears.">
+<meta name="description" content="Order the item and price shown on its page. Finished files pay on Stripe's own page; services are quoted first. Nothing is charged until the step says so.">
 <link rel="canonical" href="https://signalfeed.dev/order.html">
 <link rel="stylesheet" href="assets/site.css">
 <noscript><style>#item,#price,#intro,#steps{display:none}</style></noscript>
@@ -57,7 +57,7 @@
 
     <div class="order-pay" id="request-block" hidden>
       <h2>How to get this item</h2>
-      <p id="request-copy">There is no card checkout for this item right now. Nothing is charged on this page.</p>
+      <p id="request-copy" aria-live="polite">There is no card checkout for this item right now. Nothing is charged on this page.</p>
       <p><a class="order-cta" id="request-link" href="contact.html">Ask about this item</a></p>
       <p class="order-note" id="request-note">Use the contact page to ask about availability. The free city-data
       preview stays open at <a href="/data/">the workbook sample</a>.</p>
@@ -243,21 +243,23 @@
       requestCopy.textContent = 'This product is not for sale right now. The last listed price was '
         + (price || '$199') + '. Nothing is charged here.';
       requestLink.textContent = 'Ask about availability';
-      requestLink.href = 'contact.html?subject=' + encodeURIComponent('National workbook availability');
+      requestLink.href = 'contact.html?subject=' + encodeURIComponent('National workbook availability')
+        + '&body=' + encodeURIComponent('Item: ' + (item || 'National workbook') + '\nLast listed price: ' + (price || '$199'));
       requestBlock.hidden = false;
       introEl.textContent = 'This product is paused. Preview the free 12-row sample or ask about availability.';
     } else if (customComparison) {
       requestCopy.textContent = 'The custom comparison is a scoped report: $79 for up to 10 places, with a source link and effective date on every line. Send the places and project types through the form. We confirm the scope in writing, then send a Stripe checkout or invoice. Nothing is charged here.';
       requestLink.textContent = 'Request the $79 comparison';
-      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Custom permit-fee comparison ($79): ');
-      requestNote.textContent = 'No card is charged on this page. The sample PDF on the fee page shows the format.';
+      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Custom permit-fee comparison ($79). Places and project types: ');
+      requestNote.textContent = 'No card is charged on this page. The free fee table on the fee page shows the format.';
       requestBlock.hidden = false;
       introEl.textContent = 'This report is ordered through the form. We confirm the scope before payment.';
     } else if (item) {
       requestCopy.textContent = 'There is no card checkout for ' + item + ' on this page'
         + (price ? ' right now; the published price is ' + price : '')
         + '. Nothing is charged here.';
-      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Availability and price: ' + item);
+      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Availability and price: ' + item + (price ? ' (' + price + ')' : ''));
+      requestNote.textContent = 'Use the form to ask about availability. Nothing is charged here.';
       requestBlock.hidden = false;
       introEl.textContent = 'This item is not on sale through this page right now. Use the button above to ask about availability.';
     } else {
