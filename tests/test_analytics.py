@@ -1,4 +1,5 @@
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -26,8 +27,9 @@ class AnalyticsAssetTest(unittest.TestCase):
             ("cc03783737fdd1d10c53dacf29e44e57", 12),
             ("e5924686d7b14ea27196b489c89747b0", 12),
         ):
-            self.assertIn(product, self.js)
-            self.assertIn("'%s'" % product.split("'")[0], self.js)
+            match = re.search(r"'%s': \['[^']+', '[^']+', (\d+)\]" % product, self.js)
+            self.assertIsNotNone(match, product)
+            self.assertEqual(int(match.group(1)), value)
         self.assertEqual(self.js.count("ev('purchase'"), 1)
         self.assertIn("value: it[2]", self.js)
 

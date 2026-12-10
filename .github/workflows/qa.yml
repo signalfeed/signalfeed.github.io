@@ -14,7 +14,7 @@ jobs:
       - name: Build and run QA guards
         run: python3 build.py
       - name: Build must match the source
-        run: git diff --exit-code
+        run: test -z "$(git status --porcelain)"
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Internal links
