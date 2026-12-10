@@ -320,19 +320,24 @@ for a in readiness.pages(ROOT / "src/mn-readiness.json", CONTACT):
     _built_urls.add(a["slug"])
 print("built", len(list((ROOT / "src").glob("*.json"))), "article sources")
 
-# QA guard: every article page this build writes must have a <loc> in sitemap.xml. The sitemap
-# is a plain file that this build never writes, so a new src/ page could render, pass every
-# other guard and stay invisible to crawlers. That is how inventory-sample.html was missed.
-# The static order steps in order/ are not article pages and are checked by their own guard.
+# QA guard: every page in the repo root must have a <loc> in sitemap.xml, under this host. The
+# sitemap is a plain file that this build never writes, so a page can render, pass every other
+# guard and stay invisible to crawlers. That is how inventory-sample.html and contact.html were
+# missed. Checkout steps in order/ are not content pages and stay out of the sitemap.
 _sitemap_file = ROOT / "sitemap.xml"
 if not _sitemap_file.exists():
     raise SystemExit("QA guard: sitemap.xml is missing")
-_sitemap_urls = set(re.findall(r"<loc>\s*https?://[^/]+/([^<\s]+)\s*</loc>", _sitemap_file.read_text()))
-_missing_from_sitemap = sorted(_built_urls - _sitemap_urls)
+_sitemap_urls = set(re.findall(r"<loc>https://signalfeed\.dev/([^<\s]*)</loc>", _sitemap_file.read_text()))
+_required_urls = set(_built_urls)
+for _p in ROOT.glob("*.html"):
+    if _p.name.startswith("google"):
+        continue
+    _required_urls.add("" if _p.name == "index.html" else _p.name)
+_missing_from_sitemap = sorted(_required_urls - _sitemap_urls)
 if _missing_from_sitemap:
     raise SystemExit("QA guard: page built but missing from sitemap.xml:\n  "
                      + "\n  ".join(_missing_from_sitemap))
-print("QA guard: every built page is in sitemap.xml")
+print("QA guard: every page in the repo root is in sitemap.xml")
 # QA guard: refuse to finish if any page has an empty or placeholder link (caught a live bug on 2026-11-27).
 import re as _re
 _bad = []
