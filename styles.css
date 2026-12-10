@@ -1098,18 +1098,21 @@ mark, .mark {
 }
 .tool-more {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 22px;
+  grid-template-columns: 1fr;
   margin-top: 22px;
-  padding-top: 18px;
+  padding-top: 10px;
   border-top: 1px solid var(--line-strong);
 }
 .tool-more a {
-  display: grid;
-  gap: 1px;
-  padding: 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
   text-decoration: none;
 }
+.tool-more a:last-child { border-bottom: 0; }
 .tool-name {
   font-family: var(--mono);
   font-size: 11.5px;
@@ -1518,6 +1521,244 @@ mark, .mark {
   line-height: 1.6;
 }
 .checker-note a { color: var(--ink); text-underline-offset: 3px; }
+.fix-plan {
+  margin-top: 20px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--signal);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.fix-plan h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.checker-results .fix-intro { margin-top: 6px; color: var(--muted); font-size: 12.5px; }
+.fix-plan ol { display: grid; gap: 9px; margin: 12px 0 0; padding-left: 22px; list-style: decimal; }
+.fix-plan li { color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+.fix-plan li::marker { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.fix-plan a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.result-actions .btn { min-height: 42px; padding: 0 15px; font-size: 13px; }
+.checker-results .copy-status { margin: 0; color: var(--muted); font-size: 12px; }
+.copy-fallback {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: 12px/1.5 var(--mono);
+  resize: vertical;
+}
+
+/* Backlog finder ---------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.find-hero h1 { max-width: 16ch; }
+.find-section { padding-top: clamp(30px, 4vw, 48px); }
+.find-card {
+  overflow: hidden;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 10px 10px 0 var(--signal), 0 24px 50px rgba(10, 27, 42, 0.1);
+}
+.find-title {
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 28px) 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.find-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 32px;
+  align-items: end;
+  padding: clamp(16px, 2.4vw, 22px) clamp(20px, 3vw, 28px) clamp(20px, 3vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+.find-field label,
+.find-sectors legend {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.find-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 15px var(--sans);
+}
+.find-field input::placeholder { color: var(--muted); }
+.find-sectors { min-width: 0; margin: 0; padding: 0; border: 0; }
+.find-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.find-chip {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 500 12.5px var(--sans);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.find-chip:hover { border-color: var(--ink); color: var(--ink); }
+.find-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.find-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px clamp(20px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+.find-count {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.find-csv { min-height: 40px; padding: 0 14px; font-size: 12.5px; }
+.find-cue { display: none; margin: 0; padding: 10px clamp(20px, 3vw, 28px); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.find-table-wrap { position: relative; overflow-x: auto; }
+.find-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.find-table.is-sector { min-width: 0; }
+.find-table.is-sector th:nth-child(n+2),
+.find-table.is-sector td:nth-child(n+2) { text-align: right; }
+.find-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.find-table th,
+.find-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.find-table thead th {
+  background: var(--paper-deep);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.find-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.find-table tbody tr:hover th,
+.find-table tbody tr:hover td { background: var(--paper-deep); }
+.find-table td a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.find-table td a:hover { text-decoration-color: var(--ink); }
+.find-table td strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.find-abbr { color: var(--muted); font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.04em; }
+.find-sub { display: block; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.find-none { color: var(--muted); }
+.find-loading { padding: 22px 14px; color: var(--muted); font-size: 13px; }
+.find-empty { margin: 0; padding: 26px clamp(20px, 3vw, 28px); color: var(--ink-soft); font-size: 14px; }
+.find-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 32px;
+  padding: 18px clamp(20px, 3vw, 28px) 22px;
+  border-top: 1px solid var(--line);
+}
+.find-foot p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.find-foot a { color: var(--ink); text-underline-offset: 3px; }
+.find-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 26px;
+}
+.find-note {
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper-light);
+}
+.find-note h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.find-note p { max-width: 42ch; margin: 10px 0 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.find-note-dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.find-note-dark p { color: rgba(244, 241, 230, 0.8); }
+
+@media (max-width: 760px) {
+  .find-controls { grid-template-columns: 1fr; align-items: start; }
+  .find-cue { display: block; }
+  .find-bar { flex-wrap: wrap; }
+  .find-csv { width: 100%; }
+  .find-foot { grid-template-columns: 1fr; }
+  .find-notes { grid-template-columns: 1fr; }
+  .find-table { display: block; min-width: 0; }
+  .find-table thead { display: none; }
+  .find-table tbody { display: block; }
+  .find-table tr { display: block; padding: 14px clamp(20px, 3vw, 28px); border-bottom: 1px solid var(--line); }
+  .find-table tr:last-child { border-bottom: 0; }
+  .find-table tbody th { position: static; display: block; padding: 0 0 8px; background: none; font-size: 15px; }
+  .find-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 4px 0; border: 0; }
+  .find-table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; }
+  .find-val { text-align: right; }
+  .find-table tbody tr:hover th, .find-table tbody tr:hover td { background: none; }
+  .find-table td a { font-size: 13.5px; }
+  .find-table td strong { font-size: 14px; }
+}
 
 /* Reveal ------------------------------------------------------------------ */
 html.js [data-reveal] {

@@ -12,6 +12,19 @@ function loadPdfEngine() {
   return pdfjsPromise;
 }
 let currentCheck = null;
+let lastResult = null;
+const FIX = {
+  "Structure tags": ["Rebuild the tag tree so every page has structure.", "automatic-pdf-accessibility-rebuild.html"],
+  "Marked as tagged": ["Set the Marked flag and add tags to the pages that need them.", "automatic-pdf-accessibility-rebuild.html"],
+  "Document language": ["Set the document language in the file properties.", "verapdf-pdf-ua-errors.html"],
+  "Document title": ["Add a title that describes the document, not the file name.", "verapdf-pdf-ua-errors.html"],
+  "Title shown instead of file name": ["Turn on DisplayDocTitle so readers announce the title.", "verapdf-pdf-ua-errors.html"],
+  "Possible scanned pages": ["OCR the scans, then add tags and reading order.", "scanned-minutes-accessible.html"],
+  "Pages with no text": ["Check whether the page is blank. OCR any page that carries content.", "scanned-minutes-accessible.html"],
+  "Heading tags": ["Tag headings in order, from H1 down.", "accessible-word-to-pdf.html"],
+  "Figure alt text": ["Add alt text to informative images and mark decorative ones.", "accessible-word-to-pdf.html"],
+  "Table header tags": ["Tag header cells and set their scope.", "accessible-budget-tables.html"]
+};
 function releaseCheck(run) {
   if (run.task && !run.cleanup) run.cleanup = run.task.destroy().catch(() => {});
   return run.cleanup;
@@ -112,15 +125,91 @@ async function check(file, run) {
       : "No table tags detected.");
   const icon = {ok: "Found", bad: "Problem", warn: "Review"};
   const fails = rows.filter(r => r[1] === "bad").length, reviews = rows.filter(r => r[1] === "warn").length;
+  const fixes = rows.filter(r => r[1] !== "ok")
+    .sort((a, b) => (a[1] === "bad" ? 0 : 1) - (b[1] === "bad" ? 0 : 1))
+    .map(r => {
+      const f = FIX[r[0]] || ["Review this item before delivery.", "title-ii-pdf-guide.html"];
+      return "<li><strong>" + esc(r[0]) + ".</strong> " + esc(f[0]) + " <a href='" + f[1] + "'>How to fix it</a></li>";
+    });
+  lastResult = {name: file.name, pages: doc.numPages, checked: pages, fails, reviews, rows};
   $("results").innerHTML = "<h2>Results for " + esc(file.name) + "</h2><p>" + doc.numPages + " page(s)" + (doc.numPages > pages ? ", first " + pages + " checked" : "") + ". " +
     "<span class='" + (fails ? "bad" : "ok") + "'>" + fails + " potential problem(s) flagged.</span> " + reviews + " item(s) need review. " +
     "These basic signals do not establish that the PDF is accessible; reading order, tag correctness and descriptions need a person and a screen reader." +
     "</p><p class='result-scroll-note note'>Swipe or scroll sideways to see all table columns.</p><table class='result-table'><caption class='note' style='text-align:left'>Basic structural signals</caption><thead><tr><th scope='col'>Signal</th><th scope='col'>Result</th><th scope='col'>Details</th></tr></thead><tbody>" +
     rows.map(r => "<tr><th scope='row'>" + r[0] + "</th><td class='" + r[1] + "'>" + icon[r[1]] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody></table>" +
+    "<div class='fix-plan'><h3>Fix in this order</h3>" + (fixes.length
+      ? "<p class='fix-intro'>Start with the problems, then the items to review. Each link opens a short guide.</p><ol>" + fixes.join("") + "</ol>"
+      : "<p class='fix-intro'>No structural problems were flagged. The manual checks below still apply.</p>") + "</div>" +
+    "<div class='result-actions'><button class='btn btn-primary' id='copy-summary' type='button'>Copy summary</button><button class='btn btn-ghost' id='check-another' type='button'>Check another PDF</button><p class='copy-status' id='copy-status' role='status' aria-live='polite'></p></div>" +
     "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the full check? <a href='https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below'>Send us a public link to the file</a> and we will run veraPDF (PDF/UA-1) and send you the report free, with a plain-English list of what to fix.</p>";
   $("view-results").hidden = false;
   $("status").textContent = "Done: " + file.name + ". Results are below; use View results to read them.";
 }
+const plain = s => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+function summaryText() {
+  if (!lastResult) return "";
+  const r = lastResult;
+  const lines = [
+    "SignalFeed PDF quick check",
+    "File: " + r.name,
+    "Checked: " + new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"}),
+    "Pages: " + r.pages + (r.pages > r.checked ? " (first " + r.checked + " checked)" : ""),
+    "Potential problems: " + r.fails + " | Need review: " + r.reviews,
+    ""
+  ];
+  r.rows.forEach(row => lines.push(plain(row[0]) + " — " + ({ok: "Found", bad: "Problem", warn: "Review"}[row[1]]) + " — " + plain(row[2])));
+  lines.push("", "This is a basic structural check, not a PDF/UA conformance test.", "https://signalfeed.dev/checker.html");
+  return lines.join("\n");
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+function showCopyFallback(text) {
+  const status = $("copy-status");
+  if (!status) return;
+  status.replaceChildren();
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.rows = 6;
+  ta.className = "copy-fallback";
+  ta.setAttribute("aria-label", "Summary text to copy");
+  const note = document.createElement("span");
+  note.textContent = " Copy failed. The text is selected: press Ctrl+C or Command+C.";
+  status.append(ta, note);
+  ta.focus();
+  ta.select();
+}
+$("results").addEventListener("click", async e => {
+  if (e.target.closest("#copy-summary")) {
+    const text = summaryText();
+    const ok = await copyText(text);
+    const status = $("copy-status");
+    if (status) {
+      if (ok) status.textContent = "Summary copied to the clipboard.";
+      else showCopyFallback(text);
+    }
+  }
+  if (e.target.closest("#check-another")) {
+    lastResult = null;
+    $("results").replaceChildren();
+    $("view-results").hidden = true;
+    $("status").textContent = "Choose a PDF when you are ready.";
+    $("file").focus();
+  }
+});
 $("cancel-check").addEventListener("click", () => {
   const run = currentCheck;
   if (!run) return;
@@ -134,6 +223,7 @@ $("file").addEventListener("change", async e => {
   const file = e.target.files[0];
   if (!file || currentCheck) return;
   e.target.value = ""; // Allow choosing the same file again after a check or error.
+  lastResult = null;
   $("results").replaceChildren();
   $("view-results").hidden = true;
   if (!file.size || file.size > 50 * 1024 * 1024) {

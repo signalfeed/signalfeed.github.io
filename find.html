@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State PDF backlog finder — SignalFeed</title>
+<meta name="description" content="Find the measured ADA Title II PDF backlog for your state: cities, counties, special districts, universities and state government. Source-linked, with sample sizes and limits.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="canonical" href="https://signalfeed.dev/find.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="State PDF backlog finder — SignalFeed">
+<meta property="og:description" content="Pick a state and a sector to see the measured PDF backlog, with sample sizes and sources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/find.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-data-vendor-20261208.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=6">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="sf-mark" viewBox="0 0 32 32">
+    <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="SignalFeed.dev home">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+      <span class="word">SignalFeed</span><span class="dev">.dev</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#services">What we do</a>
+      <a href="index.html#evidence">Evidence</a>
+      <a href="index.html#deadline">The deadline</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#guides">Guides</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="index.html#services">What we do</a>
+    <a href="index.html#evidence">Evidence</a>
+    <a href="index.html#deadline">The deadline</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="checker.html">Free PDF check <span aria-hidden="true">↗</span></a>
+    <a href="find.html">Backlog finder <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="checker-hero find-hero" aria-labelledby="find-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Free tool · 156 state and sector pages</span></p>
+      <h1 id="find-title">Find your state's backlog.</h1>
+      <p class="lede">Pick a state and a sector to see what we measured: how many PDFs we sampled, how many had no structure tags, and how many were scans. Every page shows its method, sample and limits.</p>
+    </div>
+  </section>
+
+  <section class="section find-section" aria-labelledby="find-card-title">
+    <div class="wrap">
+      <div class="find-card">
+        <div class="checker-head">
+          <span>BACKLOG FINDER / 48 STATES AND TERRITORIES</span>
+          <span class="checker-badge">Source-linked</span>
+        </div>
+
+        <h2 class="find-title" id="find-card-title">Search the index.</h2>
+
+        <div class="find-controls">
+          <div class="find-field">
+            <label for="find-q">State or territory</label>
+            <input id="find-q" type="search" placeholder="For example, Ohio or OH" autocomplete="off" spellcheck="false">
+          </div>
+          <fieldset class="find-sectors">
+            <legend>Sector</legend>
+            <div class="find-chips" id="find-chips"></div>
+          </fieldset>
+        </div>
+
+        <div class="find-bar">
+          <p class="find-count" id="find-count" role="status" aria-live="polite">Loading the index…</p>
+          <button class="btn btn-ghost find-csv" id="find-csv" type="button" disabled>Download this view · CSV</button>
+        </div>
+
+        <p class="find-cue">Each state lists its sectors below. Tap a figure to open its page.</p>
+
+        <div class="find-table-wrap" role="region" aria-label="State and sector backlog table" tabindex="0">
+          <table class="find-table" id="find-table">
+            <caption>Measured PDF backlog by state and sector. Snapshot 26 November 2026.</caption>
+            <thead id="find-head"></thead>
+            <tbody id="find-rows">
+              <tr><td class="find-loading">Loading the index…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="find-empty" id="find-empty" hidden>No state matches that search. Try the full name or the two-letter abbreviation.</p>
+
+        <div class="find-foot">
+          <p><strong>How to read a cell:</strong> the share is the part of the sampled PDFs with no structure tags. The small line is the number of PDFs in the sample. A dash means we have no page for that sector in that state.</p>
+          <p>These are automated signals from a sample, not a conformance audit. A low sample can miss documents on other parts of a website. <a href="title-ii-pdf-backlog-index.html">Read the method and limits&nbsp;↗</a></p>
+        </div>
+      </div>
+
+      <div class="find-notes">
+        <div class="find-note">
+          <h2>Need the city-level rows?</h2>
+          <p>The public sample is free to filter and export. The full workbook is paused while we move it to a new home.</p>
+          <a class="btn btn-ghost" href="https://signalfeed.dev/data/">Open the city data <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="find-note find-note-dark">
+          <h2>Your state not here?</h2>
+          <p>We add states and sectors as we measure them. Tell us which one you need and we will say what a measurement takes.</p>
+          <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Ask for a state <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="index.html" aria-label="SignalFeed.dev home">
+          <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+          <span class="word">SignalFeed</span><span class="dev">.dev</span>
+        </a>
+        <p>Public information, made useful. Documents, data and tools — checked, source-linked, honestly reported.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <h2>What we do</h2>
+        <a href="index.html#services">Documents</a>
+        <a href="index.html#services">Data</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#partner">Partner desk</a>
+      </nav>
+      <nav class="foot-col" aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="https://signalfeed.dev/offerings.html">All offerings</a>
+        <a href="index.html#guides">Guides</a>
+        <a href="checker.html">Free PDF check</a>
+        <a href="find.html">Backlog finder</a>
+      </nav>
+      <nav class="foot-col" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="contact.html">Contact us</a>
+        <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Upwork</a>
+        <a href="https://signalfeeddev.substack.com/subscribe">Newsletter</a>
+        <a href="https://signalfeed.dev/accessibility.html">Accessibility</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> SignalFeed.dev</p>
+      <p>General information, not legal advice. We don’t issue compliance certificates; we report exactly what was checked.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=2"></script>
+<script type="module" src="find.js?v=1"></script>
+</body>
+</html>
