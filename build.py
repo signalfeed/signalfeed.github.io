@@ -308,14 +308,31 @@ for f in (ROOT / "src").glob("*.json"):
         _a = json.loads(f.read_text())
         if isinstance(_a, dict) and _a.get("slug"): SLUGS.add(_a["slug"])
     except Exception: pass
+_built_urls = set()
 for f in sorted((ROOT / "src").glob("*.json")):
     if f.name == "mn-readiness.json":
         continue
     a = json.loads(f.read_text())
     (ROOT / a["slug"]).write_text(article(a))
+    _built_urls.add(a["slug"])
 for a in readiness.pages(ROOT / "src/mn-readiness.json", CONTACT):
     (ROOT / a["slug"]).write_text(article(a))
+    _built_urls.add(a["slug"])
 print("built", len(list((ROOT / "src").glob("*.json"))), "article sources")
+
+# QA guard: every article page this build writes must have a <loc> in sitemap.xml. The sitemap
+# is a plain file that this build never writes, so a new src/ page could render, pass every
+# other guard and stay invisible to crawlers. That is how inventory-sample.html was missed.
+# The static order steps in order/ are not article pages and are checked by their own guard.
+_sitemap_file = ROOT / "sitemap.xml"
+if not _sitemap_file.exists():
+    raise SystemExit("QA guard: sitemap.xml is missing")
+_sitemap_urls = set(re.findall(r"<loc>\s*https?://[^/]+/([^<\s]+)\s*</loc>", _sitemap_file.read_text()))
+_missing_from_sitemap = sorted(_built_urls - _sitemap_urls)
+if _missing_from_sitemap:
+    raise SystemExit("QA guard: page built but missing from sitemap.xml:\n  "
+                     + "\n  ".join(_missing_from_sitemap))
+print("QA guard: every built page is in sitemap.xml")
 # QA guard: refuse to finish if any page has an empty or placeholder link (caught a live bug on 2026-11-27).
 import re as _re
 _bad = []
