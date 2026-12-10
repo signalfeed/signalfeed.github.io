@@ -59,7 +59,7 @@ class AnalyticsAssetTest(unittest.TestCase):
         for field in ("email", "stripe_receipt", "file_url", "page_count", "notes"):
             self.assertIn('name="%s"' % field, html)
         self.assertIn('value="https://signalfeed.dev/preflight-received.html"', html)
-        self.assertIn("PAID $49 pre-flight intake — SignalFeed", html)
+        self.assertIn("New $49 pre-flight order — SignalFeed", html)
         self.assertNotIn("docs.google.com/forms", html)
         received = (ROOT / "preflight-received.html").read_text()
         self.assertNotIn('name="robots" content="noindex"', received)
