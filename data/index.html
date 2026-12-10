@@ -80,6 +80,17 @@
 <a class="btn btn-primary" href="/data/" aria-current="page">Preview city data</a>
 </nav></div></header>
 <main id="main" tabindex="-1">
+<article class="shell" id="paid-note" hidden style="margin:18px auto 0;max-width:1040px;border:1px solid #b58a2b;border-left:5px solid #b58a2b;border-radius:12px;padding:16px 18px;background:#fff8e6">
+<h2 style="margin:0 0 8px;font-size:1.05rem">If you just paid $199 for the city workbook</h2>
+<p style="margin:0">The workbook portal is paused while the data service moves to a SignalFeed domain, so this page cannot open the workbook yet. Reply to your Stripe receipt email and we will refund your payment or send the workbook as soon as the portal returns. The free 12-row preview below stays open.</p>
+</article>
+<script>
+(function () {
+  if (new URLSearchParams(location.search).has("session_id")) {
+    document.getElementById("paid-note").hidden = false;
+  }
+})();
+</script>
 <section class="hero"><div class="shell hero-layout"><div><p class="eyebrow">SignalFeed · National Title II PDF Backlog Index</p><h1>Find the city rows you need.</h1><p class="lede">Browse a real, source-linked preview of our city measurements. Filter it like a spreadsheet, then export the rows on screen to CSV or Excel.</p><div class="hero-actions"><a class="button button-primary" href="#sample-title">Explore the free sample</a></div></div><div class="snapshot"><figure class="city-excerpt"><figcaption><strong>Estimated pages flagged</strong><span>3 selected city records</span></figcaption><ul><li><div class="city-stats"><div><b>Garden Grove, CA</b><small>58 PDFs analyzed</small></div><strong>114,844</strong></div><div class="city-track" aria-hidden="true"><i style="width:95.70%"></i></div></li><li><div class="city-stats"><div><b>Charlotte, NC</b><small>60 PDFs analyzed</small></div><strong>32,903</strong></div><div class="city-track" aria-hidden="true"><i style="width:27.42%"></i></div></li><li><div class="city-stats"><div><b>El Paso, TX</b><small>59 PDFs analyzed</small></div><strong>18,943</strong></div><div class="city-track" aria-hidden="true"><i style="width:15.79%"></i></div></li></ul></figure><div class="coverage-copy"><span>Usable city measurements</span><strong>303 <span>of 657</span></strong></div><progress class="coverage-track" max="657" value="303" aria-label="303 of 657 target cities have usable measurements">46%</progress><div class="coverage-meta"><span>354 without usable measurements</span><span>42 states · as of Nov 26, 2026</span></div></div></div></section>
 <section class="section"><div class="shell"><div class="section-head"><h2 id="sample-title" tabindex="-1">Explore the sample</h2><p>This is a deliberately selected 12-row preview, not a random sample or a live feed. The complete workbook lists all targeted cities and marks which measurements are usable.</p></div>
 <div class="panel"><p class="access-state" id="access-state" role="status" aria-live="polite">Loading the public sample…</p><div class="controls"><div class="filter-grid">

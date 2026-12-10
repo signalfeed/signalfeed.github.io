@@ -337,3 +337,28 @@ if _stuck:
     raise SystemExit("QA guard: page links to the access page instead of the order step:\n  "
                       + "\n  ".join(_stuck[:20]))
 print("QA guard: no generated page sends a buyer to the access page")
+
+# QA guard: the delivery pages and their payloads. Each /d/ page must link a real file in its
+# own folder, and no delivered workbook or zip may carry a dead storefront link.
+import zipfile as _zip
+_dl = []
+for _page in (ROOT / "d").glob("*/index.html"):
+    _t = _page.read_text()
+    _hrefs = [h for h in re.findall(r'href="([^"#]+)"', _t) if not h.startswith(("http", "/", "mailto"))]
+    _file = _page.parent / _hrefs[0] if _hrefs else None
+    if not _file or not _file.exists() or _file.stat().st_size < 1024:
+        _dl.append(f"{_page.parent.name}: no usable download file")
+for _f in list((ROOT / "d").glob("*/*")) + list((ROOT / "downloads").glob("*")):
+    if _f.suffix.lower() not in (".xlsx", ".zip"):
+        continue
+    try:
+        with _zip.ZipFile(_f) as _z:
+            for _n in _z.namelist():
+                if _n.endswith((".xml", ".rels", ".html")) and b"gumroad" in _z.read(_n).lower():
+                    _dl.append(f"{_f.name}: dead storefront link inside {_n}")
+    except _zip.BadZipFile:
+        _dl.append(f"{_f.name}: not a readable zip or workbook")
+if _dl:
+    raise SystemExit("QA guard: delivery payload problem:\n  " + "\n  ".join(_dl[:20]))
+print("QA guard: every delivery page has its file and no payload names the old store")
+
