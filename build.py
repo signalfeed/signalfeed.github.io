@@ -332,7 +332,7 @@ if not _sitemap_file.exists():
 _sitemap_urls = set(re.findall(r"<loc>https://signalfeed\.dev/([^<\s]*)</loc>", _sitemap_file.read_text()))
 _required_urls = set(_built_urls)
 for _p in ROOT.glob("*.html"):
-    if _p.name.startswith("google") or _p.name == "404.html":
+    if _p.name.startswith("google") or _p.name in ("404.html", "preflight-intake.html"):
         continue
     _required_urls.add("" if _p.name == "index.html" else _p.name)
 _missing_from_sitemap = sorted(_required_urls - _sitemap_urls)

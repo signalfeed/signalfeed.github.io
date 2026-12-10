@@ -33,6 +33,13 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertEqual(self.js.count("ev('purchase'"), 1)
         self.assertIn("value: it[2]", self.js)
 
+    def test_preflight_checkout(self):
+        html = (ROOT / "preflight.html").read_text()
+        self.assertIn("$49", html)
+        self.assertIn("Pay $49 on Stripe", html)
+        self.assertIn("https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06", html)
+        self.assertIn("$49", (ROOT / "preflight-intake.html").read_text())
+
     def test_tag_on_every_root_page(self):
         pages = sorted(ROOT.glob("*.html"))
         self.assertGreaterEqual(len(pages), 280)
