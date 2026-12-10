@@ -1,7 +1,7 @@
 """Build SignalFeed research articles from src/*.json. Run: python3 build.py"""
 import json, html, re
 import urllib.request, urllib.error
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlencode
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -30,9 +30,9 @@ for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
             if _pm:
                 _prices.add(int(_pm.group(1)))
     if not _prices:
-        raise SystemExit(f"QA guard: no page links offer {_offer} with a price")
+        raise SystemExit(f"QA guard: order.html no page links offer {_offer} with a price")
     if _prices != {_meta["price"]}:
-        raise SystemExit(f"QA guard: checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
+        raise SystemExit(f"QA guard: order.html checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
@@ -443,38 +443,51 @@ if "signalfeed.gumroad.com" in _order_txt.split("<!-- checkout:noscript:start --
     raise SystemExit("QA guard: the no-JavaScript list names an alternate checkout")
 _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
-    raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
+    raise SystemExit(f"QA guard: order.html checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
 _cards = {}
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
-        raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
+        raise SystemExit(f"QA guard: order.html checkout inventory has no price for {_offer}")
     _card = str(_meta.get("card") or "")
     if not _card.startswith("https://buy.stripe.com/"):
-        raise SystemExit(f"QA guard: checkout inventory card link for {_offer} is not a Stripe link")
+        raise SystemExit(f"QA guard: order.html checkout inventory card link for {_offer} is not a Stripe link")
     if _card in _cards:
-        raise SystemExit(f"QA guard: checkout card link for {_offer} duplicates {_cards[_card]}")
+        raise SystemExit(f"QA guard: order.html checkout card link for {_offer} duplicates {_cards[_card]}")
     _cards[_card] = _offer
+    _link_id = _card.rstrip("/").rsplit("/", 1)[-1]
+    try:
+        _post = urlencode({"eid": "NA", "browser_locale": "en-US", "browser_timezone": "America/Chicago"}).encode()
+        _sreq = urllib.request.Request(
+            f"https://merchant-ui-api.stripe.com/payment-links/{_link_id}", data=_post,
+            headers={"Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "SignalFeedBuild/1.0"}, method="POST")
+        with urllib.request.urlopen(_sreq, timeout=15) as _sresp:
+            _session = json.loads(_sresp.read())
+    except Exception as _err:
+        raise SystemExit(f"QA guard: order.html could not read the Stripe checkout for {_offer} ({_err}); a network failure fails the build")
+    _total = (_session.get("total_summary") or {}).get("total")
+    if _total != _meta["price"] * 100:
+        raise SystemExit(f"QA guard: order.html Stripe checkout for {_offer} charges {(_total or 0)//100}, not ${_meta['price']}")
     if "alt" in _meta:
         _alt = str(_meta["alt"])
         if not _alt.startswith("https://signalfeed.gumroad.com/l/"):
-            raise SystemExit(f"QA guard: alternate checkout for {_offer} is not an expected host")
+            raise SystemExit(f"QA guard: order.html alternate checkout for {_offer} is not an expected host")
         try:
             _req = urllib.request.Request(_alt, method="HEAD", headers={"User-Agent": "SignalFeedBuild/1.0"})
             with urllib.request.urlopen(_req, timeout=10) as _resp:
                 if _resp.status != 200:
-                    raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_resp.status}")
+                    raise SystemExit(f"QA guard: order.html alternate checkout for {_offer} answered {_resp.status}")
             _wreq = urllib.request.Request(_alt + "?wanted=true", headers={"User-Agent": "SignalFeedBuild/1.0"})
             with urllib.request.urlopen(_wreq, timeout=15) as _wresp:
                 _final = _wresp.geturl()
             _ppm = re.search(r"[?&]price=(\d+)", _final)
             if not _ppm:
-                raise SystemExit(f"QA guard: alternate checkout for {_offer} did not show a price")
+                raise SystemExit(f"QA guard: order.html alternate checkout for {_offer} did not show a price")
             if int(_ppm.group(1)) != _meta["price"] * 100:
-                raise SystemExit(f"QA guard: alternate checkout for {_offer} charges {int(_ppm.group(1))//100}, not ${_meta['price']}")
+                raise SystemExit(f"QA guard: order.html alternate checkout for {_offer} charges {int(_ppm.group(1))//100}, not ${_meta['price']}")
         except urllib.error.HTTPError as _err:
-            raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_err.code}")
+            raise SystemExit(f"QA guard: order.html alternate checkout for {_offer} answered {_err.code}")
         except Exception as _err:
-            raise SystemExit(f"QA guard: could not reach alternate checkout for {_offer} ({_err}); a network failure fails the build")
+            raise SystemExit(f"QA guard: order.html could not reach alternate checkout for {_offer} ({_err}); a network failure fails the build")
 if "alt" in _inv.get("qfybb", {}):
     raise SystemExit("QA guard: the $24 pack has no alternate checkout product")
 
@@ -531,7 +544,7 @@ for _offer, _meta in _inv.items():
     if _offer == "qfybb" and "gumroad.com" in _check:
         raise SystemExit("QA guard: the pack order page names an alternate checkout")
 print("QA guard: static order pages match the inventory")
-print("QA guard: checkout inventory, prices and alternate links are valid")
+print("QA guard: order.html checkout inventory, prices and alternate links are valid")
 
 
 
