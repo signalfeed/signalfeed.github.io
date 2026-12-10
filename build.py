@@ -36,24 +36,7 @@ for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
-GA4 = r'''<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFZY0PMM7Q"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-LFZY0PMM7Q',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
-(function(){
-  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
-  document.addEventListener('click',function(e){
-    var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;
-    var h=a.getAttribute('href')||'';
-    if(/buy\.stripe\.com|gumroad\.com/.test(h))ev('begin_checkout',{link_url:h});
-    else if(/docs\.google\.com\/forms/.test(h))ev('form_open',{link_url:h});
-    else if(/^mailto:/.test(h))ev('contact_click',{method:'email'});
-    else if(/upwork\.com/.test(h))ev('upwork_click',{});
-    else if(/substack\.com/.test(h))ev('newsletter_click',{});
-  },true);
-})();
-</script>'''
+GA4 = '<script src="/analytics.js" defer></script>'
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
     ("public-universities-title-ii-pdfs.html", "Public universities and the 2027 Title II deadline", "Regulation"),
@@ -145,7 +128,7 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
-<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views without cookies. Google Analytics 4 (G-LFZY0PMM7Q) measures page views and events with cookies; ad personalization is off. <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
+<p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
 {CLOUDFLARE_ANALYTICS}
 </body>

@@ -26,24 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Text-based PDF rebuild","serviceType":"PDF accessibility remediation","provider":{"@type":"Organization","name":"SignalFeed","url":"https://signalfeed.dev/"},"areaServed":"United States","description":"Tag tree, reading order, title, language, alt text and table headers for text-based PDFs, with automated veraPDF checks. Forms, scans and complex layouts are declined."}
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFZY0PMM7Q"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-LFZY0PMM7Q',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
-(function(){
-  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
-  document.addEventListener('click',function(e){
-    var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;
-    var h=a.getAttribute('href')||'';
-    if(/buy\.stripe\.com|gumroad\.com/.test(h))ev('begin_checkout',{link_url:h});
-    else if(/docs\.google\.com\/forms/.test(h))ev('form_open',{link_url:h});
-    else if(/^mailto:/.test(h))ev('contact_click',{method:'email'});
-    else if(/upwork\.com/.test(h))ev('upwork_click',{});
-    else if(/substack\.com/.test(h))ev('newsletter_click',{});
-  },true);
-})();
-</script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
