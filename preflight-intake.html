@@ -27,12 +27,12 @@
 <h1>One step left: submit your file.</h1>
 <p>If you reached this page after paying for the pre-flight check, submit the public link and page count for the PDF. The form does not take uploads. Do not send files with personal information.</p><p>If you have not paid, start on the <a href="preflight.html">pre-flight page</a>.</p>
 <form class="intake-form" action="https://formsubmit.co/1454ef10ae5c317041bde90277e8f747" method="POST">
-<input type="hidden" name="_subject" value="PAID $49 pre-flight intake — SignalFeed">
+<input type="hidden" name="_subject" value="Payment claimed — $49 pre-flight intake — SignalFeed">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" value="https://signalfeed.dev/preflight-received.html">
 <input type="hidden" name="_url" value="https://signalfeed.dev/preflight-intake.html">
-<input type="hidden" name="payment_status" value="paid $49">
+<input type="hidden" name="payment_status" value="payment claimed; verify Stripe receipt">
 <input type="hidden" name="source" value="preflight-intake">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div><label for="intake-name">Name (optional)</label><input id="intake-name" name="name" type="text" autocomplete="name"></div>
@@ -44,7 +44,7 @@
 <div class="intake-check"><input id="intake-confirm" name="confirm" type="checkbox" value="yes" required><label for="intake-confirm">I understand this sends a link, not the file.</label></div>
 <button class="btn btn-primary" type="submit">Send the file details</button>
 </form>
-<p class="small">The form sends these details to our intake inbox through FormSubmit. It does not upload the PDF. Do not send personal information.</p>
+<p class="small">The form sends these details to our intake inbox through FormSubmit. We check the Stripe receipt before we start; this form does not verify payment. It does not upload the PDF. Do not send personal information.</p>
 <p>If we cannot open the file, it has personal information, or it is over 200 pages, we refund the $49. If it is a fillable form, scan or image-led file, we send the report and say a rebuild is not a fit.</p>
 <p>We send the report within two business days after we receive the link.</p>
 <p>If you paid but cannot use the form, reply to the Stripe receipt and tell us. Keep the receipt; it has your payment reference.</p>

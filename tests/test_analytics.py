@@ -35,10 +35,17 @@ class AnalyticsAssetTest(unittest.TestCase):
 
     def test_preflight_checkout(self):
         html = (ROOT / "preflight.html").read_text()
+        pay = "https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06"
         self.assertIn("$49", html)
         self.assertIn("Pay $49 on Stripe", html)
-        self.assertIn("https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06", html)
+        self.assertIn(pay, html)
+        self.assertGreaterEqual(html.count(pay), 2)
+        self.assertLess(html.find(pay), html.find("<h2"))
         self.assertIn("$49", (ROOT / "preflight-intake.html").read_text())
+
+    def test_guides_link_to_preflight(self):
+        for page in ("title-ii-pdf-guide.html", "pdf-remediation-cost.html", "verapdf-pdf-ua-errors.html"):
+            self.assertIn('href="preflight.html"', (ROOT / page).read_text(), page)
 
     def test_preflight_intake_form(self):
         html = (ROOT / "preflight-intake.html").read_text()
@@ -46,7 +53,7 @@ class AnalyticsAssetTest(unittest.TestCase):
         for field in ("email", "stripe_receipt", "file_url", "page_count", "notes"):
             self.assertIn('name="%s"' % field, html)
         self.assertIn('value="https://signalfeed.dev/preflight-received.html"', html)
-        self.assertIn("PAID $49 pre-flight intake", html)
+        self.assertIn("Payment claimed — $49 pre-flight intake", html)
         self.assertNotIn("docs.google.com/forms", html)
         received = (ROOT / "preflight-received.html").read_text()
         self.assertIn("noindex", received)
