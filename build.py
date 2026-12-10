@@ -444,12 +444,16 @@ if "signalfeed.gumroad.com" in _order_txt.split("<!-- checkout:noscript:start --
 _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
     raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
+_cards = {}
 for _offer, _meta in _inv.items():
     if not isinstance(_meta.get("price"), int) or _meta["price"] <= 0:
         raise SystemExit(f"QA guard: checkout inventory has no price for {_offer}")
     _card = str(_meta.get("card") or "")
     if not _card.startswith("https://buy.stripe.com/"):
         raise SystemExit(f"QA guard: checkout inventory card link for {_offer} is not a Stripe link")
+    if _card in _cards:
+        raise SystemExit(f"QA guard: checkout card link for {_offer} duplicates {_cards[_card]}")
+    _cards[_card] = _offer
     if "alt" in _meta:
         _alt = str(_meta["alt"])
         if not _alt.startswith("https://signalfeed.gumroad.com/l/"):
@@ -489,7 +493,7 @@ for _offer, _meta in _inv.items():
     if "alt" in _meta:
         _backup = f'''<h2>Another way to pay</h2>
 <p>If the card page does not work, this item also sells at the same price. That copy is an earlier version of the same workbook.</p>
-<p><a href="{_meta["alt"]}">Pay ${_price} at the alternate checkout</a></p>
+<p><a href="{_meta["alt"]}" target="_blank" rel="noopener">Pay ${_price} at the alternate checkout</a></p>
 <p class="note">The alternate checkout takes the card on its own page and emails the receipt.</p>
 '''
     _page = f'''<!doctype html>
