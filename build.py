@@ -470,7 +470,7 @@ for _offer, _meta in _inv.items():
         except urllib.error.HTTPError as _err:
             raise SystemExit(f"QA guard: alternate checkout for {_offer} answered {_err.code}")
         except Exception as _err:
-            print(f"QA guard warning: could not reach alternate checkout for {_offer}: {_err}")
+            raise SystemExit(f"QA guard: could not reach alternate checkout for {_offer} ({_err}); a network failure fails the build")
 if "alt" in _inv.get("qfybb", {}):
     raise SystemExit("QA guard: the $24 pack has no alternate checkout product")
 
