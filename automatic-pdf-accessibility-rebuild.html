@@ -68,9 +68,9 @@
 <p>We tested it on 34 agenda and minutes PDFs from county, school district, special district and state agency websites the engine had never seen (holdout test, December 2026). Of the 20 that were already tagged, none passed PDF/UA as posted. After the rebuild, 33 of 34 passed veraPDF and 31 of 34 also kept every number and passed the structure check.</p>
 <h2>What it is not</h2>
 <ul>
-<li>Not a conformance certificate: automated checks can show a file fails; they can't prove it is fully accessible. A person should confirm reading order and wording, especially for complex layouts.</li>
-<li>Not for scanned documents without review: OCR text can contain misreads, so those always get human editing.</li>
-<li>Images get flagged for alt text; describing an image needs a person.</li>
+<li>Not a conformance certificate: automated checks can show a file fails; they can't prove it is fully accessible. You should confirm the reading order and wording before you publish the file, especially for complex layouts.</li>
+<li>Not for scanned documents: OCR text can contain misreads, and this rebuild does not recover text from scans. We decline scanned files.</li>
+<li>Images are flagged, not described. We decline image-led files.</li>
 </ul>
 <h2>For remediation firms</h2>
 <p>If you remediate documents for public agencies, the engine can take the simple end of your queue as a fast first pass. Send up to 10 public, non-confidential documents (nothing with personal information) and we'll return them tagged, with veraPDF reports, free: <a href="contact.html?subject=Autotag%20trial">email us</a>.</p>

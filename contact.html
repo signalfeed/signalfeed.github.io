@@ -37,7 +37,7 @@
 
     <h2>Start a project or ask a question</h2>
     <p><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Open the SignalFeed form</a></p>
-    <p>Tell us what you need: a document set to make accessible, a data question, a custom table, a correction to a published page, or a free two-page sample. You don't need an account. The form asks for an email so we can reply. Quoted work is paid through Stripe's own checkout or a Stripe invoice.</p>
+    <p>Tell us what you need: a document set to make accessible, a data question, a custom table, a correction to a published page, or a free two-page sample. You don't need an account. The form asks for an email so we can reply. We confirm the scope in writing before we send a Stripe checkout or invoice. No card is charged on this page.</p>
 
     <h2>What to send</h2>
     <ul class="contact-list">
@@ -67,15 +67,17 @@
 </main>
 <script>
 (function () {
-  var subject = new URLSearchParams(location.search).get('subject');
+  var params = new URLSearchParams(location.search);
+  var subject = params.get('subject');
   if (!subject) return;
+  var detail = params.get('body') || '';
   var note = document.getElementById('subject-note');
   note.textContent = 'Your note is about: ' + subject;
   note.hidden = false;
   var form = document.querySelector('a[href*="viewform"]');
   if (form) {
     var url = new URL(form.href);
-    url.searchParams.set('entry.1343052519', subject);
+    url.searchParams.set('entry.1343052519', detail ? subject + '\n\n' + detail : subject);
     form.href = url.href;
   }
 })();

@@ -236,7 +236,15 @@
     var requestBlock = document.getElementById('request-block');
     var requestCopy = document.getElementById('request-copy');
     var requestLink = document.getElementById('request-link');
-    if (item) {
+    var pausedWorkbook = /^title-ii-backlog/.test(offer) || price === '$199';
+    if (pausedWorkbook) {
+      requestCopy.textContent = 'This workbook is not for sale right now. The last listed price was '
+        + (price || '$199') + '. Nothing is charged here.';
+      requestLink.textContent = 'Ask about availability';
+      requestLink.href = 'contact.html?subject=' + encodeURIComponent('National workbook availability');
+      requestBlock.hidden = false;
+      introEl.textContent = 'This workbook is paused. Preview the free 12-row sample or ask about availability.';
+    } else if (item) {
       requestCopy.textContent = 'There is no card checkout for ' + item + ' on this page'
         + (price ? ' right now; the published price is ' + price : '')
         + '. Nothing is charged here.';
