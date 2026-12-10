@@ -1,6 +1,6 @@
 """Build SignalFeed research articles from src/*.json. Run: python3 build.py"""
 import json, html, re
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -8,7 +8,7 @@ import hashlib
 def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
-CONTACT = "contact.html"  # public contact page; the address is filled in by script, never printed
+CONTACT = "contact.html"  # public contact page; no address is published
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
@@ -99,7 +99,7 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="./#checker">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
-<a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Email</a><span>Hero footage: Everett Bumstead via Pexels</span>
+<a href="{UPWORK}">Hire on Upwork</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
 <p style="flex-basis:100%;margin:0;font-size:12px">Site analytics: Cloudflare Web Analytics measures aggregate page views and performance. <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare says it does not collect visitors&#39; personal data.</a></p></div></footer>
@@ -135,6 +135,21 @@ def state_card(a):
 def first_party_offer_links(body):
     # Keep future generated articles off third-party storefronts until each offer
     # has matching first-party Stripe checkout and automated delivery.
+    access = re.compile(
+        r'<a\b(?:(?!</a>).)*?href=["\'](?:https://signalfeed\.dev/)?(?:\.\./)?(?:data/)?access\.html\?offer=([^"\'&]+)(?:&(?:amp;)?name=([^"\']*))?["\'](?:(?!</a>).)*?</a>',
+        re.I | re.S)
+    known_price = {"qfybb": "24", "pto-tracker-excel": "12", "income-expense-tracker-excel": "12"}
+    def replace_access(match):
+        block = match.group(0)
+        offer = unquote(match.group(1))
+        item = unquote(match.group(2) or "").strip()
+        target = f"/order.html?offer={quote(offer, safe='')}"
+        if item:
+            target += f"&item={quote(item, safe='')}"
+        if offer in known_price:
+            target += f"&price={known_price[offer]}"
+        return re.sub(r'href=["\'][^"\']*["\']', f'href="{target}"', block, count=1)
+    body = access.sub(replace_access, body)
     pattern = re.compile(r'<a\b(?:(?!</a>).)*?href=["\']https://signalfeed\.gumroad\.com/l/([^"\']+)["\'](?:(?!</a>).)*?</a>', re.I | re.S)
     def replace(match):
         block = match.group(0)
@@ -226,16 +241,29 @@ for _p in ROOT.glob("*.html"):
 if _bad:
     raise SystemExit("QA guard: empty/placeholder links found:\n  " + "\n  ".join(_bad[:20]))
 print("QA guard: no empty links")
-# QA guard: the owner's address never ships as page text or inside a mailto: href.
-# Pages that need it carry it hex-encoded in data-inbox and decode it in script.
+# QA guard: no page ships the owner's address in plain text, inside a mailto: href,
+# or as a hex string that decodes to one. The order page and the contact page carry no
+# address at all: payment runs on Stripe, and contact runs through Upwork or a reply to
+# an email SignalFeed sent.
+def _decodes_to_address(_t):
+    for _m in _re.finditer(r'\b(?:[0-9a-fA-F]{2}){12,}\b', _t):
+        try:
+            _d = bytes.fromhex(_m.group(0)).decode("utf-8", "ignore").lower()
+        except ValueError:
+            continue
+        if _re.search(r'[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}', _d):
+            return True
+    return False
+
+
 _priv = []
 for _p in list(ROOT.glob("*.html")) + list((ROOT / "data").glob("*.html")) + list((ROOT / "downloads").glob("*.html")):
     _t = _p.read_text(errors="replace")
     for _m in _re.finditer(r'mailto:([^"<> ]*)', _t):
         if "@" in _m.group(1):
             _priv.append(f"{_p.name}: mailto carries a literal address")
-    if "gmail.com" in _t.lower():
-        _priv.append(f"{_p.name}: contains a mail domain as text")
+    if _decodes_to_address(_t):
+        _priv.append(f"{_p.name}: contains a hex string that decodes to an address")
 if _priv:
     raise SystemExit("QA guard: address found in page text:\n  " + "\n  ".join(_priv[:20]))
 print("QA guard: no address in page text")

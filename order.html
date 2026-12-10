@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="" data-pay-12="" data-pay-24="" data-pay-income-expense-tracker-excel="https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02" data-pay-pto-tracker-excel="https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04" data-pay-qfybb="https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03">
+<html lang="en" data-pay-income-expense-tracker-excel="https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02" data-pay-pto-tracker-excel="https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04" data-pay-qfybb="https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order request · SignalFeed.dev</title>
+<title>Order · SignalFeed.dev</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Order the item and price shown on its page: pay by card on Stripe's own page, or send an order request by email if you have a question first.">
+<meta name="description" content="Order the item and price shown on its page. Payment runs on Stripe's own page, and the download page opens when payment clears.">
 <link rel="canonical" href="https://signalfeed.dev/order.html">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -23,82 +23,22 @@
   .order-cta:hover{background:#095c46}
   .order-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
   .order-missing{color:#a33}
-  .order-fields{display:grid;gap:12px;margin:18px 0 6px}
-  .order-fields label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
-  .order-fields input,.order-fields textarea{width:100%;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;background:#fff;color:inherit}
-  .order-fields .hint{display:block;font-weight:400;font-size:.85rem;opacity:.75}
-  .order-error{color:#a33;font-size:.9rem;margin:.4em 0 0}
-  .order-fallback{margin-top:22px;padding-top:18px;border-top:1px solid rgba(31,54,76,.18)}
-  .order-fallback textarea{width:100%;min-height:190px;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;font-size:.9rem;background:#fff;color:inherit}
-  .order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
-  .order-copy{padding:9px 16px;border-radius:8px;border:1px solid rgba(31,54,76,.35);background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer}
-  .order-status{font-size:.9rem;margin:6px 0 0}
+  .order-pay{margin:0 0 22px;padding:18px 20px;border:1px solid rgba(11,107,82,.35);border-radius:12px;background:#f2f8f5}
+  .order-pay h2{margin:0 0 8px;font-size:1.15rem}
+  .order-pay p{margin:0 0 12px}
   .order-badges{margin:0;padding:0;list-style:none;font-size:.9rem}
   .order-badges li{margin:.25em 0}
 </style>
 </head>
 <body>
 <main class="order-wrap" id="main">
-  <p class="order-crumbs"><a href="./">SignalFeed.dev</a> · order request · <a href="offerings.html">all offerings</a></p>
+  <p class="order-crumbs"><a href="./">SignalFeed.dev</a> · order · <a href="offerings.html">all offerings</a></p>
   <div class="order-card">
-    <h1>Order request</h1>
+    <h1>Order this item</h1>
     <p class="order-item" id="item">Loading the item…</p>
     <p class="order-price" id="price"></p>
     <p class="order-includes" id="includes" hidden></p>
     <p class="order-price-note" id="price-note" hidden></p>
-
-    <p id="intro">This page does not take a card, and it does not send anything by itself. It
-    writes your order request into your email, and you press send there. We reply from
-    SignalFeed with a Stripe payment link for the price shown and the details of what you get.</p>
-
-    <ol class="order-steps" id="steps">
-      <li>Fill in the boxes below. They fill in the message for you.</li>
-      <li>Press <strong>Open email with this order</strong>, then press send in your email. Nothing is charged here. If no email window opens, this page says so and you use the webmail buttons below.</li>
-      <li>We reply with a Stripe payment link for the stated price and the delivery details.</li>
-      <li>You pay by card on Stripe's page. The download page opens straight after payment.</li>
-    </ol>
-
-    <form class="order-fields" id="order-form" novalidate>
-      <div>
-        <label for="f-name">Your name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div>
-        <label for="f-email">Your email <span class="hint">We reply here, and the file goes here.</span></label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div>
-        <label for="f-org">Organization or city <span class="hint">Optional.</span></label>
-        <input id="f-org" name="org" type="text" autocomplete="organization">
-      </div>
-      <div>
-        <label for="f-note">One question or a detail we need <span class="hint">Optional. Do not send personal, student or medical information.</span></label>
-        <textarea id="f-note" name="note" rows="3"></textarea>
-      </div>
-      <p class="order-error" id="form-error" role="alert" hidden></p>
-      <div>
-        <button class="order-cta" id="cta" type="submit">Open email with this order</button>
-      </div>
-      <p class="order-status" id="status" role="status" aria-live="polite"></p>
-    </form>
-
-    <div class="order-fallback" id="fallback">
-      <h2>No email app on this computer?</h2>
-      <p><strong>Then nothing has been sent yet.</strong> Send the same order from your webmail:
-      these buttons open a new message with the order already written and the SignalFeed
-      order inbox in the To line. Nothing is sent until you press send in your own email,
-      and nothing is charged here.</p>
-      <textarea id="order-text" readonly aria-label="Order text to copy"></textarea>
-      <div class="order-actions">
-        <button class="order-copy" id="open-gmail" type="button">Open in Gmail</button>
-        <button class="order-copy" id="open-o365" type="button">Open in Microsoft 365</button>
-        <button class="order-copy" id="open-outlook" type="button">Open in Outlook</button>
-        <button class="order-copy" id="copy" type="button">Copy order and address</button>
-      </div>
-      <p class="order-status" id="copy-status" role="status" aria-live="polite"></p>
-      <p class="order-note">Another email app? Press <strong>Copy order and address</strong>, open a
-      new message, put the first line in the To box, and send the rest as the message.</p>
-    </div>
 
     <div class="order-pay" id="pay-block" hidden>
       <h2>Pay for this item now</h2>
@@ -109,35 +49,33 @@
       page opens with the file, and Stripe emails the receipt.</p>
     </div>
 
+    <p id="intro">This page does not take a card. Payment runs on Stripe's own page, and the
+    download page opens when payment clears.</p>
+
+    <ol class="order-steps" id="steps">
+      <li>Check the item and price above.</li>
+      <li>Press the pay button. Stripe takes the card on its own page.</li>
+      <li>When payment clears, the download page opens with the file, and Stripe emails the receipt.</li>
+    </ol>
+
     <ul class="order-badges">
       <li>Nothing is charged on this page, and no card details are collected here.</li>
       <li>We never ask for card details by email. Payment runs on Stripe's own page.</li>
       <li>The price is one-time and the same as the price on the item page.</li>
     </ul>
 
-    <p class="order-note">Data orders are covered by our <a href="data-terms.html">Data Terms</a>.
-    If you are not sure the item fits, send an order request first and we answer before you pay.</p>
+    <p class="order-note">Data orders are covered by our <a href="data-terms.html">Data Terms</a>.</p>
 
     <p class="order-note order-missing" id="missing" hidden></p>
 
     <noscript>
-      <p class="order-note">JavaScript is off, so this page cannot build the message.
-      Open the <a href="contact.html">contact page</a> with JavaScript turned on, or write to
-      SignalFeed and name the item and the price shown on its page. We reply with a payment link.</p>
+      <p class="order-note">JavaScript is off, so this page cannot show the pay button.
+      Open the page for the item you want and use the order button there, or turn JavaScript on.</p>
     </noscript>
   </div>
 </main>
 <script>
 (function () {
-  function orderInbox() {
-    var hex = document.documentElement.getAttribute('data-inbox') || '';
-    var out = '';
-    for (var i = 0; i + 1 < hex.length; i += 2) {
-      out += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
-    }
-    return out;
-  }
-  var ORDER_INBOX = orderInbox();
   var p = new URLSearchParams(location.search);
   var offer = (p.get('offer') || '').trim();
   var OFFERS = {
@@ -194,34 +132,18 @@
   var item = itemAllowed ? requestedItem : (known ? known.item : requestedItem);
   var price = known ? money(known.price) : urlPrice;
   var priceMismatch = Boolean(known && urlPrice && urlPrice !== price);
-  var ref = 'SF-' + Date.now().toString(36).toUpperCase().slice(-5);
-  var INTAKE = (document.documentElement.getAttribute('data-intake') || '').trim();
 
   var itemEl = document.getElementById('item');
   var priceEl = document.getElementById('price');
   var includesEl = document.getElementById('includes');
   var priceNote = document.getElementById('price-note');
-  var form = document.getElementById('order-form');
-  var cta = document.getElementById('cta');
-  var formError = document.getElementById('form-error');
-  var statusEl = document.getElementById('status');
-  var copyStatus = document.getElementById('copy-status');
-  var orderText = document.getElementById('order-text');
-  var fallbackEl = document.getElementById('fallback');
   var missing = document.getElementById('missing');
-  var fields = {
-    name: document.getElementById('f-name'),
-    email: document.getElementById('f-email'),
-    org: document.getElementById('f-org'),
-    note: document.getElementById('f-note')
-  };
 
   if (!item) {
-    item = 'SignalFeed item';
     itemEl.textContent = 'No item was named in the link.';
     priceEl.textContent = '';
     missing.hidden = false;
-    missing.textContent = 'Go back to the page for the item you want and use the order there, or write to us with the item name and the price on its page.';
+    missing.textContent = 'Go back to the page for the item you want and use the order button there.';
   } else {
     itemEl.textContent = item;
     priceEl.textContent = price
@@ -238,199 +160,38 @@
     }
   }
 
-  function message() {
-    var lines = ['Order request ' + ref, ''];
-    lines.push('Item: ' + item);
-    lines.push(price ? 'Price shown: ' + price + ' (one-time)' : 'Price: as shown on your page');
-    lines.push('Name: ' + (fields.name.value.trim() || '(please fill in)'));
-    lines.push('Email: ' + (fields.email.value.trim() || '(please fill in)'));
-    if (fields.org.value.trim()) lines.push('Organization: ' + fields.org.value.trim());
-    if (fields.note.value.trim()) {
-      lines.push('');
-      lines.push('Question: ' + fields.note.value.trim());
-    }
-    lines.push('', 'Please send the Stripe payment link for this item and confirm what I will receive.');
-    return lines.join('\n');
-  }
-
-  function subject() {
-    return 'Order request ' + ref + ': ' + item + (price ? ' (' + price + ')' : '');
-  }
-
-  function mailto() {
-    return 'mailto:' + ORDER_INBOX
-      + '?subject=' + encodeURIComponent(subject())
-      + '&body=' + encodeURIComponent(message());
-  }
-
-  var webmail = {};
-  function refresh() {
-    var body = message();
-    var toBox = encodeURIComponent(ORDER_INBOX);
-    var subj = encodeURIComponent(subject());
-    var msg = encodeURIComponent(body);
-    orderText.value = 'Subject: ' + subject() + '\n\n' + body;
-    webmail.gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + toBox + '&su=' + subj + '&body=' + msg;
-    webmail.o365 = 'https://outlook.office.com/mail/deeplink/compose?to=' + toBox + '&subject=' + subj + '&body=' + msg;
-    webmail.outlook = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + toBox + '&subject=' + subj + '&body=' + msg;
-  }
-
-  function openWebmail(key) {
-    refresh();
-    var win = window.open(webmail[key], '_blank', 'noopener');
-    copyStatus.textContent = win
-      ? 'Your webmail should open in a new tab with the order ready to send. Nothing is sent until you press send.'
-      : 'The new tab was blocked. Allow pop-ups for this page, or press Copy order and address.';
-  }
-
-  ['input', 'change'].forEach(function (eventName) {
-    form.addEventListener(eventName, function () {
-      refresh();
-      formError.hidden = true;
-    });
-  });
-
-  document.getElementById('open-gmail').addEventListener('click', function () { openWebmail('gmail'); });
-  document.getElementById('open-o365').addEventListener('click', function () { openWebmail('o365'); });
-  document.getElementById('open-outlook').addEventListener('click', function () { openWebmail('outlook'); });
-
-  function orderFields() {
-    return {
-      item: item,
-      price: price || '',
-      name: fields.name.value.trim(),
-      email: fields.email.value.trim(),
-      org: fields.org.value.trim(),
-      note: fields.note.value.trim(),
-      offer: p.get('offer') || '',
-      ref: ref
-    };
-  }
-
-  // Opens the buyer's own email. Nothing reaches SignalFeed until they press send there,
-  // so the page checks whether a window took focus and says plainly when it did not.
-  function openMail() {
-    refresh();
-    statusEl.textContent = 'Opening your email app with the order ready to send. Nothing has been sent yet.';
-    location.href = mailto();
-    window.setTimeout(function () {
-      if (document.hasFocus()) {
-        statusEl.textContent = 'No email window opened, so your order has not been sent. Use one of the buttons below to send it.';
-        if (fallbackEl) fallbackEl.scrollIntoView({ block: 'center' });
-        var first = document.getElementById('open-gmail');
-        if (first && first.focus) first.focus({ preventScroll: true });
-      } else {
-        statusEl.textContent = 'Your email window opened with the order ready. Press send there and it reaches SignalFeed.';
-      }
-    }, 1500);
-  }
-
-  // Used only when the page carries an intake endpoint. The owner pastes the endpoint
-  // into data-intake on <html>; until then this path is never taken.
-  function postOrder() {
-    var data = orderFields();
-    statusEl.textContent = 'Sending the order…';
-    fetch(INTAKE, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      statusEl.textContent = 'Order ' + ref + ' sent. We reply to ' + data.email
-        + ' with the payment link for ' + (price || 'the stated price') + '.';
-      cta.disabled = true;
-    }).catch(function () {
-      statusEl.textContent = 'The order did not send. Send it from your email with the buttons below, or try again.';
-      if (fallbackEl) fallbackEl.scrollIntoView({ block: 'center' });
-    });
-  }
-
-  form.addEventListener('submit', function (event) {
-    var name = fields.name.value.trim();
-    var email = fields.email.value.trim();
-    event.preventDefault();
-
-    if (!name) {
-      formError.hidden = false;
-      formError.textContent = 'Add your name so the reply reaches the right person.';
-      fields.name.focus();
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      formError.hidden = false;
-      formError.textContent = 'Add an email address we can reply to.';
-      fields.email.focus();
-      return;
-    }
-
-    formError.hidden = true;
-    if (INTAKE) { postOrder(); } else { openMail(); }
-  });
-
-  document.getElementById('copy').addEventListener('click', function () {
-    var both = 'To: ' + ORDER_INBOX + '\n' + orderText.value;
-    orderText.focus();
-    orderText.select();
-    var done = false;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(both).then(function () { done = true; }, function () {});
-    }
-    try { done = document.execCommand('copy') || done; } catch (e) {}
-    copyStatus.textContent = done
-      ? 'Order copied with the address on the first line. Open a new message in your email, put that first line in the To box, and send the rest.'
-      : 'Select the text in the box above and copy it. The first line is the address to send to.';
-  });
-
-  refresh();
-
   var PAY = {
     'income-expense-tracker-excel': (document.documentElement.getAttribute('data-pay-income-expense-tracker-excel') || '').trim(),
     'pto-tracker-excel': (document.documentElement.getAttribute('data-pay-pto-tracker-excel') || '').trim(),
     'qfybb': (document.documentElement.getAttribute('data-pay-qfybb') || '').trim()
   };
-  var LEGACY_PAY = {
-    '12': (document.documentElement.getAttribute('data-pay-12') || '').trim(),
-    '24': (document.documentElement.getAttribute('data-pay-24') || '').trim()
-  };
-  var payKey = price ? price.replace(/[^0-9.]/g, '') : '';
   // The two $12 items need separate links: one $12 checkout cannot say which file to send.
-  var payUrl = known ? (PAY[offer] || '') : (LEGACY_PAY[payKey] || '');
+  var payUrl = known ? (PAY[offer] || '') : '';
+  var payBlock = document.getElementById('pay-block');
   var introEl = document.getElementById('intro');
+  var stepsEl = document.getElementById('steps');
+
   if (payUrl) {
     var payLink = document.getElementById('pay-link');
     payLink.href = payUrl;
     payLink.textContent = 'Pay ' + price + ' on Stripe';
-    var payBlock = document.getElementById('pay-block');
     payBlock.hidden = false;
-    form.parentNode.insertBefore(payBlock, form);
-    document.querySelector('h1').textContent = 'Order this item';
-    if (introEl) {
-      introEl.textContent = 'Pay by card on Stripe\'s page now, or send an order request below '
-        + 'if you have a question first. Stripe takes the card on its own page. When payment '
-        + 'clears, the download page opens with the file, and Stripe emails the receipt.';
-    }
-    var stepsEl = document.getElementById('steps');
+    introEl.textContent = 'Pay by card on Stripe\'s page. Stripe takes the card on its own page. '
+      + 'When payment clears, the download page opens with the file, and Stripe emails the receipt.';
     var paySteps = [
       'Check the item, price and contents above.',
       'Press Pay ' + price + ' on Stripe. Stripe takes the card on its own page.',
-      'When payment clears, the download page opens with the file, and Stripe emails the receipt.',
-      'Have a question first? Use the order request form below; we reply before you pay.'
+      'When payment clears, the download page opens with the file, and Stripe emails the receipt.'
     ];
-    stepsEl.replaceChildren(...paySteps.map(function (copy) {
+    stepsEl.replaceChildren.apply(stepsEl, paySteps.map(function (copy) {
       var li = document.createElement('li');
       li.textContent = copy;
       return li;
     }));
-    cta.textContent = 'Send an order request instead';
-  }
-
-  if (INTAKE) {
-    cta.textContent = payUrl ? 'Send an order request instead' : 'Send the order request';
-    if (introEl && !payUrl) {
-      introEl.textContent = 'This page does not take a card. It sends your order request to SignalFeed '
-        + 'and shows you the result. We reply with a Stripe payment link for the price shown '
-        + 'and the details of what you get.';
-    }
+  } else {
+    payBlock.hidden = true;
+    introEl.textContent = 'This item has no card checkout on this page. Go back to the page for the item you want and use the order button there.';
+    stepsEl.hidden = true;
   }
 })();
 </script>

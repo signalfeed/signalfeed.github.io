@@ -1,25 +1,18 @@
 <!doctype html>
-<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact SignalFeed</title>
-<meta name="description" content="How to reach SignalFeed about an order, a correction or a question. The address is filled in by the button, not printed on the page.">
+<meta name="description" content="How to reach SignalFeed about an order, a correction or a question.">
 <link rel="canonical" href="https://signalfeed.dev/contact.html">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .contact-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
   .contact-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:26px}
   .contact-card h1{margin-top:0}
-  .contact-fields{display:grid;gap:12px;margin:18px 0 6px}
-  .contact-fields label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
-  .contact-fields input,.contact-fields textarea{width:100%;padding:10px 12px;border:1px solid rgba(31,54,76,.3);border-radius:8px;font:inherit;background:#fff;color:inherit}
-  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
-  .contact-cta{padding:13px 22px;border:0;border-radius:10px;background:#0b6b52;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-  .contact-cta:hover{background:#095c46}
-  .contact-copy{padding:9px 16px;border-radius:8px;border:1px solid rgba(31,54,76,.35);background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer}
-  .contact-status{font-size:.9rem;margin:6px 0 0}
   .contact-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
+  .contact-list li{margin:.45em 0}
 </style>
 </head>
 <body>
@@ -27,110 +20,22 @@
   <p class="contact-crumbs"><a href="./">SignalFeed.dev</a> · contact</p>
   <div class="contact-card">
     <h1>Contact SignalFeed</h1>
-    <p>Messages from this page go to one inbox. Use it for an order, a correction to a published page, or a question about the data.</p>
-    <p><strong>Buying something?</strong> Start on the item page, not here, so the order carries the item name and its price. The order page sends the request and explains the payment step.</p>
+    <p>Use one of these channels. None of them needs an email address from you, and no address is printed on this page.</p>
 
-    <form class="contact-fields" id="contact-form" novalidate>
-      <div>
-        <label for="c-subject">Subject</label>
-        <input id="c-subject" type="text" autocomplete="off">
-      </div>
-      <div>
-        <label for="c-body">Message <span style="font-weight:400;opacity:.75">Include the page address or the item you mean.</span></label>
-        <textarea id="c-body" rows="7"></textarea>
-      </div>
-      <div class="contact-actions">
-        <button class="contact-cta" id="c-open" type="submit">Open email to SignalFeed</button>
-        <button class="contact-copy" id="c-gmail" type="button">Open in Gmail</button>
-        <button class="contact-copy" id="c-o365" type="button">Open in Microsoft 365</button>
-        <button class="contact-copy" id="c-outlook" type="button">Open in Outlook</button>
-        <button class="contact-copy" id="c-copy" type="button">Copy message</button>
-      </div>
-      <p class="contact-status" id="c-status" role="status" aria-live="polite"></p>
-    </form>
+    <h2>Buying something</h2>
+    <p>Start on the item page, not here. The order page shows the item and its price, and the pay button opens Stripe's own page. When payment clears, the download page opens with the file, and Stripe emails the receipt.</p>
+    <p><a class="btn btn-primary" href="offerings.html">See the offerings</a></p>
 
-    <h2>How this works</h2>
-    <ul>
-      <li>The button opens your own email app with the SignalFeed address already filled in. Nothing is sent until you press send.</li>
-      <li>No email app on this computer? The Gmail, Microsoft 365 and Outlook buttons open the same message in your webmail.</li>
-      <li>The address is not printed on this page, so address collectors cannot copy it. It is filled in the moment you press a button.</li>
-      <li>If your webmail is not one of those, press <strong>Copy message</strong>. It copies the address on the first line, ready to paste into the To box.</li>
-      <li>Do not send personal, student or medical information. We do not need it, and we do not store it.</li>
+    <h2>An order, a correction or a question</h2>
+    <ul class="contact-list">
+      <li><a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Message SignalFeed on Upwork</a>. This works for any question, including an order, a correction to a published page, or a free two-page sample.</li>
+      <li>Reply to the last email SignalFeed sent you. The reply reaches the same inbox.</li>
+      <li>If you paid by card, reply to the Stripe receipt. The receipt carries the order and the item.</li>
     </ul>
 
+    <p class="contact-note">Do not send personal, student or medical information. We do not need it, and we do not store it.</p>
     <p class="contact-note">Orders are covered by our <a href="data-terms.html">Data Terms</a>. We do not take card details by email.</p>
-    <noscript><p class="contact-note">This page needs JavaScript to fill in the address. Turn it on, or reply to the last email SignalFeed sent you.</p></noscript>
   </div>
 </main>
-<script>
-(function () {
-  function inbox() {
-    var hex = document.documentElement.getAttribute('data-inbox') || '';
-    var out = '';
-    for (var i = 0; i + 1 < hex.length; i += 2) {
-      out += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
-    }
-    return out;
-  }
-  var subjectEl = document.getElementById('c-subject');
-  var bodyEl = document.getElementById('c-body');
-  var statusEl = document.getElementById('c-status');
-  var params = new URLSearchParams(location.search);
-  var preset = params.get('subject');
-  if (preset) subjectEl.value = preset.replace(/<[^>]*>/g, '').replace(/&amp;/gi, '&').slice(0, 150);
-
-  function mailto() {
-    var subject = subjectEl.value.trim() || 'SignalFeed enquiry';
-    return 'mailto:' + inbox() + '?subject=' + encodeURIComponent(subject)
-      + '&body=' + encodeURIComponent(bodyEl.value.trim());
-  }
-
-  function webmailUrl(kind) {
-    var to = encodeURIComponent(inbox());
-    var su = encodeURIComponent(subjectEl.value.trim() || 'SignalFeed enquiry');
-    var bd = encodeURIComponent(bodyEl.value.trim());
-    if (kind === 'gmail') return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + bd;
-    if (kind === 'o365') return 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bd;
-    return 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bd;
-  }
-
-  ['gmail', 'o365', 'outlook'].forEach(function (kind) {
-    document.getElementById('c-' + kind).addEventListener('click', function () {
-      var win = window.open(webmailUrl(kind), '_blank', 'noopener');
-      statusEl.textContent = win
-        ? 'Your webmail should open in a new tab with the message ready. Nothing is sent until you press send.'
-        : 'The new tab was blocked. Allow pop-ups for this page, or press Copy message.';
-    });
-  });
-
-  document.getElementById('contact-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    statusEl.textContent = 'Opening your email app with the address filled in. Nothing has been sent yet.';
-    location.href = mailto();
-    window.setTimeout(function () {
-      if (document.hasFocus()) {
-        statusEl.textContent = 'No email window opened, so nothing has been sent. Use the webmail buttons, or press Copy message.';
-        var first = document.getElementById('c-gmail');
-        if (first && first.focus) first.focus({ preventScroll: true });
-      } else {
-        statusEl.textContent = 'Your email window opened with the address filled in. Press send there.';
-      }
-    }, 1500);
-  });
-
-  document.getElementById('c-copy').addEventListener('click', function () {
-    var text = 'To: ' + inbox() + '\nSubject: ' + (subjectEl.value.trim() || 'SignalFeed enquiry') + '\n\n' + bodyEl.value.trim();
-    bodyEl.focus(); bodyEl.select();
-    var done = false;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {}, function () {});
-    }
-    try { done = document.execCommand('copy') || done; } catch (e) {}
-    statusEl.textContent = done
-      ? 'Message copied, with the address on the first line. Open a new message in your email, put that line in the To box, and send the rest.'
-      : 'Select the text in the box above and copy it. The first line is the address to send to.';
-  });
-})();
-</script>
 </body>
 </html>

@@ -10,6 +10,7 @@ const api = String(window.SIGNALFEED_DATA_API || "").replace(/\/$/, "");
 const paymentLink = String(window.SIGNALFEED_PAYMENT_LINK || "");
 const assetId = String(window.SIGNALFEED_ASSET_ID || "title-ii-pdf-backlog-national");
 const googleAuthEnabled = window.SIGNALFEED_GOOGLE_AUTH_ENABLED === true;
+const paused = window.SIGNALFEED_PORTAL_PAUSED === true;
 const firebaseConfig = window.SIGNALFEED_FIREBASE_CONFIG;
 const firebaseReady = Boolean(firebaseConfig?.apiKey && firebaseConfig?.authDomain && firebaseConfig?.projectId && firebaseConfig?.appId);
 const auth = firebaseReady ? getAuth(initializeApp(firebaseConfig)) : null;
@@ -351,6 +352,14 @@ async function start() {
     initializeSample(await response.json());
   } catch {
     setStatus("The public sample could not be loaded. Please refresh this page or contact SignalFeed.", true);
+  }
+
+  if (paused) {
+    document.querySelector('.account-card')?.setAttribute('hidden', '');
+    document.querySelector('.access')?.setAttribute('hidden', '');
+    document.querySelector('.value-check')?.setAttribute('hidden', '');
+    setStatus('Public sample. The paid workbook is paused while the data service moves to a SignalFeed domain.');
+    return;
   }
 
   if (!firebaseReady) { renderSignedOut(); return; }
