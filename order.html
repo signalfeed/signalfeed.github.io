@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="" data-pay-12="" data-pay-24="">
+<html lang="en" data-inbox="6161726f6e2e7369676e616c6665656440676d61696c2e636f6d" data-intake="" data-pay-12="" data-pay-24="" data-pay-income-expense-tracker-excel="" data-pay-pto-tracker-excel="" data-pay-qfybb="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,9 @@
   .order-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:26px}
   .order-crumbs{font-size:.9rem;opacity:.8;margin:0 0 18px}
   .order-item{font-size:1.35rem;font-weight:700;margin:.2em 0 .1em}
-  .order-price{font-size:1.1rem;margin:0 0 1em;font-weight:600}
+  .order-price{font-size:1.1rem;margin:0 0 .35em;font-weight:600}
+  .order-includes{margin:0 0 1em;font-size:.95rem;color:#3d4d60}
+  .order-price-note{margin:0 0 1em;font-size:.9rem;color:#8a5a12}
   .order-steps{margin:1.2em 0;padding-left:1.2em}
   .order-steps li{margin:.45em 0}
   .order-cta{display:inline-block;padding:14px 22px;border:0;border-radius:10px;background:#0b6b52;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
@@ -42,12 +44,14 @@
     <h1>Order request</h1>
     <p class="order-item" id="item">Loading the item…</p>
     <p class="order-price" id="price"></p>
+    <p class="order-includes" id="includes" hidden></p>
+    <p class="order-price-note" id="price-note" hidden></p>
 
     <p id="intro">This page does not take a card, and it does not send anything by itself. It
     writes your order request into your email, and you press send there. We reply from
     SignalFeed with a Stripe payment link for the price shown and the details of what you get.</p>
 
-    <ol class="order-steps">
+    <ol class="order-steps" id="steps">
       <li>Fill in the boxes below. They fill in the message for you.</li>
       <li>Press <strong>Open email with this order</strong>, then press send in your email. Nothing is charged here. If no email window opens, this page says so and you use the webmail buttons below.</li>
       <li>We reply with a Stripe payment link for the stated price and the delivery details.</li>
@@ -112,7 +116,7 @@
     </ul>
 
     <p class="order-note">Data orders are covered by our <a href="data-terms.html">Data Terms</a>.
-    If the item is not a match for what you need, we say so before you pay.</p>
+    If you are not sure the item fits, send an order request first and we answer before you pay.</p>
 
     <p class="order-note order-missing" id="missing" hidden></p>
 
@@ -135,6 +139,25 @@
   }
   var ORDER_INBOX = orderInbox();
   var p = new URLSearchParams(location.search);
+  var offer = (p.get('offer') || '').trim();
+  var OFFERS = {
+    'income-expense-tracker-excel': {
+      price: '12',
+      item: 'Income & Expense Tracker for Excel',
+      includes: 'the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.'
+    },
+    'pto-tracker-excel': {
+      price: '12',
+      item: 'PTO & Leave Tracker for Excel',
+      includes: 'yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.'
+    },
+    'qfybb': {
+      price: '24',
+      item: 'full template pack',
+      includes: 'the agenda, minutes, notice and budget templates.'
+    }
+  };
+  var known = OFFERS[offer] || null;
 
   function text(value) {
     return String(value || '')
@@ -157,13 +180,17 @@
     return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
 
-  var item = text(p.get('item')).slice(0, 160);
-  var price = money(p.get('price'));
+  var urlPrice = money(p.get('price'));
+  var item = text(p.get('item')).slice(0, 160) || (known ? known.item : '');
+  var price = known ? money(known.price) : urlPrice;
+  var priceMismatch = Boolean(known && urlPrice && urlPrice !== price);
   var ref = 'SF-' + Date.now().toString(36).toUpperCase().slice(-5);
   var INTAKE = (document.documentElement.getAttribute('data-intake') || '').trim();
 
   var itemEl = document.getElementById('item');
   var priceEl = document.getElementById('price');
+  var includesEl = document.getElementById('includes');
+  var priceNote = document.getElementById('price-note');
   var form = document.getElementById('order-form');
   var cta = document.getElementById('cta');
   var formError = document.getElementById('form-error');
@@ -190,6 +217,15 @@
     priceEl.textContent = price
       ? price + ' one-time — the price shown on the item page'
       : 'Price: as shown on the item page';
+    if (known && known.includes) {
+      includesEl.textContent = 'Includes ' + known.includes;
+      includesEl.hidden = false;
+    }
+    if (priceMismatch) {
+      priceNote.hidden = false;
+      priceNote.textContent = 'The price for this item is ' + price + '. The link you followed showed '
+        + urlPrice + '; the price on the item page applies.';
+    }
   }
 
   function message() {
@@ -338,22 +374,49 @@
   refresh();
 
   var PAY = {
+    'income-expense-tracker-excel': (document.documentElement.getAttribute('data-pay-income-expense-tracker-excel') || '').trim(),
+    'pto-tracker-excel': (document.documentElement.getAttribute('data-pay-pto-tracker-excel') || '').trim(),
+    'qfybb': (document.documentElement.getAttribute('data-pay-qfybb') || '').trim()
+  };
+  var LEGACY_PAY = {
     '12': (document.documentElement.getAttribute('data-pay-12') || '').trim(),
     '24': (document.documentElement.getAttribute('data-pay-24') || '').trim()
   };
   var payKey = price ? price.replace(/[^0-9.]/g, '') : '';
-  var payUrl = PAY[payKey] || '';
+  // The two $12 items need separate links: one $12 checkout cannot say which file to send.
+  var payUrl = known ? (PAY[offer] || '') : (LEGACY_PAY[payKey] || '');
+  var introEl = document.getElementById('intro');
   if (payUrl) {
     var payLink = document.getElementById('pay-link');
     payLink.href = payUrl;
     payLink.textContent = 'Pay ' + price + ' on Stripe';
-    document.getElementById('pay-block').hidden = false;
+    var payBlock = document.getElementById('pay-block');
+    payBlock.hidden = false;
+    form.parentNode.insertBefore(payBlock, form);
+    document.querySelector('h1').textContent = 'Order this item';
+    if (introEl) {
+      introEl.textContent = 'Pay by card on Stripe\'s page now, or send an order request below '
+        + 'if you have a question first. Stripe takes the card and emails a receipt. '
+        + 'SignalFeed sends the file to the address on the receipt.';
+    }
+    var stepsEl = document.getElementById('steps');
+    var paySteps = [
+      'Check the item, price and contents above.',
+      'Press Pay ' + price + ' on Stripe. Stripe takes the card on its own page.',
+      'Stripe emails a receipt. SignalFeed sends the file to the address on the receipt.',
+      'Have a question first? Use the order request form below; we reply before you pay.'
+    ];
+    stepsEl.replaceChildren(...paySteps.map(function (copy) {
+      var li = document.createElement('li');
+      li.textContent = copy;
+      return li;
+    }));
+    cta.textContent = 'Send an order request instead';
   }
 
   if (INTAKE) {
-    cta.textContent = 'Send the order request';
-    var introEl = document.getElementById('intro');
-    if (introEl) {
+    cta.textContent = payUrl ? 'Send an order request instead' : 'Send the order request';
+    if (introEl && !payUrl) {
       introEl.textContent = 'This page does not take a card. It sends your order request to SignalFeed '
         + 'and shows you the result. We reply with a Stripe payment link for the price shown '
         + 'and the details of what you get.';

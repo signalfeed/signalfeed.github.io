@@ -42,6 +42,21 @@
 <p class="fine">The portal’s city workbook is a separate product from other datasets linked across the site. It does not include automatic updates.</p>
 </article></div></div></main>
 <footer class="foot"><div class="shell">SignalFeed · Source-linked public-sector data · <a href="../data-terms.html">Data terms</a></div></footer>
-<script>const p=new URLSearchParams(location.search);const n=p.get('name');if(n)document.getElementById('offer-name').textContent=n.replace(/\s+/g,' ').trim();</script>
+<script>
+const REDIRECT_OFFERS={
+  'income-expense-tracker-excel':{item:'Income & Expense Tracker for Excel',price:'12'},
+  'pto-tracker-excel':{item:'PTO & Leave Tracker for Excel',price:'12'},
+  'qfybb':{item:'full template pack',price:'24'}
+};
+const q=new URLSearchParams(location.search);
+const o=q.get('offer');
+if(REDIRECT_OFFERS[o]){
+  const target=REDIRECT_OFFERS[o];
+  location.replace('/order.html?offer='+encodeURIComponent(o)+'&item='+encodeURIComponent(target.item)+'&price='+target.price);
+}else{
+  const n=q.get('name');
+  if(n)document.getElementById('offer-name').textContent=n.replace(/\s+/g,' ').trim();
+}
+</script>
 </body>
 </html>
