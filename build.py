@@ -383,7 +383,9 @@ print("QA guard: order link prices match the page")
 
 # QA guard: the order page must keep a path for items without a card checkout, and every
 # offer that claims a card checkout must carry its Stripe link.
-_order = (ROOT / "order.html").read_text()
+_order_path = ROOT / "order.html"
+_order_txt = _order_path.read_text()
+_order = _order_txt
 if 'id="request-block"' not in _order:
     raise SystemExit("QA guard: order page lost its no-checkout request path")
 import json as _json
@@ -391,6 +393,28 @@ _inv_match = re.search(r'<script type="application/json" id="checkout-inventory"
 if not _inv_match:
     raise SystemExit("QA guard: order page has no checkout inventory")
 _inv = _json.loads(_inv_match.group(1))
+_labels = {
+    "pto-tracker-excel": "PTO & Leave Tracker for Excel",
+    "income-expense-tracker-excel": "Income & Expense Tracker for Excel",
+    "qfybb": "Full template pack",
+}
+_items = "\n".join(
+    f'          <li><a href="{_inv[k]["card"]}">{_labels[k]} &mdash; pay ${_inv[k]["price"]} by card</a></li>'
+    for k in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb")
+)
+_new_block = "<ul>\n" + _items + "\n        </ul>"
+if "<!-- checkout:noscript:start -->" not in _order_txt:
+    raise SystemExit("QA guard: order page has no no-JavaScript markers")
+_regenerated = re.sub(
+    r"<!-- checkout:noscript:start -->.*?<!-- checkout:noscript:end -->",
+    "<!-- checkout:noscript:start -->\n        " + _new_block + "\n        <!-- checkout:noscript:end -->",
+    _order_txt, count=1, flags=re.S)
+if _regenerated != _order_txt:
+    _order_path.write_text(_regenerated)
+    _order_txt = _regenerated
+_order = _order_txt
+if "signalfeed.gumroad.com" in _order_txt.split("<!-- checkout:noscript:start -->", 1)[1].split("<!-- checkout:noscript:end -->", 1)[0]:
+    raise SystemExit("QA guard: the no-JavaScript list names an alternate checkout")
 _expected = {"pto-tracker-excel", "income-expense-tracker-excel", "qfybb"}
 if set(_inv) != _expected:
     raise SystemExit(f"QA guard: checkout inventory offers {sorted(_inv)} do not match {sorted(_expected)}")
