@@ -236,7 +236,9 @@
     var requestBlock = document.getElementById('request-block');
     var requestCopy = document.getElementById('request-copy');
     var requestLink = document.getElementById('request-link');
-    var pausedWorkbook = /^title-ii-backlog/.test(offer);
+    var pausedWorkbook = /^title-ii-backlog$/.test(offer)
+      || /^title-ii-backlog-(?:.*-)?national$/.test(offer)
+      || offer === 'title-ii-backlog-bundle';
     var customComparison = offer === 'custom-new-home-fee-comparison';
     var requestNote = document.getElementById('request-note');
     if (pausedWorkbook) {
