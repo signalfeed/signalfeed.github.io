@@ -123,7 +123,7 @@ def head(title, desc, slug, extra="", og=None, og_alt=None):
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. AI-assisted, automated checks, limits stated plainly.</p></div>
+<div><a class="brand" href="./">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
@@ -562,9 +562,11 @@ for _offer, _meta in _inv.items():
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
 <link rel="canonical" href="https://signalfeed.dev/order/{_offer}.html">
-<style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}</style>
+<style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a}}</style>
 {GA4}</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
 <p><a href="/{_PAGE[_offer]}">Back to the item page</a></p>
 <h1>{_LABEL[_offer]}</h1>
 <p><strong>${_price} one-time</strong></p>
@@ -575,7 +577,8 @@ for _offer, _meta in _inv.items():
 <p>If your office cannot pay by card, request a Stripe invoice. It can be paid by card or bank transfer (ACH), and the download link is sent once it is paid.</p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Invoice%20request%3A%20{quote(_LABEL[_offer])}%20(%24{_price})">Request an invoice</a></p>
 {_backup}<p><a href="/contact.html">Ask a question</a></p>
-<p style="font-size:12px;color:#555">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p>
+</main>
+<footer><p style="font-size:12px;color:#555">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p></footer>
 </body>
 </html>
 '''
