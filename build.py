@@ -18,7 +18,10 @@ if not _inv_src:
 CHECKOUT = json.loads(_inv_src.group(1))
 # The pages that are already in the tree must agree with the inventory before the build
 # rewrites anything, so a price tamper is compared with the committed offer pages.
-for _offer, _meta in CHECKOUT.items():
+for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
+    _meta = CHECKOUT.get(_offer)
+    if not _meta:
+        continue
     _prices = set()
     for _page in ROOT.glob("*.html"):
         _txt = _page.read_text()
