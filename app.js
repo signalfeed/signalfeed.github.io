@@ -35,7 +35,7 @@
       link.addEventListener("click", function (event) {
         event.preventDefault();
         heroTop.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        if (history.replaceState) history.replaceState(null, "", "#top");
+        if (history.replaceState) history.replaceState(null, "", "/");
       });
     });
   }

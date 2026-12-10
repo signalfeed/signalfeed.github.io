@@ -135,6 +135,27 @@ class TitleAndAssetTest(unittest.TestCase):
             for block in blocks:
                 json.loads(block)
 
+    def test_brand_links_go_home(self):
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts or "src" in page.parts:
+                continue
+            text = page.read_text(errors="replace")
+            for tag in re.findall(r'<a\b[^>]*class="[^"]*brand[^"]*"[^>]*>', text):
+                href = re.search(r'href="([^"]*)"', tag)
+                self.assertIsNotNone(href, f"{page}: brand link without href")
+                allowed = {"/", "#top"} if page.name == "index.html" else {"/"}
+                self.assertIn(href.group(1), allowed, f"{page}: brand href {href.group(1)}")
+
+    def test_app_script_version_is_consistent(self):
+        versions = set()
+        for page in ROOT.glob("*.html"):
+            text = page.read_text(errors="replace")
+            if "app.js" not in text:
+                continue
+            self.assertNotIn('app.js"', text, f"{page}: unversioned app.js")
+            versions.update(re.findall(r'app\.js\?v=(\d+)', text))
+        self.assertEqual(len(versions), 1, f"app.js versions differ: {versions}")
+
     def test_og_images_point_at_files(self):
         for page in ROOT.rglob("*.html"):
             if "downloads" in page.parts:
