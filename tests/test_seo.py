@@ -76,6 +76,18 @@ class TitleAndAssetTest(unittest.TestCase):
             for version in re.findall(r'site\.css\?v=([a-f0-9]{8})', page.read_text(errors="replace")):
                 self.assertEqual(version, digest, str(page))
 
+
+    def test_analytics_js_version_matches_the_file(self):
+        import hashlib
+        digest = hashlib.sha1((ROOT / "analytics.js").read_bytes()).hexdigest()[:8]
+        for page in ROOT.rglob("*.html"):
+            if "downloads" in page.parts:
+                continue
+            text = page.read_text(errors="replace")
+            self.assertNotIn('src="/analytics.js"', text, f"{page}: unversioned analytics tag")
+            for version in re.findall(r'analytics\.js\?v=([a-f0-9]{8})', text):
+                self.assertEqual(version, digest, str(page))
+
     def test_og_images_point_at_files(self):
         for page in ROOT.rglob("*.html"):
             if "downloads" in page.parts:

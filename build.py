@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 import hashlib
 def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
+GA4 = f'<script src="/analytics.js?v={ver("analytics.js")}" defer></script>'
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
 PROJECT = "https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform"  # SignalFeed inquiry form (Google Form on the brand account; no account needed)
@@ -37,7 +38,6 @@ for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
 CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
-GA4 = '<script src="/analytics.js" defer></script>'
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
     ("public-universities-title-ii-pdfs.html", "Public universities and the 2027 Title II deadline", "Regulation"),

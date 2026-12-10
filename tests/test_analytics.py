@@ -83,7 +83,7 @@ class AnalyticsAssetTest(unittest.TestCase):
             text = page.read_text(errors="replace")
             if "<head" not in text:
                 continue
-            n = text.count('src="/analytics.js"')
+            n = len(re.findall(r'src="/analytics\.js(?:\?v=[a-f0-9]{8})?"', text))
             if n == 0:
                 missing.append(page.name)
             elif n > 1:
