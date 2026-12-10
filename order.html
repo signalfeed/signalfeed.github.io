@@ -264,7 +264,7 @@
       requestLink.href = 'contact.html?subject=' + encodeURIComponent('National workbook availability')
         + '&body=' + encodeURIComponent('Item: ' + (item || 'National workbook') + '\nLast listed price: ' + (price || '$199'));
       requestBlock.hidden = false;
-      introEl.textContent = 'This product is paused. Preview the free 12-row sample or ask about availability.';
+      introEl.textContent = 'This product is paused. Preview the free 12-row data or ask about availability.';
     } else if (customComparison) {
       requestCopy.textContent = 'The custom comparison is a scoped report: $79 for up to 10 places, with a source link and effective date on every line. Send the places and project types through the form. We confirm the scope in writing, then send a Stripe checkout or invoice. Nothing is charged here.';
       requestLink.textContent = 'Request the $79 comparison';

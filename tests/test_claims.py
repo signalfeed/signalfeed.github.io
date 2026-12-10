@@ -20,6 +20,22 @@ def plain(path):
 
 
 class ClaimsTest(unittest.TestCase):
+    FREE_SAMPLE = re.compile(
+        r"(free\s+(?:2|two)[\s-]?page|free\s+(?:custom\s+)?(?:sample|pilot|trial)|"
+        r"\b(?:2|two)\s+pages?\b[^.<]{0,80}\bfree\b)",
+        re.I,
+    )
+
+    def test_no_free_sample_offer(self):
+        problems = []
+        for page in sorted(ROOT.rglob("*.html")):
+            for match in self.FREE_SAMPLE.finditer(plain(page)):
+                problems.append(f"{page.relative_to(ROOT)}: {match.group(0)!r}")
+        for page in sorted((ROOT / "src").glob("*.json")):
+            for match in self.FREE_SAMPLE.finditer(page.read_text(errors="replace")):
+                problems.append(f"src/{page.name}: {match.group(0)!r}")
+        self.assertEqual(problems, [])
+
     def test_no_forbidden_claims(self):
         problems = []
         pages = sorted(ROOT.glob("*.html")) + [ROOT / "checker.js", ROOT / "src" / "checker-script.html"]

@@ -22,8 +22,8 @@ FIX = {
 }
 
 
-OFFER = ("If this is useful, send us one public document from your site (an agenda, minutes, a budget or a report, not a completed form or anything holding "
-         "personal information) and we will return 2 pages rebuilt as a tagged PDF with a veraPDF report, free. An automated pipeline rebuilds the sample and checks how many words and images it kept, plus PDF/UA-1 structure, and the report names anything that did not pass. "
+OFFER = ("If this is useful, start with the $49 pre-flight on one public document from your site (an agenda, minutes, a budget or a report, not a completed form or anything holding "
+         "personal or student information). The report covers one PDF up to 200 pages, names what passes and what fails the automated checks, and ends with a fit call for a text-only rebuild. "
          "Larger jobs are quoted from page counts and document types, which our tools measure automatically.")
 
 
@@ -70,7 +70,6 @@ def stats(c):
 def city_page(c, email):
     name = c["city"]
     subj = quote(f"Correction or removal: {name} readiness page")
-    quote_subj = quote(f"Free 2-page sample: {name}")
     if not c["pdfs_analyzed"] and c.get("robots_skipped"):
         core = (f'<p>{e(name)} must make its web content, including posted PDFs, meet WCAG 2.1 Level AA by '
                 f'<strong>{DL.get(c["deadline"], c["deadline"])}</strong> under the ADA Title II web rule.</p>'
@@ -98,8 +97,8 @@ def city_page(c, email):
                    'so we did not check them and they are not in these numbers.</p>' if c.get("robots_skipped") else "")
                 + (f'<h2>Largest documents failing a basic check</h2><p>These are examples, not a complete list.</p><ul>{ex}</ul>' if ex else ""))
     body = (core
-            + f'<h2>Free sample</h2><p>{OFFER}</p>'
-              f'<p><a class="btn btn-primary" href="{email}?subject={quote_subj}">Request a free 2-page sample</a></p>'
+            + f'<h2>Pre-flight check</h2><p>{OFFER}</p>'
+              f'<p><a class="btn btn-primary" href="preflight.html">Start the $49 pre-flight</a></p>'
             + METHOD
             + f'<h2>Corrections</h2><p>If a number here is wrong, a document is exempt or already replaced, or you would like this page taken down, '
               f'<a href="{email}?subject={subj}">email SignalFeed</a> and we will correct or remove it.</p>'
@@ -132,8 +131,8 @@ def index_page(rows, email):
             f'<thead><tr><th scope="col">City</th><th scope="col">Population</th><th scope="col">Deadline</th><th scope="col">PDFs analyzed</th>'
             f'<th scope="col">Tagged</th><th scope="col">Language set</th><th scope="col">Scanned</th><th scope="col">Est. pages to remediate</th></tr></thead>'
             f'<tbody>{trs}</tbody></table></div>'
-            f'<h2>Free sample</h2><p>{OFFER}</p>'
-            f'<p><a class="btn btn-primary" href="{email}?subject={quote("Free 2-page sample")}">Request a free 2-page sample</a></p>'
+            f'<h2>Pre-flight check</h2><p>{OFFER}</p>'
+            f'<p><a class="btn btn-primary" href="preflight.html">Start the $49 pre-flight</a></p>'
             + METHOD
             + f'<h2>Corrections</h2><p>City staff can ask for a correction or removal at <a href="{email}?subject={quote("Correction or removal: MN readiness")}">the SignalFeed contact page</a>.</p>')
     return {"slug": INDEX, "kind": "Data", "og": "title-ii-pdf-guide",
