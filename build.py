@@ -464,9 +464,13 @@ for _offer, _meta in _inv.items():
             _session = json.loads(_sresp.read())
     except Exception as _err:
         raise SystemExit(f"QA guard: order.html could not read the Stripe checkout for {_offer} ({_err}); a network failure fails the build")
-    _total = (_session.get("total_summary") or {}).get("total")
-    if _total != _meta["price"] * 100:
-        raise SystemExit(f"QA guard: order.html Stripe checkout for {_offer} charges {(_total or 0)//100}, not ${_meta['price']}")
+    _summary = _session.get("total_summary") or {}
+    _total = _summary.get("total")
+    _currency = str(_session.get("currency") or "").lower()
+    if not isinstance(_total, int) or not _currency:
+        raise SystemExit(f"QA guard: order.html could not read the Stripe total for {_offer}; refusing to pass")
+    if _currency != "usd" or _total != _meta["price"] * 100:
+        raise SystemExit(f"QA guard: order.html Stripe checkout for {_offer} charges {_total // 100} {_currency.upper()}, not ${_meta['price']} USD")
     if "alt" in _meta:
         _alt = str(_meta["alt"])
         if not _alt.startswith("https://signalfeed.gumroad.com/l/"):
