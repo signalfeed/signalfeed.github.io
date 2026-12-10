@@ -48,6 +48,9 @@
       <a class="order-cta" id="pay-link">Pay on Stripe</a>
       <p class="order-note" id="pay-note">Stripe takes the card. When payment clears, the download
       page opens with the file, and Stripe emails the receipt.</p>
+      <p class="order-note" id="alt-pay-note" hidden>Payment not working?
+      <a id="alt-pay" rel="noopener">Use the alternative checkout</a>.
+      It opens a separate checkout page for the same item at the same price.</p>
     </div>
 
     <div class="order-pay" id="request-block" hidden>
@@ -185,6 +188,10 @@
     'qfybb': (document.documentElement.getAttribute('data-pay-qfybb') || '').trim()
   };
   // The two $12 items need separate links: one $12 checkout cannot say which file to send.
+  var ALT = {
+    'income-expense-tracker-excel': 'https://signalfeed.gumroad.com/l/income-expense-tracker-excel',
+    'pto-tracker-excel': 'https://signalfeed.gumroad.com/l/pto-tracker-excel'
+  };
   var payUrl = known ? (PAY[offer] || '') : '';
   var payBlock = document.getElementById('pay-block');
   var introEl = document.getElementById('intro');
@@ -194,6 +201,15 @@
     var payLink = document.getElementById('pay-link');
     payLink.href = payUrl;
     payLink.textContent = 'Pay ' + price + ' on Stripe';
+    var altNote = document.getElementById('alt-pay-note');
+    var altLink = document.getElementById('alt-pay');
+    if (ALT[offer]) {
+      altLink.href = ALT[offer];
+      altNote.hidden = false;
+    } else {
+      altNote.hidden = true;
+      altLink.removeAttribute('href');
+    }
     payBlock.hidden = false;
     document.getElementById('request-block').hidden = true;
     introEl.textContent = 'Pay by card on Stripe\'s page. Stripe takes the card on its own page. '
