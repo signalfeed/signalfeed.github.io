@@ -110,26 +110,6 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertNotIn("search: search.value", portal)
         self.assertNotIn("email:", portal.split("track(", 1)[1])
 
-    def test_every_html_uses_current_analytics_version(self):
-        import hashlib
-        current = hashlib.sha1((ROOT / "analytics.js").read_bytes()).hexdigest()[:8]
-        missing, stale = [], []
-        for page in ROOT.rglob("*.html"):
-            # src/ holds HTML fragments, and the google file is a site
-            # verification token, not a served page.
-            if "src" in page.parts or page.name.startswith("google"):
-                continue
-            text = page.read_text(errors="replace")
-            versions = __import__("re").findall(r'/analytics\.js\?v=([a-f0-9]{8})', text)
-            if not versions:
-                missing.append(str(page.relative_to(ROOT)))
-            elif set(versions) != {current}:
-                stale.append((str(page.relative_to(ROOT)), sorted(set(versions))))
-            if not __import__("re").search(r'<script src="/analytics\.js\?v=[a-f0-9]{8}" defer>', text):
-                self.fail("analytics must be deferred: %s" % page)
-        self.assertEqual(missing, [])
-        self.assertEqual(stale, [])
-
     def test_preflight_checkout(self):
         html = (ROOT / "preflight.html").read_text()
         pay = "https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06"
@@ -167,23 +147,41 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("two business days", received)
         self.assertIn("$49", received)
 
-    def test_linkedin_company_link(self):
-        for page in ROOT.rglob("*.html"):
-            if {"downloads", "src"} & set(page.parts):
-                continue
-            text = page.read_text(errors="replace")
-            if '<footer class="site-footer"' not in text and '<footer class="foot"' not in text:
-                continue
-            self.assertIn('data-ga-event="linkedin_company"', text, str(page))
-            self.assertIn('href="https://www.linkedin.com/company/signalfeed-dev/"', text, str(page))
-            self.assertIn('rel="me"', text, str(page))
-            self.assertIn("Milwaukee, Wisconsin", text, str(page))
-        self.assertIn("linkedin_company", (ROOT / "build.py").read_text())
+    def test_single_analytics_path_on_every_page(self):
+        import hashlib
+        token = re.search(r'data-cf-beacon.*?"token":"([0-9a-f]{32})"', self.js)
+        self.assertIsNotNone(token)
+        token = token.group(1)
+        self.assertEqual(self.js.count(token), 1)
+        self.assertEqual(self.js.count("data-cf-beacon"), 1)
+        self.assertEqual(self.js.count("function loadCloudflare"), 1)
+        self.assertIn("  }\n  loadCloudflare();", self.js)
+        idle = self.js.split("function idleLoad()", 1)[1].split("  }\n", 1)[0]
+        self.assertNotIn("loadCloudflare", idle)
+        self.assertEqual(self.js.count("gtag('config'"), 1)
+        self.assertIn("data-ga-event", self.js)
+        self.assertIn("if (named)", self.js)
+        self.assertNotIn(token, (ROOT / "build.py").read_text())
+        self.assertNotIn("cloudflareinsights", (ROOT / "build.py").read_text())
 
-    def test_cloudflare_beacon_loader(self):
-        self.assertIn("cloudflareinsights.com/beacon.min.js", self.js)
-        self.assertIn("2708d16146e24f04be8754759e05e1df", self.js)
-        self.assertIn("data-cf-beacon", self.js)
+        version = hashlib.sha1((ROOT / "analytics.js").read_bytes()).hexdigest()[:8]
+        # The Google verification file is a token, not a served page.
+        pages = [p for p in ROOT.rglob("*.html") if "src" not in p.parts and not p.name.startswith("google")]
+        self.assertGreater(len(pages), 280)
+        for page in pages:
+            text = page.read_text(errors="replace")
+            self.assertEqual(text.count("/analytics.js?v="), 1, str(page))
+            self.assertIn(f"/analytics.js?v={version}", text, str(page))
+            self.assertIn(f'<script src="/analytics.js?v={version}" defer></script>', text, str(page))
+            self.assertNotIn("cloudflareinsights", text, str(page))
+            self.assertNotIn(token, text, str(page))
+            self.assertEqual(text.count("gtag('config'"), 0, str(page))
+            if page.name == "contact.html" or '<footer class="site-footer"' in text or '<footer class="foot"' in text:
+                company = [a for a in re.findall(r'<a [^>]*>', text) if 'href="https://www.linkedin.com/company/signalfeed-dev/"' in a]
+                self.assertTrue(company, str(page))
+                self.assertTrue(any('rel="me"' in a and 'data-ga-event="linkedin_company"' in a for a in company), str(page))
+                self.assertIn("Milwaukee, Wisconsin", text, str(page))
+        self.assertIn("linkedin_company", (ROOT / "build.py").read_text())
 
     def test_price_ladder(self):
         self.assertIn("$4 a page", (ROOT / "automatic-pdf-accessibility-rebuild.html").read_text())
@@ -193,24 +191,6 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("$149 sizing fee is credited", (ROOT / "inventory-sample.html").read_text())
         self.assertIn("$1,495", (ROOT / "offerings.html").read_text())
         self.assertNotIn("FROM $45 / 10 PAGES", (ROOT / "offerings.html").read_text())
-
-    def test_tag_on_every_root_page(self):
-        pages = sorted(ROOT.glob("*.html"))
-        self.assertGreaterEqual(len(pages), 280)
-        missing, duplicate = [], []
-        for page in pages:
-            text = page.read_text(errors="replace")
-            if "<head" not in text:
-                continue
-            if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', text, re.I):
-                continue
-            n = len(re.findall(r'src="/analytics\.js(?:\?v=[a-f0-9]{8})?"', text))
-            if n == 0:
-                missing.append(page.name)
-            elif n > 1:
-                duplicate.append(page.name)
-        self.assertEqual(missing, [])
-        self.assertEqual(duplicate, [])
 
 
 if __name__ == "__main__":

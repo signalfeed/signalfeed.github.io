@@ -1,7 +1,7 @@
 (function () {
   // One small first-party layer over GA4 and Cloudflare. No GTM, heatmap,
-  // session-recording or extra vendor request. The Cloudflare beacon is
-  // loaded here when a page does not already include it. New handlers are
+  // session-recording or extra vendor request. The Cloudflare beacon loads
+  // here immediately; GA4 waits for load and an idle slot. New handlers are
   // delegated, passive and capped so the page keeps its current load cost.
   var ID = 'G-LFZY0PMM7Q';
   window.dataLayer = window.dataLayer || [];
@@ -37,8 +37,8 @@
   function idleLoad() {
     if (window.requestIdleCallback) requestIdleCallback(loadTag, { timeout: 2500 });
     else setTimeout(loadTag, 200);
-    loadCloudflare();
   }
+  loadCloudflare();
   if (document.readyState === 'complete') idleLoad();
   else window.addEventListener('load', idleLoad, { once: true });
 

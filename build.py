@@ -72,7 +72,6 @@ for _offer in ("pto-tracker-excel", "income-expense-tracker-excel", "qfybb"):
         raise SystemExit(f"QA guard: order.html checkout price {_meta['price']} for {_offer} does not match page links {sorted(_prices)}")
 print("QA guard: paid offers have links and unpriced offers have a request path")
 
-CLOUDFLARE_ANALYTICS = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2708d16146e24f04be8754759e05e1df\"}'></script>"
 GUIDES = [  # slug, short title, kind
     ("title-ii-pdf-guide.html", "ADA Title II and your PDFs", "Regulation"),
     ("public-universities-title-ii-pdfs.html", "Public universities and the 2027 Title II deadline", "Regulation"),
@@ -257,7 +256,6 @@ FOOT = f'''<footer class="site-footer"><div class="wrap">
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
 <p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
-{CLOUDFLARE_ANALYTICS}
 </body>
 </html>
 '''
