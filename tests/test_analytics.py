@@ -1,6 +1,7 @@
 import pathlib
 import re
 import unittest
+from urllib.parse import parse_qs, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -49,13 +50,23 @@ class AnalyticsAssetTest(unittest.TestCase):
     def test_checker_linkedin_share(self):
         text = (ROOT / "checker.html").read_text()
         self.assertIn('data-ga-event="share_checker_linkedin"', text)
-        self.assertIn(
-            'href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsignalfeed.dev%2Fchecker.html"',
+        match = re.search(
+            r'href="(https://www\.linkedin\.com/sharing/share-offsite/\?url=[^"]+)"',
             text,
         )
+        self.assertIsNotNone(match)
         self.assertIn('target="_blank"', text)
         self.assertIn('rel="noopener"', text)
+        self.assertIn(
+            'aria-label="Share the free checker on LinkedIn (opens in a new tab)"',
+            text,
+        )
         self.assertIn("Share the free checker on LinkedIn", text)
+        target = parse_qs(urlparse(match.group(1)).query)["url"][0]
+        self.assertEqual(
+            target,
+            "https://signalfeed.dev/checker.html?utm_source=linkedin&utm_medium=social&utm_campaign=checker_share",
+        )
 
     def test_site_interaction_events(self):
         for name in (
