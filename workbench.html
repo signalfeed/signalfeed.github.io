@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Workbench — batch check and fix tracker — SignalFeed</title>
+<meta name="description" content="Check up to 25 PDFs in your browser, keep the results as a project, plan the fixes, and re-check a file after repair. Nothing is uploaded.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="canonical" href="https://signalfeed.dev/workbench.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="PDF Workbench — batch check and fix tracker — SignalFeed">
+<meta property="og:description" content="Check a batch of PDFs, save the project, plan the fixes and re-check after repair. Your files never leave your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/workbench.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev PDF workbench">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF Workbench — batch check and fix tracker — SignalFeed">
+<meta name="twitter:description" content="Check a batch of PDFs, save the project, plan the fixes and re-check after repair. Your files never leave your browser.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="workbench.css?v=1">
+<script>document.documentElement.classList.add('js');</script>
+<script src="/analytics.js?v=fd6f40a6" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PDF Workbench — batch check and fix tracker — SignalFeed", "description": "Check up to 25 PDFs in your browser, keep the results as a project, plan the fixes, and re-check a file after repair. Nothing is uploaded.", "url": "https://signalfeed.dev/workbench.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="sf-mark" viewBox="0 0 32 32">
+    <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="SignalFeed.dev home">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+      <span class="word">SignalFeed</span><span class="dev">.dev</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#services">What we do</a>
+      <a href="index.html#evidence">Evidence</a>
+      <a href="index.html#deadline">The deadline</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#guides">Guides</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="index.html#services">What we do</a>
+    <a href="index.html#evidence">Evidence</a>
+    <a href="index.html#deadline">The deadline</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="checker.html">Free PDF check <span aria-hidden="true">↗</span></a>
+    <a href="workbench.html" aria-current="page">PDF workbench <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="checker-hero wb-hero" aria-labelledby="wb-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Free tool · Saved projects · 0 uploads</span></p>
+      <h1 id="wb-title">PDF workbench.</h1>
+      <p class="lede">Check up to 25 PDFs, keep the results as a project, plan the fixes in order, and re-check a file after repair. Your files are read by your browser and never uploaded.</p>
+    </div>
+  </section>
+
+  <section class="section checker-section" aria-labelledby="wb-card-title">
+    <div class="wrap checker-grid wb-grid">
+      <div class="checker-card wb-card">
+        <div class="checker-head">
+          <span>PDF WORKBENCH / PROJECT</span>
+          <span class="checker-badge" id="wb-version">v1.0</span>
+        </div>
+
+        <div class="wb-body">
+          <div class="wb-project-bar" aria-label="Project controls">
+            <label for="project-select">Project</label>
+            <select id="project-select"></select>
+            <button class="btn btn-ghost wb-small" id="project-new" type="button">New</button>
+            <button class="btn btn-ghost wb-small" id="project-rename" type="button">Rename</button>
+            <button class="btn btn-ghost wb-small" id="project-delete" type="button">Delete</button>
+            <span class="wb-spacer"></span>
+            <button class="btn btn-ghost wb-small" id="project-import" type="button">Import</button>
+            <button class="btn btn-ghost wb-small" id="project-export" type="button">Export project</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </div>
+
+          <div class="wb-project-head">
+            <h2 id="wb-card-title">My project</h2>
+            <p id="project-note">No files yet. Results stay in this browser.</p>
+          </div>
+
+          <div class="checker-actions wb-actions">
+            <input type="file" id="files" accept="application/pdf,.pdf" multiple aria-describedby="wb-limits">
+            <label class="btn btn-primary" for="files">Add PDFs</label>
+            <button class="btn btn-ghost" id="cancel" type="button" hidden>Cancel check</button>
+            <button class="btn btn-ghost" id="export-md" type="button">Download plan</button>
+            <button class="btn btn-ghost" id="export-csv" type="button">Download CSV</button>
+            <button class="btn btn-ghost" id="bug-open" type="button">Report a bug</button>
+          </div>
+
+          <p class="checker-limits" id="wb-limits">Up to 25 files per project · 50 MB each · first 300 pages each · processed on your device</p>
+          <progress id="progress" max="100" value="0" hidden aria-label="Files checked"></progress>
+          <p class="checker-status" id="status" role="status" aria-live="polite" aria-atomic="true">Choose PDFs to start a project.</p>
+
+          <div id="dashboard" class="wb-dashboard" hidden>
+            <div class="wb-kpis">
+              <div class="wb-kpi"><strong id="kpi-files">0</strong><span>files</span></div>
+              <div class="wb-kpi"><strong id="kpi-pages">0</strong><span>pages</span></div>
+              <div class="wb-kpi wb-kpi-bad"><strong id="kpi-problems">0</strong><span>problems</span></div>
+              <div class="wb-kpi wb-kpi-warn"><strong id="kpi-review">0</strong><span>to review</span></div>
+              <div class="wb-kpi wb-kpi-ok"><strong id="kpi-done">0</strong><span>fixed or accepted</span></div>
+            </div>
+
+            <div class="wb-progress">
+              <div class="wb-progress-track" role="img" aria-labelledby="done-text"><span id="done-bar"></span></div>
+              <p id="done-text">0 of 0 files fixed or accepted.</p>
+            </div>
+
+            <div class="wb-panel">
+              <h3>Problems by signal</h3>
+              <p class="wb-panel-note">Counts come from the basic check. A file can appear in more than one row.</p>
+              <div id="signals" class="wb-signals"></div>
+            </div>
+
+            <div class="wb-panel">
+              <h3>Files</h3>
+              <p class="wb-panel-note">Set a status and a short note. Re-check a file after repair to see the difference. On a phone, open a file and swipe its table sideways.</p>
+              <div id="files-list" class="wb-files"></div>
+            </div>
+          </div>
+
+          <div id="empty" class="wb-empty">
+            <h3>No files in this project yet.</h3>
+            <p>Add a batch of public PDFs. The check keeps the results here, in this browser, so you can plan the work and track it over time.</p>
+            <p class="wb-empty-note">Start with the largest files or the ones residents use to apply for a service. A structural pass is not proof that a person can use the file.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="checker-aside wb-aside">
+        <h2>What this does</h2>
+        <ul>
+          <li>Checks up to 25 PDFs per project</li>
+          <li>Saves results and notes in this browser</li>
+          <li>Groups problems by signal across the batch</li>
+          <li>Tracks to fix, fixed, accepted or skipped</li>
+          <li>Re-checks a repaired file and shows the change</li>
+          <li>Exports a CSV or a plain-English plan</li>
+          <li>Reports a bug with a report ID</li>
+        </ul>
+        <p class="checker-note">These are basic structural signals, not a PDF/UA conformance test. Reading order, tag correctness and descriptions need a person and a screen reader. <a href="checker.html">Use the quick check</a> for one file without a project.</p>
+        <p class="checker-note"><strong>Privacy.</strong> Your files never leave this page. No file content or email is sent. File names are left out of a bug report unless you tick the file-name box. The project name is not included. A saved project stays in this browser until you delete it or clear site data. Export a project to keep a copy.</p>
+        <p class="checker-note"><strong>Bug reports.</strong> The report button opens a public GitHub issue with a report ID and basic diagnostics. File names are excluded unless you tick the box. You can also copy the report and send it through the contact page.</p>
+        <p class="checker-note">Need the full check? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Free%20veraPDF%20report%20for%20the%20PDF%20linked%20below">Send a public link</a> and we will run veraPDF (PDF/UA-1).</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="/" aria-label="SignalFeed.dev home">
+          <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+          <span class="word">SignalFeed</span><span class="dev">.dev</span>
+        </a>
+        <p>Public information, made useful. Documents, data and tools — checked, source-linked, honestly reported.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <h2>What we do</h2>
+        <a href="index.html#services">Documents</a>
+        <a href="index.html#services">Data</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#partner">Partner desk</a>
+      </nav>
+      <nav class="foot-col" aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="https://signalfeed.dev/offerings.html">All offerings</a>
+        <a href="index.html#guides">Guides</a>
+        <a href="checker.html">Free PDF check</a>
+        <a href="workbench.html" aria-current="page">PDF workbench</a>
+        <a href="https://signalfeed.dev/data/">City data</a>
+      </nav>
+      <nav class="foot-col" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="contact.html">Contact us</a>
+        <a href="feedback.html">Feedback survey</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Feedback%3A%20">Send feedback</a>
+        <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Upwork</a>
+        <a href="https://signalfeeddev.substack.com/subscribe">Newsletter</a>
+        <a href="https://signalfeed.dev/accessibility.html">Accessibility</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> SignalFeed.dev</p>
+      <p>General information, not legal advice. We don’t issue compliance certificates; we report exactly what was checked.</p>
+    </div>
+  </div>
+  <p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p>
+</footer>
+
+<dialog id="project-dialog" class="wb-dialog" aria-labelledby="project-dialog-title">
+  <form id="project-form" method="dialog">
+    <h2 id="project-dialog-title">New project</h2>
+    <p class="wb-dialog-note">A project holds the check results, statuses and notes in this browser.</p>
+    <label for="project-name">Project name</label>
+    <input id="project-name" name="project-name" type="text" maxlength="80" required autocomplete="off">
+    <div class="wb-dialog-actions">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <button class="btn btn-ghost" type="button" id="project-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bug-dialog" class="wb-dialog wb-bug-dialog" aria-labelledby="bug-title">
+  <form id="bug-form">
+    <h2 id="bug-title">Report a bug</h2>
+    <p class="wb-dialog-note">The report opens a public GitHub issue. Do not include document text, personal data or anything confidential. File names are left out unless you tick the box.</p>
+
+    <label for="bug-summary">What went wrong? <span class="req">Required</span></label>
+    <input id="bug-summary" type="text" maxlength="160" required autocomplete="off" placeholder="For example: the check stopped on a 40-page file">
+
+    <label for="bug-steps">Steps to reproduce</label>
+    <textarea id="bug-steps" rows="3" maxlength="1000" placeholder="1. Add two PDFs. 2. Wait for the first result. 3. ..."></textarea>
+
+    <div class="wb-bug-pair">
+      <div>
+        <label for="bug-expected">What did you expect?</label>
+        <input id="bug-expected" type="text" maxlength="300" autocomplete="off">
+      </div>
+      <div>
+        <label for="bug-actual">What happened instead?</label>
+        <input id="bug-actual" type="text" maxlength="300" autocomplete="off">
+      </div>
+    </div>
+
+    <label class="wb-check"><input id="bug-files" type="checkbox"> Include file names in the report</label>
+
+    <details class="wb-bug-preview">
+      <summary>Report details</summary>
+      <pre id="bug-preview" tabindex="0"></pre>
+    </details>
+
+    <p class="wb-bug-id" id="bug-result" role="status" aria-live="polite"></p>
+
+    <div class="wb-dialog-actions wb-bug-actions">
+      <button class="btn btn-primary" type="submit">Open GitHub issue <span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="btn btn-ghost" type="button" id="bug-copy">Copy report</button>
+      <button class="btn btn-ghost" type="button" id="bug-download">Download report</button>
+      <button class="btn btn-ghost" type="button" id="bug-close">Close</button>
+    </div>
+    <p class="wb-bug-fallback">No GitHub account? <a href="contact.html?subject=PDF%20workbench%20bug%20report">Copy the report and send it through the contact page</a>. We read every report and fix what we can reproduce.</p>
+  </form>
+</dialog>
+
+<script src="app.js?v=4"></script>
+<script type="module" src="workbench.js?v=1"></script>
+</body>
+</html>
