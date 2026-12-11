@@ -445,6 +445,8 @@ for _page in (ROOT / "d").glob("*/index.html"):
     _t = _page.read_text()
     if 'data-delivery-kind="service"' in _t:
         # Service orders deliver by email after intake; they are not file downloads.
+        if "docs.google.com/forms" not in _t or "entry.1343052519" not in _t:
+            _dl.append(f"{_page.parent.name}: service delivery has no intake form")
         continue
     _hrefs = [h for h in re.findall(r'href="([^"#]+)"', _t) if not h.startswith(("http", "/", "mailto"))]
     _file = _page.parent / _hrefs[0] if _hrefs else None

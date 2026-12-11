@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = ROOT / "order/pdf-backlog-sizing.html"
 DELIVERY = ROOT / "d/f8fbb1a1d6722d80d96453684b88f2dc/index.html"
+INVENTORY_ORDER = ROOT / "order/document-inventory.html"
+INVENTORY_DELIVERY = ROOT / "d/774f394e7fbc750d162464451f49f9b8/index.html"
 FORM = "docs.google.com/forms"
 
 
@@ -12,8 +14,11 @@ class PurchasePathsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.order = ORDER.read_text()
         cls.delivery = DELIVERY.read_text()
+        cls.inventory_order = INVENTORY_ORDER.read_text()
+        cls.inventory_delivery = INVENTORY_DELIVERY.read_text()
         cls.catalog = (ROOT / "offerings.html").read_text()
         cls.item = (ROOT / "pdf-backlog-sizing.html").read_text()
+        cls.inventory_item = (ROOT / "inventory-sample.html").read_text()
 
     def test_sizing_order_is_one_click_from_catalog(self):
         self.assertIn('href="/order/pdf-backlog-sizing.html"', self.catalog)
@@ -50,6 +55,45 @@ class PurchasePathsTest(unittest.TestCase):
         self.assertIn(FORM, self.delivery)
         self.assertIn("entry.1343052519", self.delivery)
         self.assertNotIn('href="pto-tracker-excel.xlsx"', self.delivery)
+
+    def test_inventory_order_is_one_click_from_catalog(self):
+        self.assertIn('href="/order/document-inventory.html"', self.catalog)
+        self.assertIn('href="/order/document-inventory.html?price=1495"', self.inventory_item)
+        self.assertIn("Order the inventory", self.inventory_item)
+        self.assertIn("sample report", self.catalog)
+
+    def test_inventory_order_has_published_scope_price_and_term(self):
+        for phrase in (
+            "$1,495",
+            "one US city, county, school district or public agency",
+            "$149 sizing fee is credited",
+            "10 business days",
+            "priority list",
+            "failed veraPDF rules",
+            "No person reads your files",
+            "not a conformance audit",
+            "No card is charged on this page",
+        ):
+            self.assertIn(phrase, self.inventory_order)
+        self.assertNotIn("buy.stripe.com", self.inventory_order)
+        self.assertIn(FORM, self.inventory_order)
+        self.assertIn("entry.1343052519", self.inventory_order)
+
+    def test_inventory_delivery_is_a_marked_service_step(self):
+        self.assertIn('data-delivery-kind="service"', self.inventory_delivery)
+        self.assertIn('name="robots" content="noindex', self.inventory_delivery)
+        self.assertIn("Send the entity details", self.inventory_delivery)
+        self.assertIn("10 business days", self.inventory_delivery)
+        self.assertIn("Nothing is charged on this page", self.inventory_delivery)
+        self.assertIn(FORM, self.inventory_delivery)
+        self.assertIn("entry.1343052519", self.inventory_delivery)
+
+    def test_workbench_is_the_comprehensive_free_tool_with_a_bug_path(self):
+        self.assertIn('href="workbench.html"', self.catalog)
+        self.assertIn("PDF workbench", self.catalog)
+        self.assertIn("report a bug", self.catalog)
+        self.assertIn("Report a bug", (ROOT / "workbench.html").read_text())
+        self.assertIn("Open GitHub issue", (ROOT / "workbench.html").read_text())
 
     def test_both_pages_offer_a_bug_report_path(self):
         self.assertIn("Report a problem", self.order)
