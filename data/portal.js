@@ -64,6 +64,7 @@ let currentUser = null;
 let purchaseChecking = false;
 let catalogCities = [];
 let pdfRowsCache = null;
+let samplePayload = null;
 
 const track = (name, params) => { if (window.sfTrack) window.sfTrack(name, params || {}); };
 let filterTrackTimer;
@@ -341,7 +342,8 @@ async function exportExcel() {
     ["Methodology", asset?.methodology_url || "https://signalfeed.dev/title-ii-pdf-backlog-index.html"],
     ["Interpretation", "Estimated PDF page totals are extrapolations from a sample and basic structure checks. They do not establish budget, active procurement, a qualified buyer, or intent to purchase."],
     ["License", "One organization, internal use. No resale or bulk redistribution. Underlying public records remain public."],
-    ["Coverage", `${asset?.usable_measurements ?? 303} usable city measurements of ${asset?.record_count ?? 657} city rows; ${asset?.pdf_record_count ?? 13721} analyzed sampled PDFs.`]
+    ["Coverage", `${asset?.usable_measurements ?? 303} usable city measurements of ${asset?.record_count ?? 657} city rows; ${asset?.pdf_record_count ?? 13721} analyzed sampled PDFs.`],
+    ["PDF inventory scope", "The PDF inventory includes the sampled PDFs for city rows with a usable sample. City rows marked insufficient sample stay in the city summary but are not part of the PDF inventory."]
   ];
   const about = XLSX.utils.aoa_to_sheet(aboutRows);
   about["!cols"] = [{ wch: 28 }, { wch: 120 }];
@@ -497,6 +499,13 @@ function renderSignedOut() {
   googleLinkButton.hidden = true;
   packPicker.hidden = true;
   buyButton.hidden = true;
+  accessSummary.hidden = true;
+  accessSummary.textContent = "";
+  pdfRowsCache = null;
+  if (samplePayload) {
+    initializeSample(samplePayload);
+    xlsxButton.textContent = "Download 12-row preview · Excel";
+  }
   if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The free preview is available below.");
   else setAccountMessage("Create or sign in with email and password or Google. Email/password accounts must verify their address before checkout; Google accounts can continue after sign-in.");
 }
@@ -587,7 +596,8 @@ async function start() {
   try {
     const response = await fetch("./sample.json", { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
     if (!response.ok) throw new Error("The public sample could not be loaded.");
-    initializeSample(await response.json());
+    samplePayload = await response.json();
+    initializeSample(samplePayload);
   } catch {
     setStatus("The public sample could not be loaded. Please refresh this page or contact SignalFeed.", true);
   }
