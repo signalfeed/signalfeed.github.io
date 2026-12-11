@@ -833,10 +833,25 @@ $("bug-form").addEventListener("submit", e => {
   link.textContent = "Open the prefilled GitHub issue";
   $("bug-result").replaceChildren(document.createTextNode("Report " + report.id + " is ready. If the new tab did not open, "), link, document.createTextNode("."));
 });
+const bugFallback = document.querySelector(".wb-bug-fallback a");
+if (bugFallback) bugFallback.addEventListener("click", event => {
+  event.preventDefault();
+  const target = new URL(bugFallback.href, location.href);
+  target.searchParams.set("from", "/workbench.html");
+  const summary = $("bug-summary").value.trim();
+  const steps = $("bug-steps").value.trim();
+  const expected = $("bug-expected").value.trim();
+  const actual = $("bug-actual").value.trim();
+  if (summary) target.searchParams.set("what", summary + (actual ? "\n\nWhat happened instead: " + actual : ""));
+  if (steps) target.searchParams.set("steps", steps);
+  if (expected) target.searchParams.set("expected", expected);
+  location.href = target.toString();
+});
+
 $("bug-copy").addEventListener("click", async () => {
   if (!$("bug-summary").value.trim()) { $("bug-summary").reportValidity(); return; }
   const ok = await copyText(bugReport().text);
-  $("bug-result").textContent = ok ? "Report " + bugId + " copied. Paste it into GitHub or the contact form." : "Copy failed. Open Report details and select the text.";
+  $("bug-result").textContent = ok ? "Report " + bugId + " copied. Paste it into GitHub or the SignalFeed bug report form." : "Copy failed. Open Report details and select the text.";
 });
 $("bug-download").addEventListener("click", () => {
   if (!$("bug-summary").value.trim()) { $("bug-summary").reportValidity(); return; }

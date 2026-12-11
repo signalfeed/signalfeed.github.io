@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<title>Report a problem — SignalFeed.dev</title>
+<meta name="description" content="Report a problem with a SignalFeed order, delivery page or the PDF workbench. Give the page, what happened, the steps and a reply email.">
+<link rel="canonical" href="https://signalfeed.dev/bug-report.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Report a problem — SignalFeed.dev">
+<meta property="og:description" content="Report a problem with a SignalFeed order, delivery page or the PDF workbench.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/bug-report.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report a problem — SignalFeed.dev">
+<meta name="twitter:description" content="Report a problem with a SignalFeed order, delivery page or the PDF workbench.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=44d21722">
+<link rel="stylesheet" href="/assets/simple-page.css?v=20261211d">
+<script src="/analytics.js?v=fd6f40a6" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Report a problem — SignalFeed.dev","description":"Report a problem with a SignalFeed order, delivery page or the PDF workbench.","url":"https://signalfeed.dev/bug-report.html","isPartOf":{"@type":"WebSite","name":"SignalFeed.dev","url":"https://signalfeed.dev/"}}</script>
+</head>
+<body class="simple-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header simple-bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SignalFeed.dev home">SignalFeed.dev</a>
+    <a class="simple-back" href="/offerings.html">All offerings</a>
+  </div>
+</header>
+
+<main id="main" class="simple-main" tabindex="-1" aria-labelledby="bug-title">
+  <div class="simple-wrap">
+    <nav class="simple-crumbs" aria-label="Breadcrumb"><a href="/">SignalFeed.dev</a> / Report a problem</nav>
+
+    <p class="simple-status"><span class="simple-status-mark" aria-hidden="true">!</span> Bug report</p>
+    <h1 class="simple-title" id="bug-title">Report a problem.</h1>
+    <p class="simple-lede">Use this form for a broken order, delivery or workbench page. Give us the page, what happened, the steps and an email so we can reply. Do not send documents or personal information.</p>
+
+    <section class="simple-card simple-form-card" aria-labelledby="bug-form-title">
+      <div class="simple-form-head">
+        <p class="simple-kicker">SignalFeed support</p>
+        <p class="simple-form-meta">No upload · no card details</p>
+      </div>
+      <h2 id="bug-form-title">What went wrong?</h2>
+
+      <form class="simple-form" id="bug-form" novalidate>
+        <div class="simple-field">
+          <label for="bug-item">Which item or page?</label>
+          <select id="bug-item" name="item" required>
+            <option value="PDF backlog sizing order page">PDF backlog sizing — order page</option>
+            <option value="PDF backlog sizing delivery page">PDF backlog sizing — delivery page</option>
+            <option value="Document inventory order page">Document inventory — order page</option>
+            <option value="Document inventory delivery page">Document inventory — delivery page</option>
+            <option value="PDF workbench">PDF workbench</option>
+            <option value="Workbench Teams (planned)">Workbench Teams (planned)</option>
+            <option value="Backlog Operations Console (planned)">Backlog Operations Console (planned)</option>
+            <option value="Accessibility Watchlist (planned)">Accessibility Watchlist (planned)</option>
+            <option value="Other SignalFeed page">Other SignalFeed page</option>
+          </select>
+        </div>
+
+        <div class="simple-field">
+          <label for="bug-page">Page where it happened</label>
+          <input id="bug-page" name="page" type="url" inputmode="url" placeholder="https://signalfeed.dev/..." required>
+          <p class="simple-form-note">Use the order, delivery or workbench page, including the full address.</p>
+        </div>
+
+        <div class="simple-field">
+          <label for="bug-what">What happened?</label>
+          <textarea id="bug-what" name="what" rows="4" maxlength="1500" required placeholder="The button did not work, the page showed the wrong price, the file would not open..."></textarea>
+        </div>
+
+        <div class="simple-field">
+          <label for="bug-steps">Steps to reproduce <span class="simple-optional">(optional)</span></label>
+          <textarea id="bug-steps" name="steps" rows="3" maxlength="1500" placeholder="1. Open... 2. Click... 3. See..."></textarea>
+        </div>
+
+        <div class="simple-field">
+          <label for="bug-expected">What did you expect? <span class="simple-optional">(optional)</span></label>
+          <textarea id="bug-expected" name="expected" rows="2" maxlength="600"></textarea>
+        </div>
+
+        <div class="simple-field">
+          <label for="bug-email">Email for a reply</label>
+          <input id="bug-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <p class="simple-form-note">We use this only to reply. Do not include patient, student or other personal information.</p>
+        </div>
+
+        <button class="btn btn-primary" type="submit" data-ga-event="bug_report_open">Open the SignalFeed form</button>
+        <p class="simple-form-note">This page does not send anything. It opens the SignalFeed form in a new tab with these details filled in. Press Send there to finish.</p>
+        <p class="simple-form-note" id="bug-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <noscript>
+        <p class="simple-form-note">JavaScript is off. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Open the SignalFeed form</a> and include the page, what happened and an email for a reply.</p>
+      </noscript>
+    </section>
+
+    <section class="simple-card" aria-labelledby="bug-next-title">
+      <h2 id="bug-next-title">What happens next</h2>
+      <p>We read the report and try to reproduce the problem. If we need more information, we reply to the email you give us. We do not add you to a list.</p>
+      <p class="simple-fine">For a problem with a paid order, keep the Stripe receipt. Do not send card details. If the form itself does not work, reply to the receipt email.</p>
+    </section>
+
+    <p class="simple-fine">Looking for the PDF workbench? <a href="/workbench.html">Open the workbench</a>. For general feedback, use the <a href="/feedback.html">feedback survey</a>.</p>
+  </div>
+</main>
+
+<footer class="simple-footer">
+  <div class="wrap">
+    <p>SignalFeed.dev · Public documents, measured.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('bug-form');
+  if (!form) return;
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform';
+  const MESSAGE_ENTRY = 'entry.1343052519';
+  const EMAIL_ENTRY = 'entry.279396479';
+  const item = document.getElementById('bug-item');
+  const page = document.getElementById('bug-page');
+  const what = document.getElementById('bug-what');
+  const steps = document.getElementById('bug-steps');
+  const expected = document.getElementById('bug-expected');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('item') || '';
+  if (requested) {
+    const match = [...item.options].find(o => o.value.toLowerCase().includes(requested.toLowerCase()));
+    if (match) item.value = match.value;
+  }
+  const from = params.get('from') || document.referrer;
+  if (from) {
+    try { page.value = new URL(from, location.origin).href; } catch (e) { /* leave blank */ }
+  }
+  if (params.get('what')) what.value = params.get('what');
+  if (params.get('steps')) steps.value = params.get('steps');
+  if (params.get('expected')) expected.value = params.get('expected');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const status = document.getElementById('bug-status');
+    const lines = [
+      'Bug report: ' + item.value,
+      'Page: ' + page.value.trim(),
+      'What happened: ' + what.value.trim(),
+      'Steps to reproduce: ' + (steps.value.trim() || '(not given)'),
+      'Expected: ' + (expected.value.trim() || '(not given)')
+    ];
+    const target = FORM + '?usp=pp_url&' + MESSAGE_ENTRY + '=' + encodeURIComponent(lines.join('\n')) +
+      '&' + EMAIL_ENTRY + '=' + encodeURIComponent(document.getElementById('bug-email').value.trim());
+    status.textContent = 'The SignalFeed form opened in a new tab. Press Send there to finish.';
+    window.open(target, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
