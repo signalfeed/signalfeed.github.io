@@ -16,7 +16,35 @@
     });
     pageLocation = clean.toString();
   } catch (e) {}
-  gtag('config', ID, { page_location: pageLocation, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Use the normal gtag page_view. If the page hides before the gtag hit is
+  // sent, send one direct page_view so a fast exit does not lose it.
+  var cid = (document.cookie.match(/(?:^|;\s*)_ga=GA1\.\d+\.(\d+\.\d+)/) || [])[1];
+  if (!cid) cid = Math.floor(Math.random() * 1e10) + '.' + Math.floor(Date.now() / 1000);
+  var sid = String(Math.floor(Date.now() / 1000));
+  var pageViewHit = 'https://www.google-analytics.com/g/collect?v=2&tid=' + ID +
+    '&cid=' + encodeURIComponent(cid) + '&sid=' + sid +
+    '&en=page_view&dl=' + encodeURIComponent(pageLocation) +
+    '&dt=' + encodeURIComponent(document.title) + '&_s=1&sct=1&seg=0';
+  var pageViewSent = false;
+  var origBeacon = navigator.sendBeacon;
+  if (origBeacon) navigator.sendBeacon = function (url, data) {
+    if (typeof url === 'string' && url.indexOf('/g/collect') !== -1 && url.indexOf('page_view') !== -1) pageViewSent = true;
+    return origBeacon.apply(navigator, arguments);
+  };
+  var origFetch = window.fetch;
+  if (origFetch) window.fetch = function (input, init) {
+    var u = typeof input === 'string' ? input : (input && input.url);
+    if (u && u.indexOf('/g/collect') !== -1 && u.indexOf('page_view') !== -1) pageViewSent = true;
+    return origFetch.apply(this, arguments);
+  };
+  function sendPageViewFallback(e) {
+    if (pageViewSent || (e && e.persisted)) return;
+    pageViewSent = true;
+    if (navigator.sendBeacon) navigator.sendBeacon(pageViewHit, '');
+    else fetch(pageViewHit, { method: 'POST', keepalive: true, mode: 'no-cors' }).catch(function () {});
+  }
+  gtag('config', ID, { page_location: pageLocation, client_id: cid, session_id: sid, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+  window.addEventListener('pagehide', sendPageViewFallback, { once: true });
   // Keep the large GA download off the first-paint path. Events queue in
   // dataLayer until the tag starts after load and an idle slot.
   function loadTag() {
