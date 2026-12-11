@@ -443,6 +443,9 @@ import zipfile as _zip
 _dl = []
 for _page in (ROOT / "d").glob("*/index.html"):
     _t = _page.read_text()
+    if 'data-delivery-kind="service"' in _t:
+        # Service orders deliver by email after intake; they are not file downloads.
+        continue
     _hrefs = [h for h in re.findall(r'href="([^"#]+)"', _t) if not h.startswith(("http", "/", "mailto"))]
     _file = _page.parent / _hrefs[0] if _hrefs else None
     if not _file or not _file.exists() or _file.stat().st_size < 1024:
@@ -459,7 +462,7 @@ for _f in list((ROOT / "d").glob("*/*")) + list((ROOT / "downloads").glob("*")):
         _dl.append(f"{_f.name}: not a readable zip or workbook")
 if _dl:
     raise SystemExit("QA guard: delivery payload problem:\n  " + "\n  ".join(_dl[:20]))
-print("QA guard: every delivery page has its file and no payload names the old store")
+print("QA guard: every download page has its file and no payload names the old store; service delivery pages are marked")
 
 # QA guard: an order link must name its item, and a price in the link must match the price
 # printed next to it on the page. This caught 105 national-workbook links priced $49 under a
