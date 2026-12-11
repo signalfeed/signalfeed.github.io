@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071e23">
+<meta name="theme-color" content="#fbfaf7">
 <title>Pre-flight check: submit your file | SignalFeed.dev</title>
 <meta name="description" content="Submit the public link and page count for the paid PDF pre-flight check. We check the Stripe receipt before we start.">
-<link rel="canonical" href="https://signalfeed.dev/preflight-intake.html"
+<link rel="canonical" href="https://signalfeed.dev/preflight-intake.html">
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Pre-flight check: submit your file | SignalFeed.dev">
 <meta property="og:description" content="Submit the public link and page count for the paid PDF pre-flight check. We check the Stripe receipt before we start.">
@@ -19,52 +19,114 @@
 <meta name="twitter:title" content="Pre-flight check: submit your file | SignalFeed.dev">
 <meta name="twitter:description" content="Submit the public link and page count for the paid PDF pre-flight check. We check the Stripe receipt before we start.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
->
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=44d21722">
+<link rel="stylesheet" href="/assets/simple-page.css?v=20261211b">
 <script src="/analytics.js?v=fd6f40a6" defer></script>
-<style>
-.intake-form{display:grid;gap:14px;margin:24px 0;text-align:left}
-.intake-form label{display:block;font-weight:600;margin-bottom:5px}
-.intake-form input:not([type=hidden]):not([type=checkbox]),.intake-form textarea{width:100%;padding:10px 12px;border:1px solid #b9c4cc;border-radius:6px;font:inherit;background:#fff;color:inherit}
-.intake-form .intake-check{display:flex;align-items:flex-start;gap:8px}
-.intake-form .intake-check input{margin-top:4px}
-.intake-form .intake-check label{font-weight:400;margin:0}
-.intake-form button{justify-self:start}
-</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Pre-flight check: submit your file | SignalFeed.dev", "description": "Submit the public link and page count for the paid PDF pre-flight check. We check the Stripe receipt before we start.", "url": "https://signalfeed.dev/preflight-intake.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
 </head>
-<body>
+<body class="simple-page">
 <a class="skip" href="#main">Skip to content</a>
-<main id="main" class="article" style="max-width:720px;margin:0 auto;padding:48px 20px">
-<p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="preflight.html">Pre-flight check</a> / Submit your file</p>
-<h1>One step left: submit your file.</h1>
-<p>If you reached this page after paying for the pre-flight check, submit the public link and page count for the PDF. The form does not take uploads. Do not send files with personal information.</p><p>If you have not paid, start on the <a href="preflight.html">pre-flight page</a>.</p>
-<form class="intake-form" action="https://formsubmit.co/1454ef10ae5c317041bde90277e8f747" method="POST">
-<input type="hidden" name="_subject" value="New $49 pre-flight order — SignalFeed">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://signalfeed.dev/preflight-received.html">
-<input type="hidden" name="_url" value="https://signalfeed.dev/preflight-intake.html">
-<input type="hidden" name="payment_status" value="payment claimed; verify Stripe receipt">
-<input type="hidden" name="source" value="preflight-intake">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div><label for="intake-name">Name (optional)</label><input id="intake-name" name="name" type="text" autocomplete="name"></div>
-<div><label for="intake-email">Email used at checkout</label><input id="intake-email" name="email" type="email" autocomplete="email" required></div>
-<div><label for="intake-receipt">Stripe receipt number (optional)</label><input id="intake-receipt" name="stripe_receipt" type="text" placeholder="From your Stripe receipt"></div>
-<div><label for="intake-file">Public PDF link</label><input id="intake-file" name="file_url" type="url" placeholder="https://..." required></div>
-<div><label for="intake-pages">Page count</label><input id="intake-pages" name="page_count" type="number" min="1" max="5000" inputmode="numeric" required></div>
-<div><label for="intake-notes">Anything else? (optional)</label><textarea id="intake-notes" name="notes" rows="4"></textarea></div>
-<div class="intake-check"><input id="intake-confirm" name="confirm" type="checkbox" value="yes" required><label for="intake-confirm">I understand this sends a link, not the file.</label></div>
-<button class="btn btn-primary" type="submit">Send the file details</button>
-</form>
-<p class="small">The form sends these details to our intake inbox through FormSubmit. We check the Stripe receipt before we start; this form does not verify payment. It does not upload the PDF. Do not send personal information.</p>
-<p class="small">After you submit, you will see the <a href="preflight-received.html">details received</a> page.</p>
-<p>If we cannot open the file, it has personal information, or it is over 200 pages, we refund the $49. If it is a fillable form, scan or image-led file, we send the report and say a rebuild is not a fit.</p>
-<p>We send the report within two business days after we receive the link.</p>
-<p>If you paid but cannot use the form, reply to the Stripe receipt and tell us. Keep the receipt; it has your payment reference.</p>
-<p class="small">The report is an automated check, not a conformance certificate or a screen-reader test.</p>
+<header class="site-header simple-bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SignalFeed.dev home">SignalFeed.dev</a>
+    <a class="simple-back" href="preflight.html">Pre-flight check</a>
+  </div>
+</header>
+
+<main id="main" class="simple-main" tabindex="-1" aria-labelledby="intake-title">
+  <div class="simple-wrap">
+    <nav class="simple-crumbs" aria-label="Breadcrumb"><a href="/">SignalFeed.dev</a> / <a href="preflight.html">Pre-flight check</a> / Submit your file</nav>
+
+    <p class="simple-status"><span class="simple-status-mark" aria-hidden="true">→</span> Pre-flight intake</p>
+    <h1 class="simple-title" id="intake-title">One step left: submit your file.</h1>
+    <p class="simple-lede">If you reached this page after paying, send the public link and page count for the PDF. This form does not take uploads. Do not send files with personal information.</p>
+    <p class="simple-notice">If you have not paid, start on the <a href="preflight.html">pre-flight page</a> first. The $49 check covers one public PDF up to 200 pages.</p>
+
+    <section class="simple-card simple-form-card" aria-labelledby="file-details">
+      <div class="simple-form-head">
+        <p class="simple-kicker">Paid pre-flight</p>
+        <p class="simple-form-meta">No upload · no payment details</p>
+      </div>
+      <h2 id="file-details">File details</h2>
+
+      <form class="intake-form simple-form" action="https://formsubmit.co/1454ef10ae5c317041bde90277e8f747" method="POST">
+        <input type="hidden" name="_subject" value="New $49 pre-flight order — SignalFeed">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://signalfeed.dev/preflight-received.html">
+        <input type="hidden" name="_url" value="https://signalfeed.dev/preflight-intake.html">
+        <input type="hidden" name="payment_status" value="payment claimed; verify Stripe receipt">
+        <input type="hidden" name="source" value="preflight-intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="simple-form-row">
+          <div class="simple-field">
+            <label for="intake-name">Name <span class="simple-optional">(optional)</span></label>
+            <input id="intake-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="simple-field">
+            <label for="intake-email">Email used at checkout</label>
+            <input id="intake-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="simple-form-row">
+          <div class="simple-field">
+            <label for="intake-receipt">Stripe receipt number <span class="simple-optional">(optional)</span></label>
+            <input id="intake-receipt" name="stripe_receipt" type="text" placeholder="From your Stripe receipt">
+          </div>
+          <div class="simple-field">
+            <label for="intake-pages">Page count</label>
+            <input id="intake-pages" name="page_count" type="number" min="1" max="5000" inputmode="numeric" required>
+          </div>
+        </div>
+
+        <div class="simple-field">
+          <label for="intake-file">Public PDF link</label>
+          <input id="intake-file" name="file_url" type="url" placeholder="https://..." required>
+        </div>
+
+        <div class="simple-field">
+          <label for="intake-notes">Anything else? <span class="simple-optional">(optional)</span></label>
+          <textarea id="intake-notes" name="notes" rows="4"></textarea>
+        </div>
+
+        <div class="simple-check">
+          <input id="intake-confirm" name="confirm" type="checkbox" value="yes" required>
+          <label for="intake-confirm">I understand this sends a link, not the file.</label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Send the file details</button>
+        <p class="simple-form-note">The form sends these details to our intake inbox through FormSubmit. We check the Stripe receipt before we start; this form does not verify payment. It does not upload the PDF. After you submit, you will see the details received page.</p>
+      </form>
+    </section>
+
+    <div class="simple-after">
+      <section class="simple-card" aria-labelledby="intake-next">
+        <h2 id="intake-next">What happens next</h2>
+        <p>We check the Stripe payment and the public link. If both match, we send the report within two business days after we receive the link.</p>
+      </section>
+      <section class="simple-card" aria-labelledby="intake-fit">
+        <h2 id="intake-fit">If the file is not a fit</h2>
+        <p>If we cannot open it, it has personal information, or it is over 200 pages, we refund the $49. A fillable form, scan or image-led file still gets the report and a not-a-rebuild call.</p>
+      </section>
+    </div>
+
+    <p class="simple-fine">If you paid but cannot use the form, reply to the Stripe receipt and tell us. Keep the receipt; it has your payment reference. Do not send personal information in this form. The report is an automated check, not a conformance certificate or a screen-reader test.</p>
+  </div>
 </main>
+
+<footer class="simple-footer">
+  <div class="wrap">
+    <p>SignalFeed.dev · Public documents, measured.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+  </div>
+</footer>
+
 <script>
 (() => {
   const form = document.querySelector('.intake-form');
@@ -88,4 +150,5 @@
   });
 })();
 </script>
-</body></html>
+</body>
+</html>
