@@ -67,8 +67,9 @@ the page before the redirect.
 - D1: leave `sizing_intake` in place. It is additive and does not change existing
   tables. Do not drop it while a paid order may exist.
 
-## Current blocker
+## Published status
 
-The live smoke gate currently fails because the site and Worker are not published.
-The live page still shows the old request form, and `/sizing-intake.html` and
-`/api/sizing-intake` return 404.
+Published on 2026-12-11. GitHub Pages built commit `9468bfe7`; Cloudflare Worker
+version `624cc9ed-535d-4fb1-ba3b-60c5ab0f74b8` is live. The read-only live gate
+passes 10/10. No real card has been charged. Do not send traffic until the owner
+approves the campaign send.
