@@ -5,6 +5,7 @@ const pageUrl = "https://signalfeed.dev/pdf-backlog-sizing.html";
 const intakeUrl = "https://signalfeed.dev/sizing-intake.html";
 const apiUrl = "https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/sizing-intake?session_id=cs_live_smoke";
 const liveLink = "https://buy.stripe.com/28E4gzfpx9qidfe2Qs3ks07";
+const configUrl = "https://signalfeed.dev/data/sizing-checkout.json";
 
 const checks = [];
 function record(name, ok, detail) {
@@ -21,9 +22,18 @@ try {
   const page = await get(pageUrl);
   record("live sizing page status", page.response.status === 200, String(page.response.status));
   record("live sizing page has one-click control", /Pay \$149 for/.test(page.body), "expected 'Pay $149 for <city>'");
-  record("live sizing page uses the live link", page.body.includes(liveLink), liveLink);
 } catch (error) {
   record("live sizing page", false, error.message);
+}
+
+try {
+  const config = await get(configUrl);
+  const parsed = config.response.ok ? JSON.parse(config.body) : {};
+  record("live sizing config status", config.response.status === 200, String(config.response.status));
+  record("live sizing config uses the live link", parsed.checkout_url === liveLink, String(parsed.checkout_url));
+  record("live sizing config is live mode", parsed.mode === "live", String(parsed.mode));
+} catch (error) {
+  record("live sizing config", false, error.message);
 }
 
 try {
