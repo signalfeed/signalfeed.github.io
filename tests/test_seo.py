@@ -125,7 +125,7 @@ class TitleAndAssetTest(unittest.TestCase):
     def test_pages_carry_valid_structured_data(self):
         import json
         for page in ROOT.rglob("*.html"):
-            if "downloads" in page.parts or "src" in page.parts or "d" in page.parts:
+            if "downloads" in page.parts or "src" in page.parts or "d" in page.parts or "node_modules" in page.parts:
                 continue
             if page.name in ("404.html",) or page.name.startswith("google"):
                 continue

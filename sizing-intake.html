@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <title>PDF backlog sizing intake | SignalFeed.dev</title>
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="PDF backlog sizing intake">
+<meta property="og:description" content="Payment received. The intake record for this $149 PDF backlog sizing order.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://signalfeed.dev/sizing-intake.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF backlog sizing intake: SignalFeed.dev card over a printing press">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF backlog sizing intake">
+<meta name="twitter:description" content="Payment received. The intake record for this $149 PDF backlog sizing order.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PDF backlog sizing intake", "description": "Payment received. The intake record for this $149 PDF backlog sizing order.", "url": "https://signalfeed.dev/sizing-intake.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -56,7 +70,7 @@ h1{margin:0 0 10px;font-size:30px;line-height:1.15}.muted{color:#5d6d69;line-hei
     ];
     target.innerHTML = rows.map(([key, value]) => '<dt>' + key + '</dt><dd>' + String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])) + '</dd>').join('');
   } catch (error) {
-    target.innerHTML = '<dt>Status</dt><dd>We received the payment, but the intake record is still pending. <a href="mailto:aaron.signalfeed@gmail.com?subject=PDF%20backlog%20sizing%20payment">Email us with your Stripe receipt</a>.</dd><dt>Retry</dt><dd><button type="button" id="retry-intake">Retry</button></dd>';
+    target.innerHTML = '<dt>Status</dt><dd>We received the payment, but the intake record is still pending. <a href="contact.html">Contact us with your Stripe receipt</a>.</dd><dt>Retry</dt><dd><button type="button" id="retry-intake">Retry</button></dd>';
     document.getElementById('retry-intake').addEventListener('click', () => location.reload());
   }
 })();

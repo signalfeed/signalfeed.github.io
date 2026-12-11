@@ -25,8 +25,9 @@ class PurchasePathsTest(unittest.TestCase):
         self.assertIn("PDF backlog sizing", self.catalog)
         self.assertIn("$149", self.catalog)
         self.assertIn("3 DAYS", self.catalog)
-        self.assertIn('href="/order/pdf-backlog-sizing.html?price=149"', self.item)
-        self.assertIn("Order the $149 sizing", self.item)
+        self.assertIn('id="sizing-order"', self.item)
+        self.assertIn("Pay $149 for", self.item)
+        self.assertIn("client_reference_id", self.item)
 
     def test_order_page_has_published_scope_price_and_term(self):
         for phrase in (

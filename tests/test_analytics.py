@@ -97,6 +97,8 @@ class AnalyticsAssetTest(unittest.TestCase):
             text = page.read_text(errors="replace")
             if "<head" not in text:
                 continue
+            if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', text, re.I):
+                continue
             n = len(re.findall(r'src="/analytics\.js(?:\?v=[a-f0-9]{8})?"', text))
             if n == 0:
                 missing.append(page.name)

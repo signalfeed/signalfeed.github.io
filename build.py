@@ -353,14 +353,19 @@ print("built", len(list((ROOT / "src").glob("*.json"))), "article sources")
 # QA guard: every page in the repo root must have a <loc> in sitemap.xml, under this host. The
 # sitemap is a plain file that this build never writes, so a page can render, pass every other
 # guard and stay invisible to crawlers. That is how inventory-sample.html and contact.html were
-# missed. Checkout steps in order/ are not content pages and stay out of the sitemap.
+# missed. Checkout steps in order/ and noindex intake pages are not content pages and stay out
+# of the sitemap.
+def _is_noindex(path):
+    return bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex',
+                          path.read_text(errors="replace"), re.I))
+
 _sitemap_file = ROOT / "sitemap.xml"
 if not _sitemap_file.exists():
     raise SystemExit("QA guard: sitemap.xml is missing")
 _sitemap_urls = set(re.findall(r"<loc>https://signalfeed\.dev/([^<\s]*)</loc>", _sitemap_file.read_text()))
 _required_urls = set(_built_urls)
 for _p in ROOT.glob("*.html"):
-    if _p.name.startswith("google") or _p.name == "404.html":
+    if _p.name.startswith("google") or _p.name == "404.html" or _is_noindex(_p):
         continue
     _required_urls.add("" if _p.name == "index.html" else _p.name)
 _missing_from_sitemap = sorted(_required_urls - _sitemap_urls)
