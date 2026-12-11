@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF backlog snapshot | SignalFeed.dev</title>
+<meta name="description" content="Give one public site URL. We read a sample of its PDFs and reply within two business days with a short snapshot. About half cannot be measured; we say why.">
+<link rel="canonical" href="https://signalfeed.dev/snapshot.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Free PDF backlog snapshot | SignalFeed.dev">
+<meta property="og:description" content="Give one public site URL. We read a sample of its PDFs and reply with a short snapshot, or say why the site cannot be measured.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/snapshot.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free PDF backlog snapshot | SignalFeed.dev">
+<meta name="twitter:description" content="Give one public site URL. We read a sample of its PDFs and reply with a short snapshot, or say why the site cannot be measured.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta name="theme-color" content="#071e23">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=44d21722">
+<style>
+.snapshot-request { border-left: 4px solid var(--accent); }
+.snapshot-request h2 { margin-top: 0; }
+.snapshot-form { display: grid; gap: 8px; margin-top: 16px; }
+.snapshot-form label { color: var(--ink); font-size: 15px; font-weight: 600; }
+.snapshot-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.snapshot-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.snapshot-form .btn { justify-self: start; margin-top: 4px; }
+.snapshot-example { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 15px; }
+.snapshot-example th, .snapshot-example td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.snapshot-example th[scope="row"] { width: 58%; color: var(--ink); font-weight: 600; }
+.snapshot-example caption { padding: 0 0 6px; color: var(--muted); font-size: 13px; text-align: left; }
+.snapshot-steps { counter-reset: step; }
+.snapshot-steps li { margin: 8px 0; }
+@media (max-width: 720px) {
+  .snapshot-form .btn { width: 100%; }
+  .snapshot-example th, .snapshot-example td { padding: 7px 6px; font-size: 14px; }
+}
+</style>
+<script src="/analytics.js?v=fd6f40a6" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free PDF backlog snapshot | SignalFeed.dev","description":"Give one public site URL. We read a sample of its PDFs and reply with a short snapshot, or say why the site cannot be measured.","url":"https://signalfeed.dev/snapshot.html","isPartOf":{"@type":"WebSite","name":"SignalFeed.dev","url":"https://signalfeed.dev/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/offerings.html">All offerings</a>
+<a href="/#services">Services</a>
+<a href="/guides.html">Guides</a>
+<a href="/jobs/">Jobs</a>
+<a class="btn btn-primary" href="/data/">Preview city data</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="article-head brand-intro"><div class="wrap">
+<p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="checker.html">Tools</a> / Free snapshot</p>
+<h1>See the PDF backlog behind one public URL.</h1>
+<p class="article-meta">Free snapshot · Public pages only · No card · Reply within two business days</p>
+</div></div>
+<div class="wrap article">
+<article class="prose">
+<p class="lede">Send one public site address. We crawl the pages anyone can see, read a sample of the PDFs, and reply with a short snapshot. About half of the sites we test cannot be measured; when that happens, we tell you why and do not guess.</p>
+
+<div class="card snapshot-request" id="request">
+<h2>Request a free snapshot</h2>
+<p>Enter the public home page or documents page. The request form asks for your email. No card. No file upload.</p>
+<form class="snapshot-form" id="snapshot-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform" method="get">
+<input type="hidden" name="usp" value="pp_url">
+<label for="site-url">Public site URL</label>
+<input id="site-url" name="entry.1343052519" type="url" inputmode="url" autocomplete="url" placeholder="https://www.example.gov/" required aria-describedby="url-help">
+<p class="note" id="url-help">Use the full address, starting with https://. One site only.</p>
+<button class="btn btn-primary" type="submit">Open the request form</button>
+</form>
+<p class="note">The next page is the SignalFeed request form. It asks for your email so we can reply. If you use an address on the site's own domain, we can send the snapshot to it.</p>
+</div>
+
+<h2>What the snapshot gives you</h2>
+<ul>
+<li>The number of public pages crawled, and a band for the document links found.</li>
+<li>How many sampled PDFs could be read.</li>
+<li>The share with structure tags.</li>
+<li>The share that look like image-only scans.</li>
+<li>The share with no document title or language marker.</li>
+<li>The limits below, in the same message.</li>
+</ul>
+<p>The snapshot is free. It is a sample, not a full inventory, and it does not include a price. It does not test PDF/UA, reading order, alt-text quality or legal compliance.</p>
+
+<h2>What a snapshot looks like</h2>
+<p>This is an example, not your site. It is a public test crawl of Berkeley, California's site on 11 December 2026, with a 30-page cap:</p>
+<table class="snapshot-example">
+<caption>Example snapshot from one public test crawl</caption>
+<tbody>
+<tr><th scope="row">Public pages crawled</th><td>30 (the page cap was reached)</td></tr>
+<tr><th scope="row">Document links</th><td>47 (20–49 band; a floor, because the cap was reached)</td></tr>
+<tr><th scope="row">Sampled PDFs read</th><td>16 of 18</td></tr>
+<tr><th scope="row">With structure tags</th><td>75%</td></tr>
+<tr><th scope="row">Image-only scans</th><td>0%</td></tr>
+<tr><th scope="row">No title or language</th><td>50%</td></tr>
+</tbody>
+</table>
+<p class="note">Two sampled PDFs were not read: one download failed and one was over 10 MB. The numbers describe this sample, not the whole site. They are not a conformance result.</p>
+
+<h2>Why about half of sites cannot be measured</h2>
+<div class="callout">
+<p>We do not send a guess when the free snapshot cannot meet its minimum. We reply with the reason.</p>
+</div>
+<ul>
+<li>Fewer than 10 public pages, fewer than 20 document links, or fewer than 3 PDFs that can be read.</li>
+<li>The site blocks the crawl, or its <code>robots.txt</code> cannot be read. We do not crawl when that file fails.</li>
+<li>The site redirects to a different domain, or to a private or non-public address.</li>
+<li>The site is K-12, health, insurance, workers' compensation, pension or Tribal. We do not measure these sites in the free snapshot.</li>
+<li>The sample has too few readable PDFs after the size and download limits.</li>
+</ul>
+
+<h2>How the check runs</h2>
+<ol>
+<li>You send one public URL. The form asks for your email; do not send a file or personal information.</li>
+<li>A script reads public pages that link to PDFs. It obeys <code>robots.txt</code> and waits at least one second between requests to the same host.</li>
+<li>It reads a sample of up to 20 PDFs under 10 MB. It does not use a model.</li>
+<li>SignalFeed replies within two business days. The stats go only to an address on the site's own domain. If you ask from another address, we reply to ask you to confirm from the site's domain; we do not send the stats to a third party.</li>
+</ol>
+
+<h2>What this is not</h2>
+<p>It is not an audit, a conformance certificate or legal advice. It covers public pages only. It does not read forms, image-only scans, pages behind a login or documents on another site. A tagged PDF can still be inaccessible. Language is read from a catalog marker, so a compressed catalog can look missing. Reading order and alt-text quality need a separate check.</p>
+
+<h2>What happens next</h2>
+<p>If the site can be measured, you get the snapshot by email. If the snapshot shows a real backlog and you need a per-document workbook for one public entity, reply to that email and ask about the separate scope. This page does not order the workbook or charge a card.</p>
+</article>
+<aside class="aside" aria-label="Related">
+<div class="card"><h2>What we need</h2><ul>
+<li>One public site URL</li>
+<li>An email address for the reply</li>
+<li>An address on the site's own domain for the stats</li>
+<li>No file, login or personal data</li>
+</ul></div>
+<div class="card"><h2>Check one PDF first</h2><p>The free checker reads one file in your browser. It never uploads it.</p><a class="btn btn-ghost" href="checker.html">Open the checker</a></div>
+<div class="card"><h2>Not a fit</h2><ul>
+<li>K-12, health, insurance, workers' compensation, pension or Tribal sites</li>
+<li>Private or login-only pages</li>
+<li>Forms, scans or complex layouts as a rebuild</li>
+<li>Personal or student records</li>
+</ul></div>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
+<nav aria-label="Footer">
+<a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
+</nav>
+<p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
+<p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
+
+<script>
+(() => {
+  const form = document.getElementById('snapshot-form');
+  const input = document.getElementById('site-url');
+  if (!form || !input) return;
+
+  const preset = new URLSearchParams(location.search).get('url');
+  if (preset) input.value = preset;
+
+  form.addEventListener('submit', (event) => {
+    if (!form.reportValidity()) return;
+    event.preventDefault();
+    const value = input.value.trim();
+    if (!/^https?:\/\//i.test(value)) {
+      input.setCustomValidity('Use a full URL starting with https://');
+      input.reportValidity();
+      return;
+    }
+    input.setCustomValidity('');
+    const target = new URL(form.action);
+    target.searchParams.set('usp', 'pp_url');
+    target.searchParams.set('entry.1343052519', 'Free PDF backlog snapshot request: ' + value);
+    if (window.gtag) {
+      window.gtag('event', 'snapshot_request', { method: 'form' });
+    }
+    location.assign(target.toString());
+  });
+
+  input.addEventListener('input', () => input.setCustomValidity(''));
+})();
+</script>
+</body>
+</html>
