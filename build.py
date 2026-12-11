@@ -91,7 +91,7 @@ PDF_PROOF = (ROOT / "src/pdf-remediation-proof.html").read_text().strip()
 
 def og_image(og):
     """Use the named card only if the file exists; otherwise the site brand card."""
-    return og if (ROOT / f"assets/og/{og}.jpg").exists() else "signalfeed-data-vendor-20261208"
+    return og if (ROOT / f"assets/og/{og}.jpg").exists() else "signalfeed-20261211"
 
 
 def fit_title(t):
