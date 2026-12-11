@@ -505,6 +505,8 @@ function renderSignedOut() {
   if (samplePayload) {
     initializeSample(samplePayload);
     xlsxButton.textContent = "Download 12-row preview · Excel";
+  } else if (mode === "paid") {
+    records = []; visible = []; mode = "sample"; render();
   }
   if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The free preview is available below.");
   else setAccountMessage("Create or sign in with email and password or Google. Email/password accounts must verify their address before checkout; Google accounts can continue after sign-in.");
