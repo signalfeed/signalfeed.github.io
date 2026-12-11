@@ -175,7 +175,7 @@ function render() {
   previousPage.disabled = page === 0;
   nextPage.disabled = page >= pages - 1;
   csvButton.disabled = visible.length === 0;
-  xlsxButton.disabled = visible.length === 0;
+  xlsxButton.disabled = records.length === 0;
   if (pdfCsvButton) pdfCsvButton.hidden = mode !== "paid";
 }
 
@@ -428,7 +428,7 @@ async function loadPaidData(user) {
       packPicker.hidden = false;
       refreshPackPicker();
       setAccountMessage("Signed in. Choose a pack to open paid rows.");
-      setStatus("Showing the public sample. Sign in with the account used at checkout to open a paid pack.");
+      setStatus("Showing the public sample. Sign in with the account used at checkout to open a paid pack.", true);
       return false;
     }
     setAccountMessage(error.message, true);
@@ -452,6 +452,7 @@ async function connectCheckout(user, sessionId) {
     setAccountMessage(error.status === 403
       ? "Stripe has not confirmed a completed purchase for this account yet. Wait a moment and retry."
       : error.message, true);
+    if (error.status === 403) retry.hidden = false;
     return false;
   }
 }
