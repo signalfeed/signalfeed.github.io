@@ -47,7 +47,7 @@ GA4 = f'<script src="/analytics.js?v={ver("analytics.js")}" defer></script>'
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
 PROJECT = "https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform"  # SignalFeed inquiry form (Google Form on the brand account; no account needed)
-CONTACT = "contact.html"  # public contact page; no address is published
+CONTACT = "contact.html"  # public contact page; no street address is published
 ORDER_SRC = (ROOT / "order.html").read_text()
 _inv_src = re.search(r'<script type="application/json" id="checkout-inventory">(.*?)</script>', ORDER_SRC, re.S)
 if not _inv_src:
@@ -182,7 +182,20 @@ def article_ld(a, iso, og):
     """Article structured data for a guide: headline from the H1, dateModified from the
     visible review date, SignalFeed.dev as author and publisher, and any cited sources."""
     url = BASE + a["slug"]
-    org = {"@type": "Organization", "name": "SignalFeed.dev", "url": BASE}
+    org = {
+        "@type": "Organization",
+        "@id": BASE + "#organization",
+        "name": "SignalFeed",
+        "alternateName": "SignalFeed.dev",
+        "url": BASE,
+        "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Milwaukee",
+            "addressRegion": "WI",
+            "addressCountry": "US",
+        },
+    }
     data = {"@context": "https://schema.org", "@type": "Article", "headline": plain(a["h1"]),
             "description": a["description"], "url": url, "mainEntityOfPage": url,
             "image": f"{BASE}assets/og/{og}.jpg", "dateModified": iso, "author": org, "publisher": org,
@@ -236,10 +249,10 @@ def head(title, desc, slug, extra="", og=None, og_alt=None):
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="/">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
+<div><a class="brand" href="/">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p><p>Based in Milwaukee, Wisconsin.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
-<a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
+<a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
 <p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
@@ -510,8 +523,8 @@ for _p in list(ROOT.glob("*.html")) + list((ROOT / "data").glob("*.html")) + lis
     if _decodes_to_address(_t):
         _priv.append(f"{_p.name}: contains a hex string that decodes to an address")
 if _priv:
-    raise SystemExit("QA guard: address found in page text:\n  " + "\n  ".join(_priv[:20]))
-print("QA guard: no address in page text")
+    raise SystemExit("QA guard: literal email address found in page text:\n  " + "\n  ".join(_priv[:20]))
+print("QA guard: no literal email address in page text")
 # QA guard: no generated page may send the buyer to the access page, which says the item
 # has no checkout. The order step, or a free download, takes the request instead. This runs
 # on what the build just wrote, so a source file that drifts back to the access link fails

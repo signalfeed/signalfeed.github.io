@@ -167,6 +167,24 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("two business days", received)
         self.assertIn("$49", received)
 
+    def test_linkedin_company_link(self):
+        for page in ROOT.rglob("*.html"):
+            if {"downloads", "src"} & set(page.parts):
+                continue
+            text = page.read_text(errors="replace")
+            if '<footer class="site-footer"' not in text and '<footer class="foot"' not in text:
+                continue
+            self.assertIn('data-ga-event="linkedin_company"', text, str(page))
+            self.assertIn('href="https://www.linkedin.com/company/signalfeed-dev/"', text, str(page))
+            self.assertIn('rel="me"', text, str(page))
+            self.assertIn("Milwaukee, Wisconsin", text, str(page))
+        self.assertIn("linkedin_company", (ROOT / "build.py").read_text())
+
+    def test_cloudflare_beacon_loader(self):
+        self.assertIn("cloudflareinsights.com/beacon.min.js", self.js)
+        self.assertIn("2708d16146e24f04be8754759e05e1df", self.js)
+        self.assertIn("data-cf-beacon", self.js)
+
     def test_price_ladder(self):
         self.assertIn("$4 a page", (ROOT / "automatic-pdf-accessibility-rebuild.html").read_text())
         self.assertIn("$40 minimum", (ROOT / "automatic-pdf-accessibility-rebuild.html").read_text())

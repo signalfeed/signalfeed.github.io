@@ -1,7 +1,8 @@
 (function () {
   // One small first-party layer over GA4 and Cloudflare. No GTM, heatmap,
-  // session-recording or extra vendor request. New handlers are delegated,
-  // passive and capped so the page keeps its current load cost.
+  // session-recording or extra vendor request. The Cloudflare beacon is
+  // loaded here when a page does not already include it. New handlers are
+  // delegated, passive and capped so the page keeps its current load cost.
   var ID = 'G-LFZY0PMM7Q';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -25,9 +26,18 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
   }
+  function loadCloudflare() {
+    if (document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"]')) return;
+    var c = document.createElement('script');
+    c.type = 'module';
+    c.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    c.setAttribute('data-cf-beacon', '{"token":"2708d16146e24f04be8754759e05e1df"}');
+    document.head.appendChild(c);
+  }
   function idleLoad() {
     if (window.requestIdleCallback) requestIdleCallback(loadTag, { timeout: 2500 });
     else setTimeout(loadTag, 200);
+    loadCloudflare();
   }
   if (document.readyState === 'complete') idleLoad();
   else window.addEventListener('load', idleLoad, { once: true });

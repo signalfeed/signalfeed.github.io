@@ -39,7 +39,8 @@ class ReviewDateTest(unittest.TestCase):
         article = next(b for b in blocks if b.get("@type") == "Article")
         h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", text, re.S).group(1)).strip()
         self.assertEqual(article["headline"], h1)
-        self.assertEqual(article["publisher"]["name"], "SignalFeed.dev")
+        self.assertEqual(article["publisher"]["name"], "SignalFeed")
+        self.assertEqual(article["publisher"]["alternateName"], "SignalFeed.dev")
         self.assertTrue(any("ecfr.gov" in c["url"] and "part-35/subpart-H" in c["url"] for c in article["citation"]))
 
     def test_cost_page_count_matches_its_table(self):

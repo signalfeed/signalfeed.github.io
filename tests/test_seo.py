@@ -32,6 +32,48 @@ class SeoTest(unittest.TestCase):
         self.assertEqual(service["offers"]["priceCurrency"], "USD")
         self.assertEqual(service["offers"]["url"], SITE + "preflight.html")
 
+    def test_organization_same_as_and_location(self):
+        def blocks(page):
+            text = (ROOT / page).read_text()
+            return [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)]
+
+        org = next(x for x in blocks("index.html") if x.get("@type") == "Organization")
+        self.assertIn("https://www.linkedin.com/company/signalfeed-dev/", org["sameAs"])
+        self.assertEqual(org["address"]["addressLocality"], "Milwaukee")
+        self.assertEqual(org["address"]["addressRegion"], "WI")
+        self.assertEqual(org["address"]["addressCountry"], "US")
+
+        article = next(x for x in blocks("title-ii-pdf-guide.html") if x.get("@type") == "Article")
+        self.assertIn("https://www.linkedin.com/company/signalfeed-dev/", article["publisher"]["sameAs"])
+
+        service = next(x for x in blocks("index.html") if x.get("@type") == "Service")
+        self.assertEqual(service["provider"]["@id"], "https://signalfeed.dev/#organization")
+
+        data_pages = (
+            "public-sector-pay-ranges-by-job-title.html",
+            "building-permit-fees-by-city.html",
+            "data-center-agenda-watch.html",
+            "water-sewer-bills-by-city.html",
+            "title-ii-pdf-backlog-index.html",
+            "title-ii-pdf-backlog-counties.html",
+            "title-ii-pdf-backlog-universities.html",
+            "title-ii-pdf-backlog-state-government.html",
+            "title-ii-pdf-backlog-special-districts.html",
+        )
+        for page in data_pages:
+            creators = [x.get("creator") for x in blocks(page) if isinstance(x.get("creator"), dict)]
+            self.assertTrue(
+                any(
+                    c.get("@id") == "https://signalfeed.dev/#organization"
+                    and "https://www.linkedin.com/company/signalfeed-dev/" in c.get("sameAs", [])
+                    for c in creators
+                ),
+                page,
+            )
+
+        for page in ("index.html", "contact.html", "preflight.html", "title-ii-pdf-guide.html"):
+            self.assertIn("Milwaukee, Wisconsin", (ROOT / page).read_text(), page)
+
     def test_indexnow_key_file(self):
         keys = sorted(ROOT.glob("[0-9a-f]" * 32 + ".txt"))
         self.assertEqual(len(keys), 1)
