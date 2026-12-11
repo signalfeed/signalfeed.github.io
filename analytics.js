@@ -171,9 +171,16 @@
   window.addEventListener('scroll', scrollTrack, { passive: true });
 
   // A confirmed pre-flight request lands on its received page. This is a
-  // lead signal, not a claim about what happened in the external form.
+  // lead signal, not a claim about what happened in the external form. Send
+  // it once per session so a reload or back-navigation does not double count.
   if (/^\/preflight-received(?:\.html)?$/.test(location.pathname)) {
-    ev('generate_lead', { lead_type: 'preflight' });
+    var leadKey = 'sf_lead_preflight';
+    var leadSent = false;
+    try { leadSent = !!sessionStorage.getItem(leadKey); } catch (e) {}
+    if (!leadSent) {
+      try { sessionStorage.setItem(leadKey, '1'); } catch (e) {}
+      ev('generate_lead', { lead_type: 'preflight' });
+    }
   }
 
   // Purchase confirmation on a digital delivery page. Unchanged.

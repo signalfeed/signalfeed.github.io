@@ -78,6 +78,12 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("window.sfTrack = ev", self.js)
         self.assertIn("page_location", self.js)
         self.assertIn("session_id", self.js)
+
+    def test_preflight_lead_fires_once_per_session(self):
+        self.assertIn("sf_lead_preflight", self.js)
+        self.assertIn("sessionStorage.getItem(leadKey)", self.js)
+        self.assertIn("sessionStorage.setItem(leadKey, '1')", self.js)
+        self.assertEqual(self.js.count("ev('generate_lead'"), 1)
         self.assertIn("requestIdleCallback", self.js)
         self.assertIn("addEventListener('load'", self.js)
         self.assertIn("passive: true", self.js)
