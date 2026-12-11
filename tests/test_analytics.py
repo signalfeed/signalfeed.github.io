@@ -33,6 +33,19 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertEqual(self.js.count("ev('purchase'"), 1)
         self.assertIn("value: it[2]", self.js)
 
+    def test_free_tool_ctas_have_named_events(self):
+        ctas = [
+            ("index.html", "snapshot_from_home", 'href="snapshot.html"'),
+            ("snapshot.html", "sizing_from_snapshot", 'href="/pdf-backlog-sizing.html"'),
+            ("snapshot.html", "inventory_from_snapshot", 'href="/inventory-sample.html"'),
+            ("find.html", "sizing_from_find", 'href="pdf-backlog-sizing.html"'),
+            ("title-ii-pdf-backlog-index.html", "sizing_from_backlog_index", 'href="pdf-backlog-sizing.html"'),
+            ("title-ii-pdf-backlog-index.html", "inventory_from_backlog_index", 'href="inventory-sample.html"'),
+        ]
+        for page, event, href in ctas:
+            text = (ROOT / page).read_text()
+            self.assertIn(f'data-ga-event="{event}" {href}', text, page)
+
     def test_preflight_checkout(self):
         html = (ROOT / "preflight.html").read_text()
         pay = "https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06"
