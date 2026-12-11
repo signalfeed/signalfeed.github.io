@@ -45,8 +45,6 @@
 .snapshot-example th, .snapshot-example td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .snapshot-example th[scope="row"] { width: 58%; color: var(--ink); font-weight: 600; }
 .snapshot-example caption { padding: 0 0 6px; color: var(--muted); font-size: 13px; text-align: left; }
-.snapshot-steps { counter-reset: step; }
-.snapshot-steps li { margin: 8px 0; }
 @media (max-width: 720px) {
   .snapshot-form .btn { width: 100%; }
   .snapshot-example th, .snapshot-example td { padding: 7px 6px; font-size: 14px; }
@@ -113,7 +111,7 @@
 <tr><th scope="row">No title or language</th><td>50%</td></tr>
 </tbody>
 </table>
-<p class="note">Two sampled PDFs were not read: one download failed and one was over 10 MB. The numbers describe this sample, not the whole site. They are not a conformance result.</p>
+<p class="note">Two sampled PDFs were not read: one download failed and one was over 10 MB. The test used a 30-page cap; the production crawl stops at 150 pages or 900 seconds. The numbers describe this sample, not the whole site. They are not a conformance result.</p>
 
 <h2>Why about half of sites cannot be measured</h2>
 <div class="callout">
@@ -131,7 +129,7 @@
 <ol>
 <li>You send one public URL. The form asks for your email; do not send a file or personal information.</li>
 <li>A script reads public pages that link to PDFs. It obeys <code>robots.txt</code> and waits at least one second between requests to the same host.</li>
-<li>It reads a sample of up to 20 PDFs under 10 MB. It does not use a model.</li>
+<li>It stops at 150 pages or 900 seconds, whichever comes first. It reads a sample of up to 20 PDFs under 10 MB. A partial crawl says so, and its document-link count is a floor. It does not use a model.</li>
 <li>SignalFeed replies within two business days. The stats go only to an address on the site's own domain. If you ask from another address, we reply to ask you to confirm from the site's domain; we do not send the stats to a third party.</li>
 </ol>
 
