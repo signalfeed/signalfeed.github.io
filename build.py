@@ -283,6 +283,13 @@ def state_card(a):
     items = "".join(f'<li><a href="{sl}">{html.escape(name)}: {label}</a></li>' for sl, label in links)
     return f'<div class="card"><h2>More on {html.escape(name)}</h2><ul>{items}</ul></div>'
 
+def state_cite_block(a):
+    pre, key = state_key(a["slug"])
+    if key is None:
+        return ""
+    name = a["h1"].split(":")[0]
+    return f'''\n<p><strong>Cite this page.</strong> SignalFeed, “{html.escape(name)}: Title II PDF backlog in cities of 50,000+”, data snapshot: "Snapshot: November 26, 2026. No automatic updates." Method: Public city websites only. Up to 150 pages and the sitemap are read. Up to 60 PDFs per city are sampled at random. Up to 3 PDFs per city get a veraPDF PDF/UA-1 check. Page totals are extrapolations from the sample. Document types are inferred. Agenda platforms and portals can be undercounted. A low sample can miss documents. Read the Data Terms and the coverage and method. Download visible rows · CSV: <a href="https://signalfeed.dev/data/">signalfeed.dev/data</a>. Pack options: <a href="https://signalfeed.dev/data/#packs">signalfeed.dev/data/#packs</a>.</p>'''
+
 def first_party_offer_links(body):
     # Keep future generated articles off third-party storefronts until each offer
     # has matching first-party Stripe checkout and automated delivery.
@@ -415,7 +422,7 @@ def article(a):
 {head_block}
 <div class="wrap article">
 <article class="prose">
-{body}
+{body}{state_cite_block(a)}
 </article>
 <aside class="aside" aria-label="Related">
 <div class="card"><h2>Free tool</h2><p>Check any PDF for basic structural warning signs. It runs in your browser; nothing is uploaded.</p><a class="btn btn-ghost" href="checker.html">Open the checker</a></div>
