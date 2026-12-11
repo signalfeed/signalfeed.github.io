@@ -1,0 +1,3295 @@
+{
+ "generated": "2026-12-11",
+ "snapshot": "2026-11-26",
+ "recordCount": 657,
+ "usableMeasurements": 303,
+ "pdfCount": 13721,
+ "stateCount": 42,
+ "cities": [
+  {
+   "city": "Auburn",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Birmingham",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Decatur",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Dothan",
+   "state": "Alabama",
+   "usable": true
+  },
+  {
+   "city": "Hoover",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Huntsville",
+   "state": "Alabama",
+   "usable": true
+  },
+  {
+   "city": "Madison",
+   "state": "Alabama",
+   "usable": true
+  },
+  {
+   "city": "Mobile",
+   "state": "Alabama",
+   "usable": true
+  },
+  {
+   "city": "Montgomery",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Tuscaloosa",
+   "state": "Alabama",
+   "usable": false
+  },
+  {
+   "city": "Anchorage",
+   "state": "Alaska",
+   "usable": false
+  },
+  {
+   "city": "Avondale",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Buckeye",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Casa Grande",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Chandler",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Flagstaff",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Gilbert",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Glendale",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Goodyear",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Marana",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Mesa",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Peoria",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Phoenix",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Queen Creek",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Scottsdale",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Surprise",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Tempe",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Tucson",
+   "state": "Arizona",
+   "usable": true
+  },
+  {
+   "city": "Yuma",
+   "state": "Arizona",
+   "usable": false
+  },
+  {
+   "city": "Bentonville",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "Conway",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "Fayetteville",
+   "state": "Arkansas",
+   "usable": true
+  },
+  {
+   "city": "Fort Smith",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "Jonesboro",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "North Little Rock",
+   "state": "Arkansas",
+   "usable": true
+  },
+  {
+   "city": "Rogers",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "Springdale",
+   "state": "Arkansas",
+   "usable": false
+  },
+  {
+   "city": "Alhambra",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Azusa",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Baldwin Park",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Beaumont",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Bellflower",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Camarillo",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Carlsbad",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Cathedral City",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Chico",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Chino",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Colton",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Compton",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Covina",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Delano",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Diamond Bar",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "El Cajon",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "El Monte",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Elk Grove",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Encinitas",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Escondido",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Fairfield",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Fontana",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Garden Grove",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Glendora",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Hanford",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Hawthorne",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Hemet",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Hesperia",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Highland",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Huntington Beach",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Huntington Park",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Inglewood",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "La Habra",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "La Mesa",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Lake Elsinore",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Lake Forest",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Lakewood",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Lodi",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Lynwood",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Madera",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Menifee",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Merced",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Modesto",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Montebello",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Monterey Park",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Murrieta",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Norwalk",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Oakland",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Oceanside",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Oxnard",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Palm Desert",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Palmdale",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Paramount",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Perris",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Pico Rivera",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Placentia",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Pomona",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Porterville",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Rancho Cordova",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Rancho Cucamonga",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Redding",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Redlands",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Redondo Beach",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Redwood City",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Rialto",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Rocklin",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Rosemead",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Roseville",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Sacramento",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "San Diego",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "San Francisco",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "San Jacinto",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "San Marcos",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "San Rafael",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Santa Barbara",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Santa Clara",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Santa Rosa",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Santee",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Simi Valley",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Temecula",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Thousand Oaks",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Tulare",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Turlock",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Upland",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Ventura",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Victorville",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Visalia",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Vista",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "West Covina",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "West Sacramento",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Westminster",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Whittier",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Yorba Linda",
+   "state": "California",
+   "usable": false
+  },
+  {
+   "city": "Yuba City",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Yucaipa",
+   "state": "California",
+   "usable": true
+  },
+  {
+   "city": "Arvada",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Aurora",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Boulder",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Broomfield",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Castle Rock",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Centennial",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Colorado Springs",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Commerce City",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Denver",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Fort Collins",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Greeley",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Lakewood",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Longmont",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Loveland",
+   "state": "Colorado",
+   "usable": false
+  },
+  {
+   "city": "Parker",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Thornton",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Westminster",
+   "state": "Colorado",
+   "usable": true
+  },
+  {
+   "city": "Bridgeport",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Bristol",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Danbury",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "East Hartford",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "Fairfield",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Hamden",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "Hartford",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "Manchester",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Meriden",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Milford",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "New Britain",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "New Haven",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "Norwalk",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Stamford",
+   "state": "Connecticut",
+   "usable": false
+  },
+  {
+   "city": "Waterbury",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "West Haven",
+   "state": "Connecticut",
+   "usable": true
+  },
+  {
+   "city": "Wilmington",
+   "state": "Delaware",
+   "usable": false
+  },
+  {
+   "city": "Washington, D.C.",
+   "state": "District of Columbia",
+   "usable": false
+  },
+  {
+   "city": "Apopka",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Boca Raton",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Bonita Springs",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Boynton Beach",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Bradenton",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Cape Coral",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Clearwater",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Coconut Creek",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Coral Springs",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Davie",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Daytona Beach",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Deerfield Beach",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Delray Beach",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Deltona",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Doral",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Fort Lauderdale",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Fort Myers",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Gainesville",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Hialeah",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Hollywood",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Homestead",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Jupiter",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Kissimmee",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Lakeland",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Largo",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Lauderhill",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Margate",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Melbourne",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Miami",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Miami Beach",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Miami Gardens",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Miramar",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "North Miami",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "North Port",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Ocala",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Orlando",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Palm Bay",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Palm Beach Gardens",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Palm Coast",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Pembroke Pines",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Pensacola",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Pinellas Park",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Plantation",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Pompano Beach",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Port Orange",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Port St. Lucie",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Sanford",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Sarasota",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "St. Cloud",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "St. Petersburg",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Sunrise",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Tallahassee",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Tamarac",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Wellington",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "West Palm Beach",
+   "state": "Florida",
+   "usable": true
+  },
+  {
+   "city": "Weston",
+   "state": "Florida",
+   "usable": false
+  },
+  {
+   "city": "Albany",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Alpharetta",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Athens",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Atlanta",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Brookhaven",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Columbus",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Dunwoody",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Johns Creek",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Macon",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Marietta",
+   "state": "Georgia",
+   "usable": true
+  },
+  {
+   "city": "Roswell",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Sandy Springs",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Savannah",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Smyrna",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "South Fulton",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Stonecrest",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Valdosta",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Warner Robins",
+   "state": "Georgia",
+   "usable": false
+  },
+  {
+   "city": "Honolulu",
+   "state": "Hawaii",
+   "usable": false
+  },
+  {
+   "city": "Boise",
+   "state": "Idaho",
+   "usable": false
+  },
+  {
+   "city": "Caldwell",
+   "state": "Idaho",
+   "usable": false
+  },
+  {
+   "city": "Coeur d'Alene",
+   "state": "Idaho",
+   "usable": true
+  },
+  {
+   "city": "Idaho Falls",
+   "state": "Idaho",
+   "usable": true
+  },
+  {
+   "city": "Meridian",
+   "state": "Idaho",
+   "usable": false
+  },
+  {
+   "city": "Nampa",
+   "state": "Idaho",
+   "usable": false
+  },
+  {
+   "city": "Pocatello",
+   "state": "Idaho",
+   "usable": true
+  },
+  {
+   "city": "Twin Falls",
+   "state": "Idaho",
+   "usable": false
+  },
+  {
+   "city": "Berwyn",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Bloomington",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Champaign",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Cicero",
+   "state": "Illinois",
+   "usable": true
+  },
+  {
+   "city": "Decatur",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Des Plaines",
+   "state": "Illinois",
+   "usable": true
+  },
+  {
+   "city": "Joliet",
+   "state": "Illinois",
+   "usable": true
+  },
+  {
+   "city": "Normal",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Springfield",
+   "state": "Illinois",
+   "usable": true
+  },
+  {
+   "city": "Waukegan",
+   "state": "Illinois",
+   "usable": false
+  },
+  {
+   "city": "Wheaton",
+   "state": "Illinois",
+   "usable": true
+  },
+  {
+   "city": "Anderson",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Bloomington",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Carmel",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Columbus",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Elkhart",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Evansville",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Fishers",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Fort Wayne",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Gary",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Greenwood",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Hammond",
+   "state": "Indiana",
+   "usable": true
+  },
+  {
+   "city": "Indianapolis",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Kokomo",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Lafayette",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Mishawaka",
+   "state": "Indiana",
+   "usable": true
+  },
+  {
+   "city": "Muncie",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Noblesville",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "South Bend",
+   "state": "Indiana",
+   "usable": false
+  },
+  {
+   "city": "Terre Haute",
+   "state": "Indiana",
+   "usable": true
+  },
+  {
+   "city": "Ames",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "Ankeny",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "Cedar Rapids",
+   "state": "Iowa",
+   "usable": false
+  },
+  {
+   "city": "Council Bluffs",
+   "state": "Iowa",
+   "usable": false
+  },
+  {
+   "city": "Davenport",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "Des Moines",
+   "state": "Iowa",
+   "usable": false
+  },
+  {
+   "city": "Dubuque",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "Sioux City",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "Waterloo",
+   "state": "Iowa",
+   "usable": true
+  },
+  {
+   "city": "West Des Moines",
+   "state": "Iowa",
+   "usable": false
+  },
+  {
+   "city": "Kansas City",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Lawrence",
+   "state": "Kansas",
+   "usable": true
+  },
+  {
+   "city": "Lenexa",
+   "state": "Kansas",
+   "usable": true
+  },
+  {
+   "city": "Manhattan",
+   "state": "Kansas",
+   "usable": true
+  },
+  {
+   "city": "Olathe",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Overland Park",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Shawnee",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Topeka",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Wichita",
+   "state": "Kansas",
+   "usable": false
+  },
+  {
+   "city": "Bowling Green",
+   "state": "Kentucky",
+   "usable": false
+  },
+  {
+   "city": "Louisville",
+   "state": "Kentucky",
+   "usable": false
+  },
+  {
+   "city": "Owensboro",
+   "state": "Kentucky",
+   "usable": true
+  },
+  {
+   "city": "Baton Rouge",
+   "state": "Louisiana",
+   "usable": true
+  },
+  {
+   "city": "Bossier City",
+   "state": "Louisiana",
+   "usable": true
+  },
+  {
+   "city": "Kenner",
+   "state": "Louisiana",
+   "usable": true
+  },
+  {
+   "city": "Lafayette",
+   "state": "Louisiana",
+   "usable": false
+  },
+  {
+   "city": "Lake Charles",
+   "state": "Louisiana",
+   "usable": false
+  },
+  {
+   "city": "New Orleans",
+   "state": "Louisiana",
+   "usable": true
+  },
+  {
+   "city": "Shreveport",
+   "state": "Louisiana",
+   "usable": true
+  },
+  {
+   "city": "Portland",
+   "state": "Maine",
+   "usable": false
+  },
+  {
+   "city": "Bowie",
+   "state": "Maryland",
+   "usable": true
+  },
+  {
+   "city": "Frederick",
+   "state": "Maryland",
+   "usable": true
+  },
+  {
+   "city": "Gaithersburg",
+   "state": "Maryland",
+   "usable": false
+  },
+  {
+   "city": "Rockville",
+   "state": "Maryland",
+   "usable": true
+  },
+  {
+   "city": "Boston",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Brockton",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Brookline",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Cambridge",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Chicopee",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Fall River",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Haverhill",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Lawrence",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Lowell",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Lynn",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Malden",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Medford",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Methuen",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "New Bedford",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Newton",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Peabody",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Plymouth",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Quincy",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Revere",
+   "state": "Massachusetts",
+   "usable": false
+  },
+  {
+   "city": "Somerville",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Springfield",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Taunton",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Waltham",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Weymouth",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Worcester",
+   "state": "Massachusetts",
+   "usable": true
+  },
+  {
+   "city": "Ann Arbor",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Battle Creek",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Dearborn",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Dearborn Heights",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Detroit",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Farmington Hills",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Flint",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Grand Rapids",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Kalamazoo",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Kentwood",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Livonia",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Novi",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Pontiac",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Rochester Hills",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Royal Oak",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Southfield",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "St. Clair Shores",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Sterling Heights",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Taylor",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Troy",
+   "state": "Michigan",
+   "usable": false
+  },
+  {
+   "city": "Warren",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Westland",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Wyoming",
+   "state": "Michigan",
+   "usable": true
+  },
+  {
+   "city": "Apple Valley",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Blaine",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Bloomington",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Brooklyn Park",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Burnsville",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Coon Rapids",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Duluth",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Eagan",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Eden Prairie",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Edina",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Lakeville",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Maple Grove",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Minneapolis",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Minnetonka",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Plymouth",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Rochester",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Saint Paul",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "St. Cloud",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "St. Louis Park",
+   "state": "Minnesota",
+   "usable": true
+  },
+  {
+   "city": "Woodbury",
+   "state": "Minnesota",
+   "usable": false
+  },
+  {
+   "city": "Gulfport",
+   "state": "Mississippi",
+   "usable": true
+  },
+  {
+   "city": "Jackson",
+   "state": "Mississippi",
+   "usable": true
+  },
+  {
+   "city": "Southaven",
+   "state": "Mississippi",
+   "usable": false
+  },
+  {
+   "city": "Blue Springs",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Columbia",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Florissant",
+   "state": "Missouri",
+   "usable": true
+  },
+  {
+   "city": "Independence",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Joplin",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Kansas City",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Lee's Summit",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "O'Fallon",
+   "state": "Missouri",
+   "usable": true
+  },
+  {
+   "city": "Springfield",
+   "state": "Missouri",
+   "usable": true
+  },
+  {
+   "city": "St. Charles",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "St. Joseph",
+   "state": "Missouri",
+   "usable": true
+  },
+  {
+   "city": "St. Louis",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "St. Peters",
+   "state": "Missouri",
+   "usable": false
+  },
+  {
+   "city": "Billings",
+   "state": "Montana",
+   "usable": true
+  },
+  {
+   "city": "Bozeman",
+   "state": "Montana",
+   "usable": false
+  },
+  {
+   "city": "Great Falls",
+   "state": "Montana",
+   "usable": false
+  },
+  {
+   "city": "Missoula",
+   "state": "Montana",
+   "usable": false
+  },
+  {
+   "city": "Bellevue",
+   "state": "Nebraska",
+   "usable": false
+  },
+  {
+   "city": "Grand Island",
+   "state": "Nebraska",
+   "usable": false
+  },
+  {
+   "city": "Lincoln",
+   "state": "Nebraska",
+   "usable": true
+  },
+  {
+   "city": "Omaha",
+   "state": "Nebraska",
+   "usable": false
+  },
+  {
+   "city": "Henderson",
+   "state": "Nevada",
+   "usable": false
+  },
+  {
+   "city": "Las Vegas",
+   "state": "Nevada",
+   "usable": false
+  },
+  {
+   "city": "North Las Vegas",
+   "state": "Nevada",
+   "usable": false
+  },
+  {
+   "city": "Reno",
+   "state": "Nevada",
+   "usable": false
+  },
+  {
+   "city": "Sparks",
+   "state": "Nevada",
+   "usable": false
+  },
+  {
+   "city": "Manchester",
+   "state": "New Hampshire",
+   "usable": false
+  },
+  {
+   "city": "Nashua",
+   "state": "New Hampshire",
+   "usable": false
+  },
+  {
+   "city": "Camden",
+   "state": "New Jersey",
+   "usable": true
+  },
+  {
+   "city": "Elizabeth",
+   "state": "New Jersey",
+   "usable": true
+  },
+  {
+   "city": "Jersey City",
+   "state": "New Jersey",
+   "usable": true
+  },
+  {
+   "city": "New Brunswick",
+   "state": "New Jersey",
+   "usable": false
+  },
+  {
+   "city": "Paterson",
+   "state": "New Jersey",
+   "usable": false
+  },
+  {
+   "city": "Trenton",
+   "state": "New Jersey",
+   "usable": true
+  },
+  {
+   "city": "Albuquerque",
+   "state": "New Mexico",
+   "usable": true
+  },
+  {
+   "city": "Las Cruces",
+   "state": "New Mexico",
+   "usable": false
+  },
+  {
+   "city": "Rio Rancho",
+   "state": "New Mexico",
+   "usable": false
+  },
+  {
+   "city": "Santa Fe",
+   "state": "New Mexico",
+   "usable": true
+  },
+  {
+   "city": "Albany",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Amherst",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Babylon",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Cheektowaga",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Clarkstown",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Clay",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Colonie",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Greece",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Hamburg",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Hempstead",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Huntington",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Irondequoit",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Islip",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Mount Vernon",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "New Rochelle",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "New York City",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Oyster Bay",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Ramapo",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Rochester",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Schenectady",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Smithtown",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Southampton",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Tonawanda",
+   "state": "New York",
+   "usable": false
+  },
+  {
+   "city": "Union",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Utica",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "White Plains",
+   "state": "New York",
+   "usable": true
+  },
+  {
+   "city": "Apex",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Asheville",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Burlington",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Cary",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Chapel Hill",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Charlotte",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Concord",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Durham",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Fayetteville",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Gastonia",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Greensboro",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Greenville",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "High Point",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Huntersville",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Jacksonville",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Kannapolis",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Mooresville",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Raleigh",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Rocky Mount",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Wilmington",
+   "state": "North Carolina",
+   "usable": true
+  },
+  {
+   "city": "Winston-Salem",
+   "state": "North Carolina",
+   "usable": false
+  },
+  {
+   "city": "Bismarck",
+   "state": "North Dakota",
+   "usable": true
+  },
+  {
+   "city": "Fargo",
+   "state": "North Dakota",
+   "usable": false
+  },
+  {
+   "city": "Grand Forks",
+   "state": "North Dakota",
+   "usable": false
+  },
+  {
+   "city": "Akron",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Canton",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Cincinnati",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Columbus",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Dayton",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Elyria",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Hamilton",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Kettering",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Lorain",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Parma",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Springfield",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Toledo",
+   "state": "Ohio",
+   "usable": false
+  },
+  {
+   "city": "Youngstown",
+   "state": "Ohio",
+   "usable": true
+  },
+  {
+   "city": "Broken Arrow",
+   "state": "Oklahoma",
+   "usable": false
+  },
+  {
+   "city": "Edmond",
+   "state": "Oklahoma",
+   "usable": false
+  },
+  {
+   "city": "Enid",
+   "state": "Oklahoma",
+   "usable": true
+  },
+  {
+   "city": "Lawton",
+   "state": "Oklahoma",
+   "usable": false
+  },
+  {
+   "city": "Midwest City",
+   "state": "Oklahoma",
+   "usable": false
+  },
+  {
+   "city": "Moore",
+   "state": "Oklahoma",
+   "usable": true
+  },
+  {
+   "city": "Norman",
+   "state": "Oklahoma",
+   "usable": true
+  },
+  {
+   "city": "Oklahoma City",
+   "state": "Oklahoma",
+   "usable": true
+  },
+  {
+   "city": "Albany",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Bend",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Corvallis",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Eugene",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Hillsboro",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Medford",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Portland",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Salem",
+   "state": "Oregon",
+   "usable": false
+  },
+  {
+   "city": "Allentown",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Erie",
+   "state": "Pennsylvania",
+   "usable": false
+  },
+  {
+   "city": "Harrisburg",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Lancaster",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Philadelphia",
+   "state": "Pennsylvania",
+   "usable": false
+  },
+  {
+   "city": "Pittsburgh",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Reading",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Scranton",
+   "state": "Pennsylvania",
+   "usable": true
+  },
+  {
+   "city": "Aguadilla",
+   "state": "Puerto Rico",
+   "usable": false
+  },
+  {
+   "city": "Caguas",
+   "state": "Puerto Rico",
+   "usable": true
+  },
+  {
+   "city": "Cranston",
+   "state": "Rhode Island",
+   "usable": true
+  },
+  {
+   "city": "Pawtucket",
+   "state": "Rhode Island",
+   "usable": true
+  },
+  {
+   "city": "Providence",
+   "state": "Rhode Island",
+   "usable": true
+  },
+  {
+   "city": "Warwick",
+   "state": "Rhode Island",
+   "usable": true
+  },
+  {
+   "city": "Charleston",
+   "state": "South Carolina",
+   "usable": true
+  },
+  {
+   "city": "Columbia",
+   "state": "South Carolina",
+   "usable": false
+  },
+  {
+   "city": "Greenville",
+   "state": "South Carolina",
+   "usable": false
+  },
+  {
+   "city": "Mount Pleasant",
+   "state": "South Carolina",
+   "usable": true
+  },
+  {
+   "city": "North Charleston",
+   "state": "South Carolina",
+   "usable": true
+  },
+  {
+   "city": "Rock Hill",
+   "state": "South Carolina",
+   "usable": false
+  },
+  {
+   "city": "Summerville",
+   "state": "South Carolina",
+   "usable": false
+  },
+  {
+   "city": "Rapid City",
+   "state": "South Dakota",
+   "usable": false
+  },
+  {
+   "city": "Sioux Falls",
+   "state": "South Dakota",
+   "usable": true
+  },
+  {
+   "city": "Bartlett",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Chattanooga",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Clarksville",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Collierville",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Franklin",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Hendersonville",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Jackson",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Johnson City",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Kingsport",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Knoxville",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Memphis",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Murfreesboro",
+   "state": "Tennessee",
+   "usable": false
+  },
+  {
+   "city": "Smyrna",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Spring Hill",
+   "state": "Tennessee",
+   "usable": true
+  },
+  {
+   "city": "Abilene",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Allen",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Amarillo",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Arlington",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Austin",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Baytown",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Beaumont",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Brownsville",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Bryan",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Carrollton",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Cedar Park",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "College Station",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Conroe",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Corpus Christi",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Dallas",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "DeSoto",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Denton",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Edinburg",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "El Paso",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Euless",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Flower Mound",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Fort Worth",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Frisco",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Galveston",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Garland",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Georgetown",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Grand Prairie",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Grapevine",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Harlingen",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Houston",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Irving",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Killeen",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Laredo",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "League City",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Leander",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Lewisville",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Longview",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Lubbock",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Mansfield",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "McAllen",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "McKinney",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Mesquite",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Midland",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Mission",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "New Braunfels",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Odessa",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Pasadena",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Pearland",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Pflugerville",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Pharr",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Plano",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Port Arthur",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Richardson",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Round Rock",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Rowlett",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "San Angelo",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "San Marcos",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Sugar Land",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Temple",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Tyler",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Victoria",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Waco",
+   "state": "Texas",
+   "usable": true
+  },
+  {
+   "city": "Wichita Falls",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Wylie",
+   "state": "Texas",
+   "usable": false
+  },
+  {
+   "city": "Draper",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "Herriman",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "Layton",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Lehi",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Logan",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Millcreek",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Murray",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "Orem",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "Provo",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Sandy",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "South Jordan",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "St. George",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "Taylorsville",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "West Jordan",
+   "state": "Utah",
+   "usable": true
+  },
+  {
+   "city": "West Valley City",
+   "state": "Utah",
+   "usable": false
+  },
+  {
+   "city": "Roanoke",
+   "state": "Virginia",
+   "usable": false
+  },
+  {
+   "city": "Spotsylvania County",
+   "state": "Virginia",
+   "usable": true
+  },
+  {
+   "city": "Auburn",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Bellevue",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Bellingham",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Burien",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Everett",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Federal Way",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Kennewick",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Kent",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Kirkland",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Lacey",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Lakewood",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Marysville",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Olympia",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Pasco",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Redmond",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Renton",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Richland",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Sammamish",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Seattle",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Shoreline",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Spokane",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Spokane Valley",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Vancouver",
+   "state": "Washington",
+   "usable": true
+  },
+  {
+   "city": "Yakima",
+   "state": "Washington",
+   "usable": false
+  },
+  {
+   "city": "Appleton",
+   "state": "Wisconsin",
+   "usable": true
+  },
+  {
+   "city": "Eau Claire",
+   "state": "Wisconsin",
+   "usable": true
+  },
+  {
+   "city": "Green Bay",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Janesville",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Kenosha",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "La Crosse",
+   "state": "Wisconsin",
+   "usable": true
+  },
+  {
+   "city": "Madison",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Milwaukee",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Racine",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Waukesha",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "West Allis",
+   "state": "Wisconsin",
+   "usable": false
+  },
+  {
+   "city": "Casper",
+   "state": "Wyoming",
+   "usable": true
+  },
+  {
+   "city": "Cheyenne",
+   "state": "Wyoming",
+   "usable": true
+  }
+ ]
+}

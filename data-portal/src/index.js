@@ -10,6 +10,12 @@ const FIELDS = [
   "estimated_pages_failing_basic_checks", "rough_market_size_low_usd",
   "rough_market_size_high_usd", "measured_on"
 ];
+const PDF_FIELDS = [
+  "city", "state", "url", "found_on", "final_url", "pages", "tagged",
+  "document_language", "title", "pdf_modified", "text_extractable", "scanned",
+  "bytes", "verapdf_compliant", "verapdf_failed_checks", "verapdf_failed_rules",
+  "measured_on"
+];
 
 let firebaseJwks = null;
 let firebaseJwksExpiresAt = 0;
@@ -100,19 +106,50 @@ async function stripeJson(path, env) {
   return response.json();
 }
 
-async function getPaidSession(sessionId, userId, env) {
+function parseClientReference(reference) {
+  if (typeof reference !== "string" || reference.length > 240) return null;
+  const parts = reference.split("|");
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(parts[0])) return null;
+  if (parts.length === 1) return { uid: parts[0], type: "national" };
+  if (parts[1] === "state" && parts.length === 3 && parts[2]) {
+    return { uid: parts[0], type: "state", state: parts[2] };
+  }
+  if (parts[1] === "city" && parts.length === 4 && parts[2] && parts[3]) {
+    return { uid: parts[0], type: "city", state: parts[2], city: parts[3] };
+  }
+  return null;
+}
+
+async function scopeExists(scope, env) {
+  if (scope.type === "national") return true;
+  if (scope.type === "state") {
+    return Boolean(await env.DB.prepare("SELECT 1 FROM city_index WHERE asset_id = ? AND state = ? LIMIT 1")
+      .bind(ASSET_ID, scope.state).first());
+  }
+  if (scope.type === "city") {
+    return Boolean(await env.DB.prepare("SELECT 1 FROM city_index WHERE asset_id = ? AND state = ? AND city = ? LIMIT 1")
+      .bind(ASSET_ID, scope.state, scope.city).first());
+  }
+  return false;
+}
+
+async function getPaidSession(sessionId, expectedUid, env) {
   if (!/^cs_live_[A-Za-z0-9]+$/.test(sessionId)) return null;
   const session = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}`, env);
-  if (!session || session.id !== sessionId || session.client_reference_id !== userId ||
-      session.status !== "complete" || session.payment_status !== "paid" || session.mode !== "payment" ||
+  if (!session || session.id !== sessionId || session.status !== "complete" ||
+      session.payment_status !== "paid" || session.mode !== "payment" ||
       session.currency !== "usd" || !session.payment_link || !session.payment_intent) return null;
 
-  const asset = await env.DB.prepare(`SELECT asset_id, price_cents, stripe_payment_link_id, stripe_product_id, stripe_price_id
-    FROM dataset_assets WHERE stripe_payment_link_id = ? AND status = 'active' AND access_tier = 'paid'`)
+  const scope = parseClientReference(session.client_reference_id);
+  if (!scope || scope.uid !== expectedUid || !await scopeExists(scope, env)) return null;
+
+  const tier = await env.DB.prepare(`SELECT tier_id, asset_id, name, scope_type,
+      stripe_payment_link_id, stripe_product_id, stripe_price_id, price_cents
+    FROM data_tiers WHERE stripe_payment_link_id = ? AND active = 1`)
     .bind(session.payment_link).first();
-  if (!asset || !Number.isInteger(asset.price_cents) || asset.price_cents <= 0 ||
-      !Number.isInteger(session.amount_total) || session.amount_total < asset.price_cents ||
-      session.amount_subtotal !== asset.price_cents) return null;
+  if (!tier || tier.asset_id !== ASSET_ID || tier.scope_type !== scope.type ||
+      !Number.isInteger(tier.price_cents) || !Number.isInteger(session.amount_total) ||
+      session.amount_total !== tier.price_cents || session.amount_subtotal !== tier.price_cents) return null;
 
   const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
   const intent = await stripeJson(`payment_intents/${encodeURIComponent(paymentIntentId)}?expand[]=latest_charge`, env);
@@ -123,11 +160,11 @@ async function getPaidSession(sessionId, userId, env) {
   const items = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`, env);
   const item = items?.data?.length === 1 ? items.data[0] : null;
   const productId = typeof item?.price?.product === "string" ? item.price.product : item?.price?.product?.id;
-  if (!item || productId !== asset.stripe_product_id || item.price?.id !== asset.stripe_price_id ||
+  if (!item || productId !== tier.stripe_product_id || item.price?.id !== tier.stripe_price_id ||
       item.price?.type !== "one_time" || item.price?.currency !== "usd" ||
-      item.price?.unit_amount !== asset.price_cents || item.quantity !== 1 ||
-      item.amount_subtotal !== asset.price_cents) return null;
-  return { session, asset };
+      item.price?.unit_amount !== tier.price_cents || item.quantity !== 1 ||
+      item.amount_subtotal !== tier.price_cents) return null;
+  return { session, tier, scope };
 }
 
 async function getSizingIntake(sessionId, env) {
@@ -161,16 +198,106 @@ async function handleSizingIntake(request, env, origin) {
   }
 }
 
+function scopeValue(scope) {
+  if (scope.type === "state") return scope.state;
+  if (scope.type === "city") return `${scope.state}|${scope.city}`;
+  return null;
+}
+
 async function saveEntitlement(purchase, uid, env) {
-  const { session, asset } = purchase;
+  const { session, tier, scope } = purchase;
   const existingSession = await env.DB.prepare("SELECT user_id FROM purchase_entitlements WHERE stripe_session_id = ?").bind(session.id).first();
   if (existingSession && existingSession.user_id !== uid) return false;
-  await env.DB.prepare(`INSERT OR IGNORE INTO purchase_entitlements (stripe_session_id, user_id, asset_id, purchased_at, status)
-    VALUES (?, ?, ?, ?, 'active')`)
-    .bind(session.id, uid, asset.asset_id, new Date((session.created || Math.floor(Date.now() / 1000)) * 1000).toISOString()).run();
+  await env.DB.prepare(`INSERT OR IGNORE INTO purchase_entitlements
+      (stripe_session_id, user_id, asset_id, purchased_at, status, tier_id, scope_type, scope_value)
+    VALUES (?, ?, ?, ?, 'active', ?, ?, ?)`)
+    .bind(session.id, uid, tier.asset_id,
+      new Date((session.created || Math.floor(Date.now() / 1000)) * 1000).toISOString(),
+      tier.tier_id, scope.type, scopeValue(scope)).run();
   const confirmed = await env.DB.prepare("SELECT user_id FROM purchase_entitlements WHERE stripe_session_id = ?").bind(session.id).first();
   if (!confirmed || confirmed.user_id !== uid) return false;
   return true;
+}
+
+function combineScopes(scopes) {
+  if (scopes.some(scope => scope.type === "national")) return { type: "national" };
+  const states = [...new Set(scopes.filter(scope => scope.type === "state").map(scope => scope.state))];
+  const cities = scopes.filter(scope => scope.type === "city" &&
+    !states.includes(scope.state));
+  if (states.length) return { type: "states", states, cities };
+  return { type: "cities", cities };
+}
+
+function scopeWhere(scope) {
+  if (scope.type === "national") return { sql: "1=1", values: [] };
+  const clauses = [];
+  const values = [];
+  for (const state of scope.states || []) {
+    clauses.push("state = ?");
+    values.push(state);
+  }
+  for (const city of scope.cities || []) {
+    clauses.push("(state = ? AND city = ?)");
+    values.push(city.state, city.city);
+  }
+  return clauses.length ? { sql: `(${clauses.join(" OR ")})`, values } : { sql: "0=1", values: [] };
+}
+
+function scopeLabel(scope) {
+  if (scope.type === "national") return "National Pack";
+  if (scope.type === "state" && scope.state) return `${scope.state} State Pack`;
+  if (scope.type === "city" && scope.city) return `${scope.city}, ${scope.state} City Pack`;
+  const states = scope.states || [];
+  const cities = scope.cities || [];
+  if (states.length === 1 && !cities.length) return `${states[0]} State Pack`;
+  if (states.length) return `${states.length + cities.length} packs`;
+  if (cities.length === 1) return `${cities[0].city}, ${cities[0].state} City Pack`;
+  return `${cities.length} city packs`;
+}
+
+async function resolveScopes(uid, env) {
+  const entitlements = await env.DB.prepare(`SELECT stripe_session_id, asset_id, tier_id, scope_type, scope_value
+    FROM purchase_entitlements WHERE user_id = ? AND asset_id = ? AND status = 'active'
+    ORDER BY purchased_at DESC LIMIT 50`).bind(uid, ASSET_ID).all();
+  if (!entitlements.results?.length) return null;
+  const valid = [];
+  for (const entitlement of entitlements.results) {
+    const purchase = await getPaidSession(entitlement.stripe_session_id, uid, env);
+    if (purchase) valid.push(purchase);
+    else await env.DB.prepare("UPDATE purchase_entitlements SET status = 'revoked' WHERE stripe_session_id = ? AND user_id = ?")
+      .bind(entitlement.stripe_session_id, uid).run();
+  }
+  if (!valid.length) return null;
+  return combineScopes(valid.map(purchase => purchase.scope));
+}
+
+function convertRow(row) {
+  return {
+    city: row.city, state: row.state, population: row.population,
+    complianceDate: row.compliance_date, daysToComplianceDate: row.days_to_compliance_date,
+    website: row.website_measured, mainIssue: row.main_issue_status,
+    pdfLinksFound: row.pdf_links_found, pdfsAnalyzed: row.pdfs_analyzed,
+    pdfsEstimated: row.pdfs_estimated_total, taggedShare: row.tagged_share,
+    languageShare: row.document_language_share, scannedShare: row.scanned_share,
+    modified2024Share: row.modified_2024_or_later_share,
+    veraPdfTested: row.verapdf_tested, veraPdfPassed: row.verapdf_passed,
+    pagesFlagged: row.estimated_pages_failing_basic_checks,
+    marketSizeLow: row.rough_market_size_low_usd, marketSizeHigh: row.rough_market_size_high_usd,
+    measuredOn: row.measured_on
+  };
+}
+
+function convertPdf(row) {
+  return {
+    city: row.city, state: row.state, url: row.url, foundOn: row.found_on,
+    finalUrl: row.final_url, pages: row.pages, tagged: row.tagged,
+    language: row.document_language, title: row.title, pdfModified: row.pdf_modified,
+    textExtractable: row.text_extractable, scanned: row.scanned, bytes: row.bytes,
+    veraPdfCompliant: row.verapdf_compliant,
+    veraPdfFailedChecks: row.verapdf_failed_checks,
+    veraPdfFailedRules: row.verapdf_failed_rules,
+    measuredOn: row.measured_on
+  };
 }
 
 async function webhookSignatureValid(rawBody, header, secret) {
@@ -204,8 +331,8 @@ async function handleWebhook(request, env) {
   if (!event.id || !event.type || event.livemode !== true) return new Response("Unexpected event", { status: 400 });
   if (!new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]).has(event.type)) return new Response(null, { status: 200 });
   const sessionId = event.data?.object?.id;
-  const uid = event.data?.object?.client_reference_id;
-  if (typeof sessionId !== "string" || typeof uid !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) return new Response("Invalid checkout reference", { status: 400 });
+  const reference = parseClientReference(event.data?.object?.client_reference_id);
+  if (typeof sessionId !== "string" || !reference) return new Response("Invalid checkout reference", { status: 400 });
   const eventObject = event.data?.object || {};
   const isSizing = eventObject.metadata?.intake === "sizing_intake" || eventObject.payment_link === SIZING_PAYMENT_LINK_ID;
   try {
@@ -219,30 +346,14 @@ async function handleWebhook(request, env) {
         .bind(event.id, event.type, new Date().toISOString()).run();
       return new Response(null, { status: 200 });
     }
-    const purchase = await getPaidSession(sessionId, uid, env);
-    if (purchase && !await saveEntitlement(purchase, uid, env)) return new Response("Checkout reference already belongs to another account", { status: 409 });
+    const purchase = await getPaidSession(sessionId, reference.uid, env);
+    if (purchase && !await saveEntitlement(purchase, reference.uid, env)) return new Response("Checkout reference already belongs to another account", { status: 409 });
     await env.DB.prepare("INSERT OR IGNORE INTO processed_stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)")
       .bind(event.id, event.type, new Date().toISOString()).run();
     return new Response(null, { status: 200 });
   } catch {
     return new Response("Webhook processing failed; Stripe should retry", { status: 500 });
   }
-}
-
-function convertRow(row) {
-  return {
-    city: row.city, state: row.state, population: row.population,
-    complianceDate: row.compliance_date, daysToComplianceDate: row.days_to_compliance_date,
-    website: row.website_measured, mainIssue: row.main_issue_status,
-    pdfLinksFound: row.pdf_links_found, pdfsAnalyzed: row.pdfs_analyzed,
-    pdfsEstimated: row.pdfs_estimated_total, taggedShare: row.tagged_share,
-    languageShare: row.document_language_share, scannedShare: row.scanned_share,
-    modified2024Share: row.modified_2024_or_later_share,
-    veraPdfTested: row.verapdf_tested, veraPdfPassed: row.verapdf_passed,
-    pagesFlagged: row.estimated_pages_failing_basic_checks,
-    marketSizeLow: row.rough_market_size_low_usd, marketSizeHigh: row.rough_market_size_high_usd,
-    measuredOn: row.measured_on
-  };
 }
 
 async function route(request, env) {
@@ -270,38 +381,52 @@ async function route(request, env) {
       const purchase = await getPaidSession(sessionId, identity.uid, env);
       if (!purchase) return json({ error: "No completed purchase for this account was found." }, 403, origin);
       if (!await saveEntitlement(purchase, identity.uid, env)) return json({ error: "This purchase is already connected to a different account." }, 403, origin);
-      return json({ connected: true, assetId: purchase.asset.asset_id }, 200, origin);
+      return json({
+        connected: true, assetId: purchase.tier.asset_id, tierId: purchase.tier.tier_id,
+        scopeType: purchase.scope.type, scopeLabel: scopeLabel(purchase.scope)
+      }, 200, origin);
     } catch {
       return json({ error: "We could not verify the payment right now. Please retry in a moment." }, 503, origin);
     }
   }
 
-  if (url.pathname === "/api/records" && request.method === "GET") {
+  if ((url.pathname === "/api/records" || url.pathname === "/api/pdf-records") && request.method === "GET") {
     const identity = await authenticate(request, env);
     if (!identity) return json({ error: "Sign in with a verified SignalFeed account to view this data." }, 401, origin);
     const assetId = url.searchParams.get("asset_id") || ASSET_ID;
-    if (!/^[a-z0-9][a-z0-9_-]{0,100}$/i.test(assetId)) return json({ error: "Invalid data asset identifier." }, 400, origin);
+    if (assetId !== ASSET_ID) return json({ error: "Invalid data asset identifier." }, 400, origin);
     try {
-      const entitlements = await env.DB.prepare("SELECT stripe_session_id, asset_id FROM purchase_entitlements WHERE user_id = ? AND asset_id = ? AND status = 'active' ORDER BY purchased_at DESC LIMIT 10")
-        .bind(identity.uid, assetId).all();
-      if (!entitlements.results?.length) return json({ error: "This account has no active purchase for the national city index." }, 403, origin);
-      let validPurchase = false;
-      for (const entitlement of entitlements.results) {
-        const purchase = await getPaidSession(entitlement.stripe_session_id, identity.uid, env);
-        if (purchase && purchase.asset.asset_id === entitlement.asset_id) { validPurchase = true; break; }
-        await env.DB.prepare("UPDATE purchase_entitlements SET status = 'revoked' WHERE stripe_session_id = ? AND user_id = ?")
-          .bind(entitlement.stripe_session_id, identity.uid).run();
+      const scope = await resolveScopes(identity.uid, env);
+      if (!scope) return json({ error: "No active purchase for this data asset was found." }, 403, origin);
+      const where = scopeWhere(scope);
+      if (url.pathname === "/api/pdf-records") {
+        const result = await env.DB.prepare(`SELECT ${PDF_FIELDS.join(", ")} FROM pdf_records
+          WHERE asset_id = ? AND ${where.sql}
+          ORDER BY state COLLATE NOCASE, city COLLATE NOCASE, pages DESC`).bind(assetId, ...where.values).all();
+        const records = (result.results || []).map(convertPdf);
+        return json({ records, count: records.length, scope: scopeLabel(scope) }, 200, origin);
       }
-      if (!validPurchase) return json({ error: "No active purchase for this data asset was found." }, 403, origin);
-      const asset = await env.DB.prepare(`SELECT asset_id, title, version, data_as_of, source_name, source_url, methodology_url, record_count, usable_measurements, state_count, schema_version FROM dataset_assets WHERE asset_id = ? AND status = 'active' AND access_tier = 'paid'`)
+      const asset = await env.DB.prepare(`SELECT asset_id, title, version, data_as_of, source_name, source_url, methodology_url, schema_version
+        FROM dataset_assets WHERE asset_id = ? AND status = 'active' AND access_tier = 'paid'`)
         .bind(assetId).first();
       if (!asset) throw new Error("Dataset asset metadata is unavailable");
-      const result = await env.DB.prepare(`SELECT ${FIELDS.join(", ")} FROM city_index WHERE asset_id = ? ORDER BY state COLLATE NOCASE, city COLLATE NOCASE`).bind(assetId).all();
+      const result = await env.DB.prepare(`SELECT ${FIELDS.join(", ")} FROM city_index
+        WHERE asset_id = ? AND ${where.sql}
+        ORDER BY state COLLATE NOCASE, city COLLATE NOCASE`).bind(assetId, ...where.values).all();
       const records = (result.results || []).map(convertRow);
-      if (records.length !== asset.record_count) throw new Error("Dataset asset row count does not match its catalog entry");
-      return json({ asset, dataAsOf: asset.data_as_of, targetedCities: asset.record_count,
-        usableMeasurements: asset.usable_measurements, measuredStates: asset.state_count,
-        records, access: "paid", entitlement: "active" }, 200, origin);
+      const usable = records.filter(row => row.mainIssue !== "insufficient sample").length;
+      const states = [...new Set(records.map(row => row.state).filter(Boolean))].length;
+      const pdfCount = await env.DB.prepare(`SELECT COUNT(*) AS count FROM pdf_records
+        WHERE asset_id = ? AND ${where.sql}`).bind(assetId, ...where.values).first();
+      const scopedAsset = {
+        ...asset, record_count: records.length, usable_measurements: usable,
+        state_count: states, pdf_record_count: Number(pdfCount?.count || 0)
+      };
+      return json({ asset: { ...scopedAsset, scope_label: scopeLabel(scope) },
+        dataAsOf: asset.data_as_of, targetedCities: records.length,
+        usableMeasurements: usable, measuredStates: states,
+        pdfRecordCount: scopedAsset.pdf_record_count, records,
+        access: "paid", entitlement: "active", scope: scopeLabel(scope) }, 200, origin);
     } catch {
       return json({ error: "The data portal is temporarily unavailable. Please retry in a moment." }, 503, origin);
     }

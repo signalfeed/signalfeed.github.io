@@ -252,19 +252,18 @@
     var requestBlock = document.getElementById('request-block');
     var requestCopy = document.getElementById('request-copy');
     var requestLink = document.getElementById('request-link');
-    var pausedWorkbook = /^title-ii-backlog$/.test(offer)
+    var dataPack = /^title-ii-backlog$/.test(offer)
       || /^title-ii-backlog-(?:.*-)?national$/.test(offer)
       || offer === 'title-ii-backlog-bundle';
     var customComparison = offer === 'custom-new-home-fee-comparison';
     var requestNote = document.getElementById('request-note');
-    if (pausedWorkbook) {
-      requestCopy.textContent = 'This product is not for sale right now. The last listed price was '
-        + (price || '$199') + '. Nothing is charged here.';
-      requestLink.textContent = 'Ask about availability';
-      requestLink.href = 'contact.html?subject=' + encodeURIComponent('National workbook availability')
-        + '&body=' + encodeURIComponent('Item: ' + (item || 'National workbook') + '\nLast listed price: ' + (price || '$199'));
+    if (dataPack) {
+      requestCopy.textContent = 'The National Title II PDF Backlog Index is now sold in the data portal as a $19 city pack, a $49 state pack or a $199 national pack. Each is one payment and opens in your SignalFeed account.';
+      requestLink.textContent = 'Open the data portal';
+      requestLink.href = 'data/';
+      requestNote.textContent = 'The free 12-row preview is open. Stripe handles payment in the portal; this page does not take a card.';
       requestBlock.hidden = false;
-      introEl.textContent = 'This product is paused. Preview the free 12-row data or ask about availability.';
+      introEl.textContent = 'Choose the rows you need in the data portal. The free preview needs no account.';
     } else if (customComparison) {
       requestCopy.textContent = 'The custom comparison is a scoped report: $79 for up to 10 places, with a source link and effective date on every line. Send the places and project types through the form. We confirm the scope in writing, then send a Stripe checkout or invoice. Nothing is charged here.';
       requestLink.textContent = 'Request the $79 comparison';

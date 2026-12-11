@@ -7,10 +7,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const api = String(window.SIGNALFEED_DATA_API || "").replace(/\/$/, "");
-const paymentLink = String(window.SIGNALFEED_PAYMENT_LINK || "");
+const paymentLinks = window.SIGNALFEED_PAYMENT_LINKS || {};
 const assetId = String(window.SIGNALFEED_ASSET_ID || "title-ii-pdf-backlog-national");
 const googleAuthEnabled = window.SIGNALFEED_GOOGLE_AUTH_ENABLED === true;
-const paused = window.SIGNALFEED_PORTAL_PAUSED === true;
 const firebaseConfig = window.SIGNALFEED_FIREBASE_CONFIG;
 const firebaseReady = Boolean(firebaseConfig?.apiKey && firebaseConfig?.authDomain && firebaseConfig?.projectId && firebaseConfig?.appId);
 const auth = firebaseReady ? getAuth(initializeApp(firebaseConfig)) : null;
@@ -28,6 +27,7 @@ const previousPage = document.getElementById("page-prev");
 const nextPage = document.getElementById("page-next");
 const csvButton = document.getElementById("csv");
 const xlsxButton = document.getElementById("xlsx");
+const pdfCsvButton = document.getElementById("pdf-csv");
 const accountForm = document.getElementById("account-form");
 const accountActions = document.getElementById("account-actions");
 const signedOutActions = document.getElementById("signed-out-actions");
@@ -39,19 +39,37 @@ const verificationActions = document.getElementById("verification-actions");
 const googleButton = document.getElementById("google-sign-in");
 const googleLinkButton = document.getElementById("google-link-account");
 const buyButton = document.getElementById("buy-link");
+const packPicker = document.getElementById("pack-picker");
+const packLocation = document.getElementById("pack-location");
+const cityField = document.getElementById("city-field");
+const packState = document.getElementById("state-select");
+const packCity = document.getElementById("city-select");
+const packHelp = document.getElementById("pack-help");
+const accessSummary = document.getElementById("access-summary");
+const packInputs = [...document.querySelectorAll('input[name="pack"]')];
 const researchCostInput = document.getElementById("research-cost");
 const breakEvenResult = document.getElementById("break-even-result");
 const pageSize = 50;
+const PACKS = {
+  city: { name: "City Pack", price: 19 },
+  state: { name: "State Pack", price: 49 },
+  national: { name: "National Pack", price: 199 }
+};
 let records = [];
+let visible = [];
 let asset = null;
 let mode = "sample";
-let visible = [];
 let page = 0;
 let currentUser = null;
 let purchaseChecking = false;
+let catalogCities = [];
+let pdfRowsCache = null;
 
 const number = value => value == null || value === "" ? "—" : new Intl.NumberFormat("en-US").format(value);
 const percent = value => value == null || value === "" ? "—" : `${(Number(value) * 100).toFixed(1)}%`;
+const flag = value => value == null || value === "" ? "—" : Number(value) ? "Yes" : "No";
+const packSlug = () => String(asset?.scope_label || (mode === "paid" ? "pack" : "sample"))
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function setStatus(message, isError = false) {
   banner.textContent = message;
@@ -158,10 +176,11 @@ function render() {
   nextPage.disabled = page >= pages - 1;
   csvButton.disabled = visible.length === 0;
   xlsxButton.disabled = visible.length === 0;
+  if (pdfCsvButton) pdfCsvButton.hidden = mode !== "paid";
 }
 
-function exportRows() {
-  return visible.map(row => ({
+function cityRows(rows) {
+  return rows.map(row => ({
     City: row.city, State: row.state, Population: row.population,
     "Compliance date": row.complianceDate, "Days to compliance date": row.daysToComplianceDate,
     "Website measured": row.website, "Main issue / status": row.mainIssue,
@@ -174,6 +193,28 @@ function exportRows() {
     "Rough market size low ($)": row.marketSizeLow,
     "Rough market size high ($)": row.marketSizeHigh,
     "Measured on": row.measuredOn
+  }));
+}
+
+function pdfRules(value) {
+  if (!value) return "";
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.join("; ") : String(parsed);
+  } catch { return String(value); }
+}
+
+function pdfRows(rows) {
+  return rows.map(row => ({
+    City: row.city, State: row.state, "Source page": row.foundOn || "",
+    "PDF URL": row.url, "Final URL": row.finalUrl || "", Pages: row.pages,
+    Tagged: flag(row.tagged), "Document language": row.language || "",
+    Title: row.title || "", "Modified date": row.pdfModified || "",
+    "Text extractable": flag(row.textExtractable), Scanned: flag(row.scanned),
+    Bytes: row.bytes,
+    "veraPDF result": row.veraPdfCompliant == null ? "Not tested" : Number(row.veraPdfCompliant) ? "Pass" : "Fail",
+    "Failed checks": row.veraPdfFailedChecks,
+    "Failed rules": pdfRules(row.veraPdfFailedRules), "Measured on": row.measuredOn
   }));
 }
 
@@ -190,44 +231,15 @@ function download(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function exportCsv() {
-  const rows = exportRows();
+function csv(rows, filename) {
   const headers = Object.keys(rows[0] || {});
   if (!headers.length) return;
   const content = [headers.map(csvCell).join(","), ...rows.map(row => headers.map(key => csvCell(row[key])).join(","))].join("\r\n");
-  download(new Blob(["\ufeff", content], { type: "text/csv;charset=utf-8" }), `signalfeed-title-ii-${mode === "paid" ? "national" : "sample"}-filtered.csv`);
+  download(new Blob(["\ufeff", content], { type: "text/csv;charset=utf-8" }), filename);
 }
 
-function exportExcel() {
-  if (!window.XLSX) { setStatus("Excel export is loading. Please try again shortly.", true); return; }
-  const rows = exportRows();
-  if (!rows.length) return;
-  const sheet = XLSX.utils.json_to_sheet(rows);
-  sheet["!autofilter"] = { ref: sheet["!ref"] };
-  sheet["!cols"] = Object.keys(rows[0]).map((key, index) => ({ wch: index < 2 ? 24 : key.includes("Website") ? 44 : 20 }));
-  const range = XLSX.utils.decode_range(sheet["!ref"]);
-  for (let row = 1; row <= range.e.r; row++) {
-    for (const col of [10, 11, 12, 13]) {
-      const cell = XLSX.utils.encode_cell({ r: row, c: col });
-      if (sheet[cell] && typeof sheet[cell].v === "number") sheet[cell].z = "0.0%";
-    }
-  }
-  const aboutRows = [
-    ["SignalFeed · National Title II PDF Backlog Index"],
-    ["Asset ID", asset?.asset_id || "title-ii-pdf-backlog-national"],
-    ["Version", asset?.version || "Public sample"], ["Data as of", asset?.data_as_of || asset?.dataAsOf || "2026-11-26"],
-    ["Exported rows", rows.length], ["Export scope", mode === "paid" ? "Rows matching the active filters" : "Selected public preview only"],
-    ["Source", asset?.source_url || "https://signalfeed.dev/title-ii-pdf-backlog-index.html"],
-    ["Methodology", asset?.methodology_url || "https://signalfeed.dev/title-ii-pdf-backlog-index.html"],
-    ["Interpretation", "Estimated PDF page totals are extrapolations from a sample and basic structure checks. They do not establish budget, active procurement, a qualified buyer, or intent to purchase."],
-    ["Coverage", `${asset?.usable_measurements ?? 303} of ${asset?.record_count ?? 657} target cities have usable measurements across ${asset?.state_count ?? 42} states.`]
-  ];
-  const about = XLSX.utils.aoa_to_sheet(aboutRows);
-  about["!cols"] = [{ wch: 28 }, { wch: 105 }];
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, sheet, "City data");
-  XLSX.utils.book_append_sheet(workbook, about, "Read me");
-  XLSX.writeFile(workbook, `signalfeed-title-ii-${mode === "paid" ? "national" : "sample"}-filtered.xlsx`);
+function exportCsv() {
+  csv(cityRows(visible), `signalfeed-title-ii-${packSlug()}-visible.csv`);
 }
 
 async function requestJson(path, token, options = {}) {
@@ -241,6 +253,158 @@ async function requestJson(path, token, options = {}) {
   return result;
 }
 
+async function fetchPdfRows() {
+  if (pdfRowsCache) return pdfRowsCache;
+  if (!api || !currentUser) return [];
+  const token = await getIdToken(currentUser);
+  const data = await requestJson(`/api/pdf-records?asset_id=${encodeURIComponent(assetId)}`, token);
+  pdfRowsCache = Array.isArray(data.records) ? data.records : [];
+  return pdfRowsCache;
+}
+
+async function exportExcel() {
+  if (!window.XLSX) { setStatus("Excel export is loading. Please try again shortly.", true); return; }
+  const rows = cityRows(records);
+  if (!rows.length) return;
+  const sheet = XLSX.utils.json_to_sheet(rows);
+  sheet["!autofilter"] = { ref: sheet["!ref"] };
+  sheet["!cols"] = Object.keys(rows[0]).map((key, index) => ({ wch: index < 2 ? 24 : key.includes("Website") ? 44 : 20 }));
+  const range = XLSX.utils.decode_range(sheet["!ref"]);
+  for (let row = 1; row <= range.e.r; row++) {
+    for (const col of [10, 11, 12, 13]) {
+      const cell = XLSX.utils.encode_cell({ r: row, c: col });
+      if (sheet[cell] && typeof sheet[cell].v === "number") sheet[cell].z = "0.0%";
+    }
+  }
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, sheet, "City summary");
+  let pdfCount = 0;
+  if (mode === "paid") {
+    xlsxButton.disabled = true;
+    xlsxButton.textContent = "Building the full pack…";
+    try {
+      const source = await fetchPdfRows();
+      const inventory = pdfRows(source);
+      pdfCount = inventory.length;
+      if (inventory.length) {
+        const pdfSheet = XLSX.utils.json_to_sheet(inventory);
+        pdfSheet["!autofilter"] = { ref: pdfSheet["!ref"] };
+        pdfSheet["!cols"] = [{ wch: 20 }, { wch: 14 }, { wch: 44 }, { wch: 64 }, { wch: 64 }, { wch: 8 }, { wch: 8 }, { wch: 16 }, { wch: 34 }, { wch: 14 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 12 }, { wch: 36 }, { wch: 14 }];
+        XLSX.utils.book_append_sheet(workbook, pdfSheet, "PDF inventory");
+      }
+    } catch (error) {
+      setAccountMessage(error.message, true);
+      xlsxButton.disabled = false;
+      xlsxButton.textContent = "Download full pack · Excel";
+      return;
+    } finally {
+      xlsxButton.disabled = false;
+      xlsxButton.textContent = "Download full pack · Excel";
+    }
+  }
+  const aboutRows = [
+    ["SignalFeed · National Title II PDF Backlog Index"],
+    ["Asset ID", asset?.asset_id || assetId],
+    ["Pack", asset?.scope_label || (mode === "paid" ? "Paid pack" : "Free 12-row sample")],
+    ["Version", asset?.version || "Public sample"],
+    ["Data as of", asset?.data_as_of || asset?.dataAsOf || "2026-11-26"],
+    ["City rows", rows.length], ["Sampled PDF rows", pdfCount || "Included in the paid Excel pack"],
+    ["Source", asset?.source_url || "https://signalfeed.dev/title-ii-pdf-backlog-index.html"],
+    ["Methodology", asset?.methodology_url || "https://signalfeed.dev/title-ii-pdf-backlog-index.html"],
+    ["Interpretation", "Estimated PDF page totals are extrapolations from a sample and basic structure checks. They do not establish budget, active procurement, a qualified buyer, or intent to purchase."],
+    ["License", "One organization, internal use. No resale or bulk redistribution. Underlying public records remain public."],
+    ["Coverage", `${asset?.usable_measurements ?? 303} usable city measurements of ${asset?.record_count ?? 657} city rows; ${asset?.pdf_record_count ?? 13721} analyzed sampled PDFs.`]
+  ];
+  const about = XLSX.utils.aoa_to_sheet(aboutRows);
+  about["!cols"] = [{ wch: 28 }, { wch: 120 }];
+  XLSX.utils.book_append_sheet(workbook, about, "Read me");
+  const dictionary = XLSX.utils.aoa_to_sheet([
+    ["Field", "Sheet", "Meaning"],
+    ["City", "Both", "City name from the crawl target."],
+    ["State", "Both", "State or territory name."],
+    ["Population", "City summary", "Most recent decennial Census population used for the 50,000+ target."],
+    ["PDFs analyzed", "City summary", "PDFs in the random sample with a usable page count."],
+    ["Estimated pages failing basic checks", "City summary", "Sample-based page estimate for untagged, missing-language or scanned PDFs."],
+    ["Tagged", "PDF inventory", "The file has a structure tree at the basic check level."],
+    ["Scanned", "PDF inventory", "The file has no usable text layer by the sampler's check."],
+    ["veraPDF result", "PDF inventory", "Not tested, pass or fail for PDF/UA-1 structure only."],
+    ["Failed rules", "PDF inventory", "veraPDF rule IDs from the test, when tested."]
+  ]);
+  dictionary["!cols"] = [{ wch: 34 }, { wch: 18 }, { wch: 90 }];
+  XLSX.utils.book_append_sheet(workbook, dictionary, "Data dictionary");
+  XLSX.writeFile(workbook, `signalfeed-title-ii-${packSlug()}.xlsx`);
+}
+
+async function exportPdfCsv() {
+  if (mode !== "paid") return;
+  try {
+    pdfCsvButton.disabled = true;
+    pdfCsvButton.textContent = "Loading PDF rows…";
+    const rows = pdfRows(await fetchPdfRows());
+    csv(rows, `signalfeed-title-ii-${packSlug()}-pdfs.csv`);
+  } catch (error) {
+    setAccountMessage(error.message, true);
+  } finally {
+    pdfCsvButton.disabled = false;
+    pdfCsvButton.textContent = "Download PDF rows · CSV";
+  }
+}
+
+function selectedPack() {
+  return packInputs.find(input => input.checked)?.value || "city";
+}
+
+function populatePackStates() {
+  const previous = packState.value;
+  const measured = new Set(catalogCities.filter(city => city.usable).map(city => city.state));
+  const states = [...new Set(catalogCities.map(city => city.state))].sort((a, b) => a.localeCompare(b));
+  packState.replaceChildren(new Option("Choose a state", ""));
+  for (const name of states) {
+    const option = new Option(name, name);
+    option.disabled = !measured.has(name);
+    packState.add(option);
+  }
+  if ([...packState.options].some(option => option.value === previous && !option.disabled)) packState.value = previous;
+}
+
+function populatePackCities() {
+  const selectedState = packState.value;
+  packCity.replaceChildren(new Option(selectedState ? "Choose a city" : "Choose a state first", ""));
+  if (!selectedState) return;
+  const cities = catalogCities
+    .filter(city => city.state === selectedState && city.usable)
+    .sort((a, b) => a.city.localeCompare(b.city));
+  for (const city of cities) packCity.add(new Option(city.city, city.city));
+}
+
+function refreshPackPicker() {
+  if (!buyButton) return;
+  const pack = selectedPack();
+  const meta = PACKS[pack];
+  packLocation.hidden = pack === "national";
+  cityField.hidden = pack !== "city";
+  buyButton.textContent = `Buy ${meta.name} · $${meta.price}`;
+  let ready = Boolean(currentUser?.emailVerified && api && paymentLinks[pack]);
+  if (pack === "state") ready = ready && Boolean(packState.value);
+  if (pack === "city") ready = ready && Boolean(packState.value && packCity.value);
+  buyButton.disabled = !ready;
+  if (!currentUser?.emailVerified) {
+    packHelp.textContent = "Sign in with a verified account to buy a pack.";
+  } else if (!api) {
+    packHelp.textContent = "Checkout is not configured in this browser. The free preview remains available.";
+  } else if (pack === "national") {
+    packHelp.textContent = "One payment for all 657 city rows and 13,721 sampled PDFs.";
+  } else if (!packState.value) {
+    packHelp.textContent = "Choose a state to continue.";
+  } else if (pack === "city" && !packCity.value) {
+    packHelp.textContent = "Choose a city to continue.";
+  } else if (pack === "city") {
+    packHelp.textContent = `One payment for ${packCity.value}, ${packState.value}.`;
+  } else {
+    packHelp.textContent = `One payment for every targeted city in ${packState.value}.`;
+  }
+}
+
 async function loadPaidData(user) {
   if (!api || !user || purchaseChecking) return false;
   purchaseChecking = true;
@@ -248,17 +412,23 @@ async function loadPaidData(user) {
     const token = await getIdToken(user);
     const data = await requestJson(`/api/records?asset_id=${encodeURIComponent(assetId)}`, token);
     if (!Array.isArray(data.records) || !data.asset) throw new Error("The data asset response is incomplete.");
-    records = data.records.map(normalizeAsset); asset = data.asset; mode = "paid"; page = 0;
+    records = data.records.map(normalizeAsset); asset = data.asset; mode = "paid"; page = 0; pdfRowsCache = null;
     fillStates(); render();
-    setStatus(`${asset.title} · version ${asset.version} · data as of ${asset.data_as_of} · ${number(asset.record_count)} city records · ${number(asset.usable_measurements)} usable measurements across ${number(asset.state_count)} states.`);
-    buyButton.hidden = true;
-    setAccountMessage(`Purchase connected. Your ${asset.title} access is available whenever you sign in.`);
+    setStatus(`${asset.title} · ${data.scope} · ${number(asset.record_count)} city rows · ${number(asset.usable_measurements)} usable · ${number(asset.pdf_record_count)} sampled PDFs · data as of ${asset.data_as_of}.`);
+    accessSummary.hidden = false;
+    accessSummary.textContent = `Your access: ${data.scope}. ${number(asset.record_count)} city rows and ${number(asset.pdf_record_count)} sampled PDFs.`;
+    packPicker.hidden = true;
+    xlsxButton.textContent = "Download full pack · Excel";
+    if (pdfCsvButton) pdfCsvButton.hidden = false;
+    setAccountMessage(`Purchase connected. Your ${data.scope} access is available whenever you sign in.`);
     return true;
   } catch (error) {
     if (error.status === 403) {
-      buyButton.hidden = !(api && paymentLink && user.emailVerified);
-      setAccountMessage("Signed in. No active purchase is connected to this account yet.");
-      setStatus("Showing the public sample. Sign in with the account used at checkout to open the full asset.");
+      accessSummary.hidden = true;
+      packPicker.hidden = false;
+      refreshPackPicker();
+      setAccountMessage("Signed in. Choose a pack to open paid rows.");
+      setStatus("Showing the public sample. Sign in with the account used at checkout to open a paid pack.");
       return false;
     }
     setAccountMessage(error.message, true);
@@ -293,9 +463,10 @@ function renderSignedOut() {
   signedOutActions.hidden = !firebaseReady;
   googleButton.hidden = !firebaseReady || !googleAuthEnabled;
   googleLinkButton.hidden = true;
-  if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The public sample is available below.");
-  else setAccountMessage("Create or sign in with email and password or Google. Email/password accounts must verify their address before checkout; Google accounts can continue after sign-in.");
+  packPicker.hidden = true;
   buyButton.hidden = true;
+  if (!firebaseReady) setAccountMessage("Secure account registration is being configured. The free preview is available below.");
+  else setAccountMessage("Create or sign in with email and password or Google. Email/password accounts must verify their address before checkout; Google accounts can continue after sign-in.");
 }
 
 async function handleUser(user) {
@@ -307,7 +478,9 @@ async function handleUser(user) {
   emailDisplay.textContent = user.email || "Account";
   verificationActions.hidden = Boolean(user.emailVerified);
   googleLinkButton.hidden = !googleAuthEnabled || !user.emailVerified || !user.providerData.some(provider => provider.providerId === "password");
-  buyButton.hidden = true;
+  packPicker.hidden = false;
+  buyButton.hidden = false;
+  refreshPackPicker();
   if (!user.emailVerified) {
     setAccountMessage("Verify your email before checkout or opening paid data. Use the link Firebase sent, then return and select “I verified my email.”");
     return;
@@ -319,7 +492,9 @@ async function handleUser(user) {
     return;
   }
   if (!api) {
-    setAccountMessage("Account sign-in is ready. Data checkout stays hidden until the secure payment and access service is configured.");
+    packPicker.hidden = true;
+    buyButton.hidden = true;
+    setAccountMessage("Account sign-in is ready. Paid checkout is not configured in this browser.");
     return;
   }
   await loadPaidData(user);
@@ -327,14 +502,45 @@ async function handleUser(user) {
 
 function initializeSample(data) {
   asset = {
-    asset_id: "title-ii-pdf-backlog-national", title: "National Title II PDF Backlog Index",
+    asset_id: assetId, title: "National Title II PDF Backlog Index",
     version: "Public sample", data_as_of: data.dataAsOf, record_count: data.targetedCities,
     usable_measurements: data.usableMeasurements, state_count: data.measuredStates,
+    pdf_record_count: 13721,
     source_url: "https://signalfeed.dev/title-ii-pdf-backlog-index.html",
     methodology_url: "https://signalfeed.dev/title-ii-pdf-backlog-index.html"
   };
   records = data.sampleRows.map(normalizeSample); mode = "sample"; fillStates(); render();
   setStatus(`Public preview · ${number(records.length)} selected rows · dataset coverage ${number(data.usableMeasurements)} of ${number(data.targetedCities)} cities across ${number(data.measuredStates)} states · data as of ${data.dataAsOf}.`);
+}
+
+async function loadCatalog() {
+  try {
+    const response = await fetch("./catalog.json", { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!response.ok) throw new Error("catalog unavailable");
+    const data = await response.json();
+    catalogCities = Array.isArray(data.cities) ? data.cities : [];
+    populatePackStates();
+    populatePackCities();
+    refreshPackPicker();
+  } catch {
+    packHelp.textContent = "The city list could not load. Refresh the page to choose a pack.";
+    buyButton.disabled = true;
+  }
+}
+
+function preselectFromQuery(params) {
+  const pack = params.get("pack");
+  if (PACKS[pack]) {
+    for (const input of packInputs) input.checked = input.value === pack;
+  }
+  const requestedState = params.get("state");
+  if (requestedState && [...packState.options].some(option => option.value === requestedState && !option.disabled)) {
+    packState.value = requestedState;
+    populatePackCities();
+  }
+  const requestedCity = params.get("city");
+  if (requestedCity && [...packCity.options].some(option => option.value === requestedCity)) packCity.value = requestedCity;
+  refreshPackPicker();
 }
 
 async function start() {
@@ -353,14 +559,8 @@ async function start() {
   } catch {
     setStatus("The public sample could not be loaded. Please refresh this page or contact SignalFeed.", true);
   }
-
-  if (paused) {
-    document.querySelector('.account-card')?.setAttribute('hidden', '');
-    document.querySelector('.access')?.setAttribute('hidden', '');
-    document.querySelector('.value-check')?.setAttribute('hidden', '');
-    setStatus('Public sample. The paid workbook is paused while the data service moves to a SignalFeed domain.');
-    return;
-  }
+  await loadCatalog();
+  preselectFromQuery(params);
 
   if (!firebaseReady) { renderSignedOut(); return; }
   try {
@@ -377,7 +577,11 @@ for (const control of [search, state, minSample]) control.addEventListener("inpu
 previousPage.addEventListener("click", () => { page = Math.max(0, page - 1); render(); });
 nextPage.addEventListener("click", () => { page += 1; render(); });
 csvButton.addEventListener("click", exportCsv);
-xlsxButton.addEventListener("click", exportExcel);
+xlsxButton.addEventListener("click", () => exportExcel().catch(error => setAccountMessage(error.message, true)));
+pdfCsvButton?.addEventListener("click", () => exportPdfCsv().catch(error => setAccountMessage(error.message, true)));
+for (const input of packInputs) input.addEventListener("change", refreshPackPicker);
+packState.addEventListener("change", () => { populatePackCities(); refreshPackPicker(); });
+packCity.addEventListener("change", refreshPackPicker);
 
 accountForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -421,9 +625,16 @@ document.getElementById("forgot-password").addEventListener("click", async () =>
 });
 document.getElementById("sign-out").addEventListener("click", () => signOut(auth));
 buyButton.addEventListener("click", () => {
-  if (!currentUser?.emailVerified || !paymentLink) return;
-  const url = new URL(paymentLink);
-  url.searchParams.set("client_reference_id", currentUser.uid);
+  const pack = selectedPack();
+  const link = paymentLinks[pack];
+  if (!currentUser?.emailVerified || !link) return;
+  if (pack !== "national" && !packState.value) return;
+  if (pack === "city" && !packCity.value) return;
+  const url = new URL(link);
+  let reference = currentUser.uid;
+  if (pack === "state") reference += `|state|${packState.value}`;
+  if (pack === "city") reference += `|city|${packState.value}|${packCity.value}`;
+  url.searchParams.set("client_reference_id", reference);
   window.location.assign(url.toString());
 });
 retry.addEventListener("click", async () => {

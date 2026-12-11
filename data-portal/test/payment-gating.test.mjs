@@ -20,24 +20,39 @@ const asset = {
   source_name: "SignalFeed",
   source_url: "https://signalfeed.dev/title-ii-pdf-backlog-index.html",
   methodology_url: "https://signalfeed.dev/title-ii-pdf-backlog-index.html",
-  record_count: 1,
-  usable_measurements: 1,
-  state_count: 1,
   schema_version: 1,
-  price_cents: 19900,
-  stripe_payment_link_id: "plink_live_test123",
-  stripe_product_id: "prod_live_test123",
-  stripe_price_id: "price_live_test123",
   status: "active",
   access_tier: "paid"
 };
+const nationalTier = {
+  tier_id: "national", asset_id: asset.asset_id, name: "National Pack", scope_type: "national",
+  stripe_payment_link_id: "plink_national", stripe_product_id: "prod_national",
+  stripe_price_id: "price_national", price_cents: 19900
+};
+const stateTier = {
+  tier_id: "state", asset_id: asset.asset_id, name: "State Pack", scope_type: "state",
+  stripe_payment_link_id: "plink_state", stripe_product_id: "prod_state",
+  stripe_price_id: "price_state", price_cents: 4900
+};
+const cityTier = {
+  tier_id: "city", asset_id: asset.asset_id, name: "City Pack", scope_type: "city",
+  stripe_payment_link_id: "plink_city", stripe_product_id: "prod_city",
+  stripe_price_id: "price_city", price_cents: 1900
+};
 const row = {
-  city: "Example City", state: "TX", population: 1000, compliance_date: "2027-04-26",
-  days_to_compliance_date: 139, website_measured: "https://example.gov", main_issue_status: "needs review",
+  city: "Example City", state: "Texas", population: 1000, compliance_date: "2027-04-26",
+  days_to_compliance_date: 139, website_measured: "https://example.gov", main_issue_status: "untagged",
   pdf_links_found: 4, pdfs_analyzed: 4, pdfs_estimated_total: 4, tagged_share: 0.5,
   document_language_share: 1, scanned_share: 0.25, modified_2024_or_later_share: 0.5,
-  verapdf_tested: 0, verapdf_passed: 0, estimated_pages_failing_basic_checks: 100,
+  verapdf_tested: 1, verapdf_passed: 0, estimated_pages_failing_basic_checks: 100,
   rough_market_size_low_usd: 300, rough_market_size_high_usd: 600, measured_on: "2026-11-26"
+};
+const pdf = {
+  city: "Example City", state: "Texas", url: "https://example.gov/agenda.pdf",
+  found_on: "https://example.gov/agendas", final_url: null, pages: 12, tagged: 0,
+  document_language: "en-US", title: "Agenda", pdf_modified: "2026-01-01",
+  text_extractable: 1, scanned: 0, bytes: 10000, verapdf_compliant: 0,
+  verapdf_failed_checks: 20, verapdf_failed_rules: "[\"7.1-10\"]", measured_on: "2026-11-26"
 };
 
 const keyPair = await crypto.subtle.generateKey({
@@ -58,7 +73,8 @@ async function token(uid = userId, overrides = {}) {
   return `${header}.${claims}.${Buffer.from(signature).toString("base64url")}`;
 }
 
-function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false } = {}) {
+function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false,
+  tier = nationalTier, reference = userId, extraScopes = [] } = {}) {
   const state = { entitlements: new Map(), events: new Set(), stripeCalls: [] };
   const dbAsset = { ...asset };
   const db = {
@@ -67,20 +83,30 @@ function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false
       const statement = {
         bind(...args) { values = args; return statement; },
         async first() {
-          if (sql.includes("FROM dataset_assets WHERE stripe_payment_link_id")) {
-            return dbAsset.stripe_payment_link_id === values[0] && dbAsset.status === "active" && dbAsset.access_tier === "paid" ? { ...dbAsset } : null;
+          if (sql.includes("FROM data_tiers WHERE stripe_payment_link_id")) {
+            return tier.stripe_payment_link_id === values[0] ? { ...tier } : null;
           }
-          if (sql.includes("FROM dataset_assets WHERE asset_id")) return values[0] === dbAsset.asset_id && dbAsset.status === "active" ? { ...dbAsset } : null;
+          if (sql.includes("FROM city_index WHERE asset_id = ? AND state = ? AND city = ?")) {
+            return row.state === values[1] && row.city === values[2] ? { 1: 1 } : null;
+          }
+          if (sql.includes("FROM city_index WHERE asset_id = ? AND state = ?")) {
+            return row.state === values[1] ? { 1: 1 } : null;
+          }
+          if (sql.includes("FROM dataset_assets WHERE asset_id")) return values[0] === dbAsset.asset_id ? { ...dbAsset } : null;
           if (sql.includes("FROM purchase_entitlements WHERE stripe_session_id")) {
             const entitlement = state.entitlements.get(values[0]);
             return entitlement ? { user_id: entitlement.user_id } : null;
           }
           if (sql.includes("FROM processed_stripe_events")) return state.events.has(values[0]) ? { event_id: values[0] } : null;
+          if (sql.includes("SELECT COUNT(*) AS count FROM pdf_records")) return { count: 1 };
           throw new Error(`Unexpected D1 first(): ${sql}`);
         },
         async run() {
           if (sql.includes("INSERT OR IGNORE INTO purchase_entitlements")) {
-            if (!state.entitlements.has(values[0])) state.entitlements.set(values[0], { stripe_session_id: values[0], user_id: values[1], asset_id: values[2], status: "active" });
+            if (!state.entitlements.has(values[0])) state.entitlements.set(values[0], {
+              stripe_session_id: values[0], user_id: values[1], asset_id: values[2],
+              status: "active", tier_id: values[4], scope_type: values[5], scope_value: values[6]
+            });
             return { success: true };
           }
           if (sql.includes("UPDATE purchase_entitlements SET status = 'revoked'")) {
@@ -93,9 +119,13 @@ function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false
         },
         async all() {
           if (sql.includes("FROM purchase_entitlements WHERE user_id")) {
-            return { results: [...state.entitlements.values()].filter(item => item.user_id === values[0] && item.asset_id === values[1] && item.status === "active") };
+            return { results: [...state.entitlements.values()].filter(item =>
+              item.user_id === values[0] && item.asset_id === values[1] && item.status === "active") };
           }
-          if (sql.includes("FROM city_index WHERE asset_id")) return { results: [row] };
+          if (sql.includes("FROM city_index")) {
+            return { results: [row] };
+          }
+          if (sql.includes("FROM pdf_records")) return { results: [pdf] };
           throw new Error(`Unexpected D1 all(): ${sql}`);
         }
       };
@@ -104,18 +134,18 @@ function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false
   };
 
   const checkout = {
-    id: sessionId, client_reference_id: userId, status: "complete", payment_status: "paid",
-    mode: "payment", currency: "usd", payment_link: asset.stripe_payment_link_id,
-    payment_intent: paymentIntentId, amount_total: 19900, amount_subtotal: 19900,
-    created: 1795700000, ...session
+    id: sessionId, client_reference_id: reference, status: "complete", payment_status: "paid",
+    mode: "payment", currency: "usd", payment_link: tier.stripe_payment_link_id,
+    payment_intent: paymentIntentId, amount_total: tier.price_cents,
+    amount_subtotal: tier.price_cents, created: 1795700000, ...session
   };
   const intent = {
     id: paymentIntentId, status: "succeeded",
     latest_charge: { id: "ch_charge123", paid: true, refunded: false, disputed: false, amount_refunded: 0, ...charge }
   };
   const item = {
-    price: { id: asset.stripe_price_id, product: asset.stripe_product_id, type: "one_time", currency: "usd", unit_amount: 19900 },
-    quantity: 1, amount_subtotal: 19900, ...lineItem
+    price: { id: tier.stripe_price_id, product: tier.stripe_product_id, type: "one_time", currency: "usd", unit_amount: tier.price_cents },
+    quantity: 1, amount_subtotal: tier.price_cents, ...lineItem
   };
 
   const originalFetch = globalThis.fetch;
@@ -180,18 +210,57 @@ test("email-unverified Firebase identities cannot connect checkout", async () =>
   } finally { fixture.restoreFetch(); }
 });
 
-test("a matching paid checkout grants exactly the catalogued asset and its rows", async () => {
+test("a matching national checkout grants the national asset and its rows", async () => {
   const fixture = setup();
   try {
     const access = await call(fixture.env, "/api/access", { method: "POST", bearer: await token(), body: { sessionId } });
     assert.equal(access.status, 200);
-    assert.deepEqual(await access.json(), { connected: true, assetId: asset.asset_id });
+    const connected = await access.json();
+    assert.equal(connected.assetId, asset.asset_id);
+    assert.equal(connected.tierId, "national");
+    assert.equal(connected.scopeType, "national");
     const response = await call(fixture.env, `/api/records?asset_id=${asset.asset_id}`, { bearer: await token() });
     assert.equal(response.status, 200);
     const data = await response.json();
     assert.equal(data.access, "paid");
     assert.equal(data.records.length, 1);
     assert.equal(data.records[0].city, row.city);
+    assert.equal(data.scope, "National Pack");
+  } finally { fixture.restoreFetch(); }
+});
+
+test("a state checkout only returns the selected state and its PDF rows", async () => {
+  const fixture = setup({ tier: stateTier, reference: `${userId}|state|Texas` });
+  try {
+    const access = await call(fixture.env, "/api/access", { method: "POST", bearer: await token(), body: { sessionId } });
+    assert.equal(access.status, 200);
+    const connected = await access.json();
+    assert.equal(connected.scopeType, "state");
+    assert.equal(connected.scopeLabel, "Texas State Pack");
+    const response = await call(fixture.env, `/api/records?asset_id=${asset.asset_id}`, { bearer: await token() });
+    assert.equal(response.status, 200);
+    const data = await response.json();
+    assert.equal(data.scope, "Texas State Pack");
+    assert.equal(data.pdfRecordCount, 1);
+    const pdfResponse = await call(fixture.env, `/api/pdf-records?asset_id=${asset.asset_id}`, { bearer: await token() });
+    assert.equal(pdfResponse.status, 200);
+    const pdfData = await pdfResponse.json();
+    assert.equal(pdfData.count, 1);
+    assert.equal(pdfData.records[0].url, pdf.url);
+  } finally { fixture.restoreFetch(); }
+});
+
+test("a city checkout only returns the selected city", async () => {
+  const fixture = setup({ tier: cityTier, reference: `${userId}|city|Texas|Example City` });
+  try {
+    const access = await call(fixture.env, "/api/access", { method: "POST", bearer: await token(), body: { sessionId } });
+    assert.equal(access.status, 200);
+    const connected = await access.json();
+    assert.equal(connected.scopeType, "city");
+    assert.equal(connected.scopeLabel, "Example City, Texas City Pack");
+    const response = await call(fixture.env, `/api/records?asset_id=${asset.asset_id}`, { bearer: await token() });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).scope, "Example City, Texas City Pack");
   } finally { fixture.restoreFetch(); }
 });
 
@@ -199,6 +268,15 @@ test("another account cannot claim a checkout session", async () => {
   const fixture = setup();
   try {
     const response = await call(fixture.env, "/api/access", { method: "POST", bearer: await token(otherUserId), body: { sessionId } });
+    assert.equal(response.status, 403);
+    assert.equal(fixture.state.entitlements.size, 0);
+  } finally { fixture.restoreFetch(); }
+});
+
+test("a city scope must match the tier", async () => {
+  const fixture = setup({ tier: stateTier, reference: `${userId}|city|Texas|Example City` });
+  try {
+    const response = await call(fixture.env, "/api/access", { method: "POST", bearer: await token(), body: { sessionId } });
     assert.equal(response.status, 403);
     assert.equal(fixture.state.entitlements.size, 0);
   } finally { fixture.restoreFetch(); }
@@ -251,6 +329,19 @@ test("valid Stripe webhook is idempotent and grants the matching account", async
     assert.equal(second.status, 200);
     assert.equal(fixture.state.entitlements.size, 1);
     assert.equal(fixture.state.events.size, 1);
+  } finally { fixture.restoreFetch(); }
+});
+
+test("valid state webhook records the state scope", async () => {
+  const fixture = setup({ tier: stateTier, reference: `${userId}|state|Texas` });
+  try {
+    const event = { id: "evt_state_fixture", type: "checkout.session.completed", livemode: true,
+      data: { object: { id: sessionId, client_reference_id: `${userId}|state|Texas` } } };
+    const signed = await signedWebhook(event);
+    const response = await call(fixture.env, "/api/stripe-webhook", { method: "POST", body: signed.raw, headers: { "Stripe-Signature": signed.header } });
+    assert.equal(response.status, 200);
+    assert.equal(fixture.state.entitlements.get(sessionId).scope_type, "state");
+    assert.equal(fixture.state.entitlements.get(sessionId).scope_value, "Texas");
   } finally { fixture.restoreFetch(); }
 });
 
