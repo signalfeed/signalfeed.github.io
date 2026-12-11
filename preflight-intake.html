@@ -80,8 +80,8 @@
             <input id="intake-receipt" name="stripe_receipt" type="text" placeholder="From your Stripe receipt">
           </div>
           <div class="simple-field">
-            <label for="intake-pages">Page count</label>
-            <input id="intake-pages" name="page_count" type="number" min="1" max="5000" inputmode="numeric" required>
+            <label for="intake-pages">Page count <span class="simple-optional">(1–200)</span></label>
+            <input id="intake-pages" name="page_count" type="number" min="1" max="200" step="1" inputmode="numeric" required>
           </div>
         </div>
 
@@ -101,14 +101,20 @@
         </div>
 
         <button class="btn btn-primary" type="submit">Send the file details</button>
-        <p class="simple-form-note">The form sends these details to our intake inbox through FormSubmit. We check the Stripe receipt before we start; this form does not verify payment. It does not upload the PDF. After you submit, you will see the details received page.</p>
+        <p class="simple-form-note" id="intake-status" role="status" aria-live="polite" hidden></p>
+        <div class="simple-notice" id="intake-error" role="alert" hidden>
+          <p id="intake-error-text">We could not confirm that the form was sent. Your details are still on this page.</p>
+          <p><button class="btn btn-primary" type="button" id="intake-retry">Try again</button></p>
+          <p>If it still fails, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Paid%20%2449%20pre-flight%20intake%20%E2%80%94%20form%20fallback" target="_blank" rel="noopener">SignalFeed form</a> and include your checkout email, public PDF link and page count. If you already paid, reply to your Stripe receipt.</p>
+        </div>
+        <p class="simple-form-note">The form sends these details to our intake inbox through FormSubmit. We check the Stripe receipt before we start; this form does not verify payment. It does not upload the PDF. After FormSubmit confirms the send, you will see the details received page. If it cannot confirm, your details stay on this page so you can retry or use the SignalFeed form.</p>
       </form>
     </section>
 
     <div class="simple-after">
       <section class="simple-card" aria-labelledby="intake-next">
         <h2 id="intake-next">What happens next</h2>
-        <p>We check the Stripe payment and the public link. If both match, we send the report within two business days after we receive the link. After you send the form, the <a href="preflight-received.html">confirmation page</a> opens.</p>
+        <p>We check the Stripe payment and the public link. If both match, we send the report within two business days after we receive the link. After FormSubmit confirms the send, the <a href="preflight-received.html">confirmation page</a> opens. If it cannot confirm, your details stay on this page.</p>
       </section>
       <section class="simple-card" aria-labelledby="intake-fit">
         <h2 id="intake-fit">If the file is not a fit</h2>
@@ -131,23 +137,118 @@
 (() => {
   const form = document.querySelector('.intake-form');
   if (!form) return;
-  form.addEventListener('submit', (event) => {
-    if (!form.reportValidity()) return;
-    event.preventDefault();
-    const data = new FormData(form);
-    try {
-      fetch('https://formsubmit.co/ajax/1454ef10ae5c317041bde90277e8f747', {
-        method: 'POST',
-        body: data,
-        mode: 'no-cors',
-        keepalive: true
-      });
-    } catch (error) {
-      form.submit();
-      return;
+
+  const pageInput = form.querySelector('#intake-pages');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const errorBox = document.getElementById('intake-error');
+  const errorText = document.getElementById('intake-error-text');
+  const retryButton = document.getElementById('intake-retry');
+  const status = document.getElementById('intake-status');
+  const TIMEOUT_MS = 15000;
+  let sending = false;
+
+  const setStatus = (message) => {
+    if (!status) return;
+    status.textContent = message;
+    status.hidden = !message;
+  };
+
+  const showError = (message) => {
+    if (errorText) errorText.textContent = message;
+    if (errorBox) errorBox.hidden = false;
+    if (retryButton) retryButton.disabled = false;
+    setStatus('Not sent. Your details are still on this page.');
+  };
+
+  const clearError = () => {
+    if (errorBox) errorBox.hidden = true;
+    if (retryButton) retryButton.disabled = true;
+  };
+
+  const pageCountIsValid = () => {
+    if (!pageInput) return true;
+    const raw = pageInput.value.trim();
+    if (!raw) return true;
+    const pages = Number(raw);
+    if (!Number.isInteger(pages) || pages < 1 || pages > 200) {
+      pageInput.setCustomValidity('Enter a whole number from 1 to 200. The $49 check covers one public PDF up to 200 pages.');
+      pageInput.reportValidity();
+      pageInput.focus();
+      return false;
     }
-    window.location.assign('preflight-received.html');
+    pageInput.setCustomValidity('');
+    return true;
+  };
+
+  const send = async () => {
+    if (sending) return;
+    if (!pageCountIsValid()) return;
+    if (!form.reportValidity()) return;
+
+    sending = true;
+    clearError();
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+    }
+    setStatus('Sending your details…');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    let accepted = false;
+
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      delete data._next;
+      const response = await fetch('https://formsubmit.co/ajax/1454ef10ae5c317041bde90277e8f747', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      const payload = await response.json();
+      if (!response.ok || (payload.success !== true && payload.success !== 'true')) {
+        throw new Error((payload && payload.message) || 'FormSubmit did not accept the submission.');
+      }
+      accepted = true;
+    } catch (error) {
+      console.error('Pre-flight intake was not confirmed:', error);
+      const timedOut = error && error.name === 'AbortError';
+      showError(timedOut
+        ? 'The form did not answer within 15 seconds. Your details are still on this page.'
+        : 'We could not confirm that the form was sent. Your details are still on this page.');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send the file details';
+      }
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+    }
+
+    if (accepted) {
+      setStatus('Details received. Opening the confirmation page…');
+      window.location.assign('preflight-received.html');
+    }
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    send();
   });
+
+  if (retryButton) {
+    retryButton.addEventListener('click', () => {
+      send();
+    });
+  }
+
+  if (pageInput) {
+    pageInput.addEventListener('input', () => pageInput.setCustomValidity(''));
+  }
 })();
 </script>
 </body>
