@@ -56,6 +56,8 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("window.sfTrack = ev", self.js)
         self.assertIn("page_location", self.js)
         self.assertIn("session_id", self.js)
+        self.assertIn("requestIdleCallback", self.js)
+        self.assertIn("addEventListener('load'", self.js)
         self.assertIn("passive: true", self.js)
         self.assertIn("data-sf-focus", self.js)
         self.assertIn("data-sf-invalid", self.js)
@@ -101,6 +103,8 @@ class AnalyticsAssetTest(unittest.TestCase):
                 missing.append(str(page.relative_to(ROOT)))
             elif set(versions) != {current}:
                 stale.append((str(page.relative_to(ROOT)), sorted(set(versions))))
+            if not __import__("re").search(r'<script src="/analytics\.js\?v=[a-f0-9]{8}" defer>', text):
+                self.fail("analytics must be deferred: %s" % page)
         self.assertEqual(missing, [])
         self.assertEqual(stale, [])
 

@@ -16,10 +16,21 @@
     pageLocation = clean.toString();
   } catch (e) {}
   gtag('config', ID, { page_location: pageLocation, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
+  // Keep the large GA download off the first-paint path. Events queue in
+  // dataLayer until the tag starts after load and an idle slot.
+  function loadTag() {
+    if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function idleLoad() {
+    if (window.requestIdleCallback) requestIdleCallback(loadTag, { timeout: 2500 });
+    else setTimeout(loadTag, 200);
+  }
+  if (document.readyState === 'complete') idleLoad();
+  else window.addEventListener('load', idleLoad, { once: true });
 
   function ev(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
   window.sfTrack = ev;
