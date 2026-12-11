@@ -46,6 +46,17 @@ class AnalyticsAssetTest(unittest.TestCase):
             text = (ROOT / page).read_text()
             self.assertIn(f'data-ga-event="{event}" {href}', text, page)
 
+    def test_checker_linkedin_share(self):
+        text = (ROOT / "checker.html").read_text()
+        self.assertIn('data-ga-event="share_checker_linkedin"', text)
+        self.assertIn(
+            'href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsignalfeed.dev%2Fchecker.html"',
+            text,
+        )
+        self.assertIn('target="_blank"', text)
+        self.assertIn('rel="noopener"', text)
+        self.assertIn("Share the free checker on LinkedIn", text)
+
     def test_site_interaction_events(self):
         for name in (
             "site_scroll", "site_form_start", "site_form_submit",
