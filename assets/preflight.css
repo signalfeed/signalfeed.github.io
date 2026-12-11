@@ -1,5 +1,10 @@
 /* Pre-flight landing page. Scoped to .pf-* so shared styles stay untouched. */
 
+.pf-hero :focus-visible,
+.pf-price-band :focus-visible,
+.pf-bar :focus-visible {
+  outline-color: var(--sf-lime);
+}
 .pf-hero {
   position: relative;
   isolation: isolate;

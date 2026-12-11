@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
 <meta name="theme-color" content="#071e23">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"PDF pre-flight check","description":"A written PDF/UA-1 pre-flight report for one PDF: tags, title and language, headings, alt text, tables, forms, scans and the likely rebuild path.","provider":{"@type":"Organization","@id":"https://signalfeed.dev/#organization","name":"SignalFeed","url":"https://signalfeed.dev/","sameAs":["https://www.linkedin.com/company/signalfeed-dev/"],"address":{"@type":"PostalAddress","addressLocality":"Milwaukee","addressRegion":"WI","addressCountry":"US"}},"areaServed":"United States","offers":{"@type":"Offer","price":"49","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://signalfeed.dev/preflight.html"}}
+{"@context":"https://schema.org","@type":"Service","name":"PDF pre-flight check","description":"A written PDF/UA-1 pre-flight report for one PDF: tags, title and language, headings, links, alt text, tables, forms, scans and the likely rebuild path.","provider":{"@type":"Organization","@id":"https://signalfeed.dev/#organization","name":"SignalFeed","url":"https://signalfeed.dev/","sameAs":["https://www.linkedin.com/company/signalfeed-dev/"],"address":{"@type":"PostalAddress","addressLocality":"Milwaukee","addressRegion":"WI","addressCountry":"US"}},"areaServed":"United States","offers":{"@type":"Offer","price":"49","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://signalfeed.dev/preflight.html"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -37,7 +37,7 @@
 {"@type":"Question","name":"Can I check a file for free first?","acceptedAnswer":{"@type":"Answer","text":"Yes. The browser checker shows basic structure signals for one file. It runs on your device and does not upload the file. It is not the PDF/UA-1 report."}}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=44d21722"><link rel="stylesheet" href="/assets/preflight.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=44d21722"><link rel="stylesheet" href="/assets/preflight.css?v=976659fa">
 <script src="/analytics.js?v=73dc4620" defer></script>
 </head>
 <body class="preflight-page">
@@ -58,7 +58,7 @@
     <div class="pf-hero-copy">
       <p class="pf-kicker">PDF pre-flight · one file · $49</p>
       <h1 id="pf-title">Know what will fail <em>before</em> you pay for a rebuild.</h1>
-      <p class="pf-lede">One public PDF, up to 200 pages. You get the PDF/UA-1 failures, the structure counts and a plain call: text-only rebuild, a different path, or not a fit. The written report arrives within two business days.</p>
+      <p class="pf-lede">One public PDF, up to 200 pages. You get the PDF/UA-1 failures, the structure counts and a plain call: text-only rebuild, a different path, or not a fit. The written report arrives within two business days after we receive your link.</p>
       <p class="pf-audience">For public agencies, universities and accessibility teams with a PDF queue.</p>
       <div class="pf-cta">
         <a class="btn pf-btn" href="https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06">Pay $49 on Stripe <span aria-hidden="true">↗</span></a>
@@ -67,7 +67,7 @@
       <p class="pf-cta-note">Stripe's secure page. This page does not take card details.</p>
       <ul class="pf-facts">
         <li>One PDF · up to 200 pages</li>
-        <li>Written report · two business days</li>
+        <li>Written report · two days after your link</li>
         <li>Refund if out of scope</li>
         <li>No uploads · public link only</li>
       </ul>
@@ -107,8 +107,8 @@
   <div class="wrap pf-proof-grid">
     <div>
       <p class="pf-kicker">Measured, not promised</p>
-      <h2 id="pf-proof-title">0 of 50 public PDFs passed the first check.</h2>
-      <p>We ran 50 public PDFs through veraPDF PDF/UA-1. None of the originals passed. All 50 rebuilt files pass. That gap is what the pre-flight measures in your file.</p>
+      <h2 id="pf-proof-title">0 of 50 public PDFs passed PDF/UA-1.</h2>
+      <p>We ran 50 public PDFs through veraPDF PDF/UA-1. None of the originals passed. All 50 rebuilt files pass PDF/UA-1. That gap is what the pre-flight measures in your file.</p>
     </div>
     <div>
       <dl class="pf-numbers">
@@ -117,7 +117,7 @@
         <div><dt>Rebuilt files that pass</dt><dd>50<span>/50</span></dd></div>
         <div><dt>Pass our automated usability check</dt><dd>35<span>/50</span></dd></div>
       </dl>
-      <p class="pf-source">From our own 50-file public run, measured 2026-12-10. The sample is illustrative, not a promise about your file. <a href="pdf-remediation-before-after.html">See before and after</a>.</p>
+      <p class="pf-source">From our own 50-file public run, measured 2026-12-10. The usability check is automated and separate; it is not a screen-reader test. The sample is illustrative, not a promise about your file. <a href="pdf-remediation-before-after.html">See a three-city before-and-after study</a>.</p>
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@
       <article class="pf-tile">
         <p class="pf-tile-num">03 / Structure</p>
         <h3>What structure does it expose?</h3>
-        <p>Heading levels and the structure tree, so you see what a rebuild would inherit and what it would have to replace.</p>
+        <p>Heading levels, the structure tree and link counts, so you see what a rebuild would inherit and what it would have to replace.</p>
       </article>
       <article class="pf-tile">
         <p class="pf-tile-num">04 / Figures</p>
@@ -175,7 +175,7 @@
       <article class="pf-call">
         <p class="pf-call-label">Call 01</p>
         <h3>Text-only rebuild</h3>
-        <p>The file is text-based and the structure can be rebuilt. The report says so, and the next step has a fixed price.</p>
+        <p>The file is text-based and the structure can be rebuilt. The report says so, and the next step has a published per-page price.</p>
         <a class="pf-next" href="automatic-pdf-accessibility-rebuild.html">Rebuild from $40 / 10 pages</a>
       </article>
       <article class="pf-call">
@@ -218,6 +218,7 @@
           <tbody>
             <tr><th scope="row">Pages</th><td>19</td></tr>
             <tr><th scope="row">Words</th><td>5,986</td></tr>
+            <tr><th scope="row">Links</th><td>3</td></tr>
             <tr><th scope="row">Form fields</th><td>0</td></tr>
             <tr><th scope="row">Images</th><td>0</td></tr>
             <tr><th scope="row">Scanned pages</th><td>0</td></tr>
@@ -298,16 +299,17 @@
       <ul class="pf-includes">
         <li>The veraPDF PDF/UA-1 result, with failed rule IDs.</li>
         <li>Tags, document title and language.</li>
-        <li>Heading levels and the structure tree.</li>
+        <li>Heading levels, the structure tree and link counts.</li>
         <li>Figures with and without alt text.</li>
         <li>Tables with and without header cells.</li>
         <li>Form fields and scanned pages.</li>
         <li>The fit call: rebuild, different path, or not a fit.</li>
+        <li>The report only. The file is not changed.</li>
       </ul>
     </div>
     <div class="pf-buy-card">
       <a class="btn pf-btn" href="https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06">Pay $49 on Stripe <span aria-hidden="true">↗</span></a>
-      <p>After payment you send the public link and page count. The form does not take uploads.</p>
+      <p>After payment you send the public link and page count. The report follows within two business days of your link. The form does not take uploads.</p>
       <div class="pf-request">
         <p>Prefer to confirm scope first? <a data-ga-event="preflight_request" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=PDF%20pre-flight%20check%3A%20">Send a request</a>. Nothing is charged there.</p>
       </div>
@@ -381,7 +383,7 @@
 <footer class="site-footer"><div class="wrap"><div><a class="brand" href="/"><span>SignalFeed.dev</span></a><p>Source-linked public-sector research, data and practical tools.</p><p>Based in Milwaukee, Wisconsin.</p></div><nav aria-label="Footer"><a href="offerings.html">Offerings</a><a href="checker.html">PDF quick check</a><a href="guides.html">Guides</a><a href="/data/">City data</a><a href="jobs/">Job data</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="contact.html">Contact</a></nav><p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p></div></footer>
 
 <div class="pf-bar" id="pf-bar" role="region" aria-label="Buy the PDF pre-flight" hidden>
-  <p><strong>PDF pre-flight · $49</strong> <span>One PDF · report in two business days</span></p>
+  <p><strong>PDF pre-flight · $49</strong> <span>One PDF · two days after your link</span></p>
   <a class="btn pf-bar-buy" href="https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06">Pay $49 on Stripe</a>
   <button class="pf-bar-close" id="pf-bar-close" type="button" aria-label="Close the buy bar">×</button>
 </div>
