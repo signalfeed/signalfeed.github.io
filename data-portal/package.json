@@ -13,7 +13,9 @@
     "db:migrate:remote": "wrangler d1 migrations apply signalfeed-title-ii-data --remote",
     "db:seed:remote": "wrangler d1 execute signalfeed-title-ii-data --remote --file=import.sql",
     "secret:stripe": "wrangler secret put STRIPE_SECRET_KEY",
-    "secret:webhook": "wrangler secret put STRIPE_WEBHOOK_SECRET"
+    "secret:webhook": "wrangler secret put STRIPE_WEBHOOK_SECRET",
+    "test:sizing-intake": "node --test test/sizing-intake.test.mjs",
+    "test:sizing-live": "node ../scripts/sizing_live_smoke.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.50.0"

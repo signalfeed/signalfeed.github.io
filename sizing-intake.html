@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PDF backlog sizing intake | SignalFeed.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f2ed;color:#1d2927}
+main{max-width:680px;margin:0 auto;padding:42px 20px}.card{background:#fff;border:1px solid #d7dedb;border-radius:14px;padding:30px;box-shadow:0 12px 30px rgba(20,40,35,.06)}
+h1{margin:0 0 10px;font-size:30px;line-height:1.15}.muted{color:#5d6d69;line-height:1.5}dl{display:grid;grid-template-columns:190px 1fr;gap:12px 18px;margin:24px 0 0;font-size:15px}dt{color:#5d6d69;font-weight:600}dd{margin:0;font-weight:600}code{font-size:14px}a{color:#185a83}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main><section class="card">
+<h1>PDF backlog sizing intake</h1>
+<p class="muted">We received the order. The details below come from the intake record.</p>
+<dl id="record"><dt>Status</dt><dd>Loading…</dd></dl>
+</section></main>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const session = params.get('session_id') || '';
+  const target = document.getElementById('record');
+  if (!session) {
+    target.innerHTML = '<dt>Status</dt><dd>No Stripe session was provided.</dd>';
+    return;
+  }
+  const query = new URLSearchParams();
+  for (const key of ['session_id', 'payment_status', 'amount_total', 'client_reference_id']) {
+    const value = params.get(key);
+    if (value) query.set(key, value);
+  }
+  target.innerHTML = '<dt>Status</dt><dd>Recording the payment…</dd>';
+  try {
+    const configResponse = await fetch('data/sizing-checkout.json', { cache: 'no-store' });
+    const config = configResponse.ok ? await configResponse.json() : {};
+    const intakeUrl = new URL(config.intake_url || '/api/sizing-intake', location.href);
+    intakeUrl.search = query.toString();
+    const response = await fetch(intakeUrl.href, { cache: 'no-store' });
+    const data = await response.json();
+    if (!response.ok || !data.record) throw new Error(data.error || 'No intake record.');
+    const r = data.record;
+    const rows = [
+      ['Order reference', r.order_reference],
+      ['City', r.city],
+      ['Amount', r.amount_display + ' ' + String(r.currency || '').toUpperCase()],
+      ['Payment', 'One-time'],
+      ['Mode', r.mode],
+      ['Status', r.status],
+      ['Intake record', 'saved']
+    ];
+    target.innerHTML = rows.map(([key, value]) => '<dt>' + key + '</dt><dd>' + String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])) + '</dd>').join('');
+  } catch (error) {
+    target.innerHTML = '<dt>Status</dt><dd>We received the payment, but the intake record is still pending. <a href="mailto:aaron.signalfeed@gmail.com?subject=PDF%20backlog%20sizing%20payment">Email us with your Stripe receipt</a>.</dd><dt>Retry</dt><dd><button type="button" id="retry-intake">Retry</button></dd>';
+    document.getElementById('retry-intake').addEventListener('click', () => location.reload());
+  }
+})();
+</script>
+</body>
+</html>

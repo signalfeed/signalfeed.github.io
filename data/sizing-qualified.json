@@ -1,0 +1,241 @@
+{
+  "note": "Only entities that passed the existing big-city gate: crawl status ok, 20+ PDF links found, and a role address on the entity domain. Public fields only; role addresses are not included.",
+  "source": "build_bigcity_queue.py -> distribution/bigcity-pool-2027.json",
+  "gate": {
+    "crawl_status": "ok",
+    "min_pdf_links_found": 20,
+    "address_on_city_domain": true
+  },
+  "cities": [
+    {
+      "slug": "tucson-q18575",
+      "city": "Tucson",
+      "crawl_host": "www.tucsonaz.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 294,
+      "address_domain": "tucsonaz.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "oakland-q17042",
+      "city": "Oakland",
+      "crawl_host": "www.oaklandca.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 290,
+      "address_domain": "oaklandca.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "lincoln-q28260",
+      "city": "Lincoln",
+      "crawl_host": "www.lincoln.ne.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 1249,
+      "address_domain": "lincoln.ne.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "glendale-q51682",
+      "city": "Glendale",
+      "crawl_host": "www.glendaleaz.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 561,
+      "address_domain": "glendaleaz.com",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "grand-prairie-q51694",
+      "city": "Grand Prairie",
+      "crawl_host": "www.gptx.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 416,
+      "address_domain": "gptx.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "gainesville-q487999",
+      "city": "Gainesville",
+      "crawl_host": "www.gainesvillefl.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 263,
+      "address_domain": "gainesvillefl.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "miramar-q745168",
+      "city": "Miramar",
+      "crawl_host": "www.miramarfl.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 329,
+      "address_domain": "miramarfl.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "coral-springs-q505557",
+      "city": "Coral Springs",
+      "crawl_host": "www.coralsprings.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 107,
+      "address_domain": "coralsprings.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "ann-arbor-q485172",
+      "city": "Ann Arbor",
+      "crawl_host": "www.a2gov.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 473,
+      "address_domain": "a2gov.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "lakeland-q639452",
+      "city": "Lakeland",
+      "crawl_host": "lakelandgov.net",
+      "crawl_status": "ok",
+      "pdf_links_found": 361,
+      "address_domain": "lakelandgov.net",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "renton-q679952",
+      "city": "Renton",
+      "crawl_host": "www.rentonwa.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 516,
+      "address_domain": "rentonwa.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "albany-q24861",
+      "city": "Albany",
+      "crawl_host": "www.albanyny.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 55,
+      "address_domain": "albanyny.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "o-fallon-q959924",
+      "city": "O'Fallon",
+      "crawl_host": "www.ofallonmo.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 43,
+      "address_domain": "ofallonmo.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "cheektowaga-q1068849",
+      "city": "Cheektowaga",
+      "crawl_host": "tocny.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 127,
+      "address_domain": "tocny.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "lakewood-q838757",
+      "city": "Lakewood",
+      "crawl_host": "www.lakewoodca.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 287,
+      "address_domain": "lakewoodca.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "doral-q1784180",
+      "city": "Doral",
+      "crawl_host": "www.cityofdoral.com",
+      "crawl_status": "ok",
+      "pdf_links_found": 587,
+      "address_domain": "cityofdoral.com",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "broomfield-q492819",
+      "city": "Broomfield",
+      "crawl_host": "www.broomfield.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 22,
+      "address_domain": "broomfield.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "kalamazoo-q167155",
+      "city": "Kalamazoo",
+      "crawl_host": "www.kalamazoocity.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 481,
+      "address_domain": "kalamazoocity.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "margate-q989468",
+      "city": "Margate",
+      "crawl_host": "www.margatefl.com",
+      "crawl_status": "ok",
+      "pdf_links_found": 50,
+      "address_domain": "margatefl.com",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "casa-grande-q79889",
+      "city": "Casa Grande",
+      "crawl_host": "casagrandeaz.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 20,
+      "address_domain": "casagrandeaz.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "la-crosse-q936780",
+      "city": "La Crosse",
+      "crawl_host": "www.cityoflacrosse.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 244,
+      "address_domain": "cityoflacrosse.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "marana-q762743",
+      "city": "Marana",
+      "crawl_host": "www.maranaaz.gov",
+      "crawl_status": "ok",
+      "pdf_links_found": 914,
+      "address_domain": "maranaaz.gov",
+      "address_on_city_domain": true,
+      "qualified": true
+    },
+    {
+      "slug": "enid-q984361",
+      "city": "Enid",
+      "crawl_host": "www.enid.org",
+      "crawl_status": "ok",
+      "pdf_links_found": 326,
+      "address_domain": "enid.org",
+      "address_on_city_domain": true,
+      "qualified": true
+    }
+  ]
+}

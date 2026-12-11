@@ -27,3 +27,26 @@ Run `npm run test:payment-gating` from this directory for the worker's mocked St
 Use `npm ci`, then `npx wrangler dev` from this directory for local Worker development. Production secrets are managed with Wrangler and must never be committed. `STRIPE_SECRET_KEY` is a restricted read-only key; `STRIPE_WEBHOOK_SECRET` is the signing secret for the configured live endpoint. Do not print either value or place them in browser code, Git, logs, or chat.
 
 The source workbook and generated SQL import are private local inputs and intentionally excluded from Git. Import changes only through a reviewed migration/import procedure. There is no customer-facing API, recurring product, or automatic data refresh in this release.
+
+## $149 sizing intake
+
+The `$149` PDF backlog sizing uses its own live Payment Link:
+`https://buy.stripe.com/28E4gzfpx9qidfe2Qs3ks07`.
+
+- Its success redirect lands on `https://signalfeed.dev/sizing-intake.html` and sends
+  `session_id`, `payment_status`, `amount_total=14900`, and the link's UTM values.
+- `GET /api/sizing-intake?session_id=...` re-reads the live Checkout Session and its line
+  item through the existing read-only Stripe key. It accepts only `$149.00` USD, the
+  sizing Payment Link, a paid/complete session, and a qualified
+  `client_reference_id`. It stores the order in the `sizing_intake` D1 table.
+- Stripe does not forward `client_reference_id` to a Payment Link success redirect; the
+  intake endpoint reads it from the Checkout Session. The page also sends the city as
+  `utm_content`, which Stripe forwards.
+- The existing Stripe webhook also records a paid sizing session when
+  `metadata.intake=sizing_intake` or the payment link matches the sizing link. This is
+  the fallback when the buyer closes the page before the redirect.
+- Apply migration `0006_create_sizing_intake.sql`, then deploy the Worker. The public site
+  publishes from the `main` branch through GitHub Pages.
+- `npm run test:sizing-intake` covers the shared validation and the live-intake Worker
+  contract with mocked Stripe and D1. `npm run test:sizing-live` is the read-only live
+  release gate. See `DEPLOY.md` for the publish order and rollback.

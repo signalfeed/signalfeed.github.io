@@ -1,3 +1,5 @@
+import { recordFromSession, SIZING_PAYMENT_LINK_ID } from "./sizing-intake-core.js";
+
 const ASSET_ID = "title-ii-pdf-backlog-national";
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIELDS = [
@@ -128,6 +130,37 @@ async function getPaidSession(sessionId, userId, env) {
   return { session, asset };
 }
 
+async function getSizingIntake(sessionId, env) {
+  if (!/^cs_live_[A-Za-z0-9_-]+$/.test(sessionId)) return { error: "Invalid live Stripe session." };
+  const session = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}`, env);
+  if (!session) return { error: "Stripe session not found." };
+  const lineItems = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`, env);
+  return recordFromSession(session, lineItems);
+}
+
+async function saveSizingIntake(record, env) {
+  await env.DB.prepare(`INSERT OR IGNORE INTO sizing_intake
+    (order_reference, stripe_session_id, city_slug, city, amount_cents, currency, mode, status, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(record.order_reference, record.stripe_session_id, record.city_slug, record.city,
+      record.amount_cents, record.currency, record.mode, record.status, record.created_at).run();
+  return env.DB.prepare(`SELECT order_reference, city, city_slug, amount_cents, currency, mode, status, created_at
+    FROM sizing_intake WHERE stripe_session_id = ?`).bind(record.stripe_session_id).first();
+}
+
+async function handleSizingIntake(request, env, origin) {
+  const sessionId = new URL(request.url).searchParams.get("session_id") || "";
+  try {
+    const validated = await getSizingIntake(sessionId, env);
+    if (!validated.record) return json({ error: validated.error || "No paid sizing session was found." }, 403, origin);
+    const saved = await saveSizingIntake(validated.record, env);
+    if (!saved) return json({ error: "The sizing intake record could not be saved." }, 503, origin);
+    return json({ record: { ...validated.record, ...saved } }, 200, origin);
+  } catch {
+    return json({ error: "The sizing intake is temporarily unavailable. Please retry." }, 503, origin);
+  }
+}
+
 async function saveEntitlement(purchase, uid, env) {
   const { session, asset } = purchase;
   const existingSession = await env.DB.prepare("SELECT user_id FROM purchase_entitlements WHERE stripe_session_id = ?").bind(session.id).first();
@@ -173,9 +206,19 @@ async function handleWebhook(request, env) {
   const sessionId = event.data?.object?.id;
   const uid = event.data?.object?.client_reference_id;
   if (typeof sessionId !== "string" || typeof uid !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) return new Response("Invalid checkout reference", { status: 400 });
+  const eventObject = event.data?.object || {};
+  const isSizing = eventObject.metadata?.intake === "sizing_intake" || eventObject.payment_link === SIZING_PAYMENT_LINK_ID;
   try {
     const priorEvent = await env.DB.prepare("SELECT event_id FROM processed_stripe_events WHERE event_id = ?").bind(event.id).first();
     if (priorEvent) return new Response(null, { status: 200 });
+    if (isSizing) {
+      const validated = await getSizingIntake(sessionId, env);
+      if (!validated.record) return new Response("Sizing checkout could not be verified", { status: 400 });
+      if (!await saveSizingIntake(validated.record, env)) return new Response("Sizing intake could not be saved", { status: 500 });
+      await env.DB.prepare("INSERT OR IGNORE INTO processed_stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)")
+        .bind(event.id, event.type, new Date().toISOString()).run();
+      return new Response(null, { status: 200 });
+    }
     const purchase = await getPaidSession(sessionId, uid, env);
     if (purchase && !await saveEntitlement(purchase, uid, env)) return new Response("Checkout reference already belongs to another account", { status: 409 });
     await env.DB.prepare("INSERT OR IGNORE INTO processed_stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)")
@@ -212,6 +255,10 @@ async function route(request, env) {
     "access-control-allow-headers": "authorization, content-type", "access-control-max-age": "600", "vary": "Origin"
   } : {} });
   if (!origin) return json({ error: "Origin not allowed" }, 403, null);
+
+  if (url.pathname === "/api/sizing-intake" && request.method === "GET") {
+    return handleSizingIntake(request, env, origin);
+  }
 
   if (url.pathname === "/api/access" && request.method === "POST") {
     const identity = await authenticate(request, env);

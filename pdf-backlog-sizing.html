@@ -62,14 +62,93 @@
 <li><strong>Documents:</strong> one row per analyzed PDF with its URL, pages, tagged, scanned, date and size, so you can spot-check anything.</li>
 <li><strong>README:</strong> the method and its limits in plain language.</li>
 </ul>
+<p><strong>Price:</strong> $149 one-time USD for one entity. The $149 is credited toward the $1,495 PDF backlog inventory and priority plan.</p>
 <h2>How it works</h2>
 <ol>
-<li>Send us the entity name, website and (if relevant) RFP link. We confirm the site can be measured and the scope before sending a Stripe checkout link for $149.</li>
+<li><strong>If your entity is already checked:</strong> pay $149 and start now. The scope is one US city, county, school district or public agency website with a successful crawl, 20 or more PDFs found, and a role address on the entity's own domain.</li>
+<li><strong>If your entity is not in that group:</strong> email us the entity name, website and (if relevant) RFP link. We check the site and the scope first. No payment is taken until the site is checked.</li>
 <li>We crawl the entity's website politely (robots.txt respected, one request per second) and analyze the PDFs with PyMuPDF and veraPDF.</li>
 <li>After payment, we deliver the workbook by email within 3 business days. If the site cannot be crawled (for example, it is blocked or its documents are available only through a search portal), you receive a full refund.</li>
 </ol>
-<p><a class="btn btn-primary" data-ga-event="sizing_order" href="/order/pdf-backlog-sizing.html?price=149">Order the $149 sizing</a></p>
-<p>No card is charged on this page. We confirm the site can be measured, then send a Stripe checkout for $149.</p>
+<div class="card" id="sizing-order" data-state="checking" style="margin:22px 0">
+<h2>PDF backlog sizing — $149</h2>
+<p><strong>Scope:</strong> one US city, county, school district or public agency website. A successful crawl of the entity's own site (robots.txt respected), at least 20 PDF links found, and a role address on the entity's own domain. Work includes the Excel workbook with Summary, Page-count mix, Folders, Documents and README; delivery by email within 3 business days.</p>
+<p><strong>Credit:</strong> the $149 is credited toward the $1,495 PDF backlog inventory and priority plan. One-time USD. No subscription.</p>
+<p id="sizing-order-status" role="status">Checking this city's status…</p>
+<div id="sizing-order-action"></div>
+<noscript><p><a class="btn btn-primary" href="mailto:aaron.signalfeed@gmail.com?subject=PDF%20backlog%20sizing%20request&body=Entity%20name%3A%0AWebsite%3A%0ARFP%20link%20(if%20relevant)%3A">Request a sizing ($149)</a></p></noscript>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('sizing-order');
+  var status = document.getElementById('sizing-order-status');
+  var action = document.getElementById('sizing-order-action');
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get('city') || params.get('utm_content') || '').trim().toLowerCase();
+  var requestUrl = 'mailto:aaron.signalfeed@gmail.com?subject=PDF%20backlog%20sizing%20request&body=Entity%20name%3A%0AWebsite%3A%0ARFP%20link%20(if%20relevant)%3A';
+  function requestPath(message) {
+    box.dataset.state = 'unqualified';
+    status.textContent = message;
+    var link = document.createElement('a');
+    link.className = 'btn btn-primary';
+    link.href = requestUrl;
+    link.textContent = 'Request a sizing ($149)';
+    action.replaceChildren(link);
+  }
+  if (!/^[a-z0-9][a-z0-9-]{1,80}$/.test(slug)) {
+    requestPath('No checked city is attached to this link. Request a check before paying.');
+    return;
+  }
+  Promise.all([
+    fetch('data/sizing-qualified.json', { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('gate unavailable');
+      return response.json();
+    }),
+    fetch('data/sizing-checkout.json', { cache: 'no-store' }).then(function (response) {
+      return response.ok ? response.json() : {};
+    })
+  ]).then(function (results) {
+    var gate = results[0];
+    var config = results[1] || {};
+    var city = (gate.cities || []).find(function (entry) { return entry.slug === slug; });
+    var qualified = city && city.qualified === true && city.crawl_status === 'ok' &&
+      Number(city.pdf_links_found) >= 20 && city.address_on_city_domain === true;
+    if (!qualified) {
+      requestPath('This city is not checked yet. Request a check before paying.');
+      return;
+    }
+    if (!config.checkout_url) {
+      requestPath('The $149 payment link is not configured yet. Request a check and we will send it.');
+      return;
+    }
+    var url = new URL(config.checkout_url, location.href);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      requestPath('The $149 payment link is not available right now. Request a check before paying.');
+      return;
+    }
+    url.searchParams.set('client_reference_id', city.slug);
+    url.searchParams.set('utm_content', city.slug);
+    var isTest = config.mode === 'test';
+    box.dataset.state = 'qualified';
+    status.textContent = (isTest ? 'Test mode. ' : '') + 'Checked: ' + city.pdf_links_found + ' PDF links found on ' + city.crawl_host + '.';
+    var buy = document.createElement('a');
+    buy.className = 'btn btn-primary';
+    buy.id = 'sizing-buy';
+    buy.href = url.href;
+    buy.textContent = 'Pay $149 for ' + city.city;
+    var nodes = [buy];
+    if (isTest) {
+      var note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = ' Test mode: no card is charged.';
+      nodes.push(note);
+    }
+    action.replaceChildren.apply(action, nodes);
+  }).catch(function () {
+    requestPath('We could not check this city right now. Request a check before paying.');
+  });
+})();
+</script>
 <h2>Limits, stated plainly</h2>
 <ul>
 <li>These are automated signals, not a conformance audit or legal opinion. A tagged PDF is not necessarily accessible.</li>
