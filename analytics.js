@@ -179,7 +179,15 @@
     try { leadSent = !!sessionStorage.getItem(leadKey); } catch (e) {}
     if (!leadSent) {
       try { sessionStorage.setItem(leadKey, '1'); } catch (e) {}
-      ev('generate_lead', { lead_type: 'preflight' });
+      // Send the lead as a direct hit. gtag can be delayed or blocked on a
+      // fast exit, and a queued event would then be lost. One hit per session.
+      var leadHit = 'https://www.google-analytics.com/g/collect?v=2&tid=' + ID +
+        '&cid=' + encodeURIComponent(cid) + '&sid=' + sid +
+        '&en=generate_lead&ep.lead_type=preflight' +
+        '&dl=' + encodeURIComponent(pageLocation) +
+        '&dt=' + encodeURIComponent(document.title) + '&_s=1&sct=1&seg=0';
+      if (navigator.sendBeacon) navigator.sendBeacon(leadHit, '');
+      else fetch(leadHit, { method: 'POST', keepalive: true, mode: 'no-cors' }).catch(function () {});
     }
   }
 

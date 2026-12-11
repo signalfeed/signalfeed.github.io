@@ -74,7 +74,7 @@ class AnalyticsAssetTest(unittest.TestCase):
             "site_form_error", "site_outbound_click", "site_file_download",
             "generate_lead",
         ):
-            self.assertIn("'%s'" % name, self.js)
+            self.assertIn(name, self.js)
         self.assertIn("window.sfTrack = ev", self.js)
         self.assertIn("page_location", self.js)
         self.assertIn("session_id", self.js)
@@ -83,7 +83,9 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("sf_lead_preflight", self.js)
         self.assertIn("sessionStorage.getItem(leadKey)", self.js)
         self.assertIn("sessionStorage.setItem(leadKey, '1')", self.js)
-        self.assertEqual(self.js.count("ev('generate_lead'"), 1)
+        self.assertIn("en=generate_lead", self.js)
+        self.assertIn("ep.lead_type=preflight", self.js)
+        self.assertEqual(self.js.count("navigator.sendBeacon(leadHit"), 1)
         self.assertIn("requestIdleCallback", self.js)
         self.assertIn("addEventListener('load'", self.js)
         self.assertIn("passive: true", self.js)
