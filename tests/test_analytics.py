@@ -46,6 +46,64 @@ class AnalyticsAssetTest(unittest.TestCase):
             text = (ROOT / page).read_text()
             self.assertIn(f'data-ga-event="{event}" {href}', text, page)
 
+    def test_site_interaction_events(self):
+        for name in (
+            "site_scroll", "site_form_start", "site_form_submit",
+            "site_form_error", "site_outbound_click", "site_file_download",
+            "generate_lead",
+        ):
+            self.assertIn("'%s'" % name, self.js)
+        self.assertIn("window.sfTrack = ev", self.js)
+        self.assertIn("page_location", self.js)
+        self.assertIn("session_id", self.js)
+        self.assertIn("passive: true", self.js)
+        self.assertIn("data-sf-focus", self.js)
+        self.assertIn("data-sf-invalid", self.js)
+        self.assertNotIn("e.target.value", self.js)
+        self.assertLess(len(self.js.encode("utf-8")), 12000)
+
+    def test_tool_events(self):
+        checker = (ROOT / "checker.js").read_text()
+        finder = (ROOT / "find.js").read_text()
+        workbench = (ROOT / "workbench.js").read_text()
+        estimator = (ROOT / "src" / "pdf-remediation-cost-estimator.json").read_text()
+        self.assertIn("checker_start", checker)
+        self.assertIn("checker_complete", checker)
+        self.assertIn("finder_search", finder)
+        self.assertIn("finder_export", finder)
+        self.assertIn("workbench_complete", workbench)
+        self.assertIn("workbench_export", workbench)
+        self.assertIn("estimator_use", estimator)
+        self.assertIn("window.sfTrack('estimator_use')", estimator)
+        self.assertNotIn("complex_pct", estimator)
+        self.assertNotIn("scanned_pct", estimator)
+
+    def test_data_portal_events(self):
+        portal = (ROOT / "data" / "portal.js").read_text()
+        for name in ("data_filter", "data_pack", "data_export", "data_account", "data_buy"):
+            self.assertIn('"%s"' % name, portal)
+        self.assertIn("search_length: search.value.trim().length", portal)
+        self.assertNotIn("search: search.value", portal)
+        self.assertNotIn("email:", portal.split("track(", 1)[1])
+
+    def test_every_html_uses_current_analytics_version(self):
+        import hashlib
+        current = hashlib.sha1((ROOT / "analytics.js").read_bytes()).hexdigest()[:8]
+        missing, stale = [], []
+        for page in ROOT.rglob("*.html"):
+            # src/ holds HTML fragments, and the google file is a site
+            # verification token, not a served page.
+            if "src" in page.parts or page.name.startswith("google"):
+                continue
+            text = page.read_text(errors="replace")
+            versions = __import__("re").findall(r'/analytics\.js\?v=([a-f0-9]{8})', text)
+            if not versions:
+                missing.append(str(page.relative_to(ROOT)))
+            elif set(versions) != {current}:
+                stale.append((str(page.relative_to(ROOT)), sorted(set(versions))))
+        self.assertEqual(missing, [])
+        self.assertEqual(stale, [])
+
     def test_preflight_checkout(self):
         html = (ROOT / "preflight.html").read_text()
         pay = "https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06"

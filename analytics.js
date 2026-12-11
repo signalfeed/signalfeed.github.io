@@ -1,15 +1,47 @@
 (function () {
+  // One small first-party layer over GA4 and Cloudflare. No GTM, heatmap,
+  // session-recording or extra vendor request. New handlers are delegated,
+  // passive and capped so the page keeps its current load cost.
   var ID = 'G-LFZY0PMM7Q';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+  var pageLocation = location.origin + location.pathname;
+  try {
+    var clean = new URL(location.href);
+    ['session_id', 'checkout_session_id', 'client_reference_id'].forEach(function (key) {
+      clean.searchParams.delete(key);
+    });
+    pageLocation = clean.toString();
+  } catch (e) {}
+  gtag('config', ID, { page_location: pageLocation, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
+
   function ev(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
+  window.sfTrack = ev;
+
+  function formId(f) {
+    var cls = String(f.className || '').trim().split(/\s+/)[0];
+    return (f.id || f.getAttribute('name') || cls || 'unnamed-form').slice(0, 60);
+  }
+  function formDestination(f) {
+    var action = f.getAttribute('action') || '';
+    try { return action ? new URL(action, location.href).hostname : location.hostname; }
+    catch (e) { return location.hostname; }
+  }
+  function formParams(f) {
+    return { form_id: formId(f), form_destination: formDestination(f) };
+  }
+  function pathOnly(u) {
+    return u.pathname.slice(0, 100);
+  }
+
+  // Clicks: keep the existing named events and add only events that GA4
+  // enhanced measurement does not already cover by default.
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
@@ -17,13 +49,85 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     var named = a.getAttribute('data-ga-event');
-    if (named) ev(named, { link_url: h });
-    else if (/buy\.stripe\.com|gumroad\.com/.test(h)) ev('begin_checkout', { link_url: h });
-    else if (/docs\.google\.com\/forms/.test(h)) ev('form_open', { link_url: h });
-    else if (/^mailto:/.test(h)) ev('contact_click', { method: 'email' });
-    else if (/upwork\.com/.test(h)) ev('upwork_click', {});
-    else if (/substack\.com/.test(h)) ev('newsletter_click', {});
+    if (named) { ev(named, { link_url: h }); return; }
+    if (/^mailto:/i.test(h)) { ev('contact_click', { method: 'email' }); return; }
+    if (/^tel:/i.test(h)) { ev('contact_click', { method: 'phone' }); return; }
+    if (/buy\.stripe\.com|gumroad\.com/.test(h)) { ev('begin_checkout', { link_url: h }); return; }
+    if (/docs\.google\.com\/forms/.test(h)) { ev('form_open', { link_url: h }); return; }
+    if (/upwork\.com/.test(h)) { ev('upwork_click', {}); return; }
+    if (/substack\.com/.test(h)) { ev('newsletter_click', {}); return; }
+    var u;
+    try { u = new URL(h, location.href); } catch (err) { return; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+    var ext = (u.pathname.match(/\.([a-z0-9]{2,5})$/i) || [])[1];
+    if (ext && /^(pdf|xlsx?|csv|zip|docx?|pptx?|odt|ods|odp|rtf|txt)$/i.test(ext)) {
+      var file = u.pathname.split('/').pop() || '';
+      try { file = decodeURIComponent(file); } catch (err) {}
+      ev('site_file_download', {
+        file_extension: ext.toLowerCase(),
+        file_name: file.slice(0, 100),
+        link_path: pathOnly(u)
+      });
+      return;
+    }
+    if (u.hostname !== location.hostname) {
+      ev('site_outbound_click', {
+        link_domain: u.hostname.slice(0, 100),
+        link_path: pathOnly(u)
+      });
+    }
   }, true);
+
+  // Forms: count starts, submits and the first invalid field per form. Never
+  // read a value, so answers and email addresses stay out of analytics.
+  document.addEventListener('focusin', function (e) {
+    var f = e.target && e.target.form;
+    if (!f || f.getAttribute('data-sf-focus')) return;
+    f.setAttribute('data-sf-focus', '1');
+    ev('site_form_start', formParams(f));
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM') return;
+    ev('site_form_submit', formParams(f));
+  }, true);
+  document.addEventListener('invalid', function (e) {
+    var f = e.target && e.target.form;
+    if (!f || f.getAttribute('data-sf-invalid')) return;
+    f.setAttribute('data-sf-invalid', '1');
+    ev('site_form_error', formParams(f));
+  }, true);
+
+  // Scroll depth: four marks per page, passive listener, one read per frame.
+  var SCROLL_MARKS = [25, 50, 75, 90];
+  var scrollSent = {};
+  var scrollQueued = false;
+  var raf = window.requestAnimationFrame || function (fn) { setTimeout(fn, 100); };
+  function scrollTrack() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    raf(function () {
+      scrollQueued = false;
+      var height = document.documentElement.scrollHeight - window.innerHeight;
+      if (height <= 0) return;
+      var pct = Math.round(((window.scrollY || document.documentElement.scrollTop || 0) / height) * 100);
+      SCROLL_MARKS.forEach(function (mark) {
+        if (pct >= mark && !scrollSent[mark]) {
+          scrollSent[mark] = 1;
+          ev('site_scroll', { percent_scrolled: mark });
+        }
+      });
+    });
+  }
+  window.addEventListener('scroll', scrollTrack, { passive: true });
+
+  // A confirmed pre-flight request lands on its received page. This is a
+  // lead signal, not a claim about what happened in the external form.
+  if (/^\/preflight-received(?:\.html)?$/.test(location.pathname)) {
+    ev('generate_lead', { lead_type: 'preflight' });
+  }
+
+  // Purchase confirmation on a digital delivery page. Unchanged.
   var m = location.pathname.match(/^\/d\/([0-9a-f]{32})\/?$/);
   if (!m) return;
   var P = {

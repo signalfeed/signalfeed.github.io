@@ -1,10 +1,12 @@
 // State backlog finder. Reads find-index.json, filters in the browser, exports the view.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const track = (name, params) => { if (window.sfTrack) window.sfTrack(name, params); };
 
 let data = null;
 let sector = "all";
 let query = "";
+let searchTrackTimer;
 
 function cell(row, label) {
   if (!row) return `<td class="find-none" data-label="${esc(label)}"><span aria-hidden="true">—</span><span class="sr-only">No page</span></td>`;
@@ -67,6 +69,7 @@ function csv() {
     lines.push([st.name, st.abbr, s.label, r.untagged ?? "", r.scanned ?? "", r.pdfs ?? "", "https://signalfeed.dev/" + r.url]
       .map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(","));
   }));
+  track("finder_export", {sector: sector, state_count: states.length});
   const blob = new Blob([lines.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -98,6 +101,7 @@ $("find-chips").addEventListener("click", e => {
   sector = btn.dataset.sector;
   $("find-chips").querySelectorAll("[data-sector]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
   render();
+  track("finder_sector", {sector: sector, state_count: data ? data.states.length : 0});
 });
 
 let timer;
@@ -105,6 +109,17 @@ $("find-q").addEventListener("input", e => {
   clearTimeout(timer);
   const value = e.target.value.trim();
   timer = setTimeout(() => { query = value; render(); }, 120);
+  clearTimeout(searchTrackTimer);
+  if (value.length >= 2) {
+    searchTrackTimer = setTimeout(() => {
+      if (!data) return;
+      track("finder_search", {
+        query_length: value.length,
+        sector: sector,
+        result_count: data.states.filter(matches).length
+      });
+    }, 800);
+  }
 });
 
 $("find-csv").addEventListener("click", csv);

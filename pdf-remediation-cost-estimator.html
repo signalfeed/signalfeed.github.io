@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=44d21722">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PDF Remediation Cost Estimator for ADA Title II", "description": "Free estimator: turn a PDF page count into a remediation cost range using public US government contract prices. Runs in your browser.", "url": "https://signalfeed.dev/pdf-remediation-cost-estimator.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
-<script src="/analytics.js?v=fd6f40a6" defer></script></head>
+<script src="/analytics.js?v=fde6cc74" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
@@ -68,7 +68,8 @@ function calc(){
  '<ul><li>Low end (25th percentile of public prices): <strong>'+money(t[0])+'</strong></li><li>Middle (median): <strong>'+money(t[1])+'</strong></li><li>High end (75th percentile): <strong>'+money(t[2])+'</strong></li></ul>'+
  '<p style="margin-bottom:0">A budgeting reference, not a quote. Fillable forms, rush turnaround and STEM content usually cost more.</p>';
 }
-['n','p','c','s'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});calc();
+var used=false;function markUsed(){if(used)return;used=true;if(window.sfTrack)window.sfTrack('estimator_use');}
+['n','p','c','s'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){markUsed();calc();});});calc();
 })();
 </script>
 <noscript><p>The estimator needs JavaScript. The same per-page prices are in the table on the <a href="pdf-remediation-cost.html">cost page</a>.</p></noscript>

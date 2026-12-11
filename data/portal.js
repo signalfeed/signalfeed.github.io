@@ -65,6 +65,8 @@ let purchaseChecking = false;
 let catalogCities = [];
 let pdfRowsCache = null;
 
+const track = (name, params) => { if (window.sfTrack) window.sfTrack(name, params || {}); };
+let filterTrackTimer;
 const number = value => value == null || value === "" ? "—" : new Intl.NumberFormat("en-US").format(value);
 const percent = value => value == null || value === "" ? "—" : `${(Number(value) * 100).toFixed(1)}%`;
 const flag = value => value == null || value === "" ? "—" : Number(value) ? "Yes" : "No";
@@ -179,6 +181,29 @@ function render() {
   if (pdfCsvButton) pdfCsvButton.hidden = mode !== "paid";
 }
 
+function trackFilters(extra = {}) {
+  track("data_filter", {
+    search_length: search.value.trim().length,
+    state_filter: state.value || "all",
+    min_sample: Number(minSample.value) || 0,
+    result_count: visible.length,
+    mode,
+    ...extra
+  });
+}
+
+function trackPack(extra = {}) {
+  const pack = selectedPack();
+  track("data_pack", {
+    pack,
+    price: PACKS[pack]?.price || 0,
+    state_filter: packState.value || "all",
+    city_filter: pack === "city" ? packCity.value : "",
+    ready: !buyButton.disabled,
+    ...extra
+  });
+}
+
 function cityRows(rows) {
   return rows.map(row => ({
     City: row.city, State: row.state, Population: row.population,
@@ -239,7 +264,10 @@ function csv(rows, filename) {
 }
 
 function exportCsv() {
-  csv(cityRows(visible), `signalfeed-title-ii-${packSlug()}-visible.csv`);
+  const rows = cityRows(visible);
+  if (!rows.length) return;
+  track("data_export", {format: "csv", row_count: rows.length, mode, scope: packSlug()});
+  csv(rows, `signalfeed-title-ii-${packSlug()}-visible.csv`);
 }
 
 async function requestJson(path, token, options = {}) {
@@ -333,6 +361,7 @@ async function exportExcel() {
   dictionary["!cols"] = [{ wch: 34 }, { wch: 18 }, { wch: 90 }];
   XLSX.utils.book_append_sheet(workbook, dictionary, "Data dictionary");
   XLSX.writeFile(workbook, `signalfeed-title-ii-${packSlug()}.xlsx`);
+  track("data_export", {format: "xlsx", row_count: rows.length, pdf_row_count: pdfCount, mode, scope: packSlug()});
 }
 
 async function exportPdfCsv() {
@@ -341,6 +370,8 @@ async function exportPdfCsv() {
     pdfCsvButton.disabled = true;
     pdfCsvButton.textContent = "Loading PDF rows…";
     const rows = pdfRows(await fetchPdfRows());
+    if (!rows.length) return;
+    track("data_export", {format: "pdf_csv", row_count: rows.length, mode, scope: packSlug()});
     csv(rows, `signalfeed-title-ii-${packSlug()}-pdfs.csv`);
   } catch (error) {
     setAccountMessage(error.message, true);
@@ -573,20 +604,24 @@ async function start() {
   }
 }
 
-document.getElementById("reset").addEventListener("click", () => { search.value = ""; state.value = ""; minSample.value = "0"; page = 0; render(); search.focus(); });
-for (const control of [search, state, minSample]) control.addEventListener("input", () => { page = 0; render(); });
+document.getElementById("reset").addEventListener("click", () => { clearTimeout(filterTrackTimer); search.value = ""; state.value = ""; minSample.value = "0"; page = 0; render(); trackFilters({reset: true}); search.focus(); });
+for (const control of [search, state, minSample]) control.addEventListener("input", () => {
+  page = 0; render();
+  clearTimeout(filterTrackTimer);
+  filterTrackTimer = setTimeout(() => trackFilters(), 600);
+});
 previousPage.addEventListener("click", () => { page = Math.max(0, page - 1); render(); });
 nextPage.addEventListener("click", () => { page += 1; render(); });
 csvButton.addEventListener("click", exportCsv);
 xlsxButton.addEventListener("click", () => exportExcel().catch(error => setAccountMessage(error.message, true)));
 pdfCsvButton?.addEventListener("click", () => exportPdfCsv().catch(error => setAccountMessage(error.message, true)));
-for (const input of packInputs) input.addEventListener("change", refreshPackPicker);
-packState.addEventListener("change", () => { populatePackCities(); refreshPackPicker(); });
-packCity.addEventListener("change", refreshPackPicker);
+for (const input of packInputs) input.addEventListener("change", () => { refreshPackPicker(); trackPack(); });
+packState.addEventListener("change", () => { populatePackCities(); refreshPackPicker(); trackPack(); });
+packCity.addEventListener("change", () => { refreshPackPicker(); trackPack(); });
 
 accountForm.addEventListener("submit", async event => {
   event.preventDefault();
-  try { await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value); passwordInput.value = ""; }
+  try { await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value); passwordInput.value = ""; track("data_account", {action: "sign_in"}); }
   catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
 document.getElementById("register").addEventListener("click", async () => {
@@ -596,11 +631,12 @@ document.getElementById("register").addEventListener("click", async () => {
     const credential = await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
     passwordInput.value = "";
     await sendEmailVerification(credential.user, { url: `${window.location.origin}/data/` });
+    track("data_account", {action: "create_account"});
     setAccountMessage("Account created. Open the verification email from Firebase, then return here and refresh verification status.");
   } catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
 googleButton.addEventListener("click", async () => {
-  try { await signInWithPopup(auth, googleProvider); }
+  try { await signInWithPopup(auth, googleProvider); track("data_account", {action: "google_sign_in"}); }
   catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
 googleLinkButton.addEventListener("click", async () => {
@@ -616,7 +652,7 @@ document.getElementById("refresh-verification").addEventListener("click", async 
   catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
 document.getElementById("reset-password").addEventListener("click", async () => {
-  try { await sendPasswordResetEmail(auth, auth.currentUser.email); setAccountMessage("Password reset email sent. Check your inbox."); }
+  try { await sendPasswordResetEmail(auth, auth.currentUser.email); track("data_account", {action: "password_reset"}); setAccountMessage("Password reset email sent. Check your inbox."); }
   catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
 document.getElementById("forgot-password").addEventListener("click", async () => {
@@ -624,13 +660,14 @@ document.getElementById("forgot-password").addEventListener("click", async () =>
   try { await sendPasswordResetEmail(auth, emailInput.value.trim()); setAccountMessage("If an account exists for that address, Firebase sent a password reset email."); }
   catch (error) { setAccountMessage(friendlyAuthError(error), true); }
 });
-document.getElementById("sign-out").addEventListener("click", () => signOut(auth));
+document.getElementById("sign-out").addEventListener("click", () => signOut(auth).then(() => track("data_account", {action: "sign_out"})));
 buyButton.addEventListener("click", () => {
   const pack = selectedPack();
   const link = paymentLinks[pack];
   if (!currentUser?.emailVerified || !link) return;
   if (pack !== "national" && !packState.value) return;
   if (pack === "city" && !packCity.value) return;
+  track("data_buy", {pack, price: PACKS[pack]?.price || 0, state_filter: packState.value || "all", city_filter: pack === "city" ? packCity.value : ""});
   const url = new URL(link);
   let reference = currentUser.uid;
   if (pack === "state") reference += `|state|${packState.value}`;

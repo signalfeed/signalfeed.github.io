@@ -365,6 +365,7 @@ $("file").addEventListener("change", async e => {
   const run = {cancelled: false, task: null, cleanup: null};
   currentCheck = run;
   const batch = files.length > 1;
+  if (window.sfTrack) window.sfTrack('checker_start', {file_count: files.length, batch: batch});
   $("file").disabled = true;
   $("cancel-check").hidden = false;
   $("results").setAttribute("aria-busy", "true");
@@ -394,6 +395,18 @@ $("file").addEventListener("change", async e => {
       }
     }
     if (run.cancelled) return;
+    if (window.sfTrack) {
+      const checked = results.filter(r => !r.error);
+      window.sfTrack('checker_complete', {
+        file_count: results.length,
+        checked_files: checked.length,
+        pages_checked: checked.reduce((n, r) => n + r.checked, 0),
+        problems: checked.reduce((n, r) => n + r.fails, 0),
+        review_items: checked.reduce((n, r) => n + r.reviews, 0),
+        errors: results.length - checked.length,
+        batch: batch
+      });
+    }
     if (results.length === 1 && results[0].error) {
       $("status").textContent = results[0].error + " " + (results[0].error.indexOf("The checker could not load") === 0 ? "" : "Choose another file.");
       return;

@@ -470,6 +470,18 @@ async function addFiles(list) {
   } finally {
     setBusy(false);
     render();
+    if (window.sfTrack) {
+      const checked = p.files.filter(f => !f.error);
+      window.sfTrack('workbench_complete', {
+        file_count: p.files.length,
+        checked_files: checked.length,
+        pages_checked: checked.reduce((n, f) => n + f.checked, 0),
+        problems: checked.reduce((n, f) => n + f.fails, 0),
+        review_items: checked.reduce((n, f) => n + f.reviews, 0),
+        errors: p.files.length - checked.length,
+        batch: chosen.length > 1
+      });
+    }
   }
   if (cancelRequested) {
     $("status").textContent = "Check cancelled. " + added + " file" + (added === 1 ? "" : "s") + " kept in the project.";
@@ -545,6 +557,7 @@ function exportCSV() {
     else (f.rows || []).forEach(r => rows.push(base.concat([plain(r[0]), ICON[r[1]], plain(r[2])])));
   });
   download("signalfeed-workbench-" + slug(p.name) + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n") + "\n", "text/csv;charset=utf-8");
+  if (window.sfTrack) window.sfTrack('workbench_export', {format: 'csv'});
   $("status").textContent = "CSV downloaded for " + p.name + ".";
 }
 function exportMarkdown() {
@@ -577,6 +590,7 @@ function exportMarkdown() {
   });
   lines.push("---", "These are first-pass signals. Reading order, tag correctness and descriptions need a person and a screen reader.", "https://signalfeed.dev/workbench.html");
   download("signalfeed-workbench-" + slug(p.name) + ".md", lines.join("\n"), "text/markdown;charset=utf-8");
+  if (window.sfTrack) window.sfTrack('workbench_export', {format: 'markdown'});
   $("status").textContent = "Plan downloaded for " + p.name + ".";
 }
 function exportProject() {
