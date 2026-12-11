@@ -7,7 +7,42 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 import hashlib
+import datetime, subprocess
 def ver(f): return hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]
+
+# Git history for review dates and sitemap lastmod. One pass over the log gives every path's
+# commit dates (newest first, the same order and %cs format as `git log -1 --format=%cs -- <file>`).
+# A shallow clone would give wrong dates, so the build refuses to guess.
+TODAY = datetime.date.today().isoformat()
+def _git(*args):
+    return subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=ROOT.resolve(),
+                          capture_output=True, text=True, check=True).stdout
+try:
+    _shallow = _git("rev-parse", "--is-shallow-repository").strip()
+except (OSError, subprocess.CalledProcessError):
+    raise SystemExit("QA guard: build.py needs the git history (review dates and sitemap lastmod come from it)")
+if _shallow == "true":
+    raise SystemExit("QA guard: shallow clone; review dates and sitemap lastmod need the full git history")
+GIT_DATES = {}
+_cur = None
+for _line in _git("log", "--format=@%cs", "--name-only").splitlines():
+    if _line.startswith("@"):
+        _cur = _line[1:]
+    elif _line.strip():
+        GIT_DATES.setdefault(_line.strip(), []).append(_cur)
+def git_dirty():
+    """Paths with uncommitted changes (modified, added or untracked), relative to the repo root."""
+    out, entries = set(), _git("status", "--porcelain", "-z", "--untracked-files=all").split("\0")
+    i = 0
+    while i < len(entries):
+        e = entries[i]
+        if len(e) > 3:
+            out.add(e[3:])
+            if e[0] in "RC":
+                i += 1  # a rename or copy is followed by its old path
+        i += 1
+    return out
+GIT_DIRTY = git_dirty()
 GA4 = f'<script src="/analytics.js?v={ver("analytics.js")}" defer></script>'
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
@@ -106,6 +141,56 @@ def fit_title(t):
     t = t.replace("District of Columbia State Government:", "District of Columbia:")
     t = t.replace("U.S. Virgin Islands State Government:", "U.S. Virgin Islands:")
     return t
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+def review_date(a, srcs):
+    """The visible review month and the YYYY-MM-DD it stands for.
+
+    A page with no "reviewed" field shows the month its source was first committed (the
+    month it was written; today's month while it is still uncommitted). The day is the
+    page's own dateModified in its JSON-LD when that falls in the review month, otherwise
+    the last commit of its source in that month, or today when the source has uncommitted
+    changes in the current month. A month with no such date fails the build instead of
+    printing a review date nothing supports."""
+    reviewed = a.get("reviewed")
+    if not reviewed:
+        firsts = [GIT_DATES[s][-1] for s in srcs if GIT_DATES.get(s)]
+        first = min(firsts) if firsts else TODAY
+        reviewed = f"{MONTHS[int(first[5:7]) - 1]} {first[:4]}"
+    m = re.fullmatch(r"([A-Z][a-z]+) (\d{4})", reviewed)
+    if not m or m.group(1) not in MONTHS:
+        raise SystemExit(f"QA guard: {a['slug']}: review date {reviewed!r} is not 'Month YYYY'")
+    month = f"{m.group(2)}-{MONTHS.index(m.group(1)) + 1:02d}"
+    own = [d for d in re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', a.get("head_extra", ""))
+           if d.startswith(month)]
+    if own:
+        return reviewed, max(own)
+    days = [d for s in srcs for d in GIT_DATES.get(s, []) if d.startswith(month)]
+    if TODAY.startswith(month) and any(s in GIT_DIRTY or s not in GIT_DATES for s in srcs):
+        days.append(TODAY)
+    if not days:
+        raise SystemExit(f"QA guard: {a['slug']} says 'Last reviewed {reviewed}', but its source "
+                         f"({', '.join(srcs)}) has no change in that month; set \"reviewed\" to the month it was checked")
+    return reviewed, max(days)
+
+def plain(s):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+
+def article_ld(a, iso, og):
+    """Article structured data for a guide: headline from the H1, dateModified from the
+    visible review date, SignalFeed.dev as author and publisher, and any cited sources."""
+    url = BASE + a["slug"]
+    org = {"@type": "Organization", "name": "SignalFeed.dev", "url": BASE}
+    data = {"@context": "https://schema.org", "@type": "Article", "headline": plain(a["h1"]),
+            "description": a["description"], "url": url, "mainEntityOfPage": url,
+            "image": f"{BASE}assets/og/{og}.jpg", "dateModified": iso, "author": org, "publisher": org,
+            "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": BASE}}
+    if a.get("citations"):
+        data["citation"] = [{"@type": c.get("type", "CreativeWork"), "name": c["name"], "url": c["url"]}
+                            for c in a["citations"]]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
 
 def web_ld(title, desc, slug):
     url = BASE + ("" if slug == "index.html" else slug)
@@ -223,8 +308,11 @@ def first_party_offer_links(body):
         return re.sub(r"https://signalfeed\.gumroad\.com/l/[^\"']+", target, block, count=1, flags=re.I)
     return pattern.sub(replace, body)
 
-# Product structured data for the five pages that take payment. Same names, prices and
-# order steps as the buy boxes on those pages; nothing here is invented.
+# Product structured data only where the page is the product's own landing page: the two
+# Excel how-tos whose free steps build the workbook they sell. Same names, prices and order
+# steps as the buy boxes on those pages; nothing here is invented. Guides that carry a
+# template-pack box (the Title II guide, budget tables, scanned minutes) are articles, not
+# product pages; the pack's Product markup is on its own order page, order/qfybb.html.
 PRODUCT_LD = {
     "pto-tracker-excel": {
         "name": "PTO & Leave Tracker for Excel",
@@ -235,21 +323,6 @@ PRODUCT_LD = {
         "name": "Income & Expense Tracker for Excel",
         "description": "A finished Excel workbook with a dashboard: yearly totals and margin, monthly running net, income and expenses by category, and an incomplete-row check.",
         "offer": "income-expense-tracker-excel",
-    },
-    "title-ii-pdf-guide": {
-        "name": "Full template pack",
-        "description": "Agenda, minutes, notice and budget templates for public meetings, with the free ADA Title II guide and checklist on the page.",
-        "offer": "qfybb", "image": "full-template-pack",
-    },
-    "accessible-budget-tables": {
-        "name": "Full template pack",
-        "description": "Agenda, minutes, notice and budget templates for public meetings, including the budget table template.",
-        "offer": "qfybb", "image": "full-template-pack",
-    },
-    "scanned-minutes-accessible": {
-        "name": "Full template pack",
-        "description": "Agenda, minutes, notice and budget templates for public meetings, including the minutes template.",
-        "offer": "qfybb", "image": "full-template-pack",
     },
 }
 
@@ -283,6 +356,11 @@ def product_ld(body, slug):
 
 def article(a):
     body = first_party_offer_links(a["body"])
+    srcs = a.get("_src") or (f"src/{a['slug'][:-5]}.json",)
+    reviewed, reviewed_iso = review_date(a, srcs)
+    reviewed_html = f'<time datetime="{reviewed_iso}">{reviewed}</time>'
+    # A review date repeated in the body (the accessibility statement has one) gets the same tag.
+    body = body.replace(f"Last reviewed {reviewed}", f"Last reviewed {reviewed_html}")
     kind = a.get("kind") or next((k for s, _, k in GUIDES if s == a["slug"]), "Guide")
     others = "".join(f'<li><a href="{s}">{html.escape(t)}</a></li>' for s, t, _ in GUIDES if s != a["slug"])
     is_pdf_sample = a["slug"] == "pdf-remediation-before-after.html"
@@ -302,7 +380,7 @@ def article(a):
 <p class="crumbs"><a href="/">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / {kind}</p>
 <h1>{a["h1"]}</h1>
 {proof_pitch}
-<p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
+<p class="article-meta">{kind} · Last reviewed {reviewed_html} · Sources linked inline</p>
 </div>
 {proof}
 </div></div>'''
@@ -314,9 +392,14 @@ def article(a):
 <div class="wrap">
 <p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / {kind}</p>
 <h1>{a["h1"]}</h1>
-<p class="article-meta">{kind} · Last reviewed {a.get("reviewed", "November 2026")} · Sources linked inline</p>
+<p class="article-meta">{kind} · Last reviewed {reviewed_html} · Sources linked inline</p>
 </div></div>'''
-    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", "") + product_ld(body, a["slug"]), og=a.get("og"),
+    # Structured data: the page's own (a Dataset, say) when the source carries one, Product on
+    # the two Excel product pages, and Article on every other guide.
+    ld = product_ld(body, a["slug"])
+    if not ld and "application/ld+json" not in a.get("head_extra", ""):
+        ld = article_ld(a, reviewed_iso, og_image(a.get("og") or a["slug"].replace(".html", "")))
+    return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", "") + ld, og=a.get("og"),
                 og_alt=a.get("og_alt")) + f'''<main id="main" tabindex="-1">
 {head_block}
 <div class="wrap article">
@@ -343,9 +426,11 @@ for f in sorted((ROOT / "src").glob("*.json")):
     if f.name == "mn-readiness.json":
         continue
     a = json.loads(f.read_text())
+    a["_src"] = (f"src/{f.name}",)
     (ROOT / a["slug"]).write_text(article(a))
     _built_urls.add(a["slug"])
 for a in readiness.pages(ROOT / "src/mn-readiness.json", CONTACT):
+    a["_src"] = ("src/mn-readiness.json", "readiness.py")
     (ROOT / a["slug"]).write_text(article(a))
     _built_urls.add(a["slug"])
 print("built", len(list((ROOT / "src").glob("*.json"))), "article sources")
@@ -673,3 +758,24 @@ print("QA guard: order.html checkout inventory, prices and alternate links are v
 
 
 
+
+# Sitemap lastmod: each page's last commit date (git log -1 --format=%cs -- <file>), or today for
+# a file with uncommitted changes or none at all, such as a page this build just changed. The URL
+# list stays hand-kept and checked by the guard above; only the dates are written here, after
+# every page is built.
+_dirty_now = git_dirty()
+def _loc_file(loc):
+    path = unquote(loc[len(BASE):])
+    return path + "index.html" if path == "" or path.endswith("/") else path
+def _lastmod(m):
+    f = _loc_file(m.group(1))
+    d = TODAY if (f in _dirty_now or not GIT_DATES.get(f)) else GIT_DATES[f][0]
+    return f"<loc>{m.group(1)}</loc><lastmod>{d}</lastmod>"
+_sitemap_old = _sitemap_file.read_text()
+_sitemap_new = re.sub(r"<loc>(https://signalfeed\.dev/[^<\s]*)</loc>(?:\s*<lastmod>[^<]*</lastmod>)?",
+                      _lastmod, _sitemap_old)
+if _sitemap_new != _sitemap_old:
+    _sitemap_file.write_text(_sitemap_new)
+_sm_dates = re.findall(r"<lastmod>([^<]*)</lastmod>", _sitemap_new)
+print(f"sitemap.xml: lastmod from git for {len(_sm_dates)} URLs, {len(set(_sm_dates))} distinct dates, "
+      f"{_sm_dates.count(TODAY)} dated today")
