@@ -24,42 +24,42 @@ ROOT = Path(__file__).resolve().parents[1]
 # Every linked veraPDF report page.  Descriptions say which file the report
 # validates and whether the sample is the before or after version.
 REPORTS: Dict[str, Dict[str, str]] = {
-    "downloads/samples/sample-1-final.verapdf-ua1.html": {
+    "downloads/samples/sample-1-final.pdf-ua1.html": {
         "title": "veraPDF PDF/UA-1 report: West St. Paul council agenda sample | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the rebuilt 4-page West "
             "St. Paul City Council meeting agenda sample (sample 1)."
         ),
     },
-    "downloads/samples/sample-2-final.verapdf-ua1.html": {
+    "downloads/samples/sample-2-final.pdf-ua1.html": {
         "title": "veraPDF PDF/UA-1 report: Brooklyn Park council agenda sample | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the rebuilt 1-page Brooklyn "
             "Park special City Council meeting agenda sample (sample 2)."
         ),
     },
-    "downloads/samples/sample-3-final.verapdf-ua1.html": {
+    "downloads/samples/sample-3-final.pdf-ua1.html": {
         "title": "veraPDF PDF/UA-1 report: St. Augusta fee schedule sample | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the rebuilt 6-page City of "
             "St. Augusta 2026 fee schedule sample (sample 3)."
         ),
     },
-    "downloads/autotag-demo/after-veraPDF-report.html": {
+    "downloads/autotag-demo/after-pdf-ua-report.html": {
         "title": "veraPDF PDF/UA-1 report: Sampleton agenda after rebuild | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the Sampleton city agenda "
             "after the accessibility rebuild. The rebuilt file passes PDF/UA-1."
         ),
     },
-    "downloads/autotag-demo/before-veraPDF-report.html": {
+    "downloads/autotag-demo/before-pdf-ua-report.html": {
         "title": "veraPDF PDF/UA-1 report: Sampleton agenda before rebuild | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the untagged Sampleton city "
             "agenda before the accessibility rebuild. The source file fails PDF/UA-1."
         ),
     },
-    "downloads/meeting-agenda.verapdf-ua1.html": {
+    "downloads/meeting-agenda.pdf-ua1.html": {
         "title": "veraPDF PDF/UA-1 report: rebuilt meeting agenda | SignalFeed.dev",
         "description": (
             "veraPDF PDF/UA-1 validation report for the rebuilt public meeting "
@@ -78,9 +78,9 @@ def report_paths(root: Path = ROOT) -> List[Path]:
     """Return every generated veraPDF report page in the site tree."""
     root = Path(root)
     patterns = (
-        "downloads/samples/*.verapdf-ua1.html",
-        "downloads/autotag-demo/*veraPDF-report.html",
-        "downloads/meeting-agenda.verapdf-ua1.html",
+        "downloads/samples/*.pdf-ua1.html",
+        "downloads/autotag-demo/*pdf-ua-report.html",
+        "downloads/meeting-agenda.pdf-ua1.html",
     )
     found: List[Path] = []
     for pattern in patterns:

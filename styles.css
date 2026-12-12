@@ -1266,6 +1266,22 @@ mark, .mark {
   font-size: clamp(46px, 6.4vw, 86px);
   line-height: 0.94;
 }
+.cta-line {
+  max-width: 26ch;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+.cta-line a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.result-standard {
+  max-width: 58ch;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
 .cta-copy {
   max-width: 48ch;
   margin-top: 20px;

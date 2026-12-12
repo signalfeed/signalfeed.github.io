@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF/UA-1 errors: what failed and how we fixed them</title>
+<meta name="description" content="How to run a free PDF/UA-1 validator, read its report, and fix the failures we hit: headings mapped to paragraphs, fields without tooltips, fonts.">
+<link rel="canonical" href="https://signalfeed.dev/pdf-ua-errors-explained.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="PDF/UA-1 errors: what failed and how we fixed them">
+<meta property="og:description" content="How to run a free PDF/UA-1 validator, read its report, and fix the failures we hit: headings mapped to paragraphs, fields without tooltips, fonts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://signalfeed.dev/pdf-ua-errors-explained.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF/UA-1 errors: what failed and how we fixed them: SignalFeed.dev card over a printing press">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF/UA-1 errors: what failed and how we fixed them">
+<meta name="twitter:description" content="How to run a free PDF/UA-1 validator, read its report, and fix the failures we hit: headings mapped to paragraphs, fields without tooltips, fonts.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta name="theme-color" content="#071e23">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=54b375a2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PDF/UA-1 errors: what failed on our PDFs and how we fixed them", "description": "How to run a free PDF/UA-1 validator, read its report, and fix the failures we hit: headings mapped to paragraphs, fields without tooltips, fonts.", "url": "https://signalfeed.dev/pdf-ua-errors-explained.html", "mainEntityOfPage": "https://signalfeed.dev/pdf-ua-errors-explained.html", "image": "https://signalfeed.dev/assets/og/signalfeed-20261211.jpg", "dateModified": "2026-12-12", "author": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
+<script src="/analytics.js?v=542e5b26" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="SignalFeed.dev home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/offerings.html">All offerings</a>
+<a href="/#services">Services</a>
+<a href="/guides.html">Guides</a>
+<a href="/jobs/">Jobs</a>
+<a class="btn btn-primary" href="/data/">Preview city data</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="article-head brand-intro">
+
+
+
+<div class="wrap">
+<p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / How-to</p>
+<h1>PDF/UA-1 errors: what failed on our PDFs and how we fixed them</h1>
+<p class="article-meta">How-to · Last reviewed <time datetime="2026-12-12">December 2026</time> · Sources linked inline</p>
+</div></div>
+<div class="wrap article">
+<article class="prose">
+<p>A free, open-source validator checks the machine-testable parts of PDF/UA-1 (ISO 14289-1) and tells you which clause each failure belongs to. This page covers how to run one and the three failures we hit while building <a href="accessible-meeting-agendas.html#free-accessible-agenda-template">our accessible meeting templates</a>, with the fix for each. Every example PDF in that pack now passes.</p>
+<h2>Run a PDF/UA-1 validator</h2>
+<ul>
+<li><strong>Desktop app:</strong> install a free PDF/UA validator, open your PDF, choose the PDF/UA-1 profile and click Validate. Most run on Windows, macOS and Linux.</li>
+<li><strong>Command line:</strong> most validators ship one. Point it at the PDF/UA-1 profile and write the report to a file; a text output gives a one-line PASS or FAIL per file, which is handy for a whole folder.</li>
+</ul>
+<p>The report lists each failed rule as a clause number (for example 7.18.1), a short description and how many objects failed it. Fix by clause, not by count: one wrong setting can fail hundreds of objects.</p>
+<h2>7.4.2: headings that are really paragraphs</h2>
+<p><strong>Symptom:</strong> the document looks fine and its tags panel shows headings, but the validator fails clause 7.4.2.</p>
+<p><strong>Cause:</strong> the exporter wrote custom tag names (here "Heading 1") and then role-mapped them to <code>/P</code>, a plain paragraph, in the document's RoleMap. Assistive technology follows the role map, so screen-reader users get no headings to jump between. We saw this with LibreOffice's tagged PDF export.</p>
+<p><strong>Fix:</strong> correct the role map so each custom heading tag maps to <code>/H1</code>, <code>/H2</code> and so on, or export from a tool that writes standard heading tags (Microsoft Word with "Document structure tags for accessibility" turned on). We patch the RoleMap entry directly and save incrementally, then re-validate.</p>
+<h2>7.18.1: form fields without a description</h2>
+<p><strong>Symptom:</strong> fillable fields fail clause 7.18.1.</p>
+<p><strong>Cause:</strong> PDF/UA requires each form field to have an accessible name, usually the field's tooltip (the <code>/TU</code> entry), or alternative text on its Form tag. Many exporters leave it empty, so a screen reader announces only "edit text".</p>
+<p><strong>Fix:</strong> give every field a tooltip that says what to enter ("Applicant's full name"). In Acrobat that is the field's Properties, General tab, Tooltip. In HTML-to-PDF workflows, a <code>title</code> attribute on each input can be carried into the tooltip.</p>
+<h2>7.21.4.1: fonts that aren't embedded</h2>
+<p><strong>Symptom:</strong> a PDF that passed starts failing clause 7.21.4.1 after you edit form fields.</p>
+<p><strong>Cause:</strong> PDF/UA requires every font to be embedded. When a tool regenerates a field's appearance it may use a standard font such as ZapfDingbats or Helvetica without embedding it. In our case the regeneration step itself introduced the failure.</p>
+<p><strong>Fix:</strong> turn on the exporter's option to embed standard fonts, and change field properties without regenerating appearances where possible. Re-run the check after every edit, not only at the end.</p>
+<h2>Other common PDF/UA-1 failures</h2>
+<ul>
+<li><strong>5 (identification):</strong> missing PDF/UA identifier in the metadata.</li>
+<li><strong>7.1 (document):</strong> no document title, the viewer set to show the file name instead of the title (DisplayDocTitle), or content that is neither tagged nor marked as an artifact.</li>
+<li><strong>7.2 (text):</strong> no document language, or content outside the tag tree that isn't marked as an artifact.</li>
+<li><strong>7.3 (graphics):</strong> Figure tags without alternate text.</li>
+<li><strong>7.5 (tables):</strong> TH cells with no Scope attribute when the table doesn't use Headers and IDs. Whether the right cells are tagged TH needs a person to check.</li>
+</ul>
+<h2>What a pass does and doesn't prove</h2>
+<p>The validator checks structure that a machine can test. It cannot judge whether alt text is accurate, whether the reading order makes sense, or whether link text is meaningful. The Matterhorn Protocol lists the PDF/UA failure conditions, and many of them need human review. Use the validator as the gate, then check reading order and alt text by hand. For a quick first look without installing anything, try our <a href="checker.html">in-browser PDF check</a>.</p>
+<div class="cta">
+<h2 style="margin-top:0">Want a PDF/UA-1 report on your PDF?</h2>
+<p>The $49 pre-flight check runs a PDF/UA-1 check on one PDF up to 200 pages. The written report adds tag counts, title and language, headings, alt text, tables, forms and scans, with a plain rebuild call. Automated; no human audit.</p>
+<p><a class="btn btn-primary" data-ga-event="preflight_errors_guide" href="preflight.html">Check one PDF — $49</a></p>
+</div>
+<h2>Sources</h2>
+<ul class="note">
+<li><a href="https://pdfa.org/resource/the-matterhorn-protocol/">The Matterhorn Protocol (PDF Association)</a></li>
+</ul>
+</article>
+<aside class="aside" aria-label="Related">
+<div class="card"><h2>Free tool</h2><p>Check any PDF for basic structural warning signs. It runs in your browser; nothing is uploaded.</p><a class="btn btn-ghost" href="checker.html">Open the checker</a></div>
+
+<div class="card"><h2>More guides</h2><ul><li><a href="title-ii-pdf-guide.html">ADA Title II and your PDFs</a></li><li><a href="public-universities-title-ii-pdfs.html">Public universities and the 2027 Title II deadline</a></li><li><a href="state-agencies-title-ii-pdfs.html">State agencies and the 2027 Title II deadline</a></li><li><a href="special-districts-title-ii-pdfs.html">Special districts and the 2028 Title II deadline</a></li><li><a href="section-504-patient-pdfs.html">HHS Section 504 and patient PDFs</a></li><li><a href="pdf-inventory-title-ii.html">How to inventory your PDFs before Title II</a></li><li><a href="accessible-word-to-pdf.html">Word to accessible PDF, step by step</a></li><li><a href="accessible-meeting-agendas.html">Accessible meeting agendas and minutes</a></li><li><a href="accessible-budget-tables.html">Accessible budget tables</a></li><li><a href="scanned-minutes-accessible.html">Making scanned minutes accessible</a></li><li><a href="title-ii-accessibility-training.html">ADA Title II training for staff</a></li><li><a href="pdf-remediation-before-after.html">PDF remediation before and after</a></li><li><a href="remediation-partners.html">White-label remediation for agencies</a></li><li><a href="online-store-accessibility-checklist.html">Online store accessibility checklist</a></li><li><a href="title-ii-pdf-findings.html">Title II PDF findings across five kinds of public entities</a></li><li><a href="title-ii-pdf-backlog-index.html">Title II PDF Backlog Index: 657 US cities</a></li><li><a href="title-ii-pdf-backlog-special-districts.html">Title II PDF Backlog Index: special district websites</a></li><li><a href="title-ii-pdf-backlog-state-government.html">Title II PDF Backlog Index: state government websites</a></li><li><a href="title-ii-pdf-backlog-universities.html">Title II PDF Backlog Index: public universities</a></li><li><a href="title-ii-pdf-backlog-counties.html">Title II PDF Backlog Index: US counties</a></li><li><a href="accessibility-bid-price-comparison.html">Reading a public PDF-remediation bid</a></li><li><a href="pdf-remediation-cost.html">How much PDF remediation costs</a></li><li><a href="pdf-remediation-cost-estimator.html">PDF remediation cost estimator</a></li><li><a href="pdf-remediation-quote-check.html">Checking a PDF remediation quote</a></li><li><a href="tutoring-invoice-tracker-excel.html">Tutoring sessions and invoices in Excel</a></li><li><a href="rental-property-tracker-excel.html">Rent and expenses for a rental property in Excel</a></li><li><a href="pto-tracker-excel.html">Employee PTO and leave in Excel</a></li><li><a href="job-application-tracker-excel.html">Job applications in Excel</a></li><li><a href="income-expense-tracker-excel.html">Business income and expenses in Excel</a></li><li><a href="automatic-pdf-accessibility-rebuild.html">Automatic PDF accessibility rebuild</a></li><li><a href="building-permit-fees-by-city.html">Building permit fees by city</a></li><li><a href="public-sector-pay-ranges-by-job-title.html">Public-sector pay ranges by job title (2026)</a></li><li><a href="water-sewer-bills-by-city.html">Water and sewer bills by city (2026)</a></li><li><a href="data-center-agenda-watch.html">Data center proposals on local agendas, weekly</a></li><li><a href="local-government-website-platforms.html">Website platforms of US cities and counties</a></li><li><a href="k12-district-platforms.html">K-12 district website and board platforms</a></li><li><a href="pdf-backlog-sizing.html">PDF backlog sizing for remediation bids</a></li><li><a href="mn-title-ii-pdf-readiness.html">Minnesota Title II PDF readiness</a></li><li><a href="book-formatting-sample.html">Ebook and paperback formatting sample</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg><span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
+<nav aria-label="Footer">
+<a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
+</nav>
+<p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
+<p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="privacy.html">Privacy and opt-out</a>.</p></div></footer>
+
+</body>
+</html>

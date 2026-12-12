@@ -37,7 +37,7 @@ def num(v):
 
 METHOD = """<h2 id="method">Method and limits</h2>
 <p>These are <strong>automated checks, not a legal finding</strong> and not a WCAG conformance test. In November 2026 a crawler identifying itself as SignalFeedReadinessBot visited up to 300 public HTML pages on each city&#39;s main website, obeying robots.txt and making at most one request per second. It collected PDF links on the same website and analyzed up to 400 of them (a random sample where more were found). It did not log in, submit forms, or get around any bot protection; a site that blocked or challenged it is reported as blocked.</p>
-<p>For each PDF it recorded the page count, whether the file has a tag structure (a StructTreeRoot), whether a document language and title are set, and whether sampled pages have extractable text (pages that are images only are counted as scanned). Up to 20 PDFs per city were also run through <a href="https://verapdf.org/">veraPDF</a> against PDF/UA-1, the machine-checkable part of PDF accessibility.</p>
+<p>For each PDF it recorded the page count, whether the file has a tag structure (a StructTreeRoot), whether a document language and title are set, and whether sampled pages have extractable text (pages that are images only are counted as scanned). Up to 20 PDFs per city were also checked against PDF/UA-1, the machine-checkable part of PDF accessibility.</p>
 <ul>
 <li><strong>Passing these checks does not make a PDF accessible.</strong> Reading order, correct tags, table headers and image descriptions need a person.</li>
 <li><strong>Not every PDF must be fixed.</strong> The rule (28 CFR 35.201) has exceptions, including archived content kept only for reference and some preexisting documents. We cannot tell from the outside which files qualify.</li>
@@ -58,7 +58,7 @@ def stats(c):
         ("Document title set", pct(c["pct_title"])),
         ("Scanned (image-only pages)", pct(c["pct_scanned"])),
         ("Changed in 2024 or later (PDF date)", pct(c["pct_modified_2024_plus"])),
-        ("Passed veraPDF PDF/UA-1", f'{c["vera_passed"]} of {c["vera_tested"]} tested'),
+        ("Passed PDF/UA-1", f'{c["vera_passed"]} of {c["vera_tested"]} tested'),
         ("Estimated pages to remediate", num(c["est_pages_to_remediate"])),
     ]
     body = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{v}</td></tr>" for k, v in rows)
@@ -105,7 +105,7 @@ def city_page(c, email):
             + f'<p><a href="{INDEX}">All 20 Minnesota cities</a></p>')
     return {"slug": f"mn-readiness-{c['slug']}.html", "kind": "Data", "og": "title-ii-pdf-guide",
             "title": f"{name}, MN: Title II PDF Readiness | SignalFeed.dev",
-            "description": f"Automated ADA Title II PDF check of the City of {name}, Minnesota website: tagging, language, scanned files and veraPDF results, with method and limits.",
+            "description": f"Automated ADA Title II PDF check of the City of {name}, Minnesota website: tagging, language, scanned files and PDF/UA results, with method and limits.",
             "h1": f"Title II PDF readiness: {e(name)}, Minnesota", "body": body}
 
 
@@ -125,7 +125,7 @@ def index_page(rows, email):
             f'{sum(c["population"] >= 50000 for c in rows)} larger and {sum(c["population"] < 50000 for c in rows)} smaller.</p>'
             f'<h2>Across all {len(rows)} cities</h2><ul><li>{tot:,} PDFs analyzed</li><li>{w("pct_tagged")}% tagged</li>'
             f'<li>{w("pct_lang")}% with a document language set</li><li>{w("pct_scanned")}% scanned</li>'
-            f'<li>{vp} of {vt} sampled PDFs passed veraPDF PDF/UA-1</li>'
+            f'<li>{vp} of {vt} sampled PDFs passed a PDF/UA-1 check</li>'
             f'<li>About {sum(c["est_pages_to_remediate"] for c in ok):,} pages estimated to need work</li></ul>'
             f'<div class="table-scroll" role="region" aria-label="Results by city" tabindex="0"><table><caption>Automated PDF checks by city (select a city for details)</caption>'
             f'<thead><tr><th scope="col">City</th><th scope="col">Population</th><th scope="col">Deadline</th><th scope="col">PDFs analyzed</th>'

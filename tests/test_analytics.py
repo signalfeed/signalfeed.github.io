@@ -152,7 +152,7 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("$49", (ROOT / "preflight-intake.html").read_text())
 
     def test_guides_link_to_preflight(self):
-        for page in ("title-ii-pdf-guide.html", "pdf-remediation-cost.html", "verapdf-pdf-ua-errors.html"):
+        for page in ("title-ii-pdf-guide.html", "pdf-remediation-cost.html", "pdf-ua-errors-explained.html"):
             self.assertIn('href="preflight.html"', (ROOT / page).read_text(), page)
 
     def test_preflight_funnel_links(self):
@@ -219,7 +219,8 @@ class AnalyticsAssetTest(unittest.TestCase):
                 company = [a for a in re.findall(r'<a [^>]*>', text) if 'href="https://www.linkedin.com/company/signalfeed-dev/"' in a]
                 self.assertTrue(company, str(page))
                 self.assertTrue(any('rel="me"' in a and 'data-ga-event="linkedin_company"' in a for a in company), str(page))
-                self.assertIn("Milwaukee, Wisconsin", text, str(page))
+                self.assertNotIn("Based in Milwaukee", text, str(page))
+                self.assertNotIn("addressLocality", text, str(page))
         self.assertIn("linkedin_company", (ROOT / "build.py").read_text())
 
     def test_price_ladder(self):

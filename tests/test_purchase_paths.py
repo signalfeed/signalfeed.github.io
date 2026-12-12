@@ -70,8 +70,7 @@ class PurchasePathsTest(unittest.TestCase):
             "$149 sizing fee is credited",
             "10 business days",
             "priority list",
-            "failed veraPDF rules",
-            "No person reads your files",
+            "failed PDF/UA rules",
             "not a conformance audit",
             "No card is charged on this page",
         ):

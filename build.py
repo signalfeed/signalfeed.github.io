@@ -83,7 +83,7 @@ GUIDES = [  # slug, short title, kind
     ("accessible-meeting-agendas.html", "Accessible meeting agendas and minutes", "How-to"),
     ("accessible-budget-tables.html", "Accessible budget tables", "How-to"),
     ("scanned-minutes-accessible.html", "Making scanned minutes accessible", "How-to"),
-    ("verapdf-pdf-ua-errors.html", "veraPDF PDF/UA errors, explained", "How-to"),
+    ("pdf-ua-errors-explained.html", "PDF/UA errors, explained", "How-to"),
     ("title-ii-accessibility-training.html", "ADA Title II training for staff", "Training"),
     ("pdf-remediation-before-after.html", "PDF remediation before and after", "Samples"),
     ("remediation-partners.html", "White-label remediation for agencies", "Partners"),
@@ -188,12 +188,6 @@ def article_ld(a, iso, og):
         "alternateName": "SignalFeed.dev",
         "url": BASE,
         "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"],
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Milwaukee",
-            "addressRegion": "WI",
-            "addressCountry": "US",
-        },
     }
     data = {"@context": "https://schema.org", "@type": "Article", "headline": plain(a["h1"]),
             "description": a["description"], "url": url, "mainEntityOfPage": url,
@@ -248,7 +242,7 @@ def head(title, desc, slug, extra="", og=None, og_alt=None):
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="/">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p><p>Based in Milwaukee, Wisconsin.</p></div>
+<div><a class="brand" href="/">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
@@ -288,7 +282,7 @@ def state_cite_block(a):
     if key is None:
         return ""
     name = a["h1"].split(":")[0]
-    return f'''\n<p><strong>Cite this page.</strong> SignalFeed, “{html.escape(name)}: Title II PDF backlog in cities of 50,000+”, data snapshot: "Snapshot: November 26, 2026. No automatic updates." Method: Public city websites only. Up to 150 pages and the sitemap are read. Up to 60 PDFs per city are sampled at random. Up to 3 PDFs per city get a veraPDF PDF/UA-1 check. Page totals are extrapolations from the sample. Document types are inferred. Agenda platforms and portals can be undercounted. A low sample can miss documents. Read the Data Terms and the coverage and method. Download visible rows · CSV: <a href="https://signalfeed.dev/data/">signalfeed.dev/data</a>. Pack options: <a href="https://signalfeed.dev/data/#packs">signalfeed.dev/data/#packs</a>.</p>'''
+    return f'''\n<p><strong>Cite this page.</strong> SignalFeed, “{html.escape(name)}: Title II PDF backlog in cities of 50,000+”, data snapshot: "Snapshot: November 26, 2026. No automatic updates." Method: Public city websites only. Up to 150 pages and the sitemap are read. Up to 60 PDFs per city are sampled at random. Up to 3 PDFs per city get a PDF/UA-1 check. Page totals are extrapolations from the sample. Document types are inferred. Agenda platforms and portals can be undercounted. A low sample can miss documents. Read the Data Terms and the coverage and method. Download visible rows · CSV: <a href="https://signalfeed.dev/data/">signalfeed.dev/data</a>. Pack options: <a href="https://signalfeed.dev/data/#packs">signalfeed.dev/data/#packs</a>.</p>'''
 
 def first_party_offer_links(body):
     # Keep future generated articles off third-party storefronts until each offer
@@ -489,15 +483,15 @@ for _p in ROOT.glob("*.html"):
 if _bad:
     raise SystemExit("QA guard: empty/placeholder links found:\n  " + "\n  ".join(_bad[:20]))
 print("QA guard: no empty links")
-# QA guard: every generated veraPDF report page must carry a language tag, a
+# QA guard: every generated PDF/UA-1 report page must carry a language tag, a
 # document description and alt text for every image. The generator is
 # scripts/verapdf_reports.py; this guard stops a stale report page from shipping.
 from scripts.verapdf_reports import check_reports as _check_report_pages
 _report_page_problems = _check_report_pages(ROOT)
 if _report_page_problems:
-    raise SystemExit("QA guard: veraPDF report page metadata problems:\n  "
+    raise SystemExit("QA guard: PDF/UA-1 report page metadata problems:\n  "
                      + "\n  ".join(_report_page_problems[:20]))
-print("QA guard: veraPDF report pages have lang, description and image alt text")
+print("QA guard: PDF/UA-1 report pages have lang, description and image alt text")
 from scripts.verapdf_reports import check_artifacts as _check_artifacts
 _artifact_problems = _check_artifacts(ROOT)
 if _artifact_problems:

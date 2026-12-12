@@ -39,9 +39,8 @@ class SeoTest(unittest.TestCase):
 
         org = next(x for x in blocks("index.html") if x.get("@type") == "Organization")
         self.assertIn("https://www.linkedin.com/company/signalfeed-dev/", org["sameAs"])
-        self.assertEqual(org["address"]["addressLocality"], "Milwaukee")
-        self.assertEqual(org["address"]["addressRegion"], "WI")
-        self.assertEqual(org["address"]["addressCountry"], "US")
+        # Owner anonymity rule: no city or street in the schema.
+        self.assertNotIn("address", org)
 
         article = next(x for x in blocks("title-ii-pdf-guide.html") if x.get("@type") == "Article")
         self.assertIn("https://www.linkedin.com/company/signalfeed-dev/", article["publisher"]["sameAs"])
@@ -72,7 +71,9 @@ class SeoTest(unittest.TestCase):
             )
 
         for page in ("index.html", "contact.html", "preflight.html", "title-ii-pdf-guide.html"):
-            self.assertIn("Milwaukee, Wisconsin", (ROOT / page).read_text(), page)
+            text = (ROOT / page).read_text()
+            self.assertNotIn("Milwaukee", text, page)
+            self.assertNotIn("addressLocality", text, page)
 
     def test_indexnow_key_file(self):
         keys = sorted(ROOT.glob("[0-9a-f]" * 32 + ".txt"))

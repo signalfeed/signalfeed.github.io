@@ -38,7 +38,7 @@ class PreflightIntakeTest(unittest.TestCase):
 
     def test_refund_path_wording_is_kept(self):
         self.assertIn(
-            "If we cannot open it, it has personal information, or it is over 200 pages, we refund the $49.",
+            "If we cannot open it, it has personal information, or it is over 200 pages, we refund the $49, minus processing fees.",
             self.html,
         )
 

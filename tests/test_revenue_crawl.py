@@ -17,7 +17,7 @@ TARGETS = {
     "preflight-received.html",
     "title-ii-pdf-guide.html",
     "pdf-remediation-cost.html",
-    "verapdf-pdf-ua-errors.html",
+    "pdf-ua-errors-explained.html",
 }
 
 
