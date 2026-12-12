@@ -40,9 +40,9 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('<em>Made</em> <span class="mark">useful.</span>', h1)
         self.assertNotIn("messy", h1.lower())
 
-    def test_messy_line_leads_the_lede_and_is_highlighted(self):
+    def test_messy_line_leads_the_lede_in_plain_bold(self):
         lede = re.search(r'<p class="lede">(.*?)</p>', HOME, re.S).group(1)
-        self.assertTrue(lede.startswith(f'<strong class="mark">{MESSY}</strong>'), lede[:80])
+        self.assertTrue(lede.startswith(f'<strong>{MESSY}</strong>'), lede[:80])
         self.assertTrue(plain(lede).startswith(f"{MESSY} {SUBHEAD}"))
         self.assertIn(SUBHEAD, HOME)
 
