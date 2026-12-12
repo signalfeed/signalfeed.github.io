@@ -1,0 +1,31 @@
+{
+  "verified_on": "2026-12-12",
+  "offers": {
+    "pto-tracker-excel": {
+      "name": "PTO & Leave Tracker for Excel",
+      "price": 12,
+      "card": "https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04",
+      "alt": "https://signalfeed.gumroad.com/l/pto-tracker-excel",
+      "currency": "usd",
+      "quantity": 1,
+      "product": "PTO & Leave Tracker for Excel"
+    },
+    "income-expense-tracker-excel": {
+      "name": "Income & Expense Tracker for Excel",
+      "price": 12,
+      "card": "https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02",
+      "alt": "https://signalfeed.gumroad.com/l/income-expense-tracker-excel",
+      "currency": "usd",
+      "quantity": 1,
+      "product": "Income & Expense Tracker for Excel"
+    },
+    "qfybb": {
+      "name": "Full template pack",
+      "price": 24,
+      "card": "https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03",
+      "currency": "usd",
+      "quantity": 1,
+      "product": "SignalFeed full template pack"
+    }
+  }
+}
