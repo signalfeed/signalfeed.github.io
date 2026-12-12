@@ -1443,6 +1443,9 @@ tbody tr:nth-child(even) { background: #f0f3e9; }
   --motion-enter: .7s;
   --motion-drift: 9s;
 }
+/* Footer links stay tap-sized on every pointer type. */
+.site-footer a, .foot a { min-height: 44px; display: inline-flex; align-items: center; padding: 4px 0; }
+
 @media (hover: hover) and (pointer: fine) {
   .btn, .button, .nav .btn {
     position: relative;
