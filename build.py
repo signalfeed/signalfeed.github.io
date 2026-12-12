@@ -711,7 +711,7 @@ _LABEL = {k: v["name"] for k, v in _inv.items()}
 _OG = {"pto-tracker-excel": "pto-tracker-excel.jpg", "income-expense-tracker-excel": "income-expense-tracker-excel.jpg", "qfybb": "full-template-pack.jpg"}
 _INCLUDES = {"pto-tracker-excel": "yearly balances, pending requests, a who-is-out view, dropdowns and a how-to sheet.",
              "income-expense-tracker-excel": "the dashboard: yearly totals and margin, monthly running net, category totals and the incomplete-row check.",
-             "qfybb": "the agenda, minutes, notice and budget templates."}
+             "qfybb": "eight files in one ZIP. You get an agenda, minutes and a public meeting notice in Word, a budget table in Excel and HTML versions of all four templates."}
 for _offer, _meta in _inv.items():
     _price = _meta["price"]
     _backup = ""
