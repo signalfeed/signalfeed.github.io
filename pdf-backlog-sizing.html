@@ -69,11 +69,12 @@
 <li><strong>If your entity is already checked:</strong> pay $149 and start now. The scope is one US city, county, school district or public agency website with a successful crawl, 20 or more PDFs found, and a role address on the entity's own domain.</li>
 <li><strong>If your entity is not in that group:</strong> email us the entity name, website and (if relevant) RFP link. We check the site and the scope first. No payment is taken until the site is checked.</li>
 <li>We crawl the entity's website politely (robots.txt respected, one request per second) and analyze the PDFs with automated PDF and PDF/UA-1 checks.</li>
-<li>After payment, we deliver the workbook by email within 3 business days. If the site cannot be crawled (for example, it is blocked or its documents are available only through a search portal), you receive a full refund, minus processing fees.</li>
+<li>After payment, we deliver the workbook by email within 3 business days. If the site blocks access or fewer than 20 PDFs can be measured, you receive a full refund, minus processing fees.</li>
 </ol>
 <div class="card" id="sizing-order" data-state="checking" style="margin:22px 0">
 <h2>PDF backlog sizing — $149</h2>
 <p><strong>Scope:</strong> one US city, county, school district or public agency website. A successful crawl of the entity's own site (robots.txt respected), at least 20 PDF links found, and a role address on the entity's own domain. Work includes the Excel workbook with Summary, Page-count mix, Folders, Documents and README; delivery by email within 3 business days.</p>
+<p>We need to measure at least 20 PDFs to produce the workbook. Some links lead to files we can’t open. <a href="contact.html?subject=PDF%20sizing%20eligibility">Request a free site check before paying</a> if you’re unsure.</p>
 <p><strong>Credit:</strong> the $149 is credited toward the $1,495 PDF backlog inventory and priority plan. One-time USD. No subscription.</p>
 <p id="sizing-order-status" role="status">Checking this city's status…</p>
 <div id="sizing-order-action"></div>
@@ -86,7 +87,7 @@
   var action = document.getElementById('sizing-order-action');
   var params = new URLSearchParams(location.search);
   var slug = (params.get('city') || params.get('utm_content') || '').trim().toLowerCase();
-  var requestUrl = 'contact.html';
+  var requestUrl = 'contact.html?subject=PDF%20sizing%20eligibility';
   function requestPath(message) {
     box.dataset.state = 'unqualified';
     status.textContent = message;
