@@ -2355,3 +2355,4 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
   .btn-primary { animation: none; }
   .hero h1, .hero .lede, .hero .cta-row { animation: none; }
 }
+.lede .mark { font-weight: 600; padding: 0 0.18em; }
