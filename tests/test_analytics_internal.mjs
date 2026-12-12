@@ -87,6 +87,12 @@ test("agency quote opens the prefilled service form without recording a lead", (
   assert.ok(url.pathname.endsWith("/viewform"));
   assert.ok(contact.includes(url.origin + url.pathname));
   const prefill = url.searchParams.get("entry.1343052519");
+  const [initial, later] = prefill.split("Optional for now");
+  assert.ok(initial.includes("Public PDF link") && initial.includes("Deadline"));
+  assert.ok(initial.includes("no personal, student or health information"));
+  for (const term of ["paper size", "batch size", "subcontract", "final accessibility testing", "approves the order"]) {
+    assert.ok(later.includes(term));
+  }
   for (const term of ["Partner pilot", "Public PDF link", "batch size", "Deadline", "subcontract"]) {
     assert.ok(prefill.includes(term));
   }
