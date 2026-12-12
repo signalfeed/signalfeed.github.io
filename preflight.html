@@ -37,7 +37,7 @@
 {"@type":"Question","name":"Can I check a file for free first?","acceptedAnswer":{"@type":"Answer","text":"Yes. The browser checker shows basic structure signals for one file. It runs on your device and does not upload the file. It is not the PDF/UA-1 report."}}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=b520c131"><link rel="stylesheet" href="/assets/preflight.css?v=efe2b119">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=11a5f41c"><link rel="stylesheet" href="/assets/preflight.css?v=5eb58a67">
 <script src="/analytics.js?v=542e5b26" defer></script>
 </head>
 <body class="preflight-page">
@@ -74,7 +74,7 @@
       </ul>
     </div>
     <div class="pf-stage">
-      <a class="pf-report" href="#what" aria-label="See what the report shows">
+      <a class="pf-report" href="#what" data-ga-event="preflight_report_card" aria-label="See what the report shows" aria-describedby="pf-report-desc">
         <div class="pf-report-top" aria-hidden="true">
           <span>SIGNALFEED / PRE-FLIGHT</span>
           <span class="pf-report-badge">REPORT</span>
@@ -99,6 +99,7 @@
         </div>
         <span class="pf-stamp" aria-hidden="true">$49 · one file</span>
       </a>
+      <span id="pf-report-desc" class="pf-sr">Illustrative pre-flight report for a 19-page public PDF. Four PDF/UA-1 rules to fix, tags, title and language present, two tables with header cells, no form fields and no scanned pages. The call is eligible for a text-only rebuild.</span>
       <p class="pf-stage-note">Illustrative report. Not a customer file.</p>
     </div>
   </div>
@@ -177,19 +178,19 @@
         <p class="pf-call-label">Call 01</p>
         <h3>Text-only rebuild</h3>
         <p>The file is text-based and the structure can be rebuilt. The report says so, and the next step has a published per-page price.</p>
-        <a class="pf-next" href="automatic-pdf-accessibility-rebuild.html">Rebuild from $40 / 10 pages</a>
+        <a class="pf-next" data-ga-event="preflight_call_rebuild" href="automatic-pdf-accessibility-rebuild.html">Rebuild from $40 / 10 pages</a>
       </article>
       <article class="pf-call">
         <p class="pf-call-label">Call 02</p>
         <h3>A different path</h3>
         <p>A form, a complex layout or structure that cannot be rebuilt at a fixed price. The report names the blocker instead of hiding it in a quote.</p>
-        <a class="pf-next" href="pdf-remediation-cost.html">How remediation is priced</a>
+        <a class="pf-next" data-ga-event="preflight_call_pricing" href="pdf-remediation-cost.html">How remediation is priced</a>
       </article>
       <article class="pf-call">
         <p class="pf-call-label">Call 03</p>
         <h3>Not a fit</h3>
         <p>A scan or an image-only file. The report still names the problem, and we decline the rebuild. A refusal is a useful answer.</p>
-        <a class="pf-next" href="checker.html">Check a file free first</a>
+        <a class="pf-next" data-ga-event="preflight_call_checker" href="https://signalfeed.dev/checker.html">Check a file free first</a>
       </article>
     </div>
     <p class="pf-note">Forms and complex layouts get the report only. We do not rebuild them at a fixed price. Tables are tagged, not repaired.</p>

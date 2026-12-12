@@ -236,16 +236,18 @@ class StylesheetVersionTest(unittest.TestCase):
     """A changed stylesheet must carry its new hash so caches refresh."""
 
     def test_stylesheet_versions_match_the_files(self):
-        def version(name):
-            return hashlib.sha1((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+        def version(path):
+            return hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]
 
         problems = []
         for page in ROOT.rglob("*.html"):
             if "src" in page.parts:
                 continue
             text = page.read_text(errors="replace")
-            for name in ("site.css", "preflight.css"):
-                want = version(name)
+            for name, path in (("site.css", "assets/site.css"),
+                               ("preflight.css", "assets/preflight.css"),
+                               ("styles.css", "styles.css")):
+                want = version(path)
                 for got in re.findall(re.escape(name) + r"\?v=([0-9a-f]{8})", text):
                     if got != want:
                         problems.append(f"{page.relative_to(ROOT)}: {name}?v={got} (want {want})")

@@ -62,7 +62,7 @@ section.block.alt { background: var(--bg-soft); border-top: 1px solid var(--line
 .card .price { font-weight: 700; color: var(--ink); font-size: 15px; }
 .card ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
 a.card { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+a.card:hover { border-color: var(--accent); }
 a.card .more { color: var(--accent); font-weight: 600; font-size: 15px; }
 .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 
@@ -403,7 +403,7 @@ section.block::before { display: none; }
 .card h3 { color: var(--ink); }
 .card p, .card ul { color: var(--ink-2); }
 .card .num, .steps li::before { color: var(--accent); }
-a.card:hover { border-color: var(--accent); background: #fff; transform: translateY(-1px); }
+a.card:hover { border-color: var(--accent); background: #fff; }
 a.card .more { color: var(--accent); }
 .drop { background: var(--bg); border-color: var(--line-strong); }
 .tool { border-color: var(--line); }
@@ -461,7 +461,7 @@ th, td { border-color: var(--line); }
 .research-flow-line { display: block; flex: 1 1 18px; align-self: center; min-width: 12px; height: 1px; margin: 0 10px; background: linear-gradient(90deg, var(--line-strong), #9ec9c0); }
 .hero-proof { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
 .data-preview { display: block; padding: 26px 28px 22px; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 12px 32px rgba(23,38,59,.08); transition: border-color .18s, box-shadow .18s, transform .18s; }
-.data-preview:hover { color: var(--ink); border-color: #8ea8c6; box-shadow: 0 16px 38px rgba(23,38,59,.12); transform: translateY(-2px); }
+.data-preview:hover { color: var(--ink); border-color: #8ea8c6; box-shadow: 0 16px 38px rgba(23,38,59,.12); }
 .preview-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .preview-kicker { color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .preview-top h2 { margin: 4px 0 0; font-size: 22px; line-height: 1.25; letter-spacing: -.02em; }

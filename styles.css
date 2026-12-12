@@ -7,6 +7,7 @@
   --motion-quick: .16s;
   --motion-base: .2s;
   --motion-ease: cubic-bezier(.2, .7, .3, 1);
+  --motion-enter: .7s;
 
   --paper: #f4f1e6;
   --paper-light: #fbf8ee;
@@ -201,7 +202,7 @@ button { font: inherit; color: inherit; }
               background-color var(--motion-quick), border-color var(--motion-quick),
               color var(--motion-quick);
 }
-.btn .arrow { font-size: 13px; transition: transform 0.18s var(--ease); }
+.btn .arrow { font-size: 13px; transition: transform var(--motion-quick) var(--motion-ease); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 .btn-primary { background: var(--ink); color: var(--paper); }
 .btn-primary:hover {
@@ -244,7 +245,7 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
   transition: border-color 0.18s;
 }
-.link-arrow span { transition: transform 0.18s var(--ease); }
+.link-arrow span { transition: transform var(--motion-quick) var(--motion-ease); }
 .link-arrow:hover { border-color: var(--ink); }
 .link-arrow:hover span { transform: translate(2px, -2px); }
 
@@ -1206,8 +1207,9 @@ mark, .mark {
   border: 1px solid var(--line);
   border-radius: 6px;
   text-decoration: none;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
-              border-color 0.18s, background-color 0.18s;
+  transition: transform var(--motion-quick) var(--motion-ease),
+              box-shadow var(--motion-quick) var(--motion-ease),
+              border-color var(--motion-quick), background-color var(--motion-quick);
 }
 .guide:hover {
   border-color: var(--ink);
@@ -2046,7 +2048,7 @@ mark, .mark {
 html.js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition: opacity var(--motion-enter) var(--motion-ease), transform var(--motion-enter) var(--motion-ease);
 }
 html.js [data-reveal].in { opacity: 1; transform: none; }
 
@@ -2239,5 +2241,6 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn-primary:hover, .btn-light:hover, .btn-dark:hover { transform: none; }
+  .btn-primary:hover, .btn-light:hover, .btn-dark:hover,
+  .btn:hover .arrow, .link-arrow:hover span { transform: none; }
 }
