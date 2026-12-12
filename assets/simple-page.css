@@ -383,7 +383,7 @@
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 600;
-  transition: border-color .15s, background-color .15s;
+  transition: border-color var(--motion-quick) var(--motion-ease), background-color var(--motion-quick) var(--motion-ease);
 }
 
 .simple-link span {

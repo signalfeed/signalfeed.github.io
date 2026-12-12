@@ -246,7 +246,8 @@ class StylesheetVersionTest(unittest.TestCase):
             text = page.read_text(errors="replace")
             for name, path in (("site.css", "assets/site.css"),
                                ("preflight.css", "assets/preflight.css"),
-                               ("styles.css", "styles.css")):
+                               ("styles.css", "styles.css"),
+                               ("simple-page.css", "assets/simple-page.css")):
                 want = version(path)
                 for got in re.findall(re.escape(name) + r"\?v=([0-9a-f]{8})", text):
                     if got != want:
