@@ -72,6 +72,11 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(STANDARD, HOME)
         self.assertIn(STANDARD, PREFLIGHT)
 
+    def test_public_intake_and_rebuild_scope(self):
+        self.assertIn("Share a public link only. Leave out personal, health and confidential information.", HOME)
+        self.assertIn("Automated checks for rebuilt PDFs</strong><br>" + STANDARD, HOME)
+        self.assertIn("Rebuilds are sold separately.</strong> " + STANDARD, PREFLIGHT)
+
     def test_preflight_audience_line(self):
         self.assertIn(AUDIENCE, PREFLIGHT)
 
