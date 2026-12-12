@@ -37,7 +37,7 @@
 {"@type":"Question","name":"Can I check a file for free first?","acceptedAnswer":{"@type":"Answer","text":"Yes. The browser checker shows basic structure signals for one file. It runs on your device and does not upload the file. It is not the PDF/UA-1 report."}}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=5bc39340"><link rel="stylesheet" href="/assets/preflight.css?v=4fce99f2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"><link rel="stylesheet" href="/assets/site.css?v=bd7a2b21"><link rel="stylesheet" href="/assets/preflight.css?v=d1881a91">
 <script src="/analytics.js?v=542e5b26" defer></script>
 </head>
 <body class="preflight-page">
@@ -403,10 +403,25 @@
       update();
     }).observe(footer);
   }
+  var shown = false;
+  var hideTimer = null;
   function update() {
     var show = !dismissed && !footerVisible && window.scrollY > 620;
-    bar.hidden = !show;
     document.body.classList.toggle('pf-bar-open', show);
+    if (show === shown) return;
+    shown = show;
+    if (show) {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      bar.hidden = false;
+      void bar.offsetHeight;
+      bar.classList.add('is-in');
+    } else {
+      bar.classList.remove('is-in');
+      hideTimer = setTimeout(function () {
+        if (!shown) bar.hidden = true;
+        hideTimer = null;
+      }, 220);
+    }
   }
   window.addEventListener('scroll', update, { passive: true });
   if (close) close.addEventListener('click', function () {

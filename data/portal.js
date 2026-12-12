@@ -628,6 +628,16 @@ csvButton.addEventListener("click", exportCsv);
 xlsxButton.addEventListener("click", () => exportExcel().catch(error => setAccountMessage(error.message, true)));
 pdfCsvButton?.addEventListener("click", () => exportPdfCsv().catch(error => setAccountMessage(error.message, true)));
 for (const input of packInputs) input.addEventListener("change", () => { refreshPackPicker(); trackPack(); });
+for (const card of document.querySelectorAll(".pack-card[data-pack]")) {
+  const hit = card.querySelector(".pack-card-hit");
+  if (!hit) continue;
+  hit.addEventListener("click", () => {
+    const input = packInputs.find(item => item.value === card.dataset.pack);
+    if (!input) return;
+    input.checked = true;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
 packState.addEventListener("change", () => { populatePackCities(); refreshPackPicker(); trackPack(); });
 packCity.addEventListener("change", () => { refreshPackPicker(); trackPack(); });
 

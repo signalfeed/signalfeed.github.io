@@ -869,33 +869,11 @@ body.pf-bar-open { padding-bottom: 64px; }
   0%, 100% { transform: rotate(-0.7deg) translateY(0); }
   50% { transform: rotate(-0.45deg) translateY(-7px); }
 }
-@keyframes pf-glow {
-  0%, 100% { opacity: .82; }
-  50% { opacity: 1; }
-}
-@keyframes pf-bar-in {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-.pf-hero::after { animation: pf-glow 13s ease-in-out infinite; }
 .pf-report { animation: pf-drift 9s ease-in-out infinite; }
-.pf-bar:not([hidden]) { animation: pf-bar-in .26s cubic-bezier(.2, .7, .3, 1); }
-
-@media (hover: hover) and (pointer: fine) {
-  .pf-tile, .pf-call, .pf-fit-col, .pf-table-card {
-    transition: transform .18s cubic-bezier(.2, .7, .3, 1), box-shadow .18s ease,
-      border-color .18s ease;
-  }
-  .pf-tile:hover, .pf-call:hover, .pf-fit-col:hover, .pf-table-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(7, 30, 35, .1);
-  }
-}
+.pf-bar { transform: translateY(100%); transition: transform .2s cubic-bezier(.2, .7, .3, 1); }
+.pf-bar.is-in { transform: none; }
 
 @media (max-width: 760px), (prefers-reduced-motion: reduce) {
-  .pf-report, .pf-hero::after, .pf-bar:not([hidden]) { animation: none; }
-  .pf-hero::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pf-tile:hover, .pf-call:hover, .pf-fit-col:hover, .pf-table-card:hover { transform: none; }
+  .pf-report { animation: none; }
+  .pf-bar { transition: none; }
 }

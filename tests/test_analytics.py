@@ -1,3 +1,4 @@
+import hashlib
 import pathlib
 import re
 import unittest
@@ -229,6 +230,26 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("$149 sizing fee is credited", (ROOT / "inventory-sample.html").read_text())
         self.assertIn("$1,495", (ROOT / "offerings.html").read_text())
         self.assertNotIn("FROM $45 / 10 PAGES", (ROOT / "offerings.html").read_text())
+
+
+class StylesheetVersionTest(unittest.TestCase):
+    """A changed stylesheet must carry its new hash so caches refresh."""
+
+    def test_stylesheet_versions_match_the_files(self):
+        def version(name):
+            return hashlib.sha1((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+
+        problems = []
+        for page in ROOT.rglob("*.html"):
+            if "src" in page.parts:
+                continue
+            text = page.read_text(errors="replace")
+            for name in ("site.css", "preflight.css"):
+                want = version(name)
+                for got in re.findall(re.escape(name) + r"\?v=([0-9a-f]{8})", text):
+                    if got != want:
+                        problems.append(f"{page.relative_to(ROOT)}: {name}?v={got} (want {want})")
+        self.assertEqual(problems, [])
 
 
 if __name__ == "__main__":
