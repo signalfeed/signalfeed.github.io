@@ -4,6 +4,17 @@
   // here immediately; GA4 waits for load and an idle slot. New handlers are
   // delegated, passive and capped so the page keeps its current load cost.
   var ID = 'G-LFZY0PMM7Q';
+  // Our own browsers are marked once from /internal.html. Nothing is sent from
+  // them: no GA4 page view, no Cloudflare beacon, no event. This keeps the
+  // dashboard's visitor numbers to people we have not met.
+  var INTERNAL = false;
+  try { INTERNAL = localStorage.getItem('sf_internal') === '1'; } catch (e) {}
+  if (INTERNAL) {
+    window.sfTrack = function () {};
+    window.gtag = function () {};
+    document.documentElement.setAttribute('data-sf-internal', '1');
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

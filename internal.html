@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<title>Mark this browser as ours | SignalFeed.dev</title>
+<meta name="description" content="Marks this browser so our own visits to signalfeed.dev stay out of the visitor numbers.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://signalfeed.dev/internal.html">
+<meta property="og:title" content="Mark this browser as ours">
+<meta property="og:description" content="Marks this browser so our own visits to signalfeed.dev stay out of the visitor numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/internal.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css?v=54b375a2">
+<link rel="stylesheet" href="/assets/simple-page.css?v=7c9c1163">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Mark this browser as ours", "url": "https://signalfeed.dev/internal.html"}
+</script>
+<script src="/analytics.js?v=3cd86723" defer></script>
+</head>
+<body class="simple-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header simple-bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SignalFeed.dev home">SignalFeed.dev</a>
+    <a class="simple-back" href="/">Home</a>
+  </div>
+</header>
+<main id="main" class="simple-main" tabindex="-1" aria-labelledby="internal-title">
+  <div class="simple-wrap">
+    <p class="simple-status"><span class="simple-status-mark" aria-hidden="true">→</span> Internal</p>
+    <h1 class="simple-title" id="internal-title">Mark this browser as ours.</h1>
+    <p class="simple-lede">Our own visits should not count as outside visitors. This page sets a flag in this browser only. With the flag set, the site sends nothing to Google Analytics or Cloudflare.</p>
+    <section class="simple-card" aria-labelledby="internal-status-head">
+      <h2 id="internal-status-head">This browser</h2>
+      <p id="internal-status" role="status">Checking…</p>
+      <p><button class="btn btn-primary" type="button" id="internal-set">Mark as ours</button>
+         <button class="btn btn-ghost" type="button" id="internal-clear">Clear the flag</button></p>
+      <p class="simple-form-note">The flag is <code>sf_internal=1</code> in this site's localStorage. Close the tab when you are done.</p>
+    </section>
+  </div>
+</main>
+<footer class="simple-footer">
+  <div class="wrap">
+    <p>SignalFeed.dev · Public documents, measured.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var status = document.getElementById('internal-status');
+  var KEY = 'sf_internal';
+  function read() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function show() {
+    status.textContent = read()
+      ? 'Marked as ours. This browser sends no analytics.'
+      : 'Not marked. Visits from this browser count as outside visitors.';
+  }
+  document.getElementById('internal-set').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    show();
+  });
+  document.getElementById('internal-clear').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>
