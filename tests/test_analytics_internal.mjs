@@ -22,7 +22,7 @@ function run(internal) {
     querySelector: () => null,
     createElement: () => ({ setAttribute() {}, async: false, src: "", type: "" }),
     head: { appendChild: (el) => { if (el.src) sent.push("script:" + el.src); head.push(el); } },
-    addEventListener: () => {},
+    addEventListener: (type, fn) => { listeners["doc:" + type] = fn; },
     getElementById: () => null,
   };
   const window = {
@@ -56,7 +56,7 @@ function run(internal) {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
-  return { sent, window, document };
+  return { sent, window, document, listeners };
 }
 
 test("a marked browser sends no analytics beacon, fetch or tag", () => {
@@ -75,4 +75,26 @@ test("an unmarked browser loads the tag and the beacon", () => {
   assert.ok(sent.some((s) => s.startsWith("script:https://static.cloudflareinsights.com/beacon.min.js")), sent.join(","));
   assert.equal(window.dataLayer.length >= 2, true);
   assert.ok(sent.some((s) => s.includes("googletagmanager")), "gtag loads after load/idle");
+});
+
+test("agency quote opens the prefilled service form without recording a lead", () => {
+  const html = readFileSync(path.join(root, "remediation-partners.html"), "utf8");
+  const contact = readFileSync(path.join(root, "contact.html"), "utf8");
+  const tag = html.match(/<a [^>]*>Request a written quote<\/a>/)[0];
+  const href = tag.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&");
+  const url = new URL(href);
+  assert.equal(url.origin, "https://docs.google.com");
+  assert.ok(url.pathname.endsWith("/viewform"));
+  assert.ok(contact.includes(url.origin + url.pathname));
+  const prefill = url.searchParams.get("entry.1343052519");
+  for (const term of ["Partner pilot", "Public PDF link", "batch size", "Deadline", "subcontract"]) {
+    assert.ok(prefill.includes(term));
+  }
+  for (const internal of [true, false]) {
+    const {window, listeners} = run(internal);
+    const anchor = {getAttribute: name => name === "href" ? href : tag.match(new RegExp(name+'="([^"]+)"'))?.[1]};
+    listeners["doc:click"]?.({target:{closest:()=>anchor}});
+    const events = window.dataLayer.filter(a=>a[0]==="event").map(a=>a[1]);
+    assert.deepEqual(events, internal ? [] : ["form_open"]);
+  }
 });
