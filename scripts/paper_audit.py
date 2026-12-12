@@ -9,7 +9,12 @@ every element that holds text, and reports:
 - every dark-theme leftover (dark background, near-white text, translucent
   white overlay, dark glow shadow, white border),
 - every width, min-width or flex-basis above 360px,
+- every overflow vector a width scan cannot see (viewport units, nowrap text,
+  negative margins, positioned blocks, shadow spread, grid tracks),
 - whether the What-we-do rows collapse to one column at phone width.
+
+With --fixtures it runs the negative control instead: each fixture holds one
+defect and must be caught, and a clean fixture must pass.
 
 Exit code 1 when a rule fails, so the build gate can use it. The report is
 written to review/E5-paper-audit.md in the operations repo when --report is
@@ -20,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -423,20 +429,9 @@ def font_px(value: str, custom: dict) -> float:
 
 
 def audit_page(name: str, width: int) -> dict:
-    html = (ROOT / name).read_text(encoding="utf-8")
     dom = Dom()
-    dom.feed(html)
-    css_texts = []
-    for el in walk(dom.root):
-        if el["tag"] == "link" and "stylesheet" in (el["attrs"].get("rel") or ""):
-            href = (el["attrs"].get("href") or "").split("?")[0]
-            if href.startswith("http"):
-                continue
-            path = ROOT / href.lstrip("/")
-            if path.is_file():
-                css_texts.append((str(path.relative_to(ROOT)), path.read_text(encoding="utf-8")))
-    for i, block in enumerate(dom.styles):
-        css_texts.append((f"{name} inline style {i + 1}", block))
+    dom.feed((ROOT / name).read_text(encoding="utf-8"))
+    css_texts = page_sources(name)
     rules = []
     for source, text in css_texts:
         rules.extend(parse_css(text, width, source))
@@ -498,6 +493,14 @@ def audit_page(name: str, width: int) -> dict:
                 if contrast(blend(fg, bg), bg) < BODY_MIN:
                     leftovers.append({"page": name, "selector": fg_decl["color"][1], "prop": "color",
                                       "value": fg_raw, "why": "near-white text"})
+        bg_decl = resolve(el, rules, ("background-color", "background"))
+        bg_raw = bg_decl.get("background-color", bg_decl.get("background"))
+        if bg_raw:
+            raw = expand(bg_raw[0], custom).lower()
+            m = re.search(r"rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*(\d*\.?\d+)\s*\)", raw)
+            if m and 0 < float(m.group(1)) < 1:
+                leftovers.append({"page": name, "selector": bg_raw[1], "prop": "background",
+                                  "value": bg_raw[0], "why": "translucent white overlay"})
         shadow = resolve(el, rules, ("box-shadow",)).get("box-shadow", (None, None))[0]
         if shadow and re.search(r"rgba\(0,\s*0,\s*0,\s*0?\.[3-9]", shadow.lower()):
             leftovers.append({"page": name, "selector": resolve(el, rules, ("box-shadow",))["box-shadow"][1],
@@ -524,72 +527,391 @@ def audit_page(name: str, width: int) -> dict:
             "unresolved": unresolved, "rules": len(rules)}
 
 
-def width_audit() -> list[dict]:
-    """Fixed widths above 360px that actually apply to one of these pages."""
-    findings = []
-    for name in PAGES:
-        html = (ROOT / name).read_text(encoding="utf-8")
-        dom = Dom()
-        dom.feed(html)
-        elements = list(walk(dom.root))
-        seen = set()
-        for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', html):
-            href = href.split("?")[0]
-            if href.startswith("http"):
+def page_sources(page: str) -> list[tuple[str, str]]:
+    """Every stylesheet and inline style block the page really loads."""
+    dom = Dom()
+    dom.feed((ROOT / page).read_text(encoding="utf-8"))
+    out, seen = [], set()
+    for el in walk(dom.root):
+        if el["tag"] != "link" or "stylesheet" not in (el["attrs"].get("rel") or ""):
+            continue
+        href = (el["attrs"].get("href") or "").split("?")[0]
+        if href.startswith("http"):
+            continue
+        path = ROOT / href.lstrip("/")
+        if not path.is_file() or path in seen:
+            continue
+        seen.add(path)
+        out.append((str(path.relative_to(ROOT)), path.read_text(encoding="utf-8")))
+    for i, block in enumerate(dom.styles):
+        out.append((f"{page} inline style {i + 1}", block))
+    return out
+
+
+def page_elements(page: str) -> list[dict]:
+    dom = Dom()
+    dom.feed((ROOT / page).read_text(encoding="utf-8"))
+    return list(walk(dom.root))
+
+
+def page_rules(page: str, width: int) -> list[dict]:
+    rules = []
+    for label, text in page_sources(page):
+        rules.extend(parse_css(text, width, label))
+    return rules
+
+
+def expand(value: str, custom: dict, depth: int = 0) -> str:
+    """Substitute var() references so lengths can be measured."""
+    if not value or depth > 8:
+        return value or ""
+    out = re.sub(r"var\((--[\w-]+)(?:,\s*([^()]*))?\)",
+                 lambda m: custom.get(m.group(1), m.group(2) or ""), value)
+    if out != value:
+        return expand(out, custom, depth + 1)
+    return out
+
+
+def width_audit(pages: list[str] | None = None) -> list[dict]:
+    """Fixed widths above 360px that apply at phone width."""
+    findings, seen = [], set()
+    for page in (pages or PAGES):
+        elements = page_elements(page)
+        for rule in page_rules(page, PHONE):
+            if not any(selector_matches(el, rule["selector"]) for el in elements):
                 continue
-            path = ROOT / href.lstrip("/")
-            if not path.is_file() or path in seen:
-                continue
-            seen.add(path)
-            text = strip_comments(path.read_text(encoding="utf-8"))
-            for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", text):
-                selector = m.group(1).strip().split("\n")[-1].strip()
-                if not any(selector_matches(el, selector) for el in elements):
+            for prop in ("width", "min-width", "flex-basis"):
+                value = rule["decls"].get(prop, "").strip()
+                m = re.match(r"^(\d+(?:\.\d+)?)px$", value)
+                if not m or float(m.group(1)) <= MAX_FIXED_WIDTH:
                     continue
-                for decl in split_top(m.group(2), ";"):
-                    if ":" not in decl:
-                        continue
-                    prop, value = decl.split(":", 1)
-                    prop, value = prop.strip().lower(), value.strip()
-                    if prop not in ("width", "min-width", "flex-basis"):
-                        continue
-                    px = re.match(r"^(\d+(?:\.\d+)?)px$", value)
-                    if px and float(px.group(1)) > MAX_FIXED_WIDTH:
-                        findings.append({"page": name, "file": str(path.relative_to(ROOT)),
-                                         "selector": selector, "prop": prop, "value": value})
+                key = (page, rule["source"], rule["selector"], prop, value)
+                if key in seen:
+                    continue
+                seen.add(key)
+                findings.append({"page": page, "file": rule["source"], "selector": rule["selector"],
+                                 "prop": prop, "value": value})
     return findings
 
 
-def collapse_audit() -> list[dict]:
-    """The What-we-do rows must become one column at phone width."""
-    text = strip_comments((ROOT / "styles.css").read_text(encoding="utf-8"))
+ROW_CLASS = "service"
+
+
+def collapse_audit(pages: list[str] | None = None) -> list[dict]:
+    """The What-we-do rows must become one content column at phone width."""
     findings = []
-    for m in re.finditer(r"@media\s*\(max-width:\s*(\d+)px\)\s*\{", text):
-        start = m.end()
-        depth, i = 1, start
-        while i < len(text) and depth:
-            if text[i] == "{":
-                depth += 1
-            elif text[i] == "}":
-                depth -= 1
-            i += 1
-        block = text[start:i - 1]
-        if ".service" in block and "grid-template-columns" in block:
-            cols = re.search(r"\.service\s*\{[^}]*grid-template-columns:\s*([^;}]+)", block)
-            if cols:
-                findings.append({"max_width": int(m.group(1)), "columns": cols.group(1).strip()})
+    for page in (pages or PAGES):
+        rules = page_rules(page, PHONE)
+        for el in page_elements(page):
+            if ROW_CLASS not in el["classes"]:
+                continue
+            decl = resolve(el, rules, ("grid-template-columns",)).get("grid-template-columns")
+            if not decl:
+                break
+            value = expand(decl[0], custom_props(el, rules))
+            tracks = [t.strip() for t in split_top(value, " ")]
+            fixed = [float(m.group(1)) for t in tracks
+                     if (m := re.match(r"^(\d+(?:\.\d+)?)px$", t))]
+            one_column = len(tracks) <= 2 and bool(tracks) and "1fr" in tracks[-1]
+            if not one_column or sum(fixed) > MAX_FIXED_WIDTH:
+                findings.append({"page": page, "selector": decl[1], "columns": value})
+            break
     return findings
+
+
+VW = re.compile(r"(-?\d+(?:\.\d+)?)vw")
+BOX_PROPS = ("width", "min-width", "max-width", "height", "min-height", "max-height",
+             "left", "right", "top", "bottom", "inset", "margin", "margin-left",
+             "margin-right", "margin-inline", "margin-inline-start", "margin-inline-end",
+             "padding", "padding-left", "padding-right")
+H_SPACING = ("margin", "margin-left", "margin-right", "margin-inline",
+             "margin-inline-start", "margin-inline-end")
+
+
+def _clipped(el: dict, rules: list[dict]) -> bool:
+    """True when the element or an ancestor clips overflow."""
+    node = el
+    while node is not None and node["tag"] != "root":
+        got = resolve(node, rules, ("overflow", "overflow-x", "text-overflow"))
+        for prop in ("overflow", "overflow-x"):
+            value = (got.get(prop, ("", ""))[0] or "").lower()
+            if value in ("hidden", "auto", "scroll", "clip"):
+                return True
+        if (got.get("text-overflow", ("", ""))[0] or "").lower() == "ellipsis":
+            return True
+        node = node["parent"]
+    return False
+
+
+def shadow_spread(part: str) -> float:
+    """The fourth length of one box-shadow, or 0 when there is none."""
+    clean = re.sub(r"(rgba?|hsla?)\([^)]*\)", " ", part)
+    tokens = [t for t in clean.split() if re.match(r"^-?\d+(?:\.\d+)?(?:px)?$", t)]
+    if len(tokens) < 4:
+        return 0.0
+    token = tokens[3]
+    return float(token[:-2]) if token.endswith("px") else float(token)
+
+
+def overflow_audit(page: str, width: int = PHONE) -> list[dict]:
+    """Things that push the viewport sideways whatever the width rules say.
+
+    Findings come from the value an element really gets at this width, so a
+    desktop rule that a phone media query overrides is not reported. A vector
+    that a clipping ancestor contains is reported as a note, not a risk.
+    """
+    elements = page_elements(page)
+    rules = page_rules(page, width)
+    props = ("width", "min-width", "max-width", "height", "left", "right", "inset",
+             "margin", "margin-left", "margin-right", "padding", "padding-left",
+             "padding-right", "box-shadow", "white-space", "grid-template-columns",
+             "flex-basis", "position", "font-size", "transform")
+    findings, seen = [], set()
+
+    def source_of(selector: str, prop: str, value: str) -> str:
+        for rule in rules:
+            if rule["selector"] == selector and rule["decls"].get(prop) == value:
+                return rule["source"]
+        return "inline style"
+
+    def add(el, prop, value, why, risk=True):
+        selector = ""
+        key = (prop, value, why)
+        if key in seen:
+            return
+        seen.add(key)
+        findings.append({"page": page, "file": "", "selector": selector,
+                         "prop": prop, "value": value, "why": why, "risk": risk})
+
+    for el in elements:
+        if el["tag"] == "root":
+            continue
+        custom = custom_props(el, rules)
+        got = resolve(el, rules, props)
+        clipped = _clipped(el, rules)
+
+        def val(prop):
+            raw = got.get(prop, (None, None))
+            return (expand(raw[0], custom), raw[1]) if raw[0] else (None, None)
+
+        for prop in ("width", "min-width", "max-width", "height", "left", "right",
+                     "inset", "padding", "padding-left", "padding-right"):
+            value, selector = val(prop)
+            if not value:
+                continue
+            for m in VW.finditer(value.lower()):
+                if abs(float(m.group(1))) >= 100 or "calc(" in value.lower():
+                    add(el, prop, value, "viewport unit in a box", risk=not clipped)
+                    findings[-1]["selector"] = selector
+                    findings[-1]["file"] = source_of(selector, prop, got[prop][0])
+
+        value, selector = val("white-space")
+        if value and value.lower() == "nowrap":
+            size = font_px(val("font-size")[0], custom)
+            text = " ".join(el["text"])
+            estimate = len(text) * size * 0.55
+            if estimate > width - 24:
+                add(el, "white-space", value, f"nowrap text about {estimate:.0f}px wide", risk=not clipped)
+                findings[-1]["selector"] = selector
+                findings[-1]["file"] = source_of(selector, "white-space", got["white-space"][0])
+
+        for prop in ("margin", "margin-left", "margin-right"):
+            value, selector = val(prop)
+            if not value:
+                continue
+            for m in re.finditer(r"-\s?(\d+(?:\.\d+)?)px", value.lower()):
+                px = float(m.group(1))
+                add(el, prop, value, f"negative margin {px:.0f}px", risk=px > 24 and not clipped)
+                findings[-1]["selector"] = selector
+                findings[-1]["file"] = source_of(selector, prop, got[prop][0])
+
+        position = val("position")[0]
+        if position and position.lower() in ("absolute", "fixed"):
+            w, wsel = val("width")
+            m = re.match(r"^(\d+(?:\.\d+)?)px$", (w or "").strip())
+            if m and float(m.group(1)) > width - 35:
+                add(el, "width", w, "positioned block wider than the phone", risk=not clipped)
+                findings[-1]["selector"] = wsel
+                findings[-1]["file"] = source_of(wsel, "width", got["width"][0])
+            for side in ("right", "left"):
+                s, ssel = val(side)
+                if not s or not s.strip().lower().startswith("-"):
+                    continue
+                px = abs(float(re.match(r"-\s?(\d+(?:\.\d+)?)px", s.strip()).group(1)))
+                risk = side == "right" and not clipped
+                why = ("positioned block hangs past the right edge" if side == "right"
+                       else "decorative block sits off the left edge")
+                add(el, side, s, why, risk=risk)
+                findings[-1]["selector"] = ssel
+                findings[-1]["file"] = source_of(ssel, side, got[side][0])
+
+        shadow, ssel = val("box-shadow")
+        if shadow:
+            for part in split_top(shadow):
+                spread = shadow_spread(part)
+                if abs(spread) > 24:
+                    add(el, "box-shadow", shadow, f"shadow spread {spread:.0f}px", risk=not clipped)
+                    findings[-1]["selector"] = ssel
+                    findings[-1]["file"] = source_of(ssel, "box-shadow", got["box-shadow"][0])
+
+        columns, csel = val("grid-template-columns")
+        if columns:
+            tracks = [x.strip() for x in split_top(columns, " ")]
+            fixed = [float(m.group(1)) for x in tracks
+                     if (m := re.match(r"^(\d+(?:\.\d+)?)px$", x))]
+            if fixed and (max(fixed) > width - 35 or sum(fixed) > width):
+                add(el, "grid-template-columns", columns, "grid track wider than the phone", risk=not clipped)
+                findings[-1]["selector"] = csel
+                findings[-1]["file"] = source_of(csel, "grid-template-columns", got["grid-template-columns"][0])
+            bare = [x for x in tracks if x == "1fr"]
+            text = " ".join(el["text"])
+            longest = max((len(w) for w in text.split()), default=0)
+            size = font_px(val("font-size")[0], custom)
+            if bare and longest * size * 0.55 > width - 48:
+                add(el, "grid-template-columns", columns,
+                    "grid track minimum wider than the phone", risk=not clipped)
+                findings[-1]["selector"] = csel
+                findings[-1]["file"] = source_of(csel, "grid-template-columns", got["grid-template-columns"][0])
+
+    # Decorations: ::before and ::after can sit outside the host's padding box.
+    for rule in rules:
+        if "::" not in rule["selector"]:
+            continue
+        host_selector = rule["selector"].split("::")[0].strip()
+        if not host_selector:
+            continue
+        hosts = [el for el in elements if selector_matches(el, host_selector)]
+        if not hosts:
+            continue
+        for prop in ("left", "right", "inset", "width", "min-width"):
+            value = rule["decls"].get(prop)
+            if not value:
+                continue
+            low = value.strip().lower()
+            if prop in ("left", "right") and low.startswith("-"):
+                offset = abs(float(re.match(r"-\s?(\d+(?:\.\d+)?)", low).group(1)))
+                risk = (prop == "right" and offset > 8
+                        and not any(_clipped(h, rules) for h in hosts))
+                why = (f"decoration '{rule['selector']}' hangs past the right edge" if prop == "right"
+                       else f"decoration '{rule['selector']}' sits off the left edge")
+                key = ("pseudo", prop, value, why)
+                if key not in seen:
+                    seen.add(key)
+                    findings.append({"page": page, "file": rule["source"], "selector": rule["selector"],
+                                     "prop": prop, "value": value, "why": why, "risk": risk})
+            elif prop == "inset" and any(x.strip().startswith("-") for x in split_top(low, " ")):
+                key = ("pseudo", prop, value, "decoration outside the padding box")
+                if key not in seen and not any(_clipped(h, rules) for h in hosts):
+                    seen.add(key)
+                    findings.append({"page": page, "file": rule["source"], "selector": rule["selector"],
+                                     "prop": prop, "value": value,
+                                     "why": "decoration outside the padding box", "risk": False})
+            elif prop in ("width", "min-width"):
+                m = re.match(r"^(\d+(?:\.\d+)?)px$", low)
+                if m and float(m.group(1)) > MAX_FIXED_WIDTH and not any(_clipped(h, rules) for h in hosts):
+                    key = ("pseudo", prop, value, "decoration wider than the phone")
+                    if key not in seen:
+                        seen.add(key)
+                        findings.append({"page": page, "file": rule["source"], "selector": rule["selector"],
+                                         "prop": prop, "value": value,
+                                         "why": "decoration wider than the phone", "risk": True})
+
+    return findings
+
+
+# ------------------------------------------------------------- negative control
+
+
+def audit_exit(path: Path) -> tuple[int, list[str]]:
+    """Run the real audit on one page and return its exit code and failures."""
+    proc = subprocess.run([sys.executable, str(Path(__file__)), "--page", str(path)],
+                          capture_output=True, text=True, cwd=ROOT)
+    lines = [line.strip()[2:] for line in proc.stdout.splitlines() if line.strip().startswith("- ")]
+    return proc.returncode, lines
+
+
+def run_fixtures(directory: Path, report: Path | None) -> int:
+    """Each fixture must exit 1 and name its one defect; the clean one exits 0."""
+    directory = directory.resolve()
+    expect = json.loads((directory / "expect.json").read_text(encoding="utf-8"))
+    rows, failures = [], []
+    for name, token in expect.items():
+        path = directory / name
+        if not path.is_file():
+            failures.append(f"{name}: fixture missing")
+            continue
+        code, found = audit_exit(path)
+        if token:
+            hit = [f for f in found if token in f]
+            result = "caught" if code == 1 and hit else "MISSED"
+            rows.append((name, token, code, result, (hit or found or ["nothing"])[0]))
+            if result != "caught":
+                failures.append(f"{name}: expected exit 1 with {token!r}, got exit {code}: {found or 'nothing'}")
+        else:
+            result = "clean" if code == 0 and not found else "FALSE ALARM"
+            rows.append((name, "none", code, result, "nothing" if not found else found[0]))
+            if result != "clean":
+                failures.append(f"{name}: clean fixture exited {code}: {found}")
+
+    real = subprocess.run([sys.executable, str(Path(__file__))], capture_output=True, text=True, cwd=ROOT)
+    summary = next((l for l in real.stdout.splitlines() if l.startswith("pairs=")), "")
+    real_ok = real.returncode == 0
+    if not real_ok:
+        failures.append(f"the five real pages do not exit 0: {summary}")
+
+    if report:
+        lines = ["# E5 paper audit — negative control", "",
+                 "Each fixture holds one defect and nothing else. The audit must exit 1 "
+                 "and name that defect. The clean fixture must exit 0.", "",
+                 "| Fixture | Expected defect | Exit | Result | Evidence |",
+                 "|---|---|---|---|---|"]
+        for name, token, code, result, evidence in rows:
+            lines.append(f"| {name} | {token} | {code} | {result} | {evidence.replace('|', '/')} |")
+        lines += ["", "## Real pages still clean", "",
+                  f"- Command: `python3 scripts/paper_audit.py`",
+                  f"- Exit: **{real.returncode}** ({'PASS' if real_ok else 'FAIL'})",
+                  f"- Summary: `{summary}`", ""]
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    for name, token, code, result, evidence in rows:
+        print(f"  {result:11} exit {code} {name}: {evidence}")
+    print(f"  real pages  exit {real.returncode}: {summary}")
+    if failures:
+        print(f"FIXTURE FAIL ({len(failures)})")
+        for f in failures:
+            print(" -", f)
+        return 1
+    print("FIXTURES PASS")
+    return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", type=Path, help="write the markdown report here")
     ap.add_argument("--json", type=Path, help="write the raw findings here")
+    ap.add_argument("--fixtures", type=Path, help="run the negative-control fixtures here")
+    ap.add_argument("--fixtures-report", type=Path, help="write the negative-control report here")
+    ap.add_argument("--page", nargs="+", help="audit these pages instead of the five")
     args = ap.parse_args()
 
-    results = [audit_page(name, w) for w in (PHONE, DESKTOP) for name in PAGES]
-    widths = width_audit()
-    collapse = collapse_audit()
+    if args.fixtures:
+        return run_fixtures(args.fixtures, args.fixtures_report)
+
+    pages = PAGES
+    if args.page:
+        pages = []
+        for raw in args.page:
+            path = Path(raw).resolve()
+            try:
+                pages.append(str(path.relative_to(ROOT)))
+            except ValueError:
+                pages.append(raw)
+    results = [audit_page(name, w) for w in (PHONE, DESKTOP) for name in pages]
+    widths = width_audit(pages)
+    collapse = collapse_audit(pages)
+    overflow = [f for name in pages for f in overflow_audit(name, PHONE)]
+    risks = [f for f in overflow if f["risk"]]
 
     failures = []
     for r in results:
@@ -603,30 +925,43 @@ def main() -> int:
             failures.append(f"{r['page']}@{r['width']}: cannot resolve colour {u['value']} for \"{u['text']}\"")
     for w in widths:
         failures.append(f"{w['file']}: {w['selector']} {w['prop']}: {w['value']} is over {MAX_FIXED_WIDTH}px")
-    def one_column(rule):
-        tracks = [t.strip() for t in split_top(rule["columns"], " ")]
-        return len(tracks) <= 2 and tracks and "1fr" in tracks[-1]
-
-    if not any(c["max_width"] >= PHONE and one_column(c) for c in collapse):
-        failures.append("styles.css: the What-we-do rows do not collapse to one column at phone width")
+    for f in risks:
+        failures.append(f"{f['page']}: overflow vector {f['why']} in {f['selector']} ({f['prop']}: {f['value']})")
+    for c in collapse:
+        failures.append(f"{c['page']}: the What-we-do row does not collapse to one column at phone "
+                        f"width ({c['selector']}: {c['columns']})")
 
     total_pairs = sum(len(r["pairs"]) for r in results)
     worst = min((p["ratio"] for r in results for p in r["pairs"]), default=0)
 
     lines = ["# E5 paper audit — computed, no browser", "",
-             f"Viewports: {PHONE}px and {DESKTOP}px. Pages: {', '.join(PAGES)}. "
+             f"Viewports: {PHONE}px and {DESKTOP}px. Pages: {', '.join(pages)}. "
              f"Targets: {BODY_MIN}:1 body text, {LARGE_MIN}:1 large text and UI borders.", "",
              f"- Text/background pairs checked: **{total_pairs}**",
              f"- Lowest ratio found: **{worst:.2f}:1**",
              f"- Dark-theme leftovers: **{sum(len(r['leftovers']) for r in results)}**",
              f"- Fixed widths over {MAX_FIXED_WIDTH}px: **{len(widths)}**",
              f"- Unresolved colours: **{sum(len(r['unresolved']) for r in results)}**",
+             f"- Overflow risks at {PHONE}px: **{len(risks)}**",
              f"- Result: **{'PASS' if not failures else 'FAIL'}**", ""]
     if failures:
         lines += ["## Failures", ""] + [f"- {f}" for f in failures] + [""]
     lines += ["## What-we-do collapse", ""]
-    for c in collapse:
-        lines.append(f"- at max-width {c['max_width']}px: `grid-template-columns: {c['columns']}`")
+    if collapse:
+        lines += [f"- {c['page']} `{c['selector']}`: `grid-template-columns: {c['columns']}`"
+                  for c in collapse]
+    else:
+        lines.append(f"- all five pages: one content column at {PHONE}px")
+    lines += ["", f"## Overflow vectors at {PHONE}px", ""]
+    if overflow:
+        lines += ["| Page | File | Selector | Property | Value | Why | Risk |",
+                  "|---|---|---|---|---|---|---|"]
+        for f in overflow:
+            lines.append(f"| {f['page']} | {f['file']} | `{f['selector']}` | {f['prop']} | "
+                         f"`{f['value']}` | {f['why']} | {'yes' if f['risk'] else 'noted'} |")
+    else:
+        lines.append("- none found")
+    lines.append("")
     lines += ["", "## Pairs by page", ""]
     for r in results:
         lines += [f"### {r['page']} at {r['width']}px ({len(r['pairs'])} pairs, {r['rules']} rules)", "",
@@ -644,10 +979,12 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(report, encoding="utf-8")
     if args.json:
-        args.json.write_text(json.dumps({"results": results, "widths": widths, "collapse": collapse},
+        args.json.write_text(json.dumps({"results": results, "widths": widths, "collapse": collapse,
+                                         "overflow": overflow},
                                         indent=2), encoding="utf-8")
     print(f"pairs={total_pairs} worst={worst:.2f} leftovers={sum(len(r['leftovers']) for r in results)} "
-          f"widths={len(widths)} unresolved={sum(len(r['unresolved']) for r in results)}")
+          f"widths={len(widths)} overflow={len(risks)} collapse={len(collapse)} "
+          f"unresolved={sum(len(r['unresolved']) for r in results)}")
     if failures:
         print(f"FAIL ({len(failures)} findings)")
         for f in failures[:25]:

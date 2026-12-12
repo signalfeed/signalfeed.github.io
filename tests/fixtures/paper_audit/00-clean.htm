@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean paper page</title>
+<style>
+  :root { --bg: #f4f1e6; --ink: #0a1b2a; }
+  body { margin: 0; background: #f4f1e6; color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  .card { background: #fbf8ee; border: 1px solid #ddd6c4; box-shadow: 0 2px 0 rgba(10, 27, 42, 0.06); padding: 16px; }
+  .service { display: grid; grid-template-columns: 46px minmax(0, 1fr) 180px; gap: 18px; }
+  .service p { margin: 0; }
+  @media (max-width: 760px) { .service { grid-template-columns: 34px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+  <main>
+    <div class="card"><h1>Paper page</h1><p>Indigo ink on a paper surface.</p>
+      <div class="service"><span>01</span><p>One content column.</p><span>price</span></div>
+    </div>
+  </main>
+</body>
+</html>

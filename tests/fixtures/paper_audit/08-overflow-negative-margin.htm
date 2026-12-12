@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative horizontal margin</title>
+<style>
+  :root { --bg: #f4f1e6; }
+  body { margin: 0; background: #f4f1e6; color: #0a1b2a; font: 16px/1.6 system-ui, sans-serif; }
+  .bleed { margin-left: -80px; width: calc(100% + 80px); background: #fbf8ee; padding: 16px; }
+</style>
+</head>
+<body><main><div class="bleed">Bleeds past the left padding box.</div></main></body>
+</html>

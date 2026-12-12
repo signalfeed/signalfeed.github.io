@@ -1,0 +1,14 @@
+{
+  "00-clean.htm": null,
+  "01-near-white-text.htm": "near-white text",
+  "02-translucent-pill.htm": "translucent white overlay",
+  "03-glow-shadow.htm": "dark glow shadow",
+  "04-fixed-width.htm": "over 360px",
+  "05-no-collapse.htm": "does not collapse",
+  "06-subcontrast.htm": "need 4.5",
+  "07-overflow-viewport-unit.htm": "viewport unit",
+  "08-overflow-negative-margin.htm": "negative margin",
+  "09-overflow-nowrap.htm": "nowrap text",
+  "10-overflow-shadow-spread.htm": "shadow spread",
+  "11-overflow-grid-track.htm": "grid track"
+}
