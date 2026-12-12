@@ -35,9 +35,9 @@
   <g transform="translate(72 176)">
     <rect y="-26" width="34" height="2" fill="#0a1b2a" opacity=".5"/>
     <text x="46" y="-20" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#2d3d4b">DOCUMENTS · DATA · TOOLS</text>
-    <text y="52" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Public information.</text>
+    <text y="52" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Public information,</text>
     <rect x="150" y="70" width="164" height="52" rx="2" fill="#d9ff3f"/>
-    <text y="118" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Made <tspan font-style="italic">useful.</tspan></text>
+    <text y="118" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">made <tspan font-style="italic">useful.</tspan></text>
     <text y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">PDFs rebuilt. Public records made comparable.</text>
     <text y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">Small tools that help people decide.</text>
   </g>

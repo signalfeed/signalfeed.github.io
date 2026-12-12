@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
-STAR = "Public information. Made useful."
+STAR = "Public information, made useful."
 MESSY = "Bring us the messy version."
 SUBHEAD = ("A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. "
            "Send it over, and we'll do the work, check every file, and show you what passed, at a price that makes sense.")
@@ -37,7 +37,7 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_hero_highlight_is_useful(self):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
-        self.assertIn('<em>Made</em> <span class="mark">useful.</span>', h1)
+        self.assertIn('<em>made</em> <span class="mark">useful.</span>', h1)
         self.assertNotIn("messy", h1.lower())
 
     def test_messy_line_leads_the_lede_and_is_highlighted(self):
@@ -57,8 +57,14 @@ class HomePositioningTest(unittest.TestCase):
     def test_share_card_matches_the_star(self):
         self.assertIn('content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg"', HOME)
         alt = re.search(r'<meta property="og:image:alt" content="([^"]*)"', HOME).group(1)
-        self.assertIn("Public information. Made useful.", alt)
+        self.assertIn(STAR, alt)
         self.assertNotIn("messy", alt.lower())
+
+    def test_no_share_card_carries_the_messy_headline(self):
+        cards = sorted((ROOT / "assets/og").glob("*.svg"))
+        self.assertTrue(cards, "no og card sources found")
+        hits = [c.name for c in cards if MESSY.lower() in c.read_text(encoding="utf-8").lower()]
+        self.assertEqual(hits, [], "og card source still headlines the messy line: " + ", ".join(hits))
 
     def test_result_standard_on_home_and_preflight(self):
         self.assertIn(STANDARD, HOME)
@@ -76,8 +82,3 @@ class HomePositioningTest(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
-    def test_no_share_card_carries_the_messy_headline(self):
-        cards = sorted((ROOT / "assets/og").glob("*.svg"))
-        self.assertTrue(cards, "no og card sources found")
-        hits = [c.name for c in cards if MESSY.lower() in c.read_text(encoding="utf-8").lower()]
-        self.assertEqual(hits, [], "og card source still headlines the messy line: " + ", ".join(hits))
