@@ -332,6 +332,9 @@ def walk(el):
 
 def resolve(el: dict, rules: list[dict], props: tuple) -> dict:
     """Resolve the given properties for one element (no inheritance)."""
+    cache = el.setdefault("_cache", {})
+    if props in cache:
+        return cache[props]
     found = {}
     for rule in rules:
         if not any(p in rule["decls"] for p in props):
@@ -346,7 +349,9 @@ def resolve(el: dict, rules: list[dict], props: tuple) -> dict:
     for prop in props:
         if prop in el["inline"]:
             found[prop] = ((9, 9, 9), el["inline"][prop], "inline style")
-    return {p: (v[1], v[2]) for p, v in found.items()}
+    result = {p: (v[1], v[2]) for p, v in found.items()}
+    cache[props] = result
+    return result
 
 
 def custom_props(el: dict, rules: list[dict]) -> dict:
@@ -355,8 +360,9 @@ def custom_props(el: dict, rules: list[dict]) -> dict:
         chain.append(node)
         node = node["parent"]
     props = {}
+    custom_rules = [r for r in rules if any(k.startswith("--") for k in r["decls"])]
     for node in reversed(chain):
-        for rule in rules:
+        for rule in custom_rules:
             if not selector_matches(node, rule["selector"]):
                 continue
             key = (specificity(rule["selector"]), rule["order"])
@@ -499,7 +505,11 @@ def audit_page(name: str, width: int) -> dict:
 
     # Borders and shadows: only rules that match a resting element.
     elements = list(walk(dom.root))
+    border_props = ("border", "border-color", "border-top", "border-bottom", "border-left",
+                    "border-right", "outline", "outline-color", "box-shadow")
     for rule in rules:
+        if not any(p in rule["decls"] for p in border_props):
+            continue
         if not any(selector_matches(el, rule["selector"]) for el in elements):
             continue
         for prop, value in rule["decls"].items():
