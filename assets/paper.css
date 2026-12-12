@@ -2,7 +2,8 @@
    Brings the article pages and the pre-flight page to the home page's
    standard: warm paper, deep ink, Newsreader headlines, mono labels and the
    lime accent. Loaded after the page's own stylesheet, so it only restyles
-   what already exists. No layout is rebuilt here. */
+   what already exists. Every colour here is checked by scripts/paper_audit.py
+   at 375px: body text 4.5:1, large text and borders 3:1. */
 
 :root {
   color-scheme: light;
@@ -13,12 +14,14 @@
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 }
 
+html { background: #f4f1e6; }
+
 body {
   background: var(--paper);
   color: var(--ink);
 }
 
-/* Tokens used by the article pages (site.css) */
+/* ---------------------------------------------------------------- articles */
 body:not(.preflight-page) {
   --bg: #f4f1e6;
   --bg-soft: #ece7d8;
@@ -36,20 +39,67 @@ body:not(.preflight-page) {
   --bad: #a33223;
   --warn: #7a5600;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px rgba(10, 27, 42, 0.1);
+  /* White stays the card surface; text that used it is set to ink below. */
+  --sf-white: #fbf8ee;
+  --sf-night-copy: #2d3d4b;
+  --sf-ink: #0a1b2a;
+  --sf-copy: #2d3d4b;
+  --sf-muted: #5a6875;
+  --sf-lime: #d9ff3f;
+  --sf-green: #1f4d3f;
+  --sf-copper: #8a4a22;
+  --sf-copper-ink: #fbf8ee;
+  --sf-paper: #fbf8ee;
+  --sf-paper-soft: #ece7d8;
+  --sf-line: rgba(10, 27, 42, 0.16);
+  --sf-line-strong: rgba(10, 27, 42, 0.34);
 }
 
 body:not(.preflight-page) a { color: #0a1b2a; }
 
 body:not(.preflight-page) .site-header {
-  background: color-mix(in srgb, #f4f1e6 92%, transparent);
+  background: #f4f1e6;
   border-bottom: 1px solid var(--line);
 }
 
+body:not(.preflight-page) .site-header .brand,
+body:not(.preflight-page) .site-header .nav a { color: #0a1b2a; }
+
 body:not(.preflight-page) .site-footer {
-  background: var(--paper-deep);
+  background: #ece7d8;
   border-top: 1px solid var(--line);
-  color: var(--ink);
+  color: #2d3d4b;
 }
+
+body:not(.preflight-page) .site-footer a,
+body:not(.preflight-page) .site-footer p,
+body:not(.preflight-page) .site-footer span { color: #2d3d4b; }
+
+body:not(.preflight-page) .article-head {
+  background: #ece7d8;
+  color: #0a1b2a;
+  border-bottom: 1px solid var(--line);
+}
+
+body:not(.preflight-page) .article-head h1,
+body:not(.preflight-page) .article-head .article-meta,
+body:not(.preflight-page) .article-head p { color: #0a1b2a; }
+
+body:not(.preflight-page) .btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: #0a1b2a;
+}
+
+body:not(.preflight-page) .card {
+  background-color: #fbf8ee;
+  background-image: none;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(10, 27, 42, 0.08);
+}
+
+body:not(.preflight-page) .nav .btn,
+body:not(.preflight-page) .site-header .btn { color: #0a1b2a; }
 
 /* Editorial headings and mono labels */
 body:not(.preflight-page) .prose h1,
@@ -78,7 +128,7 @@ body:not(.preflight-page) .eyebrow {
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #5a6875;
 }
 
 /* Numbered sections, like the home page's 01 / 02 / 03 */
@@ -87,7 +137,7 @@ body:not(.preflight-page) .prose h2 { counter-increment: sec; }
 body:not(.preflight-page) .prose h2::before {
   content: counter(sec, decimal-leading-zero);
   margin-right: 0.55em;
-  color: var(--muted);
+  color: #5a6875;
   font-family: var(--mono);
   font-size: 0.52em;
   font-weight: 500;
@@ -97,7 +147,7 @@ body:not(.preflight-page) .prose h2::before {
 
 /* The lime card */
 body:not(.preflight-page) .bench-price {
-  background: var(--paper-light);
+  background: #fbf8ee;
   border: 1px solid var(--line-strong);
   border-top: 4px solid var(--signal);
   border-radius: 6px;
@@ -110,51 +160,132 @@ body:not(.preflight-page) .btn-primary {
   border-color: #0a1b2a;
 }
 
-body:not(.preflight-page) .btn-primary:hover { filter: none; background: #13293b; }
-
-/* Pre-flight page: the same paired palette, moved from night to paper */
+/* --------------------------------------------------------------- preflight */
+/* The page's palette is paired: night is the page, white is the card surface,
+   night-copy is text on the page. Keep that pairing, move it to paper. */
 body.preflight-page {
   --sf-night: #f4f1e6;
   --sf-night-raised: #ece7d8;
   --sf-night-line: rgba(10, 27, 42, 0.2);
-  --sf-white: #0a1b2a;
+  --sf-white: #fbf8ee;
   --sf-night-copy: #2d3d4b;
   --sf-copy: #2d3d4b;
   --sf-muted: #5a6875;
+  --sf-ink: #0a1b2a;
   --sf-lime: #d9ff3f;
-  --sf-green: #e3ecdc;
-  --sf-copper: #b56a3c;
+  --sf-green: #1f4d3f;
+  --sf-copper: #8a4a22;
+  --sf-copper-ink: #fbf8ee;
+  --sf-paper: #fbf8ee;
+  --sf-paper-soft: #ece7d8;
+  --sf-line: rgba(10, 27, 42, 0.16);
+  --sf-line-strong: rgba(10, 27, 42, 0.34);
   background: var(--sf-night);
-  color: var(--sf-white);
+  color: var(--sf-ink);
 }
 
 body.preflight-page .site-header {
-  background: color-mix(in srgb, #f4f1e6 92%, transparent);
+  background: #f4f1e6;
   border-bottom: 1px solid var(--sf-night-line);
 }
 
+body.preflight-page .site-header .brand,
+body.preflight-page .site-header .nav a,
+body.preflight-page .site-header nav.nav > .btn,
+body.preflight-page .site-header nav.nav > .btn[aria-current="page"] { color: #0a1b2a; }
+
+/* Text that sat on the night background */
+body.preflight-page .pf-hero,
 body.preflight-page .pf-hero h1,
-body.preflight-page .pf-hero h2,
-body.preflight-page h1,
-body.preflight-page h2 {
-  font-family: var(--serif);
-  color: var(--sf-white);
+body.preflight-page .pf-hero .pf-lede,
+body.preflight-page .pf-hero .pf-audience,
+body.preflight-page .pf-hero .pf-standard,
+body.preflight-page .pf-hero .pf-source,
+body.preflight-page .pf-hero .pf-cta-note,
+body.preflight-page .pf-hero .pf-facts,
+body.preflight-page .pf-hero .pf-kicker { color: #0a1b2a; }
+
+body.preflight-page .pf-hero h1 em { color: #8a4a22; }
+body.preflight-page .pf-source a { color: #8a4a22; }
+body.preflight-page .pf-stage-note,
+body.preflight-page .pf-buy-card .pf-fine { color: #5a6875; }
+body.preflight-page .pf-proof a { color: #0a1b2a; }
+body.preflight-page .pf-hero .pf-source a { color: #8a4a22; }
+body.preflight-page .pf-hero .pf-kicker::before { background: #8a4a22; }
+
+/* Lime surfaces keep ink text */
+body.preflight-page .pf-btn,
+body.preflight-page .pf-btn:hover,
+body.preflight-page .pf-report-badge,
+body.preflight-page .pf-proof,
+body.preflight-page .pf-proof .pf-kicker,
+body.preflight-page .pf-proof .pf-kicker::before,
+body.preflight-page .pf-numbers dd,
+body.preflight-page .pf-bar-buy,
+body.preflight-page .pf-bar-buy:hover,
+body.preflight-page .pf-price-amount strong,
+body.preflight-page .pf-buy-card .pf-request a { color: #0a1b2a; }
+
+body.preflight-page .pf-btn { background: #d9ff3f; border-color: #0a1b2a; }
+body.preflight-page .pf-btn:hover { background: #c8f02a; }
+
+body.preflight-page .pf-btn-ghost {
+  background: transparent;
+  border-color: rgba(10, 27, 42, 0.34);
+  color: #0a1b2a;
+}
+
+body.preflight-page .pf-bar,
+body.preflight-page .pf-bar strong { background: #ece7d8; color: #0a1b2a; }
+
+body.preflight-page .pf-report-call,
+body.preflight-page .pf-report-call strong,
+body.preflight-page .pf-price-band,
+body.preflight-page .pf-price-band h2,
+body.preflight-page .pf-price-band .pf-kicker,
+body.preflight-page .pf-proof h2,
+body.preflight-page .pf-buy-card { color: #0a1b2a; }
+
+body.preflight-page .pf-buy-card .pf-muted,
+body.preflight-page .pf-buy-card p { color: #2d3d4b; }
+body.preflight-page .pf-bar .pf-bar-buy { background: #d9ff3f; color: #0a1b2a; }
+
+body.preflight-page .pf-stamp {
+  background: #d9ff3f;
+  color: #0a1b2a;
+  border-color: #0a1b2a;
+  box-shadow: 4px 4px 0 rgba(10, 27, 42, 0.18);
 }
 
 body.preflight-page .pf-report {
   background: #fbf8ee;
-  border-color: var(--sf-night-line);
-  color: var(--sf-white);
-  box-shadow: 0 18px 40px rgba(10, 27, 42, 0.1);
+  border-color: rgba(10, 27, 42, 0.2);
+  color: #0a1b2a;
+  box-shadow: 0 18px 40px rgba(10, 27, 42, 0.12);
 }
 
 body.preflight-page .pf-report-top,
 body.preflight-page .pf-row { border-color: rgba(10, 27, 42, 0.14); }
 
+body.preflight-page thead th { background: rgba(10, 27, 42, 0.04); }
+
+body.preflight-page .nav .btn,
+body.preflight-page .site-header .btn { color: #0a1b2a; }
+
+/* Phone: nothing may push the page sideways. */
 @media (max-width: 640px) {
   body:not(.preflight-page) .prose h1,
   body:not(.preflight-page) .article-head h1,
   body:not(.preflight-page) h1 { font-size: clamp(30px, 8.6vw, 42px); }
   body:not(.preflight-page) .prose h2 { font-size: clamp(21px, 6vw, 27px); }
   body.preflight-page .pf-report { box-shadow: none; }
+  body.preflight-page .pf-hero h1 { font-size: clamp(32px, 9vw, 46px); }
 }
+
+body.preflight-page table,
+body:not(.preflight-page) table,
+body.preflight-page pre,
+body:not(.preflight-page) pre { max-width: 100%; }
+
+body.preflight-page .pf-table-card,
+body:not(.preflight-page) .prose table { overflow-x: auto; }
