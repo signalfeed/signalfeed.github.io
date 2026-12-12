@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SignalFeed: Bring us the messy version</title>
-<meta name="description" content="A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't trust. Send the messy version, and we check every file and show you what passed.">
+<title>SignalFeed: Bring us the messy version.</title>
+<meta name="description" content="Messy PDFs, long reports and data you don't quite trust, made usable and checked. Fixed quotes. Start with a $49 PDF check.">
 <meta name="theme-color" content="#f4f1e6">
 <link rel="canonical" href="https://signalfeed.dev/">
 <meta property="og:site_name" content="SignalFeed.dev">
-<meta property="og:title" content="SignalFeed: Bring us the messy version">
-<meta property="og:description" content="A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't trust. Send the messy version, and we check every file and show you what passed.">
+<meta property="og:title" content="SignalFeed: Bring us the messy version.">
+<meta property="og:description" content="Messy PDFs, long reports and data you don't quite trust, made usable and checked. Fixed quotes. Start with a $49 PDF check.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/">
 <meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261212.jpg">
@@ -17,14 +17,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SignalFeed: Bring us the messy version">
-<meta name="twitter:description" content="A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't trust. Send the messy version, and we check every file and show you what passed.">
+<meta name="twitter:title" content="SignalFeed: Bring us the messy version.">
+<meta name="twitter:description" content="Messy PDFs, long reports and data you don't quite trust, made usable and checked. Fixed quotes. Start with a $49 PDF check.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261212.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=6adb448f">
+<link rel="stylesheet" href="styles.css?v=3cad4e84">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"SignalFeed","url":"https://signalfeed.dev/","description":"Accessible documents, source-linked public data and practical tools for people who work with public information."}
@@ -107,7 +107,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Public information · Documents · Data · Tools</span></p>
-        <h1 id="hero-title">Bring us the <em>messy</em> version.</h1>
+        <h1 id="hero-title">Bring us the <span class="mark"><em>messy</em> version.</span></h1>
         <p class="lede">A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. Send it over, and we'll do the work, check every file, and show you what passed, at a price that makes sense.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-ga-event="preflight_home" href="preflight.html">Check one PDF — $49 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -188,41 +188,61 @@
 
       <ul class="services">
         <li>
-          <a class="service" href="https://signalfeed.dev/offerings.html">
+          <article class="service">
             <span class="service-num">01</span>
-            <div>
+            <div class="service-body">
               <h3>Documents</h3>
-              <p>Text-based PDFs rebuilt with a tag tree, reading order, title, language and alt text. Every file gets a PDF/UA-1 check and a list of unresolved items. Scans are not accepted for rebuilds; the $49 pre-flight checks them. Forms get a pre-flight only; we do not rebuild forms. Tables are tagged, not repaired. Web page checks start at $60 / 5 pages.</p>
+              <ul class="service-lines">
+                <li><span class="line-label">You send</span> A text PDF: an agenda, minutes or a budget.</li>
+                <li><span class="line-label">You get</span> Clean tags, reading order, title, language and alt text.</li>
+                <li><span class="line-label">Checked</span> A PDF/UA-1 report with every unresolved item listed.</li>
+                <li><span class="line-label">Limits</span> No scans or forms in a rebuild. Tables are tagged, not repaired.</li>
+              </ul>
               <p class="service-tags">Agendas&nbsp;· Minutes&nbsp;· Budgets&nbsp;· WCAG checks</p>
             </div>
-            <span class="service-price">From $40<br><span>10 pages</span></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div class="service-buy">
+              <span class="service-price">From $40<span>10 pages</span></span>
+              <a class="btn btn-primary service-action" href="offerings.html">Start a document job <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
         </li>
         <li>
-          <a class="service" href="https://signalfeed.dev/data/">
+          <article class="service">
             <span class="service-num">02</span>
-            <div>
+            <div class="service-body">
               <h3>Data</h3>
-              <p class="service-tags">Public data studio</p>
-              <p>Source-linked datasets, benchmarks and small research projects. Public records made comparable, with the method and limits attached.</p>
+              <ul class="service-lines">
+                <li><span class="line-label">You send</span> A public dataset, or a question your records can answer.</li>
+                <li><span class="line-label">You get</span> A source-linked table, benchmark or short brief.</li>
+                <li><span class="line-label">Checked</span> Every figure links to the public record it came from.</li>
+                <li><span class="line-label">Limits</span> Public records only. No confidential data.</li>
+              </ul>
               <p class="service-tags">City indexes&nbsp;· Price benchmarks&nbsp;· Pay ranges&nbsp;· Permit fees</p>
             </div>
-            <span class="service-price">Free<br><span>previews</span></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div class="service-buy">
+              <span class="service-price">Free<span>previews</span></span>
+              <a class="btn btn-primary service-action" href="data/">See the data preview <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
         </li>
         <li>
-          <a class="service" href="#tools">
+          <article class="service">
             <span class="service-num">03</span>
-            <div>
+            <div class="service-body">
               <h3>Tools</h3>
-              <p>Browser checks, spreadsheets and templates. Small, useful things that do not lock you in or upload your files.</p>
+              <ul class="service-lines">
+                <li><span class="line-label">You send</span> Nothing. The tools run in your browser.</li>
+                <li><span class="line-label">You get</span> A quick check, a tracker or a template.</li>
+                <li><span class="line-label">Checked</span> No uploads, no lock-in, no account.</li>
+                <li><span class="line-label">Limits</span> Free checks. Paid files start at $24.</li>
+              </ul>
               <p class="service-tags">PDF checker&nbsp;· Workbench&nbsp;· Cost estimator&nbsp;· Excel trackers&nbsp;· Templates</p>
             </div>
-            <span class="service-price">Free – $24<br><span>each</span></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div class="service-buy">
+              <span class="service-price">Free &ndash; $24<span>each</span></span>
+              <a class="btn btn-primary service-action" href="#tools">Open the tools <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
         </li>
       </ul>
 

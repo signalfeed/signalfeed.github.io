@@ -836,7 +836,7 @@ mark, .mark {
 .services { border-top: 1px solid var(--line-strong); }
 .service {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr) 180px 46px;
+  grid-template-columns: 58px minmax(0, 1fr) 210px;
   gap: 20px 28px;
   align-items: start;
   padding: 28px 12px 28px 4px;
@@ -874,6 +874,42 @@ mark, .mark {
   letter-spacing: 0.015em;
   color: var(--muted);
   text-wrap: balance;
+}
+.service-body { min-width: 0; }
+.service-lines {
+  margin-top: 14px;
+  display: grid;
+  gap: 7px;
+}
+.service-lines li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.line-label {
+  padding-top: 3px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.service-buy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.service-action {
+  padding: 8px 14px;
+  font-size: 13.5px;
+  text-align: center;
+  line-height: 1.25;
 }
 .service-price {
   padding-top: 8px;
@@ -2086,7 +2122,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr 0.9fr; gap: 40px; }
-  .service { grid-template-columns: 46px minmax(0, 1fr) 150px 46px; gap: 18px 22px; }
+  .service { grid-template-columns: 46px minmax(0, 1fr) 180px; gap: 18px 22px; }
   .partner { grid-template-columns: 1fr auto; }
   .partner .btn { grid-column: 1 / -1; justify-self: start; }
 }
@@ -2171,8 +2207,15 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
     padding: 24px 4px;
   }
   .service-num { grid-row: 1 / span 2; }
-  .service-price { grid-column: 2; text-align: left; padding-top: 4px; }
-  .service-arrow { display: none; }
+  .service-buy {
+    grid-column: 2;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .service-price { padding-top: 0; text-align: left; }
+  .service-lines li { grid-template-columns: 1fr; gap: 2px; }
+  .line-label { padding-top: 0; }
   .partner { grid-template-columns: 1fr; gap: 22px; }
   .partner .btn { justify-self: start; }
   .promise { grid-template-columns: 1fr; align-items: start; }

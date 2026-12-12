@@ -204,12 +204,14 @@ def web_ld(title, desc, slug):
             "url": url, "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": BASE}}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
 
-def head(title, desc, slug, extra="", og=None, og_alt=None):
+def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
     title = fit_title(title)
     if "application/ld+json" not in extra:
         extra = web_ld(title, desc, slug) + extra
     og = og_image(og or slug.replace(".html", ""))
     img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
+    paper_link = f'<link rel="stylesheet" href="/assets/paper.css?v={ver("assets/paper.css")}">\n' if paper else ""
+    theme = "#f4f1e6" if paper else "#071e23"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -231,11 +233,11 @@ def head(title, desc, slug, extra="", og=None, og_alt=None):
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{BASE}assets/og/{og}.jpg">
-<meta name="theme-color" content="#071e23">
+<meta name="theme-color" content="{theme}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
-{extra}{GA4}</head>
+{paper_link}{extra}{GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {SITE_HEADER}
@@ -412,7 +414,7 @@ def article(a):
     if not ld and "application/ld+json" not in a.get("head_extra", ""):
         ld = article_ld(a, reviewed_iso, og_image(a.get("og") or a["slug"].replace(".html", "")))
     return head(a["title"], a["description"], a["slug"], extra=a.get("head_extra", "") + ld, og=a.get("og"),
-                og_alt=a.get("og_alt")) + f'''<main id="main" tabindex="-1">
+                og_alt=a.get("og_alt"), paper=bool(a.get("paper"))) + f'''<main id="main" tabindex="-1">
 {head_block}
 <div class="wrap article">
 <article class="prose">

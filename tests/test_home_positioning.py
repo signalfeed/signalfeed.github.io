@@ -27,9 +27,18 @@ class HomePositioningTest(unittest.TestCase):
     def test_subhead_is_word_for_word(self):
         self.assertIn(SUBHEAD, HOME)
 
+    def test_hero_highlight(self):
+        h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
+        self.assertIn('<span class="mark"><em>messy</em> version.</span>', h1)
+
     def test_title_and_description(self):
-        self.assertIn("<title>SignalFeed: Bring us the messy version</title>", HOME)
+        self.assertIn("<title>SignalFeed: Bring us the messy version.</title>", HOME)
         desc = re.search(r'<meta name="description" content="([^"]*)"', HOME).group(1)
+        self.assertEqual(
+            desc,
+            "Messy PDFs, long reports and data you don't quite trust, made usable and checked. "
+            "Fixed quotes. Start with a $49 PDF check.",
+        )
         self.assertLessEqual(len(desc), 160)
 
     def test_result_standard_on_home_and_preflight(self):
