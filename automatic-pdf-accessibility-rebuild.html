@@ -61,7 +61,7 @@
 <p>What a screen reader user gets in the rebuilt file: a document title, then a navigable outline (I. Call to order, II. Public comment, III. Consent agenda with items 3.1 to 3.3, IV. New business with 4.1 and 4.2, V. Adjournment), the water and sewer rate table read with its column headers, and the lettered steps under item 4.2 as a list.</p>
 <h2>How it works</h2>
 <ul>
-<li>Reads the layout of the original: text, font sizes, outline numbering, tables and lists. No AI is involved per document, so the same input always gives the same output.</li>
+<li>Reads the layout of the original: text, font sizes, outline numbering, tables and lists. The same input always gives the same output.</li>
 <li>Rebuilds the document with real structure and exports a tagged PDF (PDF/UA mode).</li>
 <li>Checks every result three ways: the PDF/UA-1 validator, a number check (every number in the original must appear in the rebuilt file, so a fee or date can't silently change), and a structure check that flags documents with suspicious heading patterns.</li>
 <li>Anything that fails a check, and anything that needed OCR (scanned pages), is not shipped; the report names it instead.</li>
