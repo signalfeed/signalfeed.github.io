@@ -1433,3 +1433,22 @@ tbody tr:nth-child(even) { background: #f0f3e9; }
 @media (prefers-reduced-motion: reduce) {
   .workbook-evidence[data-visible] .evidence-track span { animation: none; }
 }
+
+/* ---------- Motion layer ----------
+   Small hover cues, transform and color only, so nothing reflows. Each rule
+   is limited to a fine pointer and is turned off for reduced motion. */
+@media (hover: hover) and (pointer: fine) {
+  .btn, .button, .nav .btn {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+      transform .16s cubic-bezier(.2, .7, .3, 1);
+  }
+  .btn:hover, .button:hover, .nav .btn:hover { transform: translateY(-1px); }
+  .btn:active, .button:active, .nav .btn:active { transform: translateY(0); }
+  .nav a { transition: color .16s ease; }
+  a.card { transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+  a.card:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+  .site-footer a, .foot a { transition: color .16s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .button:hover, .nav .btn:hover, a.card:hover { transform: none; }
+}
