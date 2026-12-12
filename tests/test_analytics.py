@@ -103,9 +103,9 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("rememberCampaign();", self.js)
         self.assertIn("resumeCampaign();", self.js)
         intake = (ROOT / "preflight-intake.html").read_text()
-        self.assertIn('input[name="_next"]', intake)
         self.assertIn("sf_campaign_v1", intake)
-        self.assertIn("searchParams.set", intake)
+        self.assertIn("var nextPage = 'preflight-received.html'", intake)
+        self.assertIn("window.location.assign(nextPage)", intake)
 
     def test_preflight_negotiation_event_is_real(self):
         stage = (ROOT / "preflight-stage.html").read_text()

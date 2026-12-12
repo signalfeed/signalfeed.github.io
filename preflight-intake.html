@@ -123,28 +123,6 @@
     </div>
 
     <p class="simple-fine">If you paid but cannot use the form, reply to the Stripe receipt and tell us. Keep the receipt; it has your payment reference. Do not send personal information in this form. The report is an automated check, not a conformance certificate or a screen-reader test.</p>
-
-<script>
-// The confirmation page opens from an off-site form post. Add the campaign
-// that brought the visitor here to its address, so the lead stays linkedin.
-(function () {
-  var form = document.querySelector('form.intake-form');
-  if (!form) return;
-  form.addEventListener('submit', function () {
-    var next = form.querySelector('input[name="_next"]');
-    if (!next) return;
-    try {
-      var c = JSON.parse(localStorage.getItem('sf_campaign_v1') || 'null') || {};
-      var u = new URL(next.value);
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
-        var v = c[k] || new URLSearchParams(location.search).get(k);
-        if (v) u.searchParams.set(k, v);
-      });
-      next.value = u.toString();
-    } catch (e) {}
-  }, true);
-})();
-</script>
   </div>
 </main>
 
@@ -253,7 +231,18 @@
 
     if (accepted) {
       setStatus('Details received. Opening the confirmation page…');
-      window.location.assign('preflight-received.html');
+      // The form post goes off-site, so this redirect is the last point that
+      // still has the campaign. Keep it on the confirmation page address.
+      var nextPage = 'preflight-received.html';
+      try {
+        var kept = JSON.parse(localStorage.getItem('sf_campaign_v1') || 'null') || {};
+        var q = new URLSearchParams();
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          if (kept[k]) q.set(k, kept[k]);
+        });
+        if (q.toString()) nextPage += '?' + q.toString();
+      } catch (e) {}
+      window.location.assign(nextPage);
     }
   };
 

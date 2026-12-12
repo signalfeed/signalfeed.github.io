@@ -20,9 +20,10 @@ class PreflightIntakeTest(unittest.TestCase):
         self.assertIn("if (!response.ok", self.html)
         self.assertIn("accepted = true", self.html)
         self.assertIn("if (accepted)", self.html)
+        self.assertIn("var nextPage = 'preflight-received.html'", self.html)
         self.assertLess(
             self.html.index("if (accepted)"),
-            self.html.index("window.location.assign('preflight-received.html')"),
+            self.html.index("window.location.assign(nextPage)"),
         )
         self.assertNotIn("mode: 'no-cors'", self.html)
         self.assertNotIn("form.submit()", self.html)
