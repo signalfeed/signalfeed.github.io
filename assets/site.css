@@ -1435,17 +1435,33 @@ tbody tr:nth-child(even) { background: #f0f3e9; }
 }
 
 /* ---------- Motion layer ----------
-   Small hover cues, transform and color only, so nothing reflows. Each rule
-   is limited to a fine pointer and is turned off for reduced motion. */
+   One timing scale for the buyer pages. Every hover lift carries a
+   transparent pad under the box, so a pointer resting on the bottom edge
+   cannot fall outside the target when the box moves up. */
+:root {
+  --motion-quick: .16s;
+  --motion-base: .2s;
+  --motion-ease: cubic-bezier(.2, .7, .3, 1);
+  --motion-drift: 9s;
+}
 @media (hover: hover) and (pointer: fine) {
   .btn, .button, .nav .btn {
-    transition: background-color .18s ease, border-color .18s ease, color .18s ease,
-      transform .16s cubic-bezier(.2, .7, .3, 1);
+    position: relative;
+    transition: background-color var(--motion-quick) ease, border-color var(--motion-quick) ease,
+      color var(--motion-quick) ease, transform var(--motion-quick) var(--motion-ease);
+  }
+  .btn::after, .button::after, .nav .btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 6px;
   }
   .btn:hover, .button:hover, .nav .btn:hover { transform: translateY(-1px); }
   .btn:active, .button:active, .nav .btn:active { transform: translateY(0); }
-  .nav a { transition: color .16s ease; }
-  .site-footer a, .foot a { transition: color .16s ease; }
+  .nav a { transition: color var(--motion-quick) ease; }
+  .site-footer a, .foot a { transition: color var(--motion-quick) ease; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn:hover, .button:hover, .nav .btn:hover { transform: none; }
