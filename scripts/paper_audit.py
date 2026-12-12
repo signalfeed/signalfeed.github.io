@@ -604,7 +604,7 @@ def main() -> int:
     worst = min((p["ratio"] for r in results for p in r["pairs"]), default=0)
 
     lines = ["# E5 paper audit — computed, no browser", "",
-             f"Viewports: {PHONE}px and {DESKTOP}px. Pages: {', '.join(PAGES)}. Viewport for contrast: {PHONE}px. "
+             f"Viewports: {PHONE}px and {DESKTOP}px. Pages: {', '.join(PAGES)}. "
              f"Targets: {BODY_MIN}:1 body text, {LARGE_MIN}:1 large text and UI borders.", "",
              f"- Text/background pairs checked: **{total_pairs}**",
              f"- Lowest ratio found: **{worst:.2f}:1**",
