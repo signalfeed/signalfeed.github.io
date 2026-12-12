@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f6f2e7"/>
+<path fill="#11342f" d="M808 0h392v630H808z"/>
+<g font-family="Arial" fill="#102d31">
+<text x="67" y="83" font-size="36" font-weight="bold">SignalFeed</text>
+<text x="740" y="80" text-anchor="end" font-size="20" font-weight="bold" letter-spacing="2">PUBLIC RECORDS</text>
+<path stroke="#81978e" stroke-width="2" d="M68 116h672M68 430h672"/>
+<g font-family="Georgia" font-size="74">
+<text x="63" y="249">The Title II</text>
+<text x="63" y="339" fill="#08574e">PDF backlog</text>
+</g>
+<text x="67" y="506" font-size="36" font-weight="bold">Explore the public data</text>
+<text x="68" y="556" font-size="27">Scope and limits included</text>
+</g>
+<g transform="translate(1004 315)">
+<rect x="-116" y="-155" width="232" height="310" fill="#53897b" transform="rotate(-13)"/>
+<rect x="-116" y="-155" width="232" height="310" fill="#ead5a0" transform="rotate(10)"/>
+<path d="M-116 -155H56L116 -95V155H-116Z" fill="#fcfaf2"/>
+<path d="M56 -155v60h60" fill="#a2cfc2"/>
+<path stroke="#163831" stroke-width="13" d="M-84 -92H23M-84 -59H63"/>
+<path stroke="#558175" stroke-width="7" d="M-84 -15H79M-84 9H79M-84 33H25M-84 80H78M-84 104H10"/>
+<circle cx="87" cy="118" r="56" fill="#f5b54e"/>
+<path d="M63 118h47m-20 -20 20 20-20 20" stroke="#11342f" stroke-width="7" fill="none"/>
+</g></svg>

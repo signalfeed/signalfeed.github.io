@@ -368,7 +368,19 @@ def product_ld(body, slug):
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
 
+# Versioned share cards. Keep generated metadata and article schema in sync.
+SHARE_CARDS = {
+    "data-center-agenda-watch": ("agenda-watch-20261212", "SignalFeed Agenda Watch. Data centers on local agendas. Weekly list with links to public meeting records."),
+    "remediation-partners": ("agency-pdf-20261212", "SignalFeed white-label PDF production for agencies. Five-page pilot for $15 for public, text-based PDFs."),
+    "pdf-remediation-before-after": ("pdf-example-20261212", "SignalFeed before and after. Compare two versions of a fictional meeting notice."),
+    "title-ii-pdf-backlog-index": ("pdf-backlog-20261212", "SignalFeed Title II PDF backlog. Explore the public data, scope and limits."),
+}
+
+
 def article(a):
+    card = SHARE_CARDS.get(a.get("og") or a["slug"].removesuffix(".html"))
+    if card:
+        a = dict(a, og=card[0], og_alt=card[1])
     body = first_party_offer_links(a["body"])
     srcs = a.get("_src") or (f"src/{a['slug'][:-5]}.json",)
     reviewed, reviewed_iso = review_date(a, srcs)
