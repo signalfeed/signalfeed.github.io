@@ -84,7 +84,7 @@ async function check(file) {
     "These basic signals do not establish that the PDF is accessible; they do not test reading order, tag correctness or whether every description is meaningful." +
     "</p><table><caption class='note' style='text-align:left'>Basic structural signals</caption><thead><tr><th scope='col'>Signal</th><th scope='col'>Result</th><th scope='col'>Details</th></tr></thead><tbody>" +
     rows.map(r => "<tr><th scope='row'>" + r[0] + "</th><td class='" + r[1] + "'>" + icon[r[1]] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody></table>" +
-    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the written report? The $49 pre-flight check adds the PDF/UA-1 result, tag counts, title and language, headings, alt text, tables, forms and scans, with a rebuild fit call. <a href='https://signalfeed.dev/preflight.html'>Check one PDF — $49</a>.</p>";
+    "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. For $49, get a written report with PDF/UA-1 results, structure counts and a recommendation on whether to rebuild the file. <a href='https://signalfeed.dev/preflight.html'>Check one PDF — $49</a>.</p>";
   $("status").textContent = "Done: " + file.name + ".";
 }
 $("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) check(f).catch(err => { $("status").textContent = "Something went wrong: " + err.message; }); });

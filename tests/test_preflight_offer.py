@@ -23,3 +23,13 @@ class PreflightOffer(unittest.TestCase):
             page = (ROOT / file).read_text()
             self.assertIn('full refund minus processing fees even after delivery',page)
             self.assertNotRegex(page.lower(),r'fee is earned|refund if out of scope|fit call|not-a-rebuild call')
+
+    def test_written_service_across_site(self):
+        for path in [*ROOT.glob('*.html'), ROOT / 'checker.js', ROOT / 'src/checker-script.html']:
+            match = re.search(r'\b(?:fit|rebuild|discovery|quick)\s+call\b', path.read_text(), re.I)
+            self.assertIsNone(match, path.name)
+        self.assertIn('written report', (ROOT / 'checker.js').read_text())
+
+    def test_private_intake_not_advertised(self):
+        self.assertIn('noindex', (ROOT / 'sizing-intake.html').read_text())
+        self.assertNotIn('/sizing-intake.html', (ROOT / 'sitemap.xml').read_text())

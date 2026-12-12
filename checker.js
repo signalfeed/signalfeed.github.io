@@ -168,7 +168,7 @@ function actionsHTML(extra) {
 }
 
 function preflightCTA() {
-  return "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. Want the written report? The $49 pre-flight check adds the PDF/UA-1 result, tag counts, title and language, headings, alt text, tables, forms and scans, with a rebuild fit call. <a href='https://signalfeed.dev/preflight.html' data-ga-event='preflight_checker_result'>Check one PDF — $49</a>.</p>";
+  return "<p class='note'>These are first-pass signals, not a full PDF/UA conformance test. For $49, get a written report with PDF/UA-1 results, structure counts and a recommendation on whether to rebuild the file. <a href='https://signalfeed.dev/preflight.html' data-ga-event='preflight_checker_result'>Check one PDF — $49</a>.</p>";
 }
 
 function summaryPreview(text) {

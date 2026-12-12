@@ -9,6 +9,20 @@ SITE = "https://signalfeed.dev/"
 
 
 class SeoTest(unittest.TestCase):
+    def test_readiness_collections_are_linked(self):
+        for source, hub, prefix in [
+            ("title-ii-pdf-backlog-wisconsin.html", "wi-readiness-cities.html", "wi-readiness-"),
+            ("title-ii-pdf-guide.html", "sd-readiness-districts.html", "sd-readiness-"),
+        ]:
+            self.assertIn(f'href="{hub}"', (ROOT / source).read_text())
+            page = (ROOT / hub).read_text()
+            children = set(re.findall(r'<a [^>]*href="(' + prefix + r'[^"]+\.html)"', page))
+            self.assertIn(f'href="{hub}"', (ROOT / 'guides.html').read_text())
+            children.discard(hub)
+            self.assertEqual(len(children), 9)
+            for name in children:
+                self.assertTrue((ROOT / name).is_file(), name)
+
     def test_robots_points_to_sitemap(self):
         text = (ROOT / "robots.txt").read_text()
         self.assertIn("Sitemap: https://signalfeed.dev/sitemap.xml", text)

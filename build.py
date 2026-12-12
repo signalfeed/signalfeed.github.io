@@ -275,6 +275,8 @@ def state_card(a):
     name = a["h1"].split(":")[0]
     links = [(f"title-ii-pdf-backlog-{p}{key}.html", label) for p, label in EDITIONS if p != pre]
     links = [(sl, label) for sl, label in links if sl in SLUGS]
+    if key == "wisconsin" and not pre:
+        links.append(("wi-readiness-cities.html", "PDF readiness in nine cities"))
     if not links: return ""
     items = "".join(f'<li><a href="{sl}">{html.escape(name)}: {label}</a></li>' for sl, label in links)
     return f'<div class="card"><h2>More on {html.escape(name)}</h2><ul>{items}</ul></div>'

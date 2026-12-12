@@ -22,9 +22,9 @@ FIX = {
 }
 
 
-OFFER = ("If this is useful, start with the $49 pre-flight on one public document from your site (an agenda, minutes, a budget or a report, not a completed form or anything holding "
-         "personal or student information). The report covers one PDF up to 200 pages, names what passes and what fails the automated checks, and ends with a fit call for a text-only rebuild. "
-         "Larger jobs are quoted from page counts and document types, which our tools measure automatically.")
+OFFER = ("For $49, find out whether a text-only rebuild makes sense for one public PDF of up to 200 pages. "
+         "Within two business days of receiving your link, we’ll send a written report with the PDF/UA-1 results and a recommended next step. "
+         "Choose a document without personal, student or health information. A rebuild costs extra.")
 
 
 def pct(v):
