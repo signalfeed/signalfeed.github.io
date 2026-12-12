@@ -21,6 +21,23 @@ class VerapdfReportPageTests(unittest.TestCase):
     def test_every_page_has_language_description_and_image_alt(self):
         self.assertEqual(check_reports(ROOT), [])
 
+    def test_public_reports_reject_raw_output_and_stale_files(self):
+        from tempfile import TemporaryDirectory
+        from scripts.verapdf_reports import report_pdf
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in REPORTS:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / relative).read_bytes())
+                report_pdf(path).write_bytes(report_pdf(ROOT / relative).read_bytes())
+            self.assertEqual(check_reports(root), [])
+            path.write_text(path.read_text() + "<!-- /private/tmp/raw -->")
+            report_pdf(path).write_bytes(b"changed")
+            errors = check_reports(root)
+            self.assertTrue(any("private report data" in e for e in errors))
+            self.assertTrue(any("stale PDF" in e for e in errors))
+
     def test_normalizer_fills_missing_metadata(self):
         page = (
             '<!DOCTYPE HTML><html><head><title>Report</title></head>'

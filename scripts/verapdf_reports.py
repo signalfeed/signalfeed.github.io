@@ -1,6 +1,6 @@
 """Regenerate the veraPDF report pages with complete document metadata.
 
-The six report pages are HTML copies of veraPDF validation output.  They must
+The six report pages are summaries of automated validation results.  They must
 carry a document language, a description and alt text for every image.  This
 module adds those fields and can be run again after a report is replaced.
 
@@ -13,6 +13,7 @@ The build calls ``check_reports`` so a page cannot ship without the fields.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -25,53 +26,53 @@ ROOT = Path(__file__).resolve().parents[1]
 # validates and whether the sample is the before or after version.
 REPORTS: Dict[str, Dict[str, str]] = {
     "downloads/samples/sample-1-final.pdf-ua1.html": {
-        "title": "veraPDF PDF/UA-1 report: West St. Paul council agenda sample | SignalFeed.dev",
+        "title": "PDF/UA-1 report: West St. Paul council agenda sample | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the rebuilt 4-page West "
+            "PDF/UA-1 validation report for the rebuilt 4-page West "
             "St. Paul City Council meeting agenda sample (sample 1)."
         ),
     },
     "downloads/samples/sample-2-final.pdf-ua1.html": {
-        "title": "veraPDF PDF/UA-1 report: Brooklyn Park council agenda sample | SignalFeed.dev",
+        "title": "PDF/UA-1 report: Brooklyn Park council agenda sample | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the rebuilt 1-page Brooklyn "
+            "PDF/UA-1 validation report for the rebuilt 1-page Brooklyn "
             "Park special City Council meeting agenda sample (sample 2)."
         ),
     },
     "downloads/samples/sample-3-final.pdf-ua1.html": {
-        "title": "veraPDF PDF/UA-1 report: St. Augusta fee schedule sample | SignalFeed.dev",
+        "title": "PDF/UA-1 report: St. Augusta fee schedule sample | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the rebuilt 6-page City of "
+            "PDF/UA-1 validation report for the rebuilt 6-page City of "
             "St. Augusta 2026 fee schedule sample (sample 3)."
         ),
     },
     "downloads/autotag-demo/after-pdf-ua-report.html": {
-        "title": "veraPDF PDF/UA-1 report: Sampleton agenda after rebuild | SignalFeed.dev",
+        "title": "PDF/UA-1 report: Sampleton agenda after rebuild | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the Sampleton city agenda "
+            "PDF/UA-1 validation report for the Sampleton city agenda "
             "after the accessibility rebuild. The rebuilt file passes PDF/UA-1."
         ),
     },
     "downloads/autotag-demo/before-pdf-ua-report.html": {
-        "title": "veraPDF PDF/UA-1 report: Sampleton agenda before rebuild | SignalFeed.dev",
+        "title": "PDF/UA-1 report: Sampleton agenda before rebuild | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the untagged Sampleton city "
+            "PDF/UA-1 validation report for the untagged Sampleton city "
             "agenda before the accessibility rebuild. The source file fails PDF/UA-1."
         ),
     },
     "downloads/meeting-agenda.pdf-ua1.html": {
-        "title": "veraPDF PDF/UA-1 report: rebuilt meeting agenda | SignalFeed.dev",
+        "title": "PDF/UA-1 report: rebuilt meeting agenda | SignalFeed.dev",
         "description": (
-            "veraPDF PDF/UA-1 validation report for the rebuilt public meeting "
+            "PDF/UA-1 validation report for the rebuilt public meeting "
             "agenda sample."
         ),
     },
 }
 
-DEFAULT_TITLE = "veraPDF PDF/UA-1 validation report | SignalFeed.dev"
-DEFAULT_DESCRIPTION = "veraPDF PDF/UA-1 validation report for a rebuilt PDF sample."
-LOGO_ALT = "veraPDF logo"
-IMAGE_ALT = "Image in the veraPDF validation report"
+DEFAULT_TITLE = "PDF/UA-1 validation report | SignalFeed.dev"
+DEFAULT_DESCRIPTION = "PDF/UA-1 validation report for a rebuilt PDF sample."
+LOGO_ALT = "Report logo"
+IMAGE_ALT = "Image in the validation report"
 
 
 def report_paths(root: Path = ROOT) -> List[Path]:
@@ -200,6 +201,12 @@ def check_text(text: str) -> List[str]:
     return problems
 
 
+def report_pdf(path: Path) -> Path:
+    name = path.name.replace(".pdf-ua1.html", ".pdf").replace(
+        "-pdf-ua-report.html", "-sampleton-agenda.pdf")
+    return path.with_name(name)
+
+
 def check_reports(root: Path = ROOT) -> List[str]:
     """Return every metadata problem in every generated report page."""
     root = Path(root)
@@ -209,7 +216,13 @@ def check_reports(root: Path = ROOT) -> List[str]:
         if not path.exists():
             problems.append(f"{relative}: file is missing")
             continue
-        for problem in check_text(path.read_text(encoding="utf-8", errors="replace")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"vera\s*pdf|/Users/|/private/tmp/|data:image/", text, re.I):
+            problems.append(f"{relative}: private report data")
+        pdf = report_pdf(path)
+        if not pdf.is_file() or hashlib.sha256(pdf.read_bytes()).hexdigest() not in text or pdf.name not in text:
+            problems.append(f"{relative}: missing or stale PDF reference")
+        for problem in check_text(text):
             problems.append(f"{relative}: {problem}")
     # Catch a new report page that is not in the manifest.  It still has to
     # pass the same metadata check; a fallback description is added on write.
