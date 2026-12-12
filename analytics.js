@@ -8,6 +8,44 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
+  // The paid intake and the request form are off-site, so the link back can
+  // drop the query string. Keep the first campaign the visitor arrived with,
+  // and put it back on the lead page before GA4 reads the URL.
+  var CAMP_KEY = 'sf_campaign_v1';
+  var CAMP_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function readCampaign() {
+    try { return JSON.parse(localStorage.getItem(CAMP_KEY) || 'null') || {}; } catch (e) { return {}; }
+  }
+  function rememberCampaign() {
+    var found = {}, any = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      CAMP_PARAMS.forEach(function (k) { var v = q.get(k); if (v) { found[k] = v; any = true; } });
+    } catch (e) {}
+    if (!any) return;
+    try { localStorage.setItem(CAMP_KEY, JSON.stringify(found)); } catch (e) {}
+  }
+  function campaign() {
+    var c = readCampaign();
+    try {
+      var q = new URLSearchParams(location.search);
+      CAMP_PARAMS.forEach(function (k) { var v = q.get(k); if (v) c[k] = v; });
+    } catch (e) {}
+    return c;
+  }
+  function resumeCampaign() {
+    if (!/^\/preflight-received(?:\.html)?$/.test(location.pathname)) return;
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.get('utm_source')) return;
+      var c = readCampaign();
+      if (!c.utm_source) return;
+      CAMP_PARAMS.forEach(function (k) { if (c[k]) u.searchParams.set(k, c[k]); });
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
+  }
+  rememberCampaign();
+  resumeCampaign();
   var pageLocation = location.origin + location.pathname;
   try {
     var clean = new URL(location.href);
@@ -172,22 +210,22 @@
 
   // A confirmed pre-flight request lands on its received page. This is a
   // lead signal, not a claim about what happened in the external form. Send
-  // it once per session so a reload or back-navigation does not double count.
+  // it through gtag, once per session, so it joins the real session and the
+  // campaign that resumeCampaign() restored above.
   if (/^\/preflight-received(?:\.html)?$/.test(location.pathname)) {
     var leadKey = 'sf_lead_preflight';
     var leadSent = false;
     try { leadSent = !!sessionStorage.getItem(leadKey); } catch (e) {}
     if (!leadSent) {
       try { sessionStorage.setItem(leadKey, '1'); } catch (e) {}
-      // Send the lead as a direct hit. gtag can be delayed or blocked on a
-      // fast exit, and a queued event would then be lost. One hit per session.
-      var leadHit = 'https://www.google-analytics.com/g/collect?v=2&tid=' + ID +
-        '&cid=' + encodeURIComponent(cid) + '&sid=' + sid +
-        '&en=generate_lead&ep.lead_type=preflight' +
-        '&dl=' + encodeURIComponent(pageLocation) +
-        '&dt=' + encodeURIComponent(document.title) + '&_s=1&sct=1&seg=0';
-      if (navigator.sendBeacon) navigator.sendBeacon(leadHit, '');
-      else fetch(leadHit, { method: 'POST', keepalive: true, mode: 'no-cors' }).catch(function () {});
+      var lc = campaign();
+      ev('generate_lead', {
+        lead_type: 'preflight',
+        campaign_source: lc.utm_source || '(not set)',
+        campaign_medium: lc.utm_medium || '(not set)',
+        campaign_name: lc.utm_campaign || '(not set)',
+        campaign_content: lc.utm_content || '(not set)'
+      });
     }
   }
 

@@ -83,9 +83,9 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("sf_lead_preflight", self.js)
         self.assertIn("sessionStorage.getItem(leadKey)", self.js)
         self.assertIn("sessionStorage.setItem(leadKey, '1')", self.js)
-        self.assertIn("en=generate_lead", self.js)
-        self.assertIn("ep.lead_type=preflight", self.js)
-        self.assertEqual(self.js.count("navigator.sendBeacon(leadHit"), 1)
+        self.assertIn("ev('generate_lead'", self.js)
+        self.assertIn("lead_type: 'preflight'", self.js)
+        self.assertNotIn("en=generate_lead", self.js)
         self.assertIn("requestIdleCallback", self.js)
         self.assertIn("addEventListener('load'", self.js)
         self.assertIn("passive: true", self.js)
@@ -93,6 +93,28 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("data-sf-invalid", self.js)
         self.assertNotIn("e.target.value", self.js)
         self.assertLess(len(self.js.encode("utf-8")), 12000)
+
+    def test_preflight_campaign_survives_the_lead_page(self):
+        for token in (
+            "sf_campaign_v1", "CAMP_PARAMS", "rememberCampaign", "resumeCampaign",
+            "history.replaceState", "utm_campaign",
+        ):
+            self.assertIn(token, self.js)
+        self.assertIn("rememberCampaign();", self.js)
+        self.assertIn("resumeCampaign();", self.js)
+        intake = (ROOT / "preflight-intake.html").read_text()
+        self.assertIn('input[name="_next"]', intake)
+        self.assertIn("sf_campaign_v1", intake)
+        self.assertIn("searchParams.set", intake)
+
+    def test_preflight_negotiation_event_is_real(self):
+        stage = (ROOT / "preflight-stage.html").read_text()
+        self.assertIn("negotiation_started", stage)
+        self.assertIn("sfTrack('negotiation_started'", stage)
+        self.assertIn("lead_type: 'preflight'", stage)
+        self.assertIn("campaign_source: c.utm_source", stage)
+        self.assertIn('name="robots" content="noindex"', stage)
+        self.assertIn("utm_campaign=first_customer_2026_12", stage)
 
     def test_tool_events(self):
         checker = (ROOT / "checker.js").read_text()
