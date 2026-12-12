@@ -430,6 +430,42 @@
   text-underline-offset: 3px;
 }
 
+/* ---------- Tasteful motion layer (simple pages) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .simple-card, .simple-link, .simple-field input, .simple-field textarea,
+  .simple-check, .simple-actions .btn, .simple-form .btn {
+    transition: transform var(--motion-quick) var(--motion-ease), box-shadow var(--motion-quick) var(--motion-ease),
+      background-color var(--motion-quick) var(--motion-ease), border-color var(--motion-quick) var(--motion-ease),
+      color var(--motion-quick) var(--motion-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .simple-card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(25,43,61,.08); }
+    .simple-link:hover { transform: translateX(2px); }
+  }
+  .simple-actions .btn, .simple-form .btn { animation: sp-cta-breathe 3.6s ease-in-out infinite; }
+  .simple-status-mark { animation: sp-badge-pulse 2.6s ease-in-out infinite; }
+}
+
+@keyframes sp-cta-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(10,27,42,0); }
+  50% { box-shadow: 0 0 0 7px rgba(217,255,63,.16); }
+}
+@keyframes sp-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-card, .simple-link, .simple-field input, .simple-field textarea,
+  .simple-check, .simple-actions .btn, .simple-form .btn, .simple-status-mark {
+    animation: none; transition: none;
+  }
+  .simple-card:hover, .simple-link:hover { transform: none; }
+}
+@media (max-width: 760px) {
+  .simple-actions .btn, .simple-form .btn, .simple-status-mark { animation: none; }
+}
+
 @media (max-width: 720px) {
   .simple-bar .wrap {
     height: 60px;
