@@ -344,6 +344,8 @@
   line-height: 1.55;
 }
 .pf-source a { color: var(--sf-night); }
+.pf-hero .pf-source { color: var(--sf-night-copy); }
+.pf-hero .pf-source a { color: var(--sf-copper); text-decoration: underline; }
 
 /* Sections */
 .pf-section { padding-block: clamp(56px, 7vw, 96px); }
