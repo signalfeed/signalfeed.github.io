@@ -57,7 +57,7 @@
 <p>The report lists each failed rule as a clause number (for example 7.18.1), a short description and how many objects failed it. Fix by clause, not by count: one wrong setting can fail hundreds of objects.</p>
 <h2>7.4.2: headings that are really paragraphs</h2>
 <p><strong>Symptom:</strong> the document looks fine and its tags panel shows headings, but the validator fails clause 7.4.2.</p>
-<p><strong>Cause:</strong> the exporter wrote custom tag names (here "Heading 1") and then role-mapped them to <code>/P</code>, a plain paragraph, in the document's RoleMap. Assistive technology follows the role map, so screen-reader users get no headings to jump between. We saw this with LibreOffice's tagged PDF export.</p>
+<p><strong>Cause:</strong> the exporter wrote custom tag names (here "Heading 1") and then role-mapped them to <code>/P</code>, a plain paragraph, in the document's RoleMap. Assistive technology follows the role map, so screen-reader users get no headings to jump between.</p>
 <p><strong>Fix:</strong> correct the role map so each custom heading tag maps to <code>/H1</code>, <code>/H2</code> and so on, or export from a tool that writes standard heading tags (Microsoft Word with "Document structure tags for accessibility" turned on). We patch the RoleMap entry directly and save incrementally, then re-validate.</p>
 <h2>7.18.1: form fields without a description</h2>
 <p><strong>Symptom:</strong> fillable fields fail clause 7.18.1.</p>
