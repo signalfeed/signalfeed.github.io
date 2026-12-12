@@ -75,3 +75,9 @@ class HomePositioningTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_no_share_card_carries_the_messy_headline(self):
+        cards = sorted((ROOT / "assets/og").glob("*.svg"))
+        self.assertTrue(cards, "no og card sources found")
+        hits = [c.name for c in cards if MESSY.lower() in c.read_text(encoding="utf-8").lower()]
+        self.assertEqual(hits, [], "og card source still headlines the messy line: " + ", ".join(hits))

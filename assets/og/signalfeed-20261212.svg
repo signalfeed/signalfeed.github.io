@@ -28,18 +28,18 @@
     <rect width="40" height="40" rx="12" fill="none" stroke="#0a1b2a" stroke-width="2.2"/>
     <path d="M8 25c4-8 6.5-8 10.5 0s6.5 8 14-10" fill="none" stroke="#0a1b2a" stroke-width="2.8" stroke-linecap="round"/>
     <text x="56" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0a1b2a">SignalFeed<tspan fill="#5a6875">.dev</tspan></text>
-    <text x="57" y="46" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="#5a6875">PUBLIC DOCUMENTS, MEASURED</text>
+    <text x="57" y="46" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="#5a6875">PUBLIC INFORMATION STUDIO</text>
   </g>
 
   <!-- headline -->
   <g transform="translate(72 176)">
     <rect y="-26" width="34" height="2" fill="#0a1b2a" opacity=".5"/>
     <text x="46" y="-20" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#2d3d4b">DOCUMENTS · DATA · TOOLS</text>
-    <text y="52" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Bring us the</text>
-    <rect x="152" y="70" width="196" height="54" rx="2" fill="#d9ff3f"/>
-    <text y="118" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">messy <tspan font-style="italic">version.</tspan></text>
-    <text y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">A PDF a screen reader can't follow. A 300-page budget.</text>
-    <text y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">We check every file and show you what passed.</text>
+    <text y="52" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Public information.</text>
+    <rect x="150" y="70" width="164" height="52" rx="2" fill="#d9ff3f"/>
+    <text y="118" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Made <tspan font-style="italic">useful.</tspan></text>
+    <text y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">PDFs rebuilt. Public records made comparable.</text>
+    <text y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">Small tools that help people decide.</text>
   </g>
 
   <!-- entry offer -->
