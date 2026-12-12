@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/assets/site.css?v=54b375a2">
 <style>.wrap{max-width:760px;margin:0 auto;padding:40px 20px 72px}li{margin:.45em 0}</style>
-<script src="/analytics.js?v=3cd86723" defer></script>
+<script src="/analytics.js?v=b376e9e1" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy and analytics — SignalFeed.dev", "description": "What SignalFeed.dev measures, which cookies it sets, and how to opt out.", "url": "https://signalfeed.dev/privacy.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
 </head>
 <body>
@@ -36,14 +36,14 @@
 <h2>What we measure</h2>
 <ul>
 <li><strong>Cloudflare Web Analytics.</strong> Cloudflare counts aggregate page views and speed. It sets no cookies for this. Cloudflare states that it does not collect visitors&#39; personal data.</li>
-<li><strong>Google Analytics 4 (G-LFZY0PMM7Q).</strong> Google records page views and interaction events: link and CTA clicks, form opens, form starts, submits and validation errors (form names only, never answers), scroll depth, public download link names, outgoing link domains and paths, free-tool use counts and results, data portal filter and pack choices, export formats and row counts, account actions (sign-in, account creation, password reset and sign-out), one pre-flight confirmation and one purchase confirmation on a download page. We do not send names, email addresses, form answers, names of files you choose to check, or file contents. Page URLs are sent without checkout session IDs. Google does not log or store IP addresses; it uses them for coarse location and then discards them. Ad personalization and Google signals are off.</li>
+<li><strong>Google Analytics 4 (G-LFZY0PMM7Q).</strong> Google records page views and interaction events: link and CTA clicks, form opens, form starts, submits and validation errors (form names only, never answers), scroll depth, public download link names, outgoing link domains and paths, free-tool use counts and results, data portal filter and pack choices, export formats and row counts, account actions (sign-in, account creation, password reset and sign-out) and a pre-flight form acceptance signal. We do not send names, email addresses, form answers, names of files you choose to check, or file contents. Page URLs are sent without checkout session IDs. Google does not log or store IP addresses; it uses them for coarse location and then discards them. Ad personalization and Google signals are off.</li>
 </ul>
 <h2>Pre-flight intake</h2>
 <p>If you send the pre-flight intake form, FormSubmit processes the email address, public file link, page count and notes, and sends them to our intake inbox. We use them to check the paid order, check the file scope and send the report. Do not send personal, student or medical information. FormSubmit's privacy policy is at <a href="https://formsubmit.co/privacy">formsubmit.co/privacy</a>.</p>
 <h2>Cookies</h2>
 <p>Google Analytics sets cookies named <code>_ga</code> and <code>_ga_&lt;id&gt;</code>, which last up to two years. They help count returning visits. They are not used for advertising.</p>
 <h2>Local storage</h2>
-<p>Two small first-party settings stay in your browser&#39;s local storage, not in cookies. <code>sf_campaign_v1</code> remembers the campaign that brought you here, so a later page can report it. <code>sf_internal</code> marks our own browsers: a marked browser sends nothing to Google Analytics or Cloudflare. Clear either one in your browser settings; the rest of the site still works.</p>
+<p>We use <code>sf_internal</code> in local storage to exclude our own browsers from analytics. In session storage, we use the most recent campaign with a source in this tab for up to 30 minutes. A timestamp links an accepted pre-flight form to its confirmation page for up to two minutes. A separate flag limits that event to once per tab session. These settings contain no form answers. Clearing them does not affect your order.</p>
 <h2>What we do not do</h2>
 <ul>
 <li>We do not sell or share personal data.</li>

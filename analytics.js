@@ -15,48 +15,39 @@
     document.documentElement.setAttribute('data-sf-internal', '1');
     return;
   }
+  // A download URL establishes neither payment nor its amount. Keep it private.
+  if (/^\/d(?:\/|$)/i.test(location.pathname)) return;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('js', new Date());
-  // The paid intake and the request form are off-site, so the link back can
-  // drop the query string. Keep the first campaign the visitor arrived with,
-  // and put it back on the lead page before GA4 reads the URL.
-  var CAMP_KEY = 'sf_campaign_v1';
+  // Most recent complete source in this tab, never a claim about discovery.
+  var CAMP_KEY = 'sf_campaign_v2';
   var CAMP_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-  function readCampaign() {
-    try { return JSON.parse(localStorage.getItem(CAMP_KEY) || 'null') || {}; } catch (e) { return {}; }
-  }
   function rememberCampaign() {
-    var found = {}, any = false;
     try {
       var q = new URLSearchParams(location.search);
-      CAMP_PARAMS.forEach(function (k) { var v = q.get(k); if (v) { found[k] = v; any = true; } });
+      if (!q.get('utm_source')) return;
+      var c = { at: Date.now() };
+      CAMP_PARAMS.forEach(function (k) {
+        var v = q.get(k);
+        if (v && /^[a-z0-9 _.-]{1,100}$/i.test(v)) c[k] = v;
+      });
+      if (c.utm_source) sessionStorage.setItem(CAMP_KEY, JSON.stringify(c));
+      else sessionStorage.removeItem(CAMP_KEY);
     } catch (e) {}
-    if (!any) return;
-    try { localStorage.setItem(CAMP_KEY, JSON.stringify(found)); } catch (e) {}
   }
   function campaign() {
-    var c = readCampaign();
     try {
-      var q = new URLSearchParams(location.search);
-      CAMP_PARAMS.forEach(function (k) { var v = q.get(k); if (v) c[k] = v; });
+      var c = JSON.parse(sessionStorage.getItem(CAMP_KEY));
+      var age = Date.now() - c.at;
+      if (age >= 0 && age < 1800000) return c;
     } catch (e) {}
-    return c;
+    return {};
   }
-  function resumeCampaign() {
-    if (!/^\/preflight-received(?:\.html)?$/.test(location.pathname)) return;
-    try {
-      var u = new URL(location.href);
-      if (u.searchParams.get('utm_source')) return;
-      var c = readCampaign();
-      if (!c.utm_source) return;
-      CAMP_PARAMS.forEach(function (k) { if (c[k]) u.searchParams.set(k, c[k]); });
-      history.replaceState(null, '', u.toString());
-    } catch (e) {}
-  }
-  rememberCampaign();
-  resumeCampaign();
+  try { localStorage.removeItem('sf_campaign_v1'); } catch (e) {}
+  var receipt = /^\/preflight-received(?:\.html)?$/.test(location.pathname);
+  if (!receipt) rememberCampaign();
   var pageLocation = location.origin + location.pathname;
   try {
     var clean = new URL(location.href);
@@ -219,41 +210,30 @@
   }
   window.addEventListener('scroll', scrollTrack, { passive: true });
 
-  // A confirmed pre-flight request lands on its received page. This is a
-  // lead signal, not a claim about what happened in the external form. Send
-  // it through gtag, once per session, so it joins the real session and the
-  // campaign that resumeCampaign() restored above.
-  if (/^\/preflight-received(?:\.html)?$/.test(location.pathname)) {
-    var leadKey = 'sf_lead_preflight';
-    var leadSent = false;
-    try { leadSent = !!sessionStorage.getItem(leadKey); } catch (e) {}
-    if (!leadSent) {
-      try { sessionStorage.setItem(leadKey, '1'); } catch (e) {}
-      var lc = campaign();
-      ev('generate_lead', {
-        lead_type: 'preflight',
-        campaign_source: lc.utm_source || '(not set)',
-        campaign_medium: lc.utm_medium || '(not set)',
-        campaign_name: lc.utm_campaign || '(not set)',
-        campaign_content: lc.utm_content || '(not set)'
-      });
-    }
+  // A short-lived, single-use marker contains no form data. Fail closed if
+  // storage is unavailable. Form acceptance is not buyer or payment evidence.
+  var marker = 'sf_preflight_accepted';
+  if (/^\/preflight-intake(?:\.html)?$/.test(location.pathname)) {
+    window.sfPreflightAccepted = function () {
+      try { sessionStorage.setItem(marker, String(Date.now())); } catch (e) {}
+    };
   }
-
-  // Purchase confirmation on a digital delivery page. Unchanged.
-  var m = location.pathname.match(/^\/d\/([0-9a-f]{32})\/?$/);
-  if (!m) return;
-  var P = {
-    '44955a8d014a2ecd83597f9607bcc288': ['qfybb', 'Full template pack', 24],
-    'cc03783737fdd1d10c53dacf29e44e57': ['income-expense-tracker-excel', 'Income & Expense Tracker for Excel', 12],
-    'e5924686d7b14ea27196b489c89747b0': ['pto-tracker-excel', 'PTO & Leave Tracker for Excel', 12]
-  };
-  var it = P[m[1]];
-  if (!it) return;
-  var key = 'sf_purchase_' + m[1];
-  var done = false;
-  try { done = !!localStorage.getItem(key); } catch (e) {}
-  if (done) return;
-  try { localStorage.setItem(key, '1'); } catch (e) {}
-  ev('purchase', { transaction_id: key + '-' + Date.now(), value: it[2], currency: 'USD', items: [{ item_id: it[0], item_name: it[1], price: it[2], quantity: 1 }] });
+  if (receipt) {
+    var leadKey = 'sf_lead_preflight';
+    try {
+      var stamp = Number(sessionStorage.getItem(marker));
+      sessionStorage.removeItem(marker);
+      var age = Date.now() - stamp;
+      if (!stamp || !(age >= 0 && age < 120000) || sessionStorage.getItem(leadKey)) return;
+      sessionStorage.setItem(leadKey, '1');
+    } catch (e) { return; }
+    var lc = campaign();
+    ev('generate_lead', {
+      lead_type: 'preflight',
+      campaign_source: lc.utm_source || '(not set)',
+      campaign_medium: lc.utm_medium || '(not set)',
+      campaign_name: lc.utm_campaign || '(not set)',
+      campaign_content: lc.utm_content || '(not set)'
+    });
+  }
 })();

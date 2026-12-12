@@ -23,17 +23,12 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertIn("data-ga-event", self.js)
         self.assertIn("preflight_request", (ROOT / "preflight.html").read_text())
 
-    def test_purchase_map(self):
-        for product, value in (
-            ("44955a8d014a2ecd83597f9607bcc288", 24),
-            ("cc03783737fdd1d10c53dacf29e44e57", 12),
-            ("e5924686d7b14ea27196b489c89747b0", 12),
-        ):
-            match = re.search(r"'%s': \['[^']+', '[^']+', (\d+)\]" % product, self.js)
-            self.assertIsNotNone(match, product)
-            self.assertEqual(int(match.group(1)), value)
-        self.assertEqual(self.js.count("ev('purchase'"), 1)
-        self.assertIn("value: it[2]", self.js)
+    def test_delivery_paths_are_private_and_never_imply_payment(self):
+        self.assertNotIn("ev('purchase'", self.js)
+        self.assertNotIn('sf_purchase_', self.js)
+        for path in (ROOT / 'd').iterdir():
+            if path.is_dir() and len(path.name) == 32:
+                self.assertNotIn(path.name, self.js)
 
     def test_free_tool_ctas_have_named_events(self):
         ctas = [
@@ -95,18 +90,14 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertNotIn("e.target.value", self.js)
         self.assertLess(len(self.js.encode("utf-8")), 12000)
 
-    def test_preflight_campaign_survives_the_lead_page(self):
-        for token in (
-            "sf_campaign_v1", "CAMP_PARAMS", "rememberCampaign", "resumeCampaign",
-            "history.replaceState", "utm_campaign",
-        ):
-            self.assertIn(token, self.js)
-        self.assertIn("rememberCampaign();", self.js)
-        self.assertIn("resumeCampaign();", self.js)
-        intake = (ROOT / "preflight-intake.html").read_text()
-        self.assertIn("sf_campaign_v1", intake)
-        self.assertIn("var nextPage = 'preflight-received.html'", intake)
-        self.assertIn("window.location.assign(nextPage)", intake)
+    def test_preflight_acceptance_is_required_without_rewriting_urls(self):
+        self.assertIn('sf_campaign_v2', self.js)
+        self.assertIn('sessionStorage.removeItem(marker)', self.js)
+        self.assertNotIn('history.replaceState', self.js)
+        intake = (ROOT / 'preflight-intake.html').read_text()
+        self.assertNotIn('sf_campaign_v1', intake)
+        self.assertLess(intake.index('if (accepted)'), intake.index('window.sfPreflightAccepted()'))
+        self.assertLess(intake.index('window.sfPreflightAccepted()'), intake.index('window.location.assign(nextPage)'))
 
     def test_preflight_negotiation_event_is_real(self):
         stage = (ROOT / "preflight-stage.html").read_text()

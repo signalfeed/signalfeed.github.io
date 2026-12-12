@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(path.join(root, "analytics.js"), "utf8");
 
-function run(internal) {
+function run(internal, route = "/", session = new Map()) {
   const sent = [];
   const listeners = {};
   const head = [];
@@ -30,7 +30,7 @@ function run(internal) {
     addEventListener: (type, fn) => { listeners[type] = fn; },
     requestIdleCallback: (fn) => fn(),
     requestAnimationFrame: undefined,
-    location: { href: "https://signalfeed.dev/", origin: "https://signalfeed.dev", pathname: "/", search: "" },
+    location: new URL(route, "https://signalfeed.dev/"),
   };
   const ctx = {
     window,
@@ -40,7 +40,11 @@ function run(internal) {
       setItem: (k, v) => { store[k] = String(v); },
       removeItem: (k) => { delete store[k]; },
     },
-    sessionStorage: { getItem: () => null, setItem: () => {} },
+    sessionStorage: {
+      getItem: k => session.get(k) ?? null,
+      setItem: (k,v) => session.set(k,String(v)),
+      removeItem: k => session.delete(k),
+    },
     location: window.location,
     navigator: {
       sendBeacon: (url) => { sent.push("beacon:" + url); return true; },
@@ -102,5 +106,61 @@ test("agency quote opens the prefilled service form without recording a lead", (
     listeners["doc:click"]?.({target:{closest:()=>anchor}});
     const events = window.dataLayer.filter(a=>a[0]==="event").map(a=>a[1]);
     assert.deepEqual(events, internal ? [] : ["form_open"]);
+  }
+});
+
+const receipt = "/preflight-received.html";
+const intake = "/preflight-intake.html";
+function leads(tab, route = receipt) {
+  return run(false, route, tab).window.dataLayer
+    .filter(a => a[0] === "event" && a[1] === "generate_lead").map(a => a[2]);
+}
+
+test("only accepted intakes produce a one-time signal in their tab", () => {
+  const tab = new Map();
+  assert.equal(leads(tab, receipt + "?utm_source=direct").length, 0);
+  const page = run(false, intake, tab);
+  assert.equal(leads(tab).length, 0);
+  page.window.sfPreflightAccepted();
+  assert.equal(leads(new Map()).length, 0);
+  assert.equal(leads(tab).length, 1);
+  assert.equal(tab.has("sf_preflight_accepted"), false);
+  assert.equal(leads(tab).length, 0);
+  page.window.sfPreflightAccepted();
+  assert.equal(leads(tab).length, 0);
+  assert.equal(run(true, intake).window.sfPreflightAccepted, undefined);
+});
+
+test("invalid, expired and unavailable storage cannot generate leads", () => {
+  for (const stamp of ["x", Date.now() - 121000, Date.now() + 60000]) {
+    assert.equal(leads(new Map([["sf_preflight_accepted", stamp]])).length, 0);
+  }
+  const blocked = { get() { throw Error("blocked"); }, set() { throw Error("blocked"); } };
+  run(false, intake, blocked).window.sfPreflightAccepted();
+  assert.equal(leads(blocked).length, 0);
+});
+
+test("last tagged source stays in this tab, expires and never mixes campaigns", () => {
+  const tab = new Map();
+  run(false, "/?utm_source=reddit&utm_medium=post", tab);
+  run(false, "/?utm_source=linkedin&utm_campaign=agencies", tab);
+  run(false, intake + "?utm_content=partial", tab).window.sfPreflightAccepted();
+  const [lead] = leads(tab, receipt + "?utm_source=unrelated");
+  assert.equal(lead.campaign_source, "linkedin");
+  assert.equal(lead.campaign_medium, "(not set)");
+  assert.equal(lead.campaign_content, "(not set)");
+  assert.equal(lead.campaign_name, "agencies");
+  const stale = new Map([["sf_campaign_v2", JSON.stringify({
+    at: Date.now() - 1801000, utm_source: "reddit"})]]);
+  run(false, intake, stale).window.sfPreflightAccepted();
+  assert.equal(leads(stale)[0].campaign_source, "(not set)");
+});
+
+test("delivery URLs do not load trackers or generate purchases", () => {
+  for (const route of ["/d/example/", "/d/example/index.html", "/d/" + "a".repeat(32)]) {
+    const h = run(false, route);
+    assert.deepEqual(h.sent, []);
+    assert.equal(h.window.dataLayer.length, 0);
+    assert.equal(h.listeners.pagehide, undefined);
   }
 });

@@ -98,6 +98,8 @@ function createHarness() {
   };
 
   const window = {
+    acceptances: 0,
+    sfPreflightAccepted() { this.acceptances++; },
     location: {
       assigned: null,
       assign(url) {
@@ -211,6 +213,7 @@ test("accepted submission redirects only after FormSubmit accepts", async () => 
 
   assert.equal(h.state.calls.length, 1);
   assert.equal(h.window.location.assigned, "preflight-received.html");
+  assert.equal(h.window.acceptances, 1);
   assert.equal(h.errorBox.hidden, true);
   assert.match(h.status.textContent, /Details received/);
   assert.equal(h.state.calls[0].options.headers.Accept, "application/json");
@@ -225,6 +228,7 @@ test("rejected submission keeps details and shows retry plus fallback", async ()
 
   assert.equal(h.state.calls.length, 1);
   assert.equal(h.window.location.assigned, null);
+  assert.equal(h.window.acceptances, 0);
   assert.equal(h.errorBox.hidden, false);
   assert.match(h.errorText.textContent, /could not confirm/);
   assert.equal(h.retryButton.disabled, false);
@@ -246,6 +250,7 @@ test("timeout keeps details and shows the 15 second message", async () => {
   await tick();
 
   assert.equal(h.window.location.assigned, null);
+  assert.equal(h.window.acceptances, 0);
   assert.equal(h.errorBox.hidden, false);
   assert.match(h.errorText.textContent, /15 seconds/);
   assert.equal(h.retryButton.disabled, false);
@@ -261,6 +266,7 @@ test("200 pages is accepted", async () => {
   assert.equal(h.state.calls.length, 1);
   assert.equal(JSON.parse(h.state.calls[0].options.body).page_count, "200");
   assert.equal(h.window.location.assigned, "preflight-received.html");
+  assert.equal(h.window.acceptances, 1);
 });
 
 test("201 pages is blocked before any request", async () => {
@@ -271,6 +277,7 @@ test("201 pages is blocked before any request", async () => {
 
   assert.equal(h.state.calls.length, 0);
   assert.equal(h.window.location.assigned, null);
+  assert.equal(h.window.acceptances, 0);
   assert.match(h.pageInput.customValidity, /1 to 200/);
   assert.equal(h.pageInput.focused, true);
 });
@@ -287,5 +294,6 @@ test("retry sends again after a rejected submission", async () => {
 
   assert.equal(h.state.calls.length, 2);
   assert.equal(h.window.location.assigned, "preflight-received.html");
+  assert.equal(h.window.acceptances, 1);
   assert.equal(h.errorBox.hidden, true);
 });
