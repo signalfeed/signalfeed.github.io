@@ -1,91 +1,91 @@
 [
  {
   "slug": "index",
-  "eyebrow": "Document accessibility \u00b7 WCAG 2.1 / 2.2 AA",
-  "title": "Every document, <span>readable by everyone.</span>",
-  "sub": "Tagged PDFs, accessible web pages and WCAG audits. Free PDF checker.",
+  "eyebrow": "Documents · Data · Tools",
+  "title": "Bring us the <span>messy version.</span>",
+  "sub": "We check every file and show you what passed. PDF pre-flight from $49.",
   "t": 8
  },
  {
   "slug": "title-ii-pdf-guide",
-  "eyebrow": "Guide \u00b7 ADA Title II",
+  "eyebrow": "Guide · ADA Title II",
   "title": "ADA Title II and your PDFs",
   "sub": "Deadlines, exceptions and a checklist for public bodies.",
   "t": 12
  },
  {
   "slug": "section-504-patient-pdfs",
-  "eyebrow": "Guide \u00b7 HHS Section 504",
+  "eyebrow": "Guide · HHS Section 504",
   "title": "Section 504 and your patient PDFs",
   "sub": "The 2027 deadline and a checklist for healthcare providers.",
   "t": 16
  },
  {
   "slug": "accessible-word-to-pdf",
-  "eyebrow": "How-to \u00b7 Word to PDF",
+  "eyebrow": "How-to · Word to PDF",
   "title": "Make a Word document accessible",
   "sub": "Step by step, before you save it as a PDF.",
   "t": 20
  },
  {
   "slug": "accessible-meeting-agendas",
-  "eyebrow": "How-to \u00b7 Agendas & minutes",
+  "eyebrow": "How-to · Agendas & minutes",
   "title": "Accessible meeting agendas",
   "sub": "Structure, packets, votes and a pre-posting checklist.",
   "t": 24
  },
  {
   "slug": "accessible-budget-tables",
-  "eyebrow": "How-to \u00b7 Tables",
+  "eyebrow": "How-to · Tables",
   "title": "Accessible budget tables",
   "sub": "Readable headers and matching PDF and web versions.",
   "t": 28
  },
  {
   "slug": "scanned-minutes-accessible",
-  "eyebrow": "How-to \u00b7 Scanned documents",
+  "eyebrow": "How-to · Scanned documents",
   "title": "Making scanned minutes accessible",
   "sub": "OCR, structure and review without changing the record.",
   "t": 32
  },
  {
   "slug": "online-store-accessibility-checklist",
-  "eyebrow": "Checklist \u00b7 Online stores",
+  "eyebrow": "Checklist · Online stores",
   "title": "Online store accessibility checklist",
   "sub": "Test your shop in an hour against WCAG 2.2 AA.",
   "t": 36
  },
  {
   "slug": "pdf-remediation-before-after",
-  "eyebrow": "Samples \u00b7 PDF/UA-1",
+  "eyebrow": "Samples · PDF/UA-1",
   "title": "Before and after: <span>three city PDFs</span>",
   "sub": "Originals, remediated files and veraPDF reports to download.",
   "t": 10
  },
  {
   "slug": "title-ii-accessibility-training",
-  "eyebrow": "Training \u00b7 ADA Title II",
+  "eyebrow": "Training · ADA Title II",
   "title": "Train staff to publish <span>accessible documents.</span>",
   "sub": "Role-based, hands-on sessions with measured results.",
   "t": 14
  },
  {
   "slug": "remediation-partners",
-  "eyebrow": "Partners \u00b7 White-label",
+  "eyebrow": "Partners · White-label",
   "title": "White-label PDF remediation",
   "sub": "Unbranded files and veraPDF reports for agencies that serve local government.",
   "t": 12
  },
  {
   "slug": "book-formatting-sample",
-  "eyebrow": "Sample \u00b7 EPUB 3 + KDP paperback",
+  "eyebrow": "Sample · EPUB 3 + KDP paperback",
   "title": "Book formatting sample",
   "sub": "A validated EPUB and a 5x8 print interior.",
   "t": 10
  },
  {
   "slug": "title-ii-pdf-backlog-index",
-  "eyebrow": "Data \u00b7 ADA Title II \u00b7 April 26, 2027",
+  "eyebrow": "Data · ADA Title II · April 26, 2027",
   "title": "Title II PDF Backlog Index",
   "sub": "11,839 PDFs from 253 US cities: 39.5% untagged.",
   "t": 10
