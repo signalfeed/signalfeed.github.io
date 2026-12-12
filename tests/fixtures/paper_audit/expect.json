@@ -1,14 +1,50 @@
 {
-  "00-clean.htm": null,
-  "01-near-white-text.htm": "near-white text",
-  "02-translucent-pill.htm": "translucent white overlay",
-  "03-glow-shadow.htm": "dark glow shadow",
-  "04-fixed-width.htm": "over 360px",
-  "05-no-collapse.htm": "does not collapse",
-  "06-subcontrast.htm": "need 4.5",
-  "07-overflow-viewport-unit.htm": "viewport unit",
-  "08-overflow-negative-margin.htm": "negative margin",
-  "09-overflow-nowrap.htm": "nowrap text",
-  "10-overflow-shadow-spread.htm": "shadow spread",
-  "11-overflow-grid-track.htm": "grid track"
+  "00-clean.htm": {
+    "defect": "nothing: paper page, ink text, paper shadow, collapsing row",
+    "expect": null
+  },
+  "01-near-white-text.htm": {
+    "defect": "text in #fbf8ee (the night theme white) on the #f4f1e6 paper surface",
+    "expect": "near-white text"
+  },
+  "02-translucent-pill.htm": {
+    "defect": "a pill with background rgba(255,255,255,0.55), the night theme overlay",
+    "expect": "translucent white overlay"
+  },
+  "03-glow-shadow.htm": {
+    "defect": "box-shadow 0 24px 60px rgba(0,0,0,0.5), a night theme glow",
+    "expect": "dark glow shadow"
+  },
+  "04-fixed-width.htm": {
+    "defect": "a block with width: 420px, wider than the phone",
+    "expect": "over 360px"
+  },
+  "05-no-collapse.htm": {
+    "defect": "a .service row with grid-template-columns: 48px 1fr 1fr 140px and no media query",
+    "expect": "does not collapse"
+  },
+  "06-subcontrast.htm": {
+    "defect": "body text in #8b8677 on #f4f1e6, a 3.22:1 pair",
+    "expect": "need 4.5"
+  },
+  "07-overflow-viewport-unit.htm": {
+    "defect": "a block with width: 140vw",
+    "expect": "viewport unit"
+  },
+  "08-overflow-negative-margin.htm": {
+    "defect": "margin-left: -80px with width: calc(100% + 80px)",
+    "expect": "negative margin"
+  },
+  "09-overflow-nowrap.htm": {
+    "defect": "white-space: nowrap on a 78 character label",
+    "expect": "nowrap text"
+  },
+  "10-overflow-shadow-spread.htm": {
+    "defect": "box-shadow 0 0 0 60px, a 60px spread",
+    "expect": "shadow spread"
+  },
+  "11-overflow-grid-track.htm": {
+    "defect": "grid-template-columns: 500px 1fr, a fixed track wider than the phone",
+    "expect": "grid track"
+  }
 }

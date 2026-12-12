@@ -835,7 +835,8 @@ def run_fixtures(directory: Path, report: Path | None) -> int:
     directory = directory.resolve()
     expect = json.loads((directory / "expect.json").read_text(encoding="utf-8"))
     rows, failures = [], []
-    for name, token in expect.items():
+    for name, entry in expect.items():
+        token = entry.get("expect")
         path = directory / name
         if not path.is_file():
             failures.append(f"{name}: fixture missing")
@@ -844,38 +845,74 @@ def run_fixtures(directory: Path, report: Path | None) -> int:
         if token:
             hit = [f for f in found if token in f]
             result = "caught" if code == 1 and hit else "MISSED"
-            rows.append((name, token, code, result, (hit or found or ["nothing"])[0]))
+            rows.append({"name": name, "defect": entry.get("defect", ""), "code": code,
+                         "result": result, "printed": (hit or found or ["nothing"])[0], "token": token})
             if result != "caught":
                 failures.append(f"{name}: expected exit 1 with {token!r}, got exit {code}: {found or 'nothing'}")
         else:
             result = "clean" if code == 0 and not found else "FALSE ALARM"
-            rows.append((name, "none", code, result, "nothing" if not found else found[0]))
+            rows.append({"name": name, "defect": entry.get("defect", ""), "code": code,
+                         "result": result, "printed": "nothing" if not found else found[0], "token": "none"})
             if result != "clean":
                 failures.append(f"{name}: clean fixture exited {code}: {found}")
 
     real = subprocess.run([sys.executable, str(Path(__file__))], capture_output=True, text=True, cwd=ROOT)
     summary = next((l for l in real.stdout.splitlines() if l.startswith("pairs=")), "")
-    real_ok = real.returncode == 0
+    real_done = [line.strip()[2:] for line in real.stdout.splitlines() if line.strip().startswith("- ")]
+    real_ok = real.returncode == 0 and not real_done
     if not real_ok:
-        failures.append(f"the five real pages do not exit 0: {summary}")
+        failures.append(f"the five real pages do not exit 0: {summary} {real_done[:3]}")
 
     if report:
-        lines = ["# E5 paper audit — negative control", "",
-                 "Each fixture holds one defect and nothing else. The audit must exit 1 "
-                 "and name that defect. The clean fixture must exit 0.", "",
-                 "| Fixture | Expected defect | Exit | Result | Evidence |",
-                 "|---|---|---|---|---|"]
-        for name, token, code, result, evidence in rows:
-            lines.append(f"| {name} | {token} | {code} | {result} | {evidence.replace('|', '/')} |")
-        lines += ["", "## Real pages still clean", "",
-                  f"- Command: `python3 scripts/paper_audit.py`",
-                  f"- Exit: **{real.returncode}** ({'PASS' if real_ok else 'FAIL'})",
-                  f"- Summary: `{summary}`", ""]
+        lines = [
+            "# E5 paper audit — negative control",
+            "",
+            "A green audit proves nothing until the checker can fail. Each fixture",
+            "under `tests/fixtures/paper_audit/` holds one defect and nothing else.",
+            "The audit runs each one through its real entry point (`--page`), so the",
+            "exit code and the defect name below come from the audit itself.",
+            "",
+            "## Reproduce",
+            "",
+            "```sh",
+            "# every fixture, then the five real pages",
+            "python3 scripts/paper_audit.py --fixtures tests/fixtures/paper_audit \\",
+            "  --fixtures-report ../Make.Money/review/E5-paper-audit-negative.md",
+            "",
+            "# the five paper pages alone",
+            "python3 scripts/paper_audit.py",
+            "",
+            "# one fixture on its own (any file below works the same way)",
+            "python3 scripts/paper_audit.py --page tests/fixtures/paper_audit/03-glow-shadow.htm",
+            "```",
+            "",
+            "## Fixtures",
+            "",
+            "| Fixture | The single defect it holds | Exit | Result | Defect name the audit printed |",
+            "|---|---|---|---|---|",
+        ]
+        for row in rows:
+            lines.append(f"| {row['name']} | {row['defect']} | {row['code']} | {row['result']} | "
+                         f"{row['printed'].replace('|', '/')} |")
+        caught = sum(1 for r in rows if r["result"] == "caught")
+        clean = sum(1 for r in rows if r["result"] == "clean")
+        lines += ["",
+                  f"{caught} fixtures exited 1 and named their defect. {clean} clean fixture exited 0.",
+                  "",
+                  "## Clean fixture and real pages",
+                  "",
+                  f"- `00-clean.htm`: exit **{next((r['code'] for r in rows if r['name'].startswith('00')), '?')}**, "
+                  "no finding. It has ink text on paper, a paper shadow and a row that collapses.",
+                  f"- The five paper pages (`preflight.html`, `benchmarking.html`, "
+                  f"`remediation-partners.html`, `pdf-backlog-sizing.html`, `contact.html`): "
+                  f"exit **{real.returncode}**, no finding.",
+                  f"- Summary from that run: `{summary}`",
+                  ""]
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    for name, token, code, result, evidence in rows:
-        print(f"  {result:11} exit {code} {name}: {evidence}")
+    for row in rows:
+        print(f"  {row['result']:11} exit {row['code']} {row['name']}: {row['printed']}")
     print(f"  real pages  exit {real.returncode}: {summary}")
     if failures:
         print(f"FIXTURE FAIL ({len(failures)})")

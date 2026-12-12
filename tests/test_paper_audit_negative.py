@@ -23,17 +23,19 @@ class PaperAuditNegativeTest(unittest.TestCase):
         self.assertIn("FIXTURES PASS", result.stdout)
         import json
         expect = json.loads((FIXTURES / "expect.json").read_text(encoding="utf-8"))
-        for name, token in expect.items():
+        for name, entry in expect.items():
             line = next((l for l in result.stdout.splitlines() if name in l), "")
             self.assertTrue(line, f"{name} missing from the fixture run")
-            self.assertIn("clean" if token is None else "caught", line)
+            self.assertIn("clean" if entry["expect"] is None else "caught", line)
 
     def test_every_fixture_expects_a_defect_except_the_clean_one(self):
         import json
         expect = json.loads((FIXTURES / "expect.json").read_text(encoding="utf-8"))
         files = {p.name for p in FIXTURES.glob("*.htm")}
         self.assertEqual(files, set(expect), "every fixture needs one expectation")
-        self.assertEqual(sum(1 for v in expect.values() if v is None), 1)
+        for name, entry in expect.items():
+            self.assertTrue(entry["defect"], f"{name} needs a defect description")
+        self.assertEqual(sum(1 for v in expect.values() if v["expect"] is None), 1)
 
 
 if __name__ == "__main__":
