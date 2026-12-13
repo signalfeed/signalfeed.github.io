@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(path.join(root, "analytics.js"), "utf8");
 
-function run(internal, route = "/", session = new Map(), referrer = "") {
+function run(internal, route = "/", session = new Map(), referrer = "", html = "") {
   const sent = [];
   const listeners = {};
   const head = [];
@@ -22,7 +22,7 @@ function run(internal, route = "/", session = new Map(), referrer = "") {
     documentElement: {
       dataset: {},
       hasAttribute(name) {
-        return new URL(route, "https://signalfeed.dev/").pathname === "/request.html" && name === "data-private-request";
+        return name === "data-private-request" && /<html\b[^>]*\bdata-private-request\b/.test(html);
       },
       getAttribute() { return null; },
       setAttribute(k, v) { this.dataset[k] = v; }
@@ -219,10 +219,28 @@ test("general intake stays free of vendor scripts, events and saved traffic tags
   const html = readFileSync(path.join(root, "request.html"), "utf8");
   assert.match(html, /<html\b[^>]*\bdata-private-request\b/);
   const store = new Map();
-  const res = run(false, "/request.html?mode=services&utm_source=agency", store);
+  const res = run(false, "/request.html?mode=services&utm_source=agency", store, "", html);
   assert.deepEqual(res.sent, []);
   assert.equal(res.window.dataLayer.length, 0);
   assert.equal(res.window.sfTrack, undefined);
   assert.deepEqual(Object.keys(res.listeners), []);
   assert.equal(store.size, 0);
+});
+
+test("the original PDF report addresses do not count an extra visit", () => {
+  const reports = [
+    "autotag-demo/before-veraPDF-report.html",
+    "autotag-demo/after-veraPDF-report.html",
+    "meeting-agenda.verapdf-ua1.html",
+    ...[1, 2, 3].map(n => "samples/sample-" + n + "-final.verapdf-ua1.html"),
+  ];
+  for (const file of reports) {
+    const html = readFileSync(path.join(root, "downloads", file), "utf8");
+    const store = new Map();
+    const result = run(false, "/downloads/" + file + "?utm_source=search", store, "", html);
+    assert.deepEqual(result.sent, [], file);
+    assert.equal(result.window.dataLayer.length, 0, file);
+    assert.deepEqual(Object.keys(result.listeners), [], file);
+    assert.equal(store.size, 0, file);
+  }
 });

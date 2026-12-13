@@ -40,10 +40,10 @@ REPORTS: Dict[str, Dict[str, str]] = {
         ),
     },
     "downloads/samples/sample-3-final.pdf-ua1.html": {
-        "title": "PDF/UA-1 report: St. Augusta fee schedule sample | SignalFeed.dev",
+        "title": "Withdrawn fee schedule sample | SignalFeed.dev",
         "description": (
-            "PDF/UA-1 validation report for the rebuilt 6-page City of "
-            "St. Augusta 2026 fee schedule sample (sample 3)."
+            "This fee schedule sample was withdrawn because its text changed. "
+            "See a current example of a PDF accessibility repair."
         ),
     },
     "downloads/autotag-demo/after-pdf-ua-report.html": {

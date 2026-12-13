@@ -13,6 +13,43 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class VerapdfReportPageTests(unittest.TestCase):
+    def test_original_report_addresses_reach_the_matching_file(self):
+        # These exact six addresses were shared before the report rename.
+        # Preserve the case on Linux. A Mac can mask mistakes in path casing.
+        pages = {p.relative_to(ROOT).as_posix() for p in (ROOT / "downloads").rglob("*.html")}
+        sitemap = (ROOT / "sitemap.xml").read_text()
+        for current in REPORTS:
+            previous = (current.replace(".pdf-ua1.html", ".verapdf-ua1.html")
+                               .replace("-pdf-ua-report.html", "-veraPDF-report.html"))
+            with self.subTest(previous=previous):
+                self.assertNotEqual(previous, current)
+                self.assertIn(previous, pages)
+                self.assertIn(current, pages)
+                self.assertNotIn(previous, sitemap)
+                bridge = (ROOT / previous).read_text()
+                self.assertIn('name="robots" content="noindex"', bridge)
+                self.assertIn('name="referrer" content="no-referrer"', bridge)
+                self.assertIn('data-private-request', bridge)
+                self.assertIn(f'rel="canonical" href="https://signalfeed.dev/{current}"', bridge)
+                self.assertIn(f'http-equiv="refresh" content="0; url=/{current}"', bridge)
+                self.assertIn(f'<a href="/{current}">', bridge)
+                self.assertNotIn('verapdf', bridge.lower())
+                self.assertEqual(bridge.count('<script'), 1)
+                current_html = (ROOT / current).read_text()
+                self.assertNotIn('http-equiv="refresh"', current_html)
+                self.assertIn('href="/checker.html"', current_html)
+                self.assertIn('missing tags', current_html)
+
+    def test_archived_example_warns_before_the_technical_result(self):
+        page = (ROOT / "downloads/samples/sample-3-final.pdf-ua1.html").read_text()
+        self.assertIn('name="robots" content="noindex"', page)
+        self.assertIn('<title>Withdrawn', page)
+        notice, _ = page.split('<section aria-label="Automated result">')
+        self.assertIn('Withdrawn example.', notice)
+        self.assertIn('Do not use it as a fee schedule.', notice)
+        self.assertIn('href="/pdf-remediation-before-after.html"', notice)
+        self.assertNotRegex(page, r'href="[^"]*sample-3-[^"]*\.pdf"')
+
     def test_all_six_report_pages_are_found(self):
         pages = {path.relative_to(ROOT).as_posix() for path in report_paths(ROOT)}
         self.assertEqual(pages, set(REPORTS))

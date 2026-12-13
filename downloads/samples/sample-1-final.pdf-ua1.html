@@ -9,6 +9,9 @@
 body{font:112.5%/1.6 system-ui,sans-serif;color:#172c38;background:white;max-width:42rem;margin:2rem auto;padding:0 5%;overflow-wrap:anywhere}
 h1,h2{line-height:1.2}h1{font-size:1.8em}h2{font-size:1.2em}a{color:#005677}a:focus-visible{outline:3px solid #823500;outline-offset:4px}
 section{padding:1rem;background:#eef5f7;border-left:4px solid #245365}section p{margin:.25rem 0}li{margin-bottom:1rem}footer{margin-top:2rem;border-top:1px solid #819399;padding-top:1rem;font-size:.9em}
+nav{margin-top:1.75rem;border-top:1px solid #96abae;padding-top:1.25rem}
+nav p{margin:0 0 .7rem}nav a{display:block;width:fit-content;padding:.6rem 0}nav a:first-of-type{border-radius:.35rem;background:#0b2637;color:#fff;font-weight:650;text-decoration:none;padding:.75rem 1.1rem}nav a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(forced-colors:active){nav a:first-of-type{border:1px solid LinkText}}
 </style>
 <script src="/analytics.js?v=84c305d7" defer></script>
 </head>
@@ -26,6 +29,11 @@ section{padding:1rem;background:#eef5f7;border-left:4px solid #245365}section p{
 <h2>File checked</h2>
 <p>sample-1-final.pdf</p>
 <p>SHA-256 fingerprint<br><code>ff2890ddeabc22a5b6c57f69c0257ec576e5d2da52c5c0602378fbc58f703c01</code></p>
+<nav aria-label="PDF accessibility resources">
+<p>Does your PDF have the tags that help screen readers find headings and tables? Check for free in your browser. Your file stays on your device.</p>
+<a href="/checker.html">Check my PDF for missing tags</a>
+<a href="/pdf-remediation-before-after.html">Compare the original and repaired PDFs</a>
+</nav>
 </main>
 <footer>Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</footer>
 </body>
