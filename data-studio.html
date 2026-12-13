@@ -25,7 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=showcase2">
+<script defer src="showcase.js?v=2"></script>
 <script src="/analytics.js?v=460d56e2" defer></script>
 <script type="application/ld+json">
 {
@@ -129,6 +130,7 @@
     <a href="#research">Market research brief <span>$125 ↓</span></a>
     <a href="#infographic">Data infographic <span>$65 ↓</span></a>
   </nav>
+  <div id="studio-examples">
   <section id="dashboard" aria-labelledby="dashboard-title">
     <div class="description">
       <p class="sec-index">01 / Excel sales dashboard</p>
@@ -138,10 +140,12 @@
       <p class="scope">One clean Excel or CSV table with up to 300 rows, one calendar year, four products, four regions and one currency. No cleanup, macros or live connections.</p>
       <a class="btn btn-primary" href="request.html?service=dashboard" referrerpolicy="no-referrer">Request a dashboard <span aria-hidden="true">↗</span></a>
     </div>
-    <figure>
-      <a href="assets/studio/dashboard.png" aria-label="Enlarge the excel sales dashboard example"><img src="assets/studio/dashboard.png" alt="Desk lamps account for 52.1% of revenue in this fictional 96-transaction sample." width="1955" height="1700" loading="eager"></a>
-      <figcaption>Desk lamps account for 52.1% of revenue in this fictional 96-transaction sample. <a href="assets/studio/sales-example.xlsx" download>Download example (.xlsx, 29 KB)</a></figcaption>
-    </figure>
+    <div class="showcase" role="group" aria-label="Sales dashboard and related work">
+      <figure data-example="Sales dashboard">
+        <img src="assets/studio/dashboard.png" alt="Desk lamps account for 52.1% of revenue in this fictional 96-transaction sample." width="1955" height="1700" loading="eager">
+        <figcaption>Desk lamps account for 52.1% of revenue in this fictional 96-transaction sample. <a href="assets/studio/sales-example.xlsx?v=2" download>Download example (.xlsx, 29 KB)</a></figcaption>
+      </figure>
+    </div>
   </section>
   <section id="pricing" aria-labelledby="pricing-title">
     <div class="description">
@@ -152,10 +156,16 @@
       <p class="scope">Provide a price, sales volume, time period and proposed discounts. The model compares revenue. It does not forecast demand or establish profit.</p>
       <a class="btn btn-primary" href="request.html?service=pricing" referrerpolicy="no-referrer">Request a pricing analysis <span aria-hidden="true">↗</span></a>
     </div>
-    <figure>
-      <a href="assets/studio/pricing.png" aria-label="Enlarge the pricing analysis example"><img src="assets/studio/pricing.png" alt="At $44.10 instead of $49, this fictional store needs 148 lamp sales instead of 133." width="1800" height="1350" loading="lazy"></a>
-      <figcaption>At $44.10 instead of $49, this fictional store needs 148 lamp sales instead of 133. <a href="assets/studio/mix.png">See the product mix</a></figcaption>
-    </figure>
+    <div class="showcase" role="group" aria-label="Discount analysis and related work">
+      <figure data-example="Discount analysis">
+        <img src="assets/studio/pricing.png" alt="At $44.10 instead of $49, this fictional store needs 148 lamp sales instead of 133." width="1800" height="1350" loading="lazy">
+        <figcaption>At $44.10 instead of $49, this fictional store needs 148 lamp sales instead of 133.</figcaption>
+      </figure>
+      <figure data-example="Product mix">
+        <img src="assets/studio/mix.png" alt="Desk lamps account for 52.1% of revenue and 24.8% of units sold." width="2400" height="1800" loading="lazy">
+        <figcaption>In the same fictional store, lamps bring in 52.1% of revenue from just 24.8% of units sold.</figcaption>
+      </figure>
+    </div>
   </section>
   <section id="research" aria-labelledby="research-title">
     <div class="description">
@@ -166,10 +176,12 @@
       <p class="scope">Specify a market, geography and period. We confirm source availability first. No interviews, paid databases or original forecasts.</p>
       <a class="btn btn-primary" href="request.html?service=research" referrerpolicy="no-referrer">Request a research brief <span aria-hidden="true">↗</span></a>
     </div>
-    <figure>
-      <a href="assets/studio/research.png" aria-label="Enlarge the market research brief example"><img src="assets/studio/research.png" alt="Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh." width="1560" height="1170" loading="lazy"></a>
-      <figcaption>Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh. <a href="https://www.osti.gov/biblio/3374245">Read the Berkeley Lab source</a></figcaption>
-    </figure>
+    <div class="showcase" role="group" aria-label="Market research and related work">
+      <figure data-example="Market research">
+        <img src="assets/studio/research.png" alt="Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh." width="1560" height="1170" loading="lazy">
+        <figcaption>Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh. <a href="https://www.osti.gov/biblio/3374245">Read the Berkeley Lab source</a></figcaption>
+      </figure>
+    </div>
   </section>
   <section id="infographic" aria-labelledby="infographic-title">
     <div class="description">
@@ -180,11 +192,14 @@
       <p class="scope">One clean table with up to 50 values in one unit. Tell us who will see it. Excludes research, cleanup and custom illustration.</p>
       <a class="btn btn-primary" href="request.html?service=infographic" referrerpolicy="no-referrer">Request an infographic <span aria-hidden="true">↗</span></a>
     </div>
-    <figure>
-      <a href="assets/studio/infographic.png" aria-label="Enlarge the data infographic example"><img src="assets/studio/infographic.png" alt="This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June." width="1560" height="1170" loading="lazy"></a>
-      <figcaption>This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June. </figcaption>
-    </figure>
+    <div class="showcase" role="group" aria-label="Data infographic and related work">
+      <figure data-example="Data infographic">
+        <img src="assets/studio/infographic.png" alt="This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June." width="1560" height="1170" loading="lazy">
+        <figcaption>This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June.</figcaption>
+      </figure>
+    </div>
   </section>
+  </div>
   <aside id="process">
     <h2>How it works</h2>
     <p>Use the project form to share your question and deadline. For source material, send public links or fictional examples only. Leave out personal, health and confidential data.</p>
@@ -192,6 +207,21 @@
     <a href="request.html?service=other">Ask about another project ↗</a>
   </aside>
 </main>
+<template id="gallery-tools">
+  <div class="showcase-tools">
+    <button type="button" data-back aria-label="Previous example">←</button>
+    <div class="showcase-label" aria-live="polite" aria-atomic="true"><span></span><strong></strong></div>
+    <button type="button" data-next aria-label="Next example">→</button>
+    <button type="button" data-play>Play</button>
+    <button type="button" data-expand aria-label="Expand example" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6M12 2h6v6M18 12v6h-6M8 18H2v-6"/></svg>
+    </button>
+  </div>
+</template>
+<dialog id="gallery-view" aria-label="Expanded examples">
+  <button type="button" data-close>Close ×</button>
+  <div class="showcase"></div>
+</dialog>
 <footer class="wrap"><a href="/">SignalFeed.dev home</a> <a href="#main">Back to top ↑</a></footer>
 </body>
 </html>
