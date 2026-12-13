@@ -9,16 +9,24 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(path.join(root, "analytics.js"), "utf8");
 
-function run(internal, route = "/", session = new Map()) {
+function run(internal, route = "/", session = new Map(), referrer = "") {
   const sent = [];
   const listeners = {};
   const head = [];
   const store = internal ? { sf_internal: "1" } : {};
   const document = {
     cookie: "",
+    referrer,
     title: "SignalFeed",
     readyState: "complete",
-    documentElement: { dataset: {}, getAttribute() { return null; }, setAttribute(k, v) { this.dataset[k] = v; } },
+    documentElement: {
+      dataset: {},
+      hasAttribute(name) {
+        return new URL(route, "https://signalfeed.dev/").pathname === "/request.html" && name === "data-private-request";
+      },
+      getAttribute() { return null; },
+      setAttribute(k, v) { this.dataset[k] = v; }
+    },
     querySelector: () => null,
     createElement: () => ({ setAttribute() {}, async: false, src: "", type: "" }),
     head: { appendChild: (el) => { if (el.src) sent.push("script:" + el.src); head.push(el); } },
@@ -59,7 +67,13 @@ function run(internal, route = "/", session = new Map()) {
   };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
+  const { fetch, navigator: { sendBeacon } } = ctx;
+  window.fetch = fetch;
+  window.navigator = ctx.navigator;
   vm.runInContext(src, ctx);
+  assert.equal(ctx.fetch, fetch);
+  assert.equal(ctx.navigator.sendBeacon, sendBeacon);
+  assert.equal(window.fetch, fetch);
   return { sent, window, document, listeners };
 }
 
@@ -160,4 +174,55 @@ test("delivery URLs do not load trackers or generate purchases", () => {
     assert.equal(h.window.dataLayer.length, 0);
     assert.equal(h.listeners.pagehide, undefined);
   }
+});
+
+const campaignRoute = "/?utm_source=agency&utm_medium=email&utm_campaign=pdf_quote"
+  + "&utm_term=private%40example.org&client_reference_id=order123"
+  + "&email=private%40example.org&session_id=cs_TEST&checkout_session_id=cs_OTHER#notes";
+test("each public load configures a single automatic view without assigning visit IDs", () => {
+  const tab = new Map();
+  for (const route of [campaignRoute, "/offerings.html", "/preflight.html"]) {
+    const { sent, window, listeners } = run(false, route, tab);
+    const configs = window.dataLayer.filter(a => a[0] === "config");
+    assert.equal(configs.length, 1);
+    const options = configs[0][2];
+    assert.equal("session_id" in options, false);
+    assert.equal("client_id" in options, false);
+    assert.notEqual(options.send_page_view, false);
+    assert.equal(options.allow_google_signals, false);
+    assert.equal(options.allow_ad_personalization_signals, false);
+    assert.equal(window.dataLayer.some(a => a[0] === "event" && a[1] === "page_view"), false);
+    assert.equal(listeners.pagehide, undefined);
+    assert.equal(sent.filter(s => s.includes("googletagmanager")).length, 1);
+    assert.equal(sent.some(s => /^(beacon|fetch):/.test(s)), false);
+  }
+});
+
+test("only recognized campaign values survive in page locations and referrers stay clean", () => {
+  for (const [referrer, expected] of [
+    ["https://signalfeed.dev/order.html?session_id=cs_TEST#notes", "https://signalfeed.dev/order.html"],
+    ["https://example.org/docs/private?email=private@example.org", "https://example.org/"],
+    ["invalid reference", ""],
+  ]) {
+    const tab = new Map();
+    const { window } = run(false, campaignRoute, tab, referrer);
+    const config = window.dataLayer.find(a => a[0] === "config")[2];
+    assert.equal(config.page_location, "https://signalfeed.dev/?utm_source=agency&utm_medium=email&utm_campaign=pdf_quote");
+    assert.equal(config.page_referrer, expected);
+    assert.doesNotMatch(JSON.stringify([window.dataLayer, [...tab]]), /cs_TEST|cs_OTHER|order123|private|notes/);
+    assert.equal(window.location.hash, "#notes");
+    assert.equal(window.location.searchParams.get("session_id"), "cs_TEST");
+  }
+});
+
+test("general intake stays free of vendor scripts, events and saved traffic tags", () => {
+  const html = readFileSync(path.join(root, "request.html"), "utf8");
+  assert.match(html, /<html\b[^>]*\bdata-private-request\b/);
+  const store = new Map();
+  const res = run(false, "/request.html?mode=services&utm_source=agency", store);
+  assert.deepEqual(res.sent, []);
+  assert.equal(res.window.dataLayer.length, 0);
+  assert.equal(res.window.sfTrack, undefined);
+  assert.deepEqual(Object.keys(res.listeners), []);
+  assert.equal(store.size, 0);
 });

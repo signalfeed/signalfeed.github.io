@@ -5,8 +5,8 @@
   // delegated, passive and capped so the page keeps its current load cost.
   var ID = 'G-LFZY0PMM7Q';
   // Our own browsers are marked once from /internal.html. Nothing is sent from
-  // them: no GA4 page view, no Cloudflare beacon, no event. This keeps the
-  // dashboard's visitor numbers to people we have not met.
+  // them: no GA4 page view, no Cloudflare beacon, no event. This keeps
+  // marked internal visits out of visitor totals.
   var INTERNAL = false;
   try { INTERNAL = localStorage.getItem('sf_internal') === '1'; } catch (e) {}
   if (INTERNAL) {
@@ -26,15 +26,17 @@
   // Most recent complete source in this tab, never a claim about discovery.
   var CAMP_KEY = 'sf_campaign_v2';
   var CAMP_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-  function rememberCampaign() {
+  function readCampaign(q) {
+    var values = {};
+    CAMP_PARAMS.forEach(function (key) {
+      var value = q.get(key);
+      if (value && /^[a-z0-9 _.-]{1,100}$/i.test(value)) values[key] = value;
+    });
+    return values;
+  }
+  function rememberCampaign(values) {
     try {
-      var q = new URLSearchParams(location.search);
-      if (!q.get('utm_source')) return;
-      var c = { at: Date.now() };
-      CAMP_PARAMS.forEach(function (k) {
-        var v = q.get(k);
-        if (v && /^[a-z0-9 _.-]{1,100}$/i.test(v)) c[k] = v;
-      });
+      var c = Object.assign({ at: Date.now() }, values);
       if (c.utm_source) sessionStorage.setItem(CAMP_KEY, JSON.stringify(c));
       else sessionStorage.removeItem(CAMP_KEY);
     } catch (e) {}
@@ -49,44 +51,30 @@
   }
   try { localStorage.removeItem('sf_campaign_v1'); } catch (e) {}
   var receipt = /^\/preflight-received(?:\.html)?$/.test(location.pathname);
-  if (!receipt) rememberCampaign();
+  // The Google tag owns session identity and sends one automatic page view.
+  // A second hit on exit could replay a batched view or split a visit.
+  // Keep campaign attribution without carrying form, order or fragment data.
   var pageLocation = location.origin + location.pathname;
   try {
-    var clean = new URL(location.href);
-    ['session_id', 'checkout_session_id', 'client_reference_id'].forEach(function (key) {
-      clean.searchParams.delete(key);
-    });
-    pageLocation = clean.toString();
+    var q = new URLSearchParams(location.search);
+    var values = readCampaign(q);
+    if (!receipt && q.get('utm_source')) rememberCampaign(values);
+    var query = new URLSearchParams(values).toString();
+    if (query) pageLocation += '?' + query;
   } catch (e) {}
-  // Use the normal gtag page_view. If the page hides before the gtag hit is
-  // sent, send one direct page_view so a fast exit does not lose it.
-  var cid = (document.cookie.match(/(?:^|;\s*)_ga=GA1\.\d+\.(\d+\.\d+)/) || [])[1];
-  if (!cid) cid = Math.floor(Math.random() * 1e10) + '.' + Math.floor(Date.now() / 1000);
-  var sid = String(Math.floor(Date.now() / 1000));
-  var pageViewHit = 'https://www.google-analytics.com/g/collect?v=2&tid=' + ID +
-    '&cid=' + encodeURIComponent(cid) + '&sid=' + sid +
-    '&en=page_view&dl=' + encodeURIComponent(pageLocation) +
-    '&dt=' + encodeURIComponent(document.title) + '&_s=1&sct=1&seg=0';
-  var pageViewSent = false;
-  var origBeacon = navigator.sendBeacon;
-  if (origBeacon) navigator.sendBeacon = function (url, data) {
-    if (typeof url === 'string' && url.indexOf('/g/collect') !== -1 && url.indexOf('page_view') !== -1) pageViewSent = true;
-    return origBeacon.apply(navigator, arguments);
+  var options = {
+    page_location: pageLocation,
+    anonymize_ip: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
   };
-  var origFetch = window.fetch;
-  if (origFetch) window.fetch = function (input, init) {
-    var u = typeof input === 'string' ? input : (input && input.url);
-    if (u && u.indexOf('/g/collect') !== -1 && u.indexOf('page_view') !== -1) pageViewSent = true;
-    return origFetch.apply(this, arguments);
-  };
-  function sendPageViewFallback(e) {
-    if (pageViewSent || (e && e.persisted)) return;
-    pageViewSent = true;
-    if (navigator.sendBeacon) navigator.sendBeacon(pageViewHit, '');
-    else fetch(pageViewHit, { method: 'POST', keepalive: true, mode: 'no-cors' }).catch(function () {});
+  if (document.referrer) {
+    try {
+      var from = new URL(document.referrer);
+      options.page_referrer = from.origin + (from.origin === location.origin ? from.pathname : '/');
+    } catch (e) { options.page_referrer = ''; }
   }
-  gtag('config', ID, { page_location: pageLocation, client_id: cid, session_id: sid, anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
-  window.addEventListener('pagehide', sendPageViewFallback, { once: true });
+  gtag('config', ID, options);
   // Keep the large GA download off the first-paint path. Events queue in
   // dataLayer until the tag starts after load and an idle slot.
   function loadTag() {

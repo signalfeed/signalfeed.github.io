@@ -73,7 +73,7 @@ class AnalyticsAssetTest(unittest.TestCase):
             self.assertIn(name, self.js)
         self.assertIn("window.sfTrack = ev", self.js)
         self.assertIn("page_location", self.js)
-        self.assertIn("session_id", self.js)
+        self.assertIn("page_referrer", self.js)
 
     def test_preflight_lead_fires_once_per_session(self):
         self.assertIn("sf_lead_preflight", self.js)
@@ -181,14 +181,11 @@ class AnalyticsAssetTest(unittest.TestCase):
         idle = self.js.split("function idleLoad()", 1)[1].split("  }\n", 1)[0]
         self.assertNotIn("loadCloudflare", idle)
         self.assertEqual(self.js.count("gtag('config'"), 1)
-        self.assertEqual(self.js.count("navigator.sendBeacon(pageViewHit"), 1)
-        self.assertEqual(self.js.count("en=page_view"), 1)
-        self.assertNotIn("event_callback", self.js)
-        self.assertIn("pageViewSent", self.js)
-        self.assertIn("origBeacon", self.js)
-        self.assertIn("origFetch", self.js)
-        self.assertIn("pagehide", self.js)
-        self.assertIn("persisted", self.js)
+        # One tag config, no second transport or forced per-page session identity.
+        for unsafe in ("google-analytics.com/g/collect", "pageViewHit", "en=page_view",
+                       "pagehide", "navigator.sendBeacon =", "window.fetch =",
+                       "client_id:", "session_id:", "document.cookie", "send_page_view: false"):
+            self.assertNotIn(unsafe, self.js)
         self.assertIn("data-ga-event", self.js)
         self.assertIn("if (named)", self.js)
         self.assertNotIn(token, (ROOT / "build.py").read_text())
