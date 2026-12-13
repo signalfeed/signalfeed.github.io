@@ -10,6 +10,26 @@ NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
 
 class ExcelPackages(unittest.TestCase):
+    def test_planetarium_sales(self):
+        prices = {'Moon globe': 49, 'Star atlas': 12.50, 'Sky map': 9, 'Orbit print': 24.50}
+        with ZipFile(ROOT/'assets/studio/sales-example.xlsx') as book:
+            parts = [book.read(name) for name in book.namelist()]
+            self.assertFalse(any(b'TargetMode="External"' in part for part in parts))
+            self.assertEqual(sum(part.count(b'Australian dollars') for part in parts), 1)
+            strings = [s.findtext(NS+'t') for s in ET.fromstring(book.read('xl/sharedStrings.xml'))]
+            sales = ET.fromstring(book.read('xl/worksheets/sheet2.xml'))
+            menu = next(d for d in sales.iter(NS+'dataValidation') if d.get('sqref') == 'B5:B304')
+            self.assertEqual(menu.findtext(NS+'formula1'), '"' + ','.join(prices) + '"')
+            records = {c.get('r'): c.findtext(NS+'v') for c in sales.iter(NS+'c')}
+            for row in range(5, 101):
+                product = strings[int(records[f'B{row}'])]
+                self.assertEqual(float(records[f'E{row}']), prices[product])
+            dashboard = ET.fromstring(book.read('xl/worksheets/sheet4.xml'))
+            shown = {c.get('r'): c.findtext(NS+'v') for c in dashboard.iter(NS+'c')}
+            self.assertEqual(shown['B3'], 'Planetarium store sales')
+            self.assertEqual(shown['R37'], 'Moon globe leads at 52.1% of revenue')
+            self.assertEqual({shown[f'B{row}'] for row in (39, 41, 43, 45)}, set(prices))
+
     def check_file(self, source):
         with ZipFile(source) as book:
             self.assertIsNone(book.testzip())

@@ -27,4 +27,6 @@ class Studio(unittest.TestCase):
             self.assertEqual(parse_qs(form.query), {'service': [target]})
             request = (ROOT / 'request.html').read_text()
             self.assertIn(f'value="{target}">{name} — {price}</option>', request)
-            self.assertTrue((ROOT / f'assets/studio/{target}.png').is_file())
+            asset = 'research.png' if target == 'research' else f'orbit-{target}.svg'
+            self.assertIn(f'assets/studio/{asset}',studio)
+            self.assertTrue((ROOT / 'assets' / 'studio' / asset).is_file())

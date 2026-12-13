@@ -24,6 +24,20 @@ for (const [, index, row] of xml('worksheets/sheet2').matchAll(/<x:row r="(\d+)"
   rows.push({month:when.getUTCMonth(), product:strings[product], region:strings[region], units, revenue});
 }
 assert.equal(rows.length, 96);
+assert.deepEqual([...new Set(rows.map(r => r.product))].sort(),
+  ['Moon globe', 'Orbit print', 'Sky map', 'Star atlas']);
+const shop = window.sfShopData;
+assert.deepEqual([...shop.products], ['Moon globe', 'Star atlas', 'Sky map', 'Orbit print']);
+assert.deepEqual([...shop.regions], ['East', 'West', 'North', 'South']);
+assert.deepEqual([...shop.prices], [4900, 1250, 900, 2450]);
+const exposed = [];
+shop.sales.forEach((group, month) => {
+  for (const [product, region, units] of group) {
+    exposed.push({month, product:shop.products[product], region:shop.regions[region],
+      units, revenue:units * shop.prices[product] / 100});
+  }
+});
+assert.deepEqual(exposed, rows);
 
 function control() {
   const style = {};
@@ -45,9 +59,12 @@ const root = {
   }
 };
 window.sfSalesDemo(root);
-assert.match(root.innerHTML, /href="assets\/studio\/sales-example\.xlsx\?v=2" download/);
+assert.match(root.innerHTML, /href="assets\/studio\/sales-example\.xlsx\?v=3" download/);
+assert.match(root.innerHTML, /Planetarium store sales/);
+assert.equal((root.innerHTML.match(/Australian dollars/g) || []).length, 1);
 assert.equal(root.innerHTML.match(/<button type="button">/g).length, 12);
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+assert.deepEqual([...shop.months], months);
 const dollars = n => '$' + n.toLocaleString('en-AU', {minimumFractionDigits:2});
 const sum = (data, key) => data.reduce((acc, row) => acc + row[key], 0);
 assert.equal(sum(rows, 'units'), 536);
@@ -56,11 +73,11 @@ assert.equal(sum(rows, 'revenue'), 12497.5);
 // Match the data studio example to the actual shipped workbook.
 const change = product => [4,5].map(m => sum(rows.filter(r=>r.month===m && (!product || r.product===product)), 'revenue'));
 const [may,june]=change();
-const [mayLamps,juneLamps]=change('Desk lamp');
-assert.deepEqual([may,june,mayLamps,juneLamps],[888.5,925.5,294,686]);
+const [mayGlobes,juneGlobes]=change('Moon globe');
+assert.deepEqual([may,june,mayGlobes,juneGlobes],[888.5,925.5,294,686]);
 const home=readFileSync(new URL('../data-studio.html',import.meta.url),'utf8');
-for(const fact of ['+$'+(juneLamps-mayLamps),'−$'+(may-mayLamps-june+juneLamps),'+$'+(june-may),
- Math.round(100*mayLamps/may)+'% of sales in May to '+Math.round(100*juneLamps/june)+'% in June']) assert(home.includes(fact),fact);
+for(const fact of ['+$'+(juneGlobes-mayGlobes),'−$'+(may-mayGlobes-june+juneGlobes),'+$'+(june-may),
+ Math.round(100*mayGlobes/may)+'% of sales in May to '+Math.round(100*juneGlobes/june)+'% in June']) assert(home.includes(fact),fact);
 function verify() {
   const year = rows.filter(r => !region.value || region.value === r.region);
   const subset = year.filter(r => !month.value || month.value === months[r.month]);
@@ -79,7 +96,7 @@ function verify() {
   }
   bars.forEach((button, i) => {
     const value = sum(year.filter(row => row.month === i), 'revenue');
-    assert.equal(button['aria-label'], months[i] + ', ' + dollars(value) + ' Australian dollars');
+    assert.equal(button['aria-label'], months[i] + ', ' + dollars(value));
     assert.equal(button['aria-pressed'], String(month.value === months[i]));
     assert.ok(parseFloat(button.style.height) > 0 && parseFloat(button.style.height) <= 100);
   });

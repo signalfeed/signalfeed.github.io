@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">A 10% discount requires 15 more moon globe sales</title><desc id="desc">At $49, 133 globes bring in $6,517. At $44.10, 147 fall short and 148 bring in $6,526.80. Each moon represents one sale.</desc>
+<defs>
+<radialGradient id="sky" cx=".85" cy=".3" r=".76"><stop stop-color="#12334b"/><stop offset="1" stop-color="#06101f"/></radialGradient>
+<radialGradient id="moon" cx=".3" cy=".25" r=".76"><stop stop-color="#fffde9"/><stop offset=".61" stop-color="#86e1ce"/><stop offset="1" stop-color="#296074"/></radialGradient>
+<g id="old"><circle r="13.5" fill="url(#moon)"/><path d="M-5-12.55a13.5 13.5 0 0 1 6 26Q12 1-5-12.55" fill="#19485b"/><circle cx="-6" cy="-3" r="3.1" fill="#31797e" opacity=".45"/><circle cx="0" cy="5" r="2" fill="#31797e" opacity=".5"/></g>
+<g id="extra"><circle r="15.5" fill="#ddff52"/><path d="M-7 0H7M0-7V7" stroke="#06101f" stroke-width="3"/></g>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="937" cy="775" r="1" fill="#467082"/><circle cx="863" cy="798" r="0.7" fill="#467082"/><circle cx="880" cy="644" r="1.3" fill="#467082"/><circle cx="1157" cy="789" r="1" fill="#467082"/><circle cx="1117" cy="208" r="0.7" fill="#467082"/><circle cx="1027" cy="527" r="0.7" fill="#467082"/><circle cx="1109" cy="535" r="1.3" fill="#467082"/><circle cx="1071" cy="219" r="1" fill="#467082"/><circle cx="1089" cy="548" r="0.7" fill="#467082"/><circle cx="853" cy="409" r="0.7" fill="#467082"/><circle cx="1003" cy="587" r="0.7" fill="#467082"/><circle cx="1116" cy="593" r="1" fill="#467082"/><circle cx="1156" cy="147" r="1.3" fill="#467082"/><circle cx="765" cy="508" r="0.7" fill="#467082"/><circle cx="736" cy="260" r="0.7" fill="#467082"/><circle cx="1109" cy="578" r="0.7" fill="#467082"/><circle cx="1017" cy="661" r="0.7" fill="#467082"/><circle cx="826" cy="375" r="1.3" fill="#467082"/><circle cx="1100" cy="207" r="1.3" fill="#467082"/><circle cx="697" cy="700" r="0.7" fill="#467082"/><circle cx="964" cy="385" r="0.7" fill="#467082"/><circle cx="905" cy="409" r="1.3" fill="#467082"/><circle cx="1026" cy="779" r="0.7" fill="#467082"/><circle cx="746" cy="785" r="0.7" fill="#467082"/><circle cx="1045" cy="364" r="1" fill="#467082"/><circle cx="812" cy="554" r="1" fill="#467082"/><circle cx="890" cy="255" r="1.3" fill="#467082"/><circle cx="762" cy="500" r="0.7" fill="#467082"/><circle cx="723" cy="695" r="1.3" fill="#467082"/><circle cx="1174" cy="466" r="1" fill="#467082"/><circle cx="1161" cy="404" r="0.7" fill="#467082"/><circle cx="876" cy="644" r="0.7" fill="#467082"/><circle cx="1173" cy="546" r="1.3" fill="#467082"/><circle cx="996" cy="539" r="1" fill="#467082"/><circle cx="1168" cy="197" r="1.3" fill="#467082"/><circle cx="923" cy="709" r="1.3" fill="#467082"/><circle cx="729" cy="773" r="1" fill="#467082"/><circle cx="717" cy="287" r="1.3" fill="#467082"/><circle cx="958" cy="670" r="0.7" fill="#467082"/><circle cx="966" cy="705" r="1.3" fill="#467082"/><circle cx="765" cy="251" r="0.7" fill="#467082"/><circle cx="1154" cy="700" r="1.3" fill="#467082"/><circle cx="859" cy="398" r="1" fill="#467082"/><circle cx="772" cy="503" r="1" fill="#467082"/><circle cx="934" cy="536" r="1.3" fill="#467082"/><circle cx="881" cy="620" r="0.7" fill="#467082"/><circle cx="1153" cy="281" r="1" fill="#467082"/><circle cx="822" cy="441" r="1" fill="#467082"/><circle cx="914" cy="783" r="0.7" fill="#467082"/><circle cx="862" cy="591" r="0.7" fill="#467082"/><circle cx="1083" cy="281" r="1" fill="#467082"/><circle cx="993" cy="765" r="0.7" fill="#467082"/><circle cx="715" cy="253" r="0.7" fill="#467082"/><circle cx="980" cy="749" r="0.7" fill="#467082"/><circle cx="1106" cy="549" r="1.3" fill="#467082"/><circle cx="1104" cy="771" r="0.7" fill="#467082"/><circle cx="709" cy="620" r="1.3" fill="#467082"/><circle cx="994" cy="320" r="0.7" fill="#467082"/><circle cx="706" cy="125" r="1" fill="#467082"/><circle cx="1061" cy="669" r="1" fill="#467082"/><circle cx="911" cy="183" r="1" fill="#467082"/><circle cx="1155" cy="667" r="1.3" fill="#467082"/><circle cx="1017" cy="416" r="0.7" fill="#467082"/><circle cx="1097" cy="174" r="1.3" fill="#467082"/><circle cx="863" cy="166" r="0.7" fill="#467082"/><circle cx="767" cy="602" r="1" fill="#467082"/><circle cx="1175" cy="764" r="1.3" fill="#467082"/><circle cx="835" cy="771" r="1.3" fill="#467082"/><text x="62" y="65" font-family="Arial" font-size="30" font-weight="700" text-anchor="start" letter-spacing="-1" fill="#fff7e1">SignalFeed.dev</text>
+<text x="1138" y="64" font-family="Arial" font-size="23" font-weight="700" text-anchor="end" letter-spacing="3" fill="#65e5ce">PRICING  /  MOON GLOBES</text>
+<path d="M62 93L1138 93" stroke="#365369" stroke-width="1.5" />
+<text x="60" y="181" font-family="Georgia" font-size="71" font-weight="400" text-anchor="start" letter-spacing="-2" fill="#fff7e1">Cut the price by 10%.</text>
+<text x="58" y="265" font-family="Georgia" font-size="76" font-weight="400" text-anchor="start" letter-spacing="-2" fill="#ddff52">Sell 15 more globes.</text>
+<text x="64" y="320" font-family="Arial" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b3c8d4">To keep revenue level, sales must rise from 133 to 148.</text>
+<g transform="translate(1005 214) rotate(-28)">
+<ellipse rx="148" ry="57" fill="none" stroke="#5796a8" stroke-width="2"/>
+<circle r="88" fill="url(#moon)"/>
+<path d="M-22-85.21A88 88 0 0 1 22 85.21Q112-11-22-85.21" fill="#194358"/>
+<g fill="#3f8991" opacity=".49"><circle cx="-41" cy="-27" r="19"/><circle cx="-6" cy="36" r="14"/><circle cx="-16" cy="12" r="5"/><circle cx="-7" cy="-54" r="9"/><circle cx="-48" cy="19" r="8"/><circle cx="-39" cy="40" r="4"/></g>
+<path d="M-148 0A148 57 0 0 0 148 0" fill="none" stroke="#ddff52" stroke-width="3"/>
+<circle cx="103" cy="41" r="8" fill="#ddff52"/></g><path d="M62 357L1138 357" stroke="#365369" stroke-width="1.5" />
+<text x="64" y="408" font-family="Arial" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0" fill="#65e5ce">133 original sales</text>
+<text x="1021" y="408" font-family="Arial" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ddff52">+15 needed</text>
+<path d="M888 380L888 695" stroke="#365369" stroke-width="1.5" stroke-dasharray="5 6"/>
+<use xlink:href="#old" x="82" y="453"/>
+<use xlink:href="#old" x="125" y="453"/>
+<use xlink:href="#old" x="168" y="453"/>
+<use xlink:href="#old" x="211" y="453"/>
+<use xlink:href="#old" x="254" y="453"/>
+<use xlink:href="#old" x="297" y="453"/>
+<use xlink:href="#old" x="340" y="453"/>
+<use xlink:href="#old" x="383" y="453"/>
+<use xlink:href="#old" x="426" y="453"/>
+<use xlink:href="#old" x="469" y="453"/>
+<use xlink:href="#old" x="512" y="453"/>
+<use xlink:href="#old" x="555" y="453"/>
+<use xlink:href="#old" x="598" y="453"/>
+<use xlink:href="#old" x="641" y="453"/>
+<use xlink:href="#old" x="684" y="453"/>
+<use xlink:href="#old" x="727" y="453"/>
+<use xlink:href="#old" x="770" y="453"/>
+<use xlink:href="#old" x="813" y="453"/>
+<use xlink:href="#old" x="856" y="453"/>
+<use xlink:href="#old" x="82" y="490"/>
+<use xlink:href="#old" x="125" y="490"/>
+<use xlink:href="#old" x="168" y="490"/>
+<use xlink:href="#old" x="211" y="490"/>
+<use xlink:href="#old" x="254" y="490"/>
+<use xlink:href="#old" x="297" y="490"/>
+<use xlink:href="#old" x="340" y="490"/>
+<use xlink:href="#old" x="383" y="490"/>
+<use xlink:href="#old" x="426" y="490"/>
+<use xlink:href="#old" x="469" y="490"/>
+<use xlink:href="#old" x="512" y="490"/>
+<use xlink:href="#old" x="555" y="490"/>
+<use xlink:href="#old" x="598" y="490"/>
+<use xlink:href="#old" x="641" y="490"/>
+<use xlink:href="#old" x="684" y="490"/>
+<use xlink:href="#old" x="727" y="490"/>
+<use xlink:href="#old" x="770" y="490"/>
+<use xlink:href="#old" x="813" y="490"/>
+<use xlink:href="#old" x="856" y="490"/>
+<use xlink:href="#old" x="82" y="527"/>
+<use xlink:href="#old" x="125" y="527"/>
+<use xlink:href="#old" x="168" y="527"/>
+<use xlink:href="#old" x="211" y="527"/>
+<use xlink:href="#old" x="254" y="527"/>
+<use xlink:href="#old" x="297" y="527"/>
+<use xlink:href="#old" x="340" y="527"/>
+<use xlink:href="#old" x="383" y="527"/>
+<use xlink:href="#old" x="426" y="527"/>
+<use xlink:href="#old" x="469" y="527"/>
+<use xlink:href="#old" x="512" y="527"/>
+<use xlink:href="#old" x="555" y="527"/>
+<use xlink:href="#old" x="598" y="527"/>
+<use xlink:href="#old" x="641" y="527"/>
+<use xlink:href="#old" x="684" y="527"/>
+<use xlink:href="#old" x="727" y="527"/>
+<use xlink:href="#old" x="770" y="527"/>
+<use xlink:href="#old" x="813" y="527"/>
+<use xlink:href="#old" x="856" y="527"/>
+<use xlink:href="#old" x="82" y="564"/>
+<use xlink:href="#old" x="125" y="564"/>
+<use xlink:href="#old" x="168" y="564"/>
+<use xlink:href="#old" x="211" y="564"/>
+<use xlink:href="#old" x="254" y="564"/>
+<use xlink:href="#old" x="297" y="564"/>
+<use xlink:href="#old" x="340" y="564"/>
+<use xlink:href="#old" x="383" y="564"/>
+<use xlink:href="#old" x="426" y="564"/>
+<use xlink:href="#old" x="469" y="564"/>
+<use xlink:href="#old" x="512" y="564"/>
+<use xlink:href="#old" x="555" y="564"/>
+<use xlink:href="#old" x="598" y="564"/>
+<use xlink:href="#old" x="641" y="564"/>
+<use xlink:href="#old" x="684" y="564"/>
+<use xlink:href="#old" x="727" y="564"/>
+<use xlink:href="#old" x="770" y="564"/>
+<use xlink:href="#old" x="813" y="564"/>
+<use xlink:href="#old" x="856" y="564"/>
+<use xlink:href="#old" x="82" y="601"/>
+<use xlink:href="#old" x="125" y="601"/>
+<use xlink:href="#old" x="168" y="601"/>
+<use xlink:href="#old" x="211" y="601"/>
+<use xlink:href="#old" x="254" y="601"/>
+<use xlink:href="#old" x="297" y="601"/>
+<use xlink:href="#old" x="340" y="601"/>
+<use xlink:href="#old" x="383" y="601"/>
+<use xlink:href="#old" x="426" y="601"/>
+<use xlink:href="#old" x="469" y="601"/>
+<use xlink:href="#old" x="512" y="601"/>
+<use xlink:href="#old" x="555" y="601"/>
+<use xlink:href="#old" x="598" y="601"/>
+<use xlink:href="#old" x="641" y="601"/>
+<use xlink:href="#old" x="684" y="601"/>
+<use xlink:href="#old" x="727" y="601"/>
+<use xlink:href="#old" x="770" y="601"/>
+<use xlink:href="#old" x="813" y="601"/>
+<use xlink:href="#old" x="856" y="601"/>
+<use xlink:href="#old" x="82" y="638"/>
+<use xlink:href="#old" x="125" y="638"/>
+<use xlink:href="#old" x="168" y="638"/>
+<use xlink:href="#old" x="211" y="638"/>
+<use xlink:href="#old" x="254" y="638"/>
+<use xlink:href="#old" x="297" y="638"/>
+<use xlink:href="#old" x="340" y="638"/>
+<use xlink:href="#old" x="383" y="638"/>
+<use xlink:href="#old" x="426" y="638"/>
+<use xlink:href="#old" x="469" y="638"/>
+<use xlink:href="#old" x="512" y="638"/>
+<use xlink:href="#old" x="555" y="638"/>
+<use xlink:href="#old" x="598" y="638"/>
+<use xlink:href="#old" x="641" y="638"/>
+<use xlink:href="#old" x="684" y="638"/>
+<use xlink:href="#old" x="727" y="638"/>
+<use xlink:href="#old" x="770" y="638"/>
+<use xlink:href="#old" x="813" y="638"/>
+<use xlink:href="#old" x="856" y="638"/>
+<use xlink:href="#old" x="82" y="675"/>
+<use xlink:href="#old" x="125" y="675"/>
+<use xlink:href="#old" x="168" y="675"/>
+<use xlink:href="#old" x="211" y="675"/>
+<use xlink:href="#old" x="254" y="675"/>
+<use xlink:href="#old" x="297" y="675"/>
+<use xlink:href="#old" x="340" y="675"/>
+<use xlink:href="#old" x="383" y="675"/>
+<use xlink:href="#old" x="426" y="675"/>
+<use xlink:href="#old" x="469" y="675"/>
+<use xlink:href="#old" x="512" y="675"/>
+<use xlink:href="#old" x="555" y="675"/>
+<use xlink:href="#old" x="598" y="675"/>
+<use xlink:href="#old" x="641" y="675"/>
+<use xlink:href="#old" x="684" y="675"/>
+<use xlink:href="#old" x="727" y="675"/>
+<use xlink:href="#old" x="770" y="675"/>
+<use xlink:href="#old" x="813" y="675"/>
+<use xlink:href="#old" x="856" y="675"/>
+<use xlink:href="#extra" x="930" y="453"/>
+<use xlink:href="#extra" x="975" y="453"/>
+<use xlink:href="#extra" x="1020" y="453"/>
+<use xlink:href="#extra" x="1065" y="453"/>
+<use xlink:href="#extra" x="1110" y="453"/>
+<use xlink:href="#extra" x="930" y="498"/>
+<use xlink:href="#extra" x="975" y="498"/>
+<use xlink:href="#extra" x="1020" y="498"/>
+<use xlink:href="#extra" x="1065" y="498"/>
+<use xlink:href="#extra" x="1110" y="498"/>
+<use xlink:href="#extra" x="930" y="543"/>
+<use xlink:href="#extra" x="975" y="543"/>
+<use xlink:href="#extra" x="1020" y="543"/>
+<use xlink:href="#extra" x="1065" y="543"/>
+<use xlink:href="#extra" x="1110" y="543"/>
+<text x="1020" y="624" font-family="Arial" font-size="69" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ddff52">148</text>
+<text x="1020" y="666" font-family="Arial" font-size="28" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#fff7e1">sales in total</text>
+<path d="M62 710L1138 710" stroke="#365369" stroke-width="1.5" />
+<text x="63" y="770" font-family="Arial" font-size="38" font-weight="700" text-anchor="start" letter-spacing="0" fill="#fff7e1">133 × $49 = $6,517</text>
+<text x="1137" y="770" font-family="Arial" font-size="38" font-weight="700" text-anchor="end" letter-spacing="0" fill="#ddff52">148 × $44.10 = $6,526.80</text>
+<path d="M62 807L1138 807" stroke="#365369" stroke-width="1.5" />
+<text x="62" y="860" font-family="Arial" font-size="26" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b3c8d4">Fictional planetarium shop</text>
+<text x="1138" y="860" font-family="Arial" font-size="26" font-weight="400" text-anchor="end" letter-spacing="0" fill="#b3c8d4">Australian dollars</text>
+</svg>

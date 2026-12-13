@@ -22,7 +22,7 @@
     deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
     variance: ['other','Budget vs. actuals','Written quote','Compare budgeted and actual spending by category for the same period. We’ll confirm how to match categories and flag missing entries.', 'Which differences matter most? Include the period, currency, row counts, categories to match and deadline.'],
     mix: ['other','Sales mix analysis','Written quote','See which products account for the most units and revenue. We’ll confirm how to treat returns and discounts before comparing periods.', 'Which products and periods should we compare? Include the row count, currency, available columns and deadline.'],
-    scenario: ['other','Break-even analysis','Written quote','Compare the unit sales needed to cover costs under different assumptions. This model doesn’t predict demand.', 'Which scenarios should we compare? Describe the price, fixed costs, cost per unit, period, currency and deadline. Fictional figures are fine.'],
+    scenario: ['other','Break-even analysis','Written quote','Get an editable Excel model showing how many sales cover costs at different prices. This model doesn’t predict demand.', 'Which scenarios should we compare? Describe the price, fixed costs, cost per unit, period, currency and deadline. Fictional figures are fine.'],
     competitors: ['other','Competitor comparison','Written quote','Compare rival stores using dated public sources. We’ll confirm which products, prices or policies can be compared before payment.', 'Which stores and products should we compare? Include the market, number of items, public links if available and deadline.'],
     reporting: ['other','Monthly Excel reporting','Written quote','Get a reusable Excel report showing what changed between two periods. Order one report at a time, with no subscription.', 'What should the report track? Include the periods, files, rows per month, Excel version, update frequency and first deadline.'],
     inventory: ['other','Inventory reorder report','Written quote','See which products meet your reorder thresholds and which rows need attention. You decide what to order. No automatic purchases.', 'What triggers a reorder? Describe your stock columns, product count, thresholds, exceptions, update frequency and deadline.'],
@@ -49,6 +49,11 @@
   }
   if (service.value === 'partner' && params.get('subject') === 'Partner question') {
     options.partner = ['Written answer','Ask about white-label work before sharing a file. A public link is optional.', 'What would you like to confirm before starting?'];
+  }
+  // Only the month of the fictional dashboard is carried across. The buyer can edit or clear it.
+  const month=/^#shop-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.exec(location.hash || '');
+  if (service.value==='dashboard' && month && !message.value) {
+    message.value='I’d like an Excel dashboard like the planetarium example ('+month[1]+'), with monthly sales by product and changes from the previous month. ';
   }
   const fixed = ['dashboard','pricing','research','infographic'];
   const outputs = [...form.querySelectorAll('[name="output"]')];

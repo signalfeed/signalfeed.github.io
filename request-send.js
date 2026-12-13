@@ -90,6 +90,10 @@
     };
     pending = true;
     const fields = [...form.querySelectorAll('select, input, textarea, button')];
+    for (const id of ['edit-basket','remove-reference']) {
+      const button=document.getElementById(id);
+      if (button) fields.push(button);
+    }
     fields.forEach(field => { field.disabled = true; });
     status.textContent = 'Sending your request…';
     const controller = new AbortController();

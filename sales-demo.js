@@ -2,7 +2,7 @@
   'use strict';
   const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   const regions = ['East', 'West', 'North', 'South'];
-  const products = ['Desk lamp', 'Notebook', 'Pen set', 'Wall planner'];
+  const products = ['Moon globe', 'Star atlas', 'Sky map', 'Orbit print'];
   const prices = [4900, 1250, 900, 2450]; // AUD cents
   // Sales!A5:E100 in workbook order, grouped by month. Product index, region index, units.
   const sales = [
@@ -29,6 +29,7 @@
     </select></label>`;
   }
 
+  window.sfShopData = {months, regions, products, prices, sales};
   window.sfSalesDemo = function (root) {
     root.innerHTML = `<div class="sf-sales">
       <div class="sf-sales-head">
@@ -36,7 +37,7 @@
           <svg aria-hidden="true" width="33" height="33" viewBox="0 0 33 33" fill="currentColor">
             <rect y="18" width="8" height="15" rx="1"/><rect x="12" y="9" width="8" height="24" rx="1"/><rect x="24" width="8" height="33" rx="1"/>
           </svg>
-          <div><strong>Sales overview</strong><span>2026 · Fictional data · Australian dollars</span></div>
+          <div><strong>Planetarium store sales</strong><span>Fictional 2026 data in Australian dollars</span></div>
         </div>
         <div class="sf-sales-filters">${filter('Month', months)}${filter('Region', regions)}</div>
       </div>
@@ -60,7 +61,7 @@
       </div>
       <div class="sf-sales-foot">
         <span></span>
-        <a href="assets/studio/sales-example.xlsx?v=2" download>
+        <a href="assets/studio/sales-example.xlsx?v=3" download>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
           Download full workbook (.xlsx)
         </a>
@@ -110,7 +111,7 @@
       highlight = month.value ? months.indexOf(month.value) : monthly.indexOf(peak);
       bars.forEach((bar, i) => {
         bar.querySelector('i').style.height = monthly[i] / max * 100 + '%';
-        bar.setAttribute('aria-label', months[i] + ', ' + money(monthly[i]) + ' Australian dollars');
+        bar.setAttribute('aria-label', months[i] + ', ' + money(monthly[i]));
         bar.setAttribute('aria-pressed', String(month.value === months[i]));
       });
       preview(highlight);

@@ -41,23 +41,13 @@
       }
       const row = add(groups.get(item.group), 'div', 'sb-row');
       const pick = button(row, 'sb-pick', item.title, () => toggle(item.id));
-      const summary = add(pick, 'span', 'sb-head');
-      const image = add(summary, 'img', 'sb-art');
-      image.src = 'assets/studio/item-' + item.id + '.svg';
-      image.alt = '';
-      image.width = 72;
-      image.height = 54;
-      const copy = add(summary, 'span', 'sb-label');
-      add(copy, 'strong', 'sb-title', item.title);
-      const details=add(copy,'span','sb-details',item.detail);
-      details.id='scope-'+item.id;
-      pick.setAttribute('aria-describedby',details.id);
-      if (item.price || item.id==='monthly') add(details,'span','sb-time',item.timing);
+      pick.id = 'scope-' + item.id;
+      add(pick, 'span', 'sb-title', item.title);
       const cost = add(pick, 'span', 'sb-cost');
       add(cost, 'span', 'sb-price', price(item));
-      const icon = add(cost, 'span', 'sb-icon', '+ Add');
+      const icon = add(cost, 'span', 'sb-icon', '+');
       icon.setAttribute('aria-hidden', 'true');
-      choices.set(item.id, {row, pick, icon, details});
+      choices.set(item.id, {row, pick, icon});
     }
     if (!catalog.size) guide.textContent = 'Tell us what you have in mind for a custom quote.';
 
@@ -66,6 +56,26 @@
     heading.tabIndex = -1;
     const lines = add(receipt, 'ul', 'sb-lines');
     const totals = add(receipt, 'div', 'sb-totals');
+    const contact = add(receipt, 'div', 'sb-contact');
+    const field = (id, title, tag) => {
+      const label=add(contact,'label','',title);
+      label.setAttribute('for',id);
+      const input=add(contact,tag);
+      input.id=id;
+      input.setAttribute('aria-describedby','selection-privacy');
+      return input;
+    };
+    const message=field('selection-message','What should we know about your project?','textarea');
+    message.maxLength=4000;
+    message.rows=3;
+    message.placeholder='Who will use it? Include the result you need and any deadline.';
+    const email=field('selection-email','Reply email','input');
+    email.type='email';
+    email.maxLength=254;
+    email.autocomplete='email';
+    email.placeholder='you@example.com';
+    const privacy=add(contact,'p','sb-contact-note');
+    privacy.id='selection-privacy';
     const checkout = add(panel, 'div', 'sb-checkout');
     const actions = add(panel, 'div', 'sb-actions');
     const empty = add(actions, 'span', 'sb-empty', 'Have another idea?');
@@ -76,7 +86,7 @@
     const count = add(review, 'span', 'sb-count');
     const amount = add(review, 'span', 'sb-amount');
     const quote = button(actions, 'sb-quote', 'Request a quote', () => onQuote(items()));
-    add(quote, 'span', '', 'Request a quote');
+    const quoteLabel=add(quote, 'span', '', 'Request a quote');
     add(quote, 'span', 'sb-arrow', '→').setAttribute('aria-hidden', 'true');
     const status = add(panel, 'span', 'sb-status');
     status.setAttribute('role', 'status');
@@ -94,14 +104,15 @@
       const ids = items();
       const n = ids.length;
       root.dataset.count = String(n);
-      for (const [id, {row, pick, icon, details}] of choices) {
+      for (const [id, {row, pick, icon}] of choices) {
         const active = selected.has(id);
         const item = catalog.get(id);
         row.classList.toggle('sb-chosen', active);
-        icon.textContent = active ? '✓ Added' : '+ Add';
+        icon.textContent = active ? '✓' : '+';
         pick.setAttribute('aria-pressed', String(active));
         pick.setAttribute('aria-label', (active ? 'Remove ' : 'Add ') + item.title + ', ' + price(item));
       }
+      heading.textContent='Your selection · '+quantity(n);
       empty.hidden = n > 0;
       receipt.hidden = review.hidden = n === 0;
       lines.replaceChildren();
@@ -112,7 +123,9 @@
         if (item.price === null) custom++;
         else subtotal += item.price;
         const line = add(lines, 'li', 'sb-line');
-        add(line, 'span', '', item.title);
+        const linespec=add(line,'span','sb-spec');
+        add(linespec,'strong','',item.title);
+        add(linespec,'span','',item.detail+' '+item.timing+'.');
         add(line, 'span', 'sb-price', price(item));
         const remove = button(line, 'sb-remove', 'Remove ' + item.title + ' from selection', () => {
           toggle(id);
@@ -134,6 +147,10 @@
         add(totals,'p','','For fixed-price studio work, timing starts after payment and receipt of agreed materials. One layout or label revision is included. We’ll confirm the schedule for the whole set by email.');
       }
       const payCount = ids.filter(id=>catalog.get(id).ready).length;
+      privacy.textContent='Review your message and selections before sending. Use public links only. Leave out personal, medical and confidential details.'+
+        (payCount?' Card payment does not send this message. For the PDF report, add notes with the file link after payment.':'');
+      quoteLabel.textContent=n?'Review request':'Request a quote';
+      quote.setAttribute('aria-label',quoteLabel.textContent);
       count.textContent = payCount ? (n===1 ? 'Review & pay' : 'Review & payment options') : 'Review ' + quantity(n);
       amount.textContent = summary;
       review.setAttribute('aria-label', count.textContent + ' in your selection, ' + summary);

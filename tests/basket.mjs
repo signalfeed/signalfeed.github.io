@@ -76,11 +76,12 @@ for (const item of all) {
   const pick = row.one('sb-pick');
   assert.equal(pick.tag, 'button');
   assert.equal(row.querySelectorAll('button').length, 1);
-  for (const name of ['sb-head','sb-title','sb-details','sb-price','sb-icon']) {
+  for (const name of ['sb-title','sb-price','sb-icon']) {
     assert.equal(pick.one(name), row.one(name));
   }
-  assert.ok(row.one('sb-details').textContent.includes(item.detail));
-  if(item.price) assert.ok(row.one('sb-details').textContent.includes(item.timing));
+  assert.equal(pick.querySelectorAll('.sb-details').length,0);
+  assert.equal(pick.querySelectorAll('.sb-art').length,0);
+  assert.equal(pick.id,'scope-'+item.id);
   assert.ok(row.one('sb-pick').attrs['aria-label'].startsWith('Add ' + item.title));
 }
 const quote = root.one('sb-quote');
@@ -91,10 +92,11 @@ function verify(...ids) {
   assert.equal(root.dataset.count, String(ids.length));
   assert.equal(root.querySelectorAll('.sb-line').length, ids.length);
   assert.equal(root.querySelectorAll('.sb-chosen').length, ids.length);
+  for(const id of ids) assert(root.one('sb-lines').textContent.includes(all.find(i=>i.id===id).detail));
   for (const [id,row] of rowById) {
     const selected = ids.includes(id);
     assert.equal(row.one('sb-pick').attrs['aria-pressed'], String(selected), id);
-    assert.ok(!row.one('sb-details').hidden, id);
+    assert.equal(row.one('sb-icon').textContent, selected ? '✓' : '+');
   }
   assert.equal(review.hidden, !ids.length);
   assert.equal(root.one('sb-receipt').hidden, !ids.length);

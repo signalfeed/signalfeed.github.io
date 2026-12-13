@@ -32,7 +32,9 @@ for(const [i,rates] of [[0,[5,2,6,4]],[1,[4,3,7,5]]]) {
   rates.forEach((rate,mode)=>assert.equal(compare(i,mode).rate,rate));
 }
 const page=read('request.html');
-for(const f of ['interactive.js','studio-entry.js','route-demo.js','sales-demo.js','catalog.js','basket.js','checkout-options.js']) {
+for(const name of ['route-demo','interactive','dispatch']) assert(!page.includes('src="'+name+'.js'));
+assert(!/refreshPairs|starter|lamp\b|city illustration|dispatch simulator/i.test(read('studio-entry.js')));
+for(const f of ['inventory-demo.js','studio-entry.js','sales-demo.js','catalog.js','basket.js','checkout-options.js']) {
   assert(page.includes('src="'+f+'?v='));
   assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon)\b/.test(read(f)));
 }

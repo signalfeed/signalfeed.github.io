@@ -44,7 +44,7 @@
 <div class="wrap">
 <p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / How-to</p>
 <h1>How to track business income and expenses in Excel</h1>
-<p class="article-meta">How-to · Last reviewed <time datetime="2026-12-10">December 2026</time> · Sources linked inline</p>
+<p class="article-meta">How-to · Last reviewed <time datetime="2026-12-12">December 2026</time> · Sources linked inline</p>
 </div></div>
 <div class="wrap article">
 <article class="prose">
@@ -62,6 +62,7 @@
 <p>In <code>A10</code> put <code>=DATE($B$2,1,1)</code> (format it as <code>mmm</code>), and in the next rows the other months. Income for January:</p>
 <p><code>=SUMIFS(Tx[Amount],Tx[Type],"Income",Tx[Date],"&gt;="&amp;DATE($B$2,1,1),Tx[Date],"&lt;"&amp;DATE($B$2,1+1,1))</code></p>
 <p>Change the month number on each row. <code>DATE</code> rolls month 13 over to January of the next year, so December works without a special case. A running net column (<code>=E10+D11</code> and so on) shows when the year turned profitable.</p>
+<p>Want to see which categories drove the change from one month to the next? <a href="request.html?service=other&amp;topic=reporting&amp;from=monthly-guide">Request a reusable Excel report</a>. Start with column names and invented figures. We’ll confirm the price and delivery date by email.</p>
 <h2>4. Where the money goes</h2>
 <p>With category names in column A:</p>
 <p><code>=SUMIFS(Tx[Amount],Tx[Type],"Expense",Tx[Category],A24,Tx[Date],"&gt;="&amp;DATE($B$2,1,1),Tx[Date],"&lt;"&amp;DATE($B$2+1,1,1))</code></p>

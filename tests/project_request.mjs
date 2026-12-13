@@ -8,7 +8,9 @@ assert.deepEqual(services,['other','dashboard','pricing','research','infographic
 assert(!/docs\.google|forms\.gle/.test(html+read('request.js')+read('request-send.js')));
 const home = read('index.html');
 assert(!home.includes('href="#request"'));
-assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,4);
+assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
+assert(!home.split('</header>')[0].includes('Start a project'));
+assert(home.includes('href="checker.html">Free PDF check'));
 for(const id of services) assert(home.includes('request.html?service='+id));
 const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
@@ -30,11 +32,11 @@ const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmar
   vm.runInNewContext(read('catalog.js'),{window});
   const catalog=Array.from(window.sfCatalog);
   assert.deepEqual(catalog.map(item=>item.id),[
-    'dashboard','presentation','variance','pricing','mix','scenario','research','competitors','infographic',
+    'dashboard','presentation','research','infographic','scenario','variance','pricing','mix','competitors',
     'inventory','cleanup','monthly','automation','customweb','pdfcheck'
   ]);
   const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49};
-  assert.equal(new Set(catalog.map(item=>item.group)).size,3);
+  assert.equal(new Set(catalog.map(item=>item.group)).size,4);
   for(const item of catalog){
     assert.equal(item.price,prices[item.id]??null);
     assert.equal(item.ready,item.id==='pdfcheck');
@@ -114,14 +116,14 @@ for (const key of services) {
   a.node('open-samples').events.click();
   assert(a.node('samples').open);
   const slides=new Set();
-  for(let i=0;i<6;i++){
+  for(let i=0;i<4;i++){
     const slide=a.node('sample-art').src;
     assert(fs.existsSync(slide));slides.add(slide);a.node('sample-next').events.click();
   }
   a.node('sample-close').events.click();
   assert(!a.node('samples').open);
-  assert.equal(slides.size,6);
-  assert(slides.has('assets/studio/night-network.webp'));
+  assert.equal(slides.size,4);
+  assert(slides.has('assets/studio/supplier-brief.png'));
   assert.equal(a.controls.service.value,key);
   if(key!=='other') assert(a.node('request-scope').children.length);
   a.node('save-brief').events.click();assert(a.node('a').clicked);assert(!a.calls.length);

@@ -2,11 +2,19 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 const html = readFileSync('data-studio.html','utf8');
-assert.doesNotMatch(html, /href="[^"]+\.png"/);
+assert.doesNotMatch(html, /href="[^"]+\.(png|svg)"/);
+assert.doesNotMatch(html, /\blamps?\b|example=(tickets|routes)|studio\/(mix|pricing|dashboard|infographic)\.png/i);
+assert.match(html, /request\.html\?example=sales/);
+assert.equal(html.split('https://signalfeed.dev/assets/og/orbit-studio.jpg').length,3);
+assert.match(html,/Moon globes.*52\.1%.*24\.8%/);
+for (const key of ['dashboard','pricing','mix','infographic']) {
+  assert(html.includes('src="assets/studio/orbit-' + key + '.svg"'));
+}
+assert.match(html, /src="assets\/studio\/research\.png"/);
 assert.match(html, /<script defer src="showcase.js\?v=3"/);
 assert.match(html, /id="gallery-tools"/);
 assert.match(html, /id="gallery-view"/);
-assert.match(html, /href="assets\/studio\/sales-example.xlsx\?v=2" download/);
+assert.match(html, /href="assets\/studio\/sales-example.xlsx\?v=3" download/);
 assert.match(html, /href="https:\/\/www.osti.gov\/biblio\/3374245"/);
 assert.match(readFileSync('studio.css','utf8'), /prefers-reduced-motion:no-preference/);
 class Stub {
@@ -30,7 +38,7 @@ const groups = [...html.matchAll(/<section id="(\w+)"[\s\S]*?<\/section>/g)].map
   const group = new Stub();
   group.id = id;
   for (const [,title,path] of body.matchAll(/<figure data-example="([^"]+)">\s*<img src="([^"]+)"/g)) {
-    assert(existsSync(path));
+    assert(existsSync(path), 'Missing gallery image ' + path);
     const item = new Stub();
     item.dataset.example = title;
     group.append(item);

@@ -31,7 +31,7 @@
     root.innerHTML = `<div class="sf-stock" role="group" aria-label="Fictional reorder planner">
       <div class="stock-inner">
         <div class="stock-summary">
-          <div class="stock-kicker">Stock planner · Fictional</div>
+          <div class="stock-kicker">Inventory reorder · Fictional</div>
           <div class="stock-sku">
             <svg width="54" height="64" viewBox="0 0 54 64" aria-hidden="true">
               <circle cx="26" cy="33" r="25" fill="#164e50"/>

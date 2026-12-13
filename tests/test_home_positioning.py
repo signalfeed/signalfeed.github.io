@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = "See which deliveries will miss a deadline, what drove a budget overrun or when to reorder. Get a working spreadsheet, a presentation or a custom tool built around your decision."
+SUBHEAD = "See which products drove sales, where spending went over budget or what changed in a supplier’s price list. Get a working spreadsheet, a clear report or slides you can present."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -62,20 +62,21 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('href="request.html?service=other">Request a custom tool', HOME)
         self.assertIn('No private files, personal details or health data.', HOME)
 
-    def test_dispatch_pitch_and_direct_service_selection(self):
+    def test_mars_pitch_and_direct_service_selection(self):
         hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
-        for needle in ['data-map', 'data-delay', 'data-controls hidden', 'type="range"', 'data-preset', 'aria-live="polite"', 'href="request.html?mode=services">Choose services']:
+        for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'href="preflight.html"', 'href="pdf-backlog-sizing.html"', 'href="remediation-partners.html"', 'role="status"', 'href="request.html?mode=services">Choose services']:
             self.assertIn(needle,hero)
-        self.assertNotIn('lamp',hero.lower())
+        self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
+        self.assertIn('.hero-cta .btn-ghost{background:#fff;', HOME)
         self.assertNotIn('Build a basket',HOME)
         self.assertNotIn('id="feature-story"',(ROOT/'request.html').read_text())
 
     def test_share_card_matches_the_star(self):
-        self.assertIn('content="https://signalfeed.dev/assets/og/skills-20261212.jpg"', HOME)
+        self.assertIn('content="https://signalfeed.dev/assets/og/orbit-studio.jpg"', HOME)
         alt = re.search(r'<meta property="og:image:alt" content="([^"]*)"', HOME).group(1)
-        self.assertIn("Your information. Made useful.", alt)
-        self.assertIn("a ticket sales model", alt)
-        self.assertIn('<meta name="twitter:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">', HOME)
+        self.assertIn("Your information, made useful.", alt)
+        self.assertIn("52.1% of revenue", alt)
+        self.assertIn('<meta name="twitter:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">', HOME)
         self.assertNotIn("messy", alt.lower())
 
     def test_no_share_card_carries_the_messy_headline(self):
