@@ -74,7 +74,7 @@
     <div class="order-pay" id="request-block" hidden>
       <h2>How to get this item</h2>
       <p id="request-copy" aria-live="polite">There is no card checkout for this item right now. Nothing is charged on this page.</p>
-      <p><a class="order-cta" id="request-link" href="contact.html">Ask about this item</a></p>
+      <p><a class="order-cta" id="request-link" href="request.html?service=other">Ask about this item</a></p>
       <p class="order-note" id="request-note">Use the contact page to ask about availability. The free city-data
       preview stays open at <a href="/data/">the workbook sample</a>.</p>
     </div>
@@ -112,7 +112,7 @@
         </ul>
         <!-- checkout:noscript:end -->
         <p>For a custom comparison, a benchmark brief or any quote, use the
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">SignalFeed form</a>
+        <a href="request.html?service=other">SignalFeed form</a>
         or the <a href="contact.html">contact page</a>. Nothing is charged here.</p>
         <p class="order-note">Each item page also lists an alternative checkout when one exists.
         Nothing is charged on this page, and no card details are collected here.</p>
@@ -267,7 +267,7 @@
     } else if (customComparison) {
       requestCopy.textContent = 'The custom comparison is a scoped report: $79 for up to 10 places, with a source link and effective date on every line. Send the places and project types through the form. We confirm the scope in writing, then send a Stripe checkout or invoice. Nothing is charged here.';
       requestLink.textContent = 'Request the $79 comparison';
-      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Custom permit-fee comparison ($79). Places and project types: ');
+      requestLink.href = 'request.html?service=other&topic=permit';
       requestNote.textContent = 'No card is charged on this page. The free fee table on the fee page shows the format.';
       requestBlock.hidden = false;
       introEl.textContent = 'This report is ordered through the form. We confirm the scope before payment.';
@@ -276,7 +276,9 @@
       requestCopy.textContent = 'There is no card checkout for ' + item + ' on this page'
         + (shownPrice ? ' right now; the published price is ' + shownPrice : '')
         + '. Nothing is charged here.';
-      requestLink.href = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&entry.1343052519=' + encodeURIComponent('Availability and price: ' + item + (shownPrice ? ' (' + shownPrice + ')' : ''));
+      var itemName = item.replace(/[\x00-\x1f\x7f<>]/g, ' ').trim();
+      var requestParams = new URLSearchParams({ service: 'other', subject: 'Availability and price for ' + itemName });
+      requestLink.href = 'request.html?' + requestParams.toString();
       requestNote.textContent = 'Use the form to ask about availability. Nothing is charged here.';
       requestBlock.hidden = false;
       introEl.textContent = 'This item is not on sale through this page right now. Use the button above to ask about availability.';

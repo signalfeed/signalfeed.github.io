@@ -86,26 +86,23 @@ test("agency quote opens the prefilled service form without recording a lead", (
   const contact = readFileSync(path.join(root, "contact.html"), "utf8");
   const tag = html.match(/<a [^>]*>Request a written quote<\/a>/)[0];
   const href = tag.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&");
-  const url = new URL(href);
-  assert.equal(url.origin, "https://docs.google.com");
-  assert.ok(url.pathname.endsWith("/viewform"));
-  assert.ok(contact.includes(url.origin + url.pathname));
-  const prefill = url.searchParams.get("entry.1343052519");
-  const [initial, later] = prefill.split("Optional for now");
-  assert.ok(initial.includes("Public PDF link") && initial.includes("Deadline"));
-  assert.ok(initial.includes("no personal, student or health information"));
-  for (const term of ["paper size", "batch size", "subcontract", "final accessibility testing", "approves the order"]) {
-    assert.ok(later.includes(term));
-  }
-  for (const term of ["Partner pilot", "Public PDF link", "batch size", "Deadline", "subcontract"]) {
-    assert.ok(prefill.includes(term));
+  const url = new URL(href, "https://signalfeed.dev");
+  assert.equal(url.origin, "https://signalfeed.dev");
+  assert.equal(url.pathname, "/request.html");
+  assert.equal(url.searchParams.get("service"), "pdf");
+  assert.equal(url.searchParams.get("topic"), "partner");
+  assert.ok(contact.includes('href="request.html"'));
+  assert.ok(html.includes("public PDF link") && html.includes("deadline"));
+  assert.ok(html.includes("no personal, student or health information"));
+  for (const term of ["paper size", "pages", "subcontract", "final accessibility testing", "approves the order"]) {
+    assert.ok(html.includes(term));
   }
   for (const internal of [true, false]) {
     const {window, listeners} = run(internal);
     const anchor = {getAttribute: name => name === "href" ? href : tag.match(new RegExp(name+'="([^"]+)"'))?.[1]};
     listeners["doc:click"]?.({target:{closest:()=>anchor}});
     const events = window.dataLayer.filter(a=>a[0]==="event").map(a=>a[1]);
-    assert.deepEqual(events, internal ? [] : ["form_open"]);
+    assert.deepEqual(events, internal ? [] : ["project_request_open"]);
   }
 });
 

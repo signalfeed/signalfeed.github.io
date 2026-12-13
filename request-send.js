@@ -1,66 +1,100 @@
 (() => {
   const form = document.getElementById('project-request');
   const submit = document.getElementById('request-submit');
+  const save = document.getElementById('save-brief');
   const status = document.getElementById('request-status');
+  if (!form.dataset.ready) {
+    status.textContent = 'The form didn’t finish loading. Reload this page before entering your details.';
+    return;
+  }
   const controls = form.elements;
   const endpoint = 'https://formsubmit.co/ajax/1454ef10ae5c317041bde90277e8f747';
   const services = {
-    dashboard: 'Excel sales dashboard ($75)', pricing: 'Pricing analysis ($95)',
-    research: 'Market research brief ($125)', infographic: 'Data infographic ($65)',
-    pdf: 'PDF accessibility', other: 'Other project'
+    dashboard:'Excel sales dashboard ($75)', pricing:'Pricing analysis ($95)',
+    research:'Market research brief ($125)', infographic:'Data infographic ($65)',
+    pdf:'PDF accessibility', other:'Custom project or question',
+    snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
+    report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
+    benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
   };
   let pending = false;
   function validate() {
-    controls.message.setCustomValidity(controls.message.value.trim() ? '' : 'Describe the result you need.');
+    const message = controls.message;
+    message.setCustomValidity(!message.required || message.value.trim() ? '' : 'Describe the result you need.');
     const link = controls.source.value.trim();
     let valid = !link;
     if (link) {
       try {
         const url = new URL(link);
-        valid = ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password;
+        valid = /^https?:\/\//i.test(link) && !url.username && !url.password && !!url.hostname;
       } catch { valid = false; }
     }
     controls.source.setCustomValidity(valid ? '' : 'Enter a public http or https link without sign-in details.');
   }
-  form.addEventListener('input', validate);
+  function brief() {
+    const key = controls.service.value;
+    if (!Object.hasOwn(services, key)) return null;
+    const data = {
+      service: services[key], email: controls.email.value.trim(),
+      message: controls.message.value.trim(), organization: controls.organization.value.trim(),
+      public_link: controls.source.value.trim()
+    };
+    if (key === 'other') {
+      const outputs = [...form.querySelectorAll('[name="output"]:checked')].map(box => box.value);
+      if (outputs.length) data.outputs = outputs.join(', ');
+    }
+    return data;
+  }
+  form.addEventListener('input',validate);
+  save.addEventListener('click', () => {
+    const data = brief();
+    if (!data) return;
+    const text = ['SignalFeed.dev — Project brief',data.service,data.outputs,data.message,data.public_link,data.organization,data.email].filter(Boolean).join('\n\n');
+    const link = document.createElement('a');
+    link.download = 'SignalFeed-project-brief.txt';
+    link.href = URL.createObjectURL(new Blob([text+'\n'], {type:'text/plain;charset=utf-8'}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending) return;
     validate();
-    const key = controls.service.value;
-    if (!form.reportValidity() || !Object.hasOwn(services, key) || controls.website.value) return;
+    const data = brief();
+    if (!form.reportValidity() || !data || controls.website.value) return;
     const body = {
-      _subject: 'SignalFeed project inquiry — ' + services[key],
-      _template: 'table', _url: 'https://signalfeed.dev/request.html',
-      source: 'project-inquiry', service: services[key], email: controls.email.value.trim(),
-      message: controls.message.value.trim(), organization: controls.organization.value.trim(),
-      public_link: controls.source.value.trim()
+      _subject:'SignalFeed project inquiry — '+data.service,
+      _template:'table', _url:'https://signalfeed.dev/request.html',
+      source:'project-inquiry', ...data
     };
     pending = true;
-    const fields = [...form.querySelectorAll('input, textarea, button')];
+    const fields = [...form.querySelectorAll('select, input, textarea, button')];
     fields.forEach(field => { field.disabled = true; });
     status.textContent = 'Sending your request…';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const result = await fetch(endpoint, {
-        method: 'POST', credentials: 'omit', referrerPolicy: 'origin', redirect: 'error',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(body), signal: controller.signal
+        method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
+        headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body:JSON.stringify(body), signal:controller.signal
       });
       const reply = await result.json();
-      if (!result.ok || ![true, 'true'].includes(reply.success)) throw new Error('Unconfirmed');
+      if (!result.ok || ![true,'true'].includes(reply.success)) throw new Error('Unconfirmed');
+      const snapshot = controls.service.value === 'snapshot';
       form.reset();
       form.dataset.sent = 'true';
-      status.textContent = 'Request sent. We’ll reply by email about scope, price and timing. No payment has been taken.';
+      document.getElementById('brief-title').textContent = 'Request sent';
+      status.textContent = snapshot ? 'We’ll reply by email within two business days. No payment was taken.' : 'Thank you. We’ll reply by email with the next step. No payment was taken.';
     } catch {
       pending = false;
       fields.forEach(field => { field.disabled = false; });
-      status.textContent = 'We couldn’t confirm delivery. Your answers are still here. You can try again or copy them into the alternate form.';
+      status.textContent = 'We couldn’t confirm delivery. Your answers are still here. Save a copy or try again.';
     } finally {
       clearTimeout(timer);
       status.focus();
     }
   });
+  save.hidden = false;
   submit.disabled = false;
 })();

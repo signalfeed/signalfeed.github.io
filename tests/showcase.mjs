@@ -3,7 +3,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 const html = readFileSync('data-studio.html','utf8');
 assert.doesNotMatch(html, /href="[^"]+\.png"/);
-assert.match(html, /<script defer src="showcase.js\?v=2"/);
+assert.match(html, /<script defer src="showcase.js\?v=3"/);
 assert.match(html, /id="gallery-tools"/);
 assert.match(html, /id="gallery-view"/);
 assert.match(html, /href="assets\/studio\/sales-example.xlsx\?v=2" download/);
@@ -44,7 +44,7 @@ const host = new Stub();
 host.children = [...groups];
 host.scrollIntoView=()=>{};
 host.classList={add(){}};
-const links = groups.map(g=>Object.assign(new Stub(),{hash:'#'+g.id}));
+const links = groups.map(g=>Object.assign(new Stub(),{search:'?service='+g.id}));
 const document = Object.assign(new Stub(),{querySelectorAll:()=>links,createElement:()=>new Stub(),
   getElementById:id=>({'gallery-view':dialog,'studio-examples':host,'gallery-tools':template})[id]});
 const motion = Object.assign(new Stub(),{matches:false});
@@ -52,14 +52,14 @@ const window = Object.assign(new Stub(),{matchMedia:()=>motion});
 const location = {hash:'#pricing'};
 function update(_,__,url){location.hash=url;}
 let tick;
-vm.runInNewContext(readFileSync('showcase.js','utf8'),{document,window,location,history:{pushState:update,replaceState:update},
+vm.runInNewContext(readFileSync('showcase.js','utf8'),{document,window,location,URLSearchParams,history:{pushState:update,replaceState:update},
   setInterval:fn=>{ tick=fn;return 7; },clearInterval:()=>{tick=null;}});
 const gallery=host.children.at(-1);
 const [bar,stage,rail] = gallery.children;
 const current = () => stage.children[0].dataset.example;
 function check(service) {
   assert.deepEqual(groups.filter(g=>!g.hidden).map(g=>g.id),[service]);
-  assert.deepEqual(links.filter(link=>link['aria-current']==='true').map(link=>link.hash),['#'+service]);
+  assert.deepEqual(links.filter(link=>link['data-example-active']==='true').map(link=>new URLSearchParams(link.search).get('service')),[service]);
   assert.equal(rail.children.filter(b=>b['aria-pressed']==='true').length,1);
 }
 assert.equal(current(),'Discount analysis');
@@ -100,10 +100,12 @@ motion.handlers.change();
 assert(play.hidden);
 play.handlers.click();
 assert(!tick);
-for(const link of links) {
-  link.handlers.click({preventDefault(){}});
-  check(link.hash.slice(1));
-  location.hash='#research';
-  window.handlers.hashchange();check('research');
+for (const group of groups) {
+  const link = links.find(a => a.search === '?service=' + group.id);
+  assert(!link.handlers.click);
+  assert(html.includes('href="request.html' + link.search + '"'));
+  location.hash='#'+group.id;
+  window.handlers.hashchange();
+  check(group.id);
 }
 console.log('One five-frame gallery synchronized with four service offers, hashes, playback, reduced motion, keyboard, swipe and enlarged views in a DOM stub.');

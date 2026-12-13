@@ -14,9 +14,25 @@ class PreflightOffer(unittest.TestCase):
         self.assertLess(page.index(questions[0]),page.index('href="https://buy.stripe.com/'))
         for question in questions:
             url = urlparse(unescape(question))
-            self.assertEqual(url.hostname, 'docs.google.com')
-            self.assertTrue(url.path.endswith('/viewform'))
-            self.assertIn('pre-flight', parse_qs(url.query)['entry.1343052519'][0])
+            self.assertIsNone(url.hostname)
+            self.assertEqual(url.path, 'request.html')
+            self.assertEqual(parse_qs(url.query), {'service': ['pdf'], 'topic': ['preflight']})
+
+    def test_project_intake_topics_are_direct(self):
+        for filename, service, topic in [
+            ('remediation-partners.html', 'pdf', 'partner'),
+            ('workbench.html', 'pdf', 'report'),
+            ('snapshot.html', 'pdf', 'snapshot'),
+            ('benchmarking.html', 'other', 'benchmark'),
+        ]:
+            page = (ROOT / filename).read_text()
+            self.assertIn(f'href="request.html?service={service}&amp;topic={topic}"', page)
+            for link in re.findall(r'href="([^"]+)"', page):
+                if 'docs.google.com/forms' in link:
+                    self.assertIn('Feedback%3A', link, filename)
+        order = (ROOT / 'order.html').read_text()
+        self.assertIn('request.html?service=other&topic=permit', order)
+        self.assertNotIn('docs.google.com/forms', order)
 
     def test_refund_and_report_terms(self):
         for file in ('preflight.html','preflight-intake.html','preflight-received.html'):

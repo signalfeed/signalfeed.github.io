@@ -40,18 +40,18 @@
   <div class="contact-card">
     <h1>Contact SignalFeed</h1>
     <p id="subject-note" class="contact-note" hidden></p>
-    <p>Use one of these channels. No account is needed, and no street address is printed on this page. The form asks for an email so we can reply.</p>
+    <p>Send a project request or ask a question. We’ll reply by email. No account needed.</p>
 
     <h2>Buy a finished file</h2>
-    <p>Start on the item page, not here. The order page shows the item and its price. For a finished file, the pay button opens Stripe's own page; when payment clears, the download page opens with the file, and Stripe emails the receipt.</p>
+    <p>Choose a file to see its price. After you pay through Stripe, the download page opens and you’ll get a receipt by email.</p>
     <p><a class="btn btn-primary" href="offerings.html#ready">See the finished files</a></p>
 
     <h2>Commission a service or ask a question</h2>
-    <p>A service starts with the form, not a pay button. Tell us what you need: text-based PDFs to make accessible, a data question, a custom table, or a correction to a published page. For the $49 pre-flight on one PDF, <a href="preflight.html">start on the pre-flight page</a>. You don't need an account. The form asks for an email so we can reply.</p>
+    <p>Tell us what you’d like to receive. We’ll confirm the work, price and delivery date before you pay. For the $49 pre-flight on one PDF, <a href="preflight.html">start on the pre-flight page</a>.</p>
     <p><a class="btn btn-primary" href="request.html">Request a written quote</a></p>
     <h3>What happens next</h3>
     <ol>
-      <li>You send the form with a public link and your deadline.</li>
+      <li>Send your brief with any deadline and a public link if you have one.</li>
       <li>We confirm the scope, price and timing in writing.</li>
       <li>If you accept, we send a Stripe checkout or invoice. No card is charged on this page.</li>
     </ol>
@@ -86,17 +86,20 @@
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
-  var subject = params.get('subject');
+  function field(key, limit) {
+    return (params.get(key) || '').replace(/[\x00-\x09\x0b-\x1f\x7f<>]/g, ' ').trim().slice(0, limit);
+  }
+  var subject = field('subject', 180);
   if (!subject) return;
-  var detail = params.get('body') || '';
+  var detail = field('body', 1500);
   var note = document.getElementById('subject-note');
-  note.textContent = 'Your note is about: ' + subject;
+  note.textContent = 'About ' + subject;
   note.hidden = false;
   var form = document.querySelector('a[href="request.html"]');
   if (form) {
-    var url = new URL("https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform");
-    url.searchParams.set('entry.1343052519', detail ? subject + '\n\n' + detail : subject);
-    form.href = url.href;
+    var query = new URLSearchParams({service:'other', subject:subject});
+    if (detail) query.set('body', detail);
+    form.href = 'request.html?' + query.toString();
   }
 })();
 </script>

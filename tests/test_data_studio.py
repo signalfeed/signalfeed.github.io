@@ -18,7 +18,7 @@ class Studio(unittest.TestCase):
             target = urlsplit(offer['url']).fragment
             name = offer['itemOffered']['name']
             price = '$' + offer['price']
-            self.assertIn(f'data-studio.html#{target}', home)
+            self.assertIn(f'request.html?service={target}', home)
             self.assertIn(f'<span>{name}</span><strong>{price}</strong>', home)
             section = studio.split(f'<section id="{target}"')[1].split('</section>')[0]
             self.assertIn(price + ' USD', section)
@@ -26,5 +26,5 @@ class Studio(unittest.TestCase):
             self.assertEqual(form.path, 'request.html')
             self.assertEqual(parse_qs(form.query), {'service': [target]})
             request = (ROOT / 'request.html').read_text()
-            self.assertIn(f'value="{target}" required>{name} <b>{price}</b>', request)
+            self.assertIn(f'value="{target}">{name} — {price}</option>', request)
             self.assertTrue((ROOT / f'assets/studio/{target}.png').is_file())

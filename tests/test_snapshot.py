@@ -3,10 +3,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "snapshot.html"
-FORM_ACTION = (
-    "https://docs.google.com/forms/d/e/"
-    "1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform"
-)
 
 
 class SnapshotPageTest(unittest.TestCase):
@@ -14,20 +10,13 @@ class SnapshotPageTest(unittest.TestCase):
     def setUpClass(cls):
         cls.page = PAGE.read_text()
 
-    def test_request_form_is_usable_without_javascript(self):
-        page = self.page
-        self.assertIn(f'action="{FORM_ACTION}"', page)
-        self.assertIn('method="get"', page)
-        self.assertIn('name="usp"', page)
-        self.assertIn('name="entry.1343052519"', page)
-        self.assertIn('id="site-url"', page)
-        self.assertIn('for="site-url"', page)
-        self.assertIn('type="url"', page)
-        self.assertIn('required', page)
-        self.assertIn('aria-describedby="url-help"', page)
-        self.assertIn("Free PDF backlog snapshot request:", page)
-        self.assertIn("location.assign", page)
-        self.assertIn("window.gtag('event', 'snapshot_request'", page)
+    def test_request_link_is_direct_without_sending_the_site_in_a_query(self):
+        self.assertIn('href="request.html?service=pdf&amp;topic=snapshot"', self.page)
+        self.assertNotIn('docs.google.com/forms', self.page)
+        self.assertNotIn('id="site-url"', self.page)
+        self.assertNotIn('location.assign', self.page)
+        self.assertIn("site's own domain", self.page)
+        self.assertTrue((ROOT / "request.html").exists())
 
     def test_honest_limits_are_present(self):
         for phrase in (

@@ -50,8 +50,8 @@
     const {section, figure, title} = examples[index];
     sections.forEach(item => { item.hidden = item !== section; });
     links.forEach(link => {
-      if (link.hash === '#' + section.id) link.setAttribute('aria-current','true');
-      else link.removeAttribute('aria-current');
+      if (new URLSearchParams(link.search).get('service') === section.id) link.setAttribute('data-example-active','true');
+      else link.removeAttribute('data-example-active');
     });
     const frame = figure.cloneNode(true);
     frame.querySelector('img').alt = ''; // The caption supplies the finding.
@@ -141,12 +141,6 @@
   sections.forEach(section => section.querySelector('.showcase').remove());
   host.append(gallery);
   host.classList.add('studio-live');
-  links.forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    navigate(true);
-  }));
   window.addEventListener('hashchange', () => navigate(true));
   navigate(Boolean(location.hash));
 })();
