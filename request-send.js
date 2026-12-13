@@ -78,6 +78,7 @@
     return ['SignalFeed.dev — Project brief', ...sections].join('\n\n');
   }
   document.getElementById('copy-brief').addEventListener('click', async () => {
+    if (controls.website.value) return;
     const text = briefText();
     if (!text) return;
     try {
@@ -108,7 +109,7 @@
       _template:'table', _url:'https://signalfeed.dev/request.html',
       source:'project-inquiry', ...data
     };
-    recovery.hidden = true;
+    recovery.hidden = false;
     copyResult.textContent = '';
     pending = true;
     const fields = [...form.querySelectorAll('select, input, textarea, button')];
@@ -139,7 +140,7 @@
       enabled.forEach(field => { field.disabled = false; });
       recovery.hidden = false;
       status.textContent = (controller.signal.aborted ? 'No response after 35 seconds. ' : '') +
-        'We couldn’t confirm delivery. Your answers are still here. Save a copy or use the backup form below.';
+        'We couldn’t confirm delivery. Your answers are still here. Save a copy or use the backup form above.';
       status.focus();
       return;
     } finally {

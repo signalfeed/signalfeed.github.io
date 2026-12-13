@@ -7,7 +7,7 @@ const services = [...html.matchAll(/<option value="(\w+)"/g)].map(m=>m[1]);
 assert.deepEqual(services,['other','dashboard','pricing','research','infographic','pdf']);
 assert(!/docs\.google|forms\.gle/.test(read('request.js')+read('request-send.js')));
 assert.equal((html.match(/docs\.google/g)||[]).length,1);
-assert.match(html,/<section id="request-recovery"[^>]+hidden>/);
+assert.match(html,/<section id="request-recovery" aria-label="Another way to send your request">/);
 assert.match(html,/<a href="https:\/\/docs.google.com\/forms\/[^"?]+viewform" target="_blank" rel="noopener noreferrer" id="request-fallback">/);
 const home = read('index.html');
 assert(!home.includes('href="#request"'));
@@ -67,6 +67,7 @@ function app(key, outcome, initialMessage=' Test only ') {
     reportValidity:()=>!controls.message.error&&!controls.source.error&&(!controls.source.required||!!controls.source.value),
     reset(){controls.message.value=''}});
   const context=vm.createContext({document:{getElementById:node,createElement:node},window:node('window'),location:{search:key?'?service='+key:''},
+    navigator: outcome==='clipboard'?{clipboard:{writeText:async text=>{node('copy-brief').copied=text}}}:{},
     URLSearchParams,URL:class extends URL {
       static createObjectURL(blob){ node('a').downloadBlob=blob; return 'blob:offline'; }
       static revokeObjectURL(){}
@@ -240,6 +241,16 @@ for(let mask=1;mask<512;mask++){
   const selected=a.boxes.filter(b=>b.checked);
   if(selected.length>1)assert(a.node('combination-note').textContent.includes('quote'));
   await a.submit();assert.equal(a.calls[0].outputs,selected.map(b=>b.value).join(', '));
+}
+{
+  const a=app('other','clipboard','Fictional A & B + 20%');
+  a.controls.deadline.value='Friday';
+  await a.node('copy-brief').events.click();
+  assert.match(a.node('copy-brief').copied,/Fictional A & B \+ 20%/);
+  assert.match(a.node('copy-brief').copied,/Friday/);
+  assert.match(a.node('copy-result').textContent,/Brief copied/);
+  assert.equal(a.calls.length,0);
+  assert(!a.form.dataset.sent);
 }
 for(const result of ['network','timeout','http','bad','activate',false,'false',undefined]) {
   const a=app('pricing',result);await a.submit();
