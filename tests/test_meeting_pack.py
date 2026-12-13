@@ -1,5 +1,7 @@
 """Protect paid template listings independently of the free PDF example."""
 from pathlib import Path
+from io import BytesIO
+from xml.etree import ElementTree as ET
 import re
 import unittest
 from zipfile import ZipFile
@@ -13,6 +15,15 @@ class MeetingPackTests(unittest.TestCase):
         self.assertEqual(len(packs), 1)
         with ZipFile(packs[0]) as archive:
             self.assertIsNone(archive.testzip())
+            ns = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+            for name in ('agenda.docx','minutes.docx','notice.docx'):
+                with ZipFile(BytesIO(archive.read(name))) as doc:
+                    self.assertIsNone(doc.testzip())
+                    xml = ET.fromstring(doc.read('word/document.xml'))
+                    headers = list(xml.iter(ns+'tblHeader'))
+                    self.assertTrue(headers)
+                    for header in headers:
+                        self.assertIsNone(header.get(ns+'val'))
             self.assertCountEqual(archive.namelist(), [
                 'agenda.docx', 'minutes.docx', 'notice.docx', 'budget.xlsx',
                 'agenda.html', 'minutes.html', 'notice.html', 'budget.html'])

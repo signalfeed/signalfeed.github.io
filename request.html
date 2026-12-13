@@ -8,26 +8,39 @@
 <title>Start a project | SignalFeed.dev</title>
 <meta name="description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
-<link rel="preload" as="image" href="assets/studio/night-network.webp">
-<link rel="stylesheet" href="request.css?v=5">
-<script defer src="request.js?v=5"></script>
+
+<link rel="stylesheet" href="request.css?v=6">
+<link rel="stylesheet" href="interactive.css?v=1">
+<link rel="stylesheet" href="route-demo.css?v=1">
+<link rel="stylesheet" href="sales-demo.css?v=1">
+<link rel="stylesheet" href="basket.css?v=1">
+<link rel="stylesheet" href="checkout-options.css?v=1">
+<link rel="stylesheet" href="studio-entry.css?v=1">
+<script defer src="catalog.js?v=1"></script>
+<script defer src="checkout-options.js?v=1"></script>
+<script defer src="basket.js?v=1"></script>
+<script defer src="interactive.js?v=1"></script>
+<script defer src="route-demo.js?v=1"></script>
+<script defer src="sales-demo.js?v=1"></script>
+<script defer src="request.js?v=6"></script>
+<script defer src="studio-entry.js?v=1"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
-<script defer src="request-send.js?v=5"></script>
+<script defer src="request-send.js?v=6"></script>
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Start a project | SignalFeed.dev">
 <meta property="og:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/request.html">
-<meta property="og:image" content="https://signalfeed.dev/assets/studio/mix.png">
-<meta property="og:image:alt" content="Illustrative retail sales showing how desk lamps earn 52.1% of revenue from 24.8% of units.">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1800">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev — Your information, made useful. A campaign comparison, an interactive map and a ticket sales model.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start a project | SignalFeed.dev">
 <meta name="twitter:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
-<meta name="twitter:image" content="https://signalfeed.dev/assets/studio/mix.png">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <script src="/analytics.js?v=460d56e2" defer></script>
 </head>
@@ -35,28 +48,42 @@
 <a class="skip" href="#request-area">Skip to project form</a>
 <main class="brief">
   <div class="cover">
-    <a class="signature" href="/" aria-label="SignalFeed.dev home">
+    <div class="feature-nav"><a class="signature" href="/" aria-label="SignalFeed.dev home">
       <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#d9ff3f">
         <rect x="1" y="1" width="30" height="30" rx="9" stroke-width="2"/>
         <path d="M6 20c3-6 5-6 8 0s5 6 11-9" stroke-width="2.4" stroke-linecap="round"/>
       </svg>SignalFeed<span>.dev</span>
-    </a>
-    <div class="cover-copy">
-      <h1>Start a <em>project.</em></h1>
-      <p>Bring us a rough idea, a task that takes too long or a project ready to build. We’ll confirm what’s possible, the price and the timeline by email.</p>
-    </div>
-    <div class="city-scene">
-      <div class="cover-foot">
-        <span class="art-title">Fictional city</span>
-        <button id="open-samples" type="button" hidden>View examples <span aria-hidden="true">↗</span></button>
+    </a><a class="start-now" href="#request-area">Quote or order ↓</a><button id="small-demo" type="button">Try examples ↗</button></div>
+    <div class="feature" id="feature" hidden>
+      <div class="feature-top">
+        <span id="feature-field"></span>
+        <div><button id="feature-back" type="button" aria-label="Previous featured project">←</button>
+          <button id="feature-next" type="button" aria-label="Next featured project">→</button></div>
+      </div>
+      <div id="feature-story"></div>
+      <div class="feature-foot">
+        <span>Fictional example</span>
+        <button id="open-samples" type="button" hidden>Try examples <span aria-hidden="true">↗</span></button>
       </div>
     </div>
+    <noscript><p>Tell us what you want to make. We’ll email a scope, price and timeline before you pay.</p></noscript>
   </div>
-  <section class="sheet" id="request-area" tabindex="-1" aria-labelledby="brief-title">
+  <section class="sheet" id="request-area" tabindex="-1" aria-labelledby="page-title">
     <div class="sheet-inner">
-      <div class="sheet-title">
-        <h2 id="brief-title">Your brief</h2>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>No payment now</span>
+      <div class="entry-head">
+        <h1 id="page-title">Start a <em>project.</em></h1>
+        <p>Tell us what you want to get done. You can ask for a quote or choose services and tools below.</p>
+      </div>
+      <div class="entry-mode" id="entry-mode" role="group" aria-label="How would you like to start?" hidden>
+        <button type="button" id="mode-quote" aria-pressed="true" aria-controls="quote-pane">Get a quote</button>
+        <button type="button" id="mode-build" aria-pressed="false" aria-controls="basket"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"><path d="m2 8 3 11h12l3-11zM7 8l3-6m5 6-3-6M8 11l1 5m5-5-1 5"/></svg>Build a basket <span id="basket-count" hidden>0</span></button>
+      </div>
+      <div id="basket" hidden></div>
+      <div id="quote-pane">
+      <h2 id="brief-title" tabindex="-1">Your brief</h2>
+      <div id="brief-summary" hidden>
+        <div id="reference-block" hidden><span id="reference-name"></span><button id="remove-reference" type="button">Remove example</button></div>
+        <div id="selection-block" hidden><strong>Included in your quote request</strong><ul id="selection-list"></ul><button id="edit-basket" type="button">Edit basket</button></div>
       </div>
       <noscript><p class="notice">Sending is unavailable with JavaScript off. You can print your draft or enable JavaScript and reload before you start.</p></noscript>
       <form id="project-request" method="post">
@@ -80,7 +107,7 @@
           <label id="message-label" for="message">What would you like to accomplish?</label>
           <p id="brief-hint">Who will use it, and what should they be able to do? A few sentences are enough.</p>
           <textarea name="message" id="message" maxlength="4000" rows="4" required placeholder="For example, turn our weekly reports into a searchable website that flags what changed." aria-describedby="brief-hint request-privacy"></textarea>
-          <p id="request-privacy">Share only public links or fictional examples. Leave out personal, medical and confidential details.</p>
+          <p id="request-privacy">A description is enough. Use only public links or fictional examples. Leave out personal, medical and confidential details.</p>
         </div>
         <div class="pair">
           <div><label for="email">Reply email</label>
@@ -130,24 +157,35 @@
           </fieldset>
           <p id="combination-note" role="status" aria-atomic="true">Pick two or more to see how they can work together. We’ll confirm feasibility and price by email.</p>
         </details>
+        <div class="expectations">
+          <strong>What happens next?</strong>
+          <p>Expect an email within two business days with a quote or the questions we need to resolve. You’ll have the scope, price and delivery date before you decide.</p>
+        </div>
         <div class="actions">
-          <button id="request-submit" type="submit" disabled><span id="send-label">Send request</span>
+          <button id="request-submit" type="submit" disabled><span id="send-label">Request a quote</span>
             <svg aria-hidden="true" width="25" height="20" viewBox="0 0 25 20" fill="none" stroke="#d9ff3f" stroke-width="2"><path d="M1 10h22m-9-9 9 9-9 9"/></svg>
           </button>
           <button class="save" id="save-brief" type="button" hidden>Save a copy</button>
         </div>
         <p id="request-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
       </form>
+      </div>
       <div class="fine-print"><span>No account needed</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 </main>
-<dialog id="samples" aria-label="Examples of our work">
-  <div class="sample-bar"><strong id="sample-position"></strong><button id="sample-close" type="button">Close ×</button></div>
-  <img id="sample-art" alt="">
-  <div class="sample-bar">
-    <button id="sample-back" type="button" aria-label="Previous example">←</button>
+<dialog id="samples" aria-label="Interactive project examples">
+  <div class="lab-top"><strong id="sample-position"></strong>
+    <button id="sample-close" type="button" autofocus>Close ×</button></div>
+  <div id="lab-tabs" role="group" aria-label="Select a project example"></div>
+  <div id="lab-scroll" tabindex="0" role="region" aria-label="Try the selected example">
+    <div id="demo-work"></div>
+    <div id="art-work"><img id="sample-art" alt=""></div>
     <p id="sample-text" aria-live="polite"></p>
+  </div>
+  <div class="lab-foot">
+    <button id="sample-back" type="button" aria-label="Previous example">←</button>
+    <button id="sample-use" type="button">Use as a reference</button>
     <button id="sample-next" type="button" aria-label="Next example">→</button>
   </div>
 </dialog>

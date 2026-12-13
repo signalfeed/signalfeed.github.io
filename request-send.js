@@ -15,7 +15,7 @@
     pdf:'PDF accessibility', other:'Custom project or question',
     snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
     report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
-    benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
+    prices:'Price list comparison', benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
   };
   let pending = false;
   function validate() {
@@ -53,6 +53,7 @@
       const outputs = [...form.querySelectorAll('[name="output"]:checked')].map(box => box.value);
       if (outputs.length) data.outputs = outputs.join(', ');
     }
+    if (typeof window.sfBriefExtras === 'function') Object.assign(data,window.sfBriefExtras());
     return data;
   }
   form.addEventListener('input',validate);
@@ -60,7 +61,7 @@
     const data = brief();
     if (!data) return;
     const labels = {
-      service:'Project', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
+      service:'Project', basket:'Requested items (USD)', reference:'Example reference', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
       timing:'Timing', budget:'Budget', materials:'Starting materials and volume',
       requirements:'Success criteria and requirements', organization:'Organization', email:'Reply email'
     };
@@ -98,11 +99,15 @@
       });
       const reply = await result.json();
       if (!result.ok || ![true,'true'].includes(reply.success)) throw new Error('Unconfirmed');
-      const snapshot = controls.service.value === 'snapshot';
       form.reset();
       form.dataset.sent = 'true';
+      document.getElementById('brief-summary').hidden = true;
+      document.getElementById('entry-mode').hidden = true;
+      document.getElementById('sample-use').hidden = true;
+      document.getElementById('page-title').textContent = 'Thank you.';
+      document.getElementById('page-title').nextElementSibling?.remove();
       document.getElementById('brief-title').textContent = 'Request sent';
-      status.textContent = snapshot ? 'We’ll reply by email within two business days. No payment was taken.' : 'Thank you. We’ll reply by email with the next step. No payment was taken.';
+      status.textContent = 'We’ll reply by email within two business days. No payment was taken.';
     } catch {
       pending = false;
       fields.forEach(field => { field.disabled = false; });

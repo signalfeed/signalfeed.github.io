@@ -6,31 +6,40 @@
 <meta name="theme-color" content="#f4f1e6">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <title>Contact SignalFeed</title>
-<meta name="description" content="How to reach SignalFeed about an order, a correction or a question.">
+<meta name="description" content="Request a quote for a dashboard, research, documents or a custom tool. Explore ready-to-use files, get help with an order or send a correction.">
 <link rel="canonical" href="https://signalfeed.dev/contact.html">
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Contact SignalFeed">
-<meta property="og:description" content="How to reach SignalFeed about an order, a correction or a question.">
+<meta property="og:description" content="Request a quote for a dashboard, research, documents or a custom tool. Explore ready-to-use files, get help with an order or send a correction.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/contact.html">
-<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
-<meta property="og:image:alt" content="SignalFeed.dev">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev — Your information, made useful. Fictional examples include a seating chart and delivery routes.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact SignalFeed">
-<meta name="twitter:description" content="How to reach SignalFeed about an order, a correction or a question.">
-<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta name="twitter:description" content="Request a quote for a dashboard, research, documents or a custom tool. Explore ready-to-use files, get help with an order or send a correction.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .contact-wrap{max-width:720px;margin:0 auto;padding:48px 20px 72px}
-  .contact-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:26px}
+  .contact-card{border:1px solid rgba(31,54,76,.18);border-radius:14px;padding:clamp(16px,4vw,32px);overflow-wrap:anywhere}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+  .contact-card .btn{max-width:100%;white-space:normal;text-align:center}
+  .contact-choices{display:grid;gap:0;margin:24px 0;border-block:1px solid #b9c3bf}
+  .contact-choices section{padding:20px 0}
+  .contact-choices section+section{border-top:1px solid #c9d1cb}
+  .contact-choices h2{font-size:clamp(1.3rem,4vw,1.65rem);margin:0 0 7px;line-height:1.2}
+  .contact-choices p{margin:0}
+  .contact-choices p+p{margin-top:8px}
+  @media(max-width:480px){.contact-actions .btn{width:100%}.contact-wrap{padding:22px 12px 40px}}
   .contact-card h1{margin-top:0}
   .contact-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
   .contact-list li{margin:.45em 0}
 </style>
 <script src="/analytics.js?v=460d56e2" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contact SignalFeed", "description": "How to reach SignalFeed about an order, a correction or a question.", "url": "https://signalfeed.dev/contact.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contact SignalFeed", "description": "Request a quote for a dashboard, research, documents or a custom tool. Explore ready-to-use files, get help with an order or send a correction.", "url": "https://signalfeed.dev/contact.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}}</script>
 <link rel="stylesheet" href="/assets/paper.css?v=72ebf5f6">
 </head>
 <body>
@@ -40,38 +49,32 @@
   <div class="contact-card">
     <h1>Contact SignalFeed</h1>
     <p id="subject-note" class="contact-note" hidden></p>
-    <p>Send a project request or ask a question. We’ll reply by email. No account needed.</p>
+    <p>Get a report you can update each month, a calculator that compares prices or a presentation that explains what changed. You can also start with a question.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="request.html">Request a written quote</a>
+      <a class="btn btn-ghost" href="request.html?mode=basket">Build a basket</a>
+    </div>
+    <p>Tell us what you need and when. We’ll email a quote or follow-up questions within two business days. You’ll know the scope, price and delivery date before you pay. No account needed.</p>
 
-    <h2>Buy a finished file</h2>
-    <p>Choose a file to see its price. After you pay through Stripe, the download page opens and you’ll get a receipt by email.</p>
-    <p><a class="btn btn-primary" href="offerings.html#ready">See the finished files</a></p>
+    <div class="contact-choices">
+      <section>
+        <h2>Excel sales dashboard · $75 USD</h2>
+        <p>Compare products by month and region. Get an editable workbook and update guide for one clean table of up to 300 rows, four products, four regions, one year and one currency. Allow five calendar days after payment and receipt of the agreed data.</p>
+        <p><a href="request.html?example=sales">Try the example</a> · <a href="request.html?service=dashboard">Request a dashboard</a></p>
+      </section>
+      <section>
+        <h2>Ready-to-use files</h2>
+        <p>The income and expense tracker and the time off tracker cost $12 each. The meeting document kit is $24. Pay once through Stripe and download your files when payment clears.</p>
+        <p><a href="request.html?mode=buy">Shop ready-to-use tools</a> · <a href="offerings.html#ready">See file details</a></p>
+      </section>
+      <section>
+        <h2>PDF accessibility</h2>
+        <p>The <a href="preflight.html">$49 pre-flight check</a> covers one public PDF of up to 200 pages. Scans and forms can be checked but can’t be rebuilt. For a rebuild quote, include a public link, page range and deadline.</p>
+        <p><a href="checker.html">Run the free check in your browser</a> · <a href="request.html?service=pdf">Ask about a PDF</a></p>
+      </section>
+    </div>
 
-    <h2>Commission a service or ask a question</h2>
-    <p>Tell us what you’d like to receive. We’ll confirm the work, price and delivery date before you pay. For the $49 pre-flight on one PDF, <a href="preflight.html">start on the pre-flight page</a>.</p>
-    <p><a class="btn btn-primary" href="request.html">Request a written quote</a></p>
-    <h3>What happens next</h3>
-    <ol>
-      <li>Send your brief with any deadline and a public link if you have one.</li>
-      <li>We confirm the scope, price and timing in writing.</li>
-      <li>If you accept, we send a Stripe checkout or invoice. No card is charged on this page.</li>
-    </ol>
-
-    <h2>What to send</h2>
-    <ul class="contact-list">
-      <li>A public link to the document or page. The form does not take file uploads.</li>
-      <li>The page numbers or sections that matter most.</li>
-      <li>The deadline you are working to.</li>
-      <li>For a $49 pre-flight: a public link to one PDF of 200 pages or fewer. Scans are not accepted for rebuilds; the pre-flight checks them. Forms get a pre-flight only; we do not rebuild forms.</li>
-    </ul>
-    <p>Not sure whether your PDF is text-based? <a href="checker.html">Run the free quick check</a> first. It runs in your browser and never uploads the file.</p>
-    <p>See <a href="offerings.html">document pricing and scope</a> before you write.</p>
-
-    <h2>Send feedback</h2>
-    <p>Found a broken link, a wrong figure or a page that is hard to use? Tell us. The form opens with “Feedback: ” already in the message.</p>
-    <p><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Feedback%3A%20">Send feedback</a></p>
-    <p>Prefer the short survey? <a href="feedback.html">Answer four questions</a>.</p>
-
-    <h2>Other ways</h2>
+    <h2>Help with an order or question</h2>
     <ul class="contact-list">
       <li>Reply to the last email SignalFeed sent you. The reply reaches the same inbox.</li>
       <li>If you paid by card, reply to the Stripe receipt. The receipt carries the order and the item.</li>
@@ -79,7 +82,12 @@
       <li>If your organization prefers to hire through Upwork, <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">SignalFeed is on Upwork</a> too.</li>
     </ul>
 
-    <p class="contact-note">Use a reply email and public sources only. Leave out personal, student, medical and confidential details.</p>
+    <h2>Send feedback</h2>
+    <p>Found a broken link, a wrong figure or a page that is hard to use? Tell us. The form opens with “Feedback: ” already in the message.</p>
+    <p><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Feedback%3A%20">Send feedback</a></p>
+    <p>Prefer the short survey? <a href="feedback.html">Answer four questions</a>.</p>
+
+    <p class="contact-note">For project requests, use a reply email and describe the work without attaching files. Share only public links or fictional examples. Leave out personal, student, medical and confidential details.</p>
     <p class="contact-note">Orders are covered by our <a href="data-terms.html">Data Terms</a>. We do not take card details by email.</p>
   </div>
 </main>

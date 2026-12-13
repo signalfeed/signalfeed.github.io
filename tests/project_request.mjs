@@ -13,12 +13,13 @@ for(const id of services) assert(home.includes('request.html?service='+id));
 const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
-const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmark','permit']};
+const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmark','permit','prices']};
 function app(key, outcome) {
   const handlers={}, calls=[], nodes={};
   const node=id=>nodes[id]??={value:'',textContent:'',children:[],dataset:{},events:{},
     setCustomValidity(s){this.error=s},replaceChildren(){this.children=[]},append(...items){this.children.push(...items)},
     addEventListener(name,fn){this.events[name]=fn;handlers[name]=fn},focus(){this.focused=true},querySelector:node,
+    setAttribute(key, value){this[key]=value},querySelectorAll:()=>[],scrollIntoView(){},
     showModal(){this.open=true},close(){this.open=false},click(){this.clicked=true}};
   const controls=Object.fromEntries(['service','message','email','website','organization','source','deadline','budget','materials','requirements'].map(k=>[k,node(k)]));
   controls.service.value='other';
@@ -41,7 +42,7 @@ function app(key, outcome) {
       if(outcome==='timeout')return new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error())));
       return {ok:outcome!=='http',json:async()=>{if(outcome==='bad')throw Error();return {success:outcome==='http'?true:outcome}}};
     }});
-  for (const path of ['request.js','request-send.js']) vm.runInContext(read(path),context);
+  for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
 }
 for (const key of ['', 'other', 'invalid', 'other&topic=partner']) {
@@ -91,6 +92,7 @@ for (const key of services) {
   a.node('sample-close').events.click();
   assert(!a.node('samples').open);
   assert.equal(slides.size,6);
+  assert(slides.has('assets/studio/night-network.webp'));
   assert.equal(a.controls.service.value,key);
   if(key!=='other') assert(a.node('request-scope').children.length);
   a.node('save-brief').events.click();assert(a.node('a').clicked);assert(!a.calls.length);

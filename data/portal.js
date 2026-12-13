@@ -213,8 +213,8 @@ function cityRows(rows) {
     "PDF links found": row.pdfLinksFound, "PDFs analyzed": row.pdfsAnalyzed,
     "PDFs estimated (total)": row.pdfsEstimated, "% tagged": row.taggedShare,
     "% with document language": row.languageShare, "% scanned (image-only)": row.scannedShare,
-    "% modified 2024 or later": row.modified2024Share, "veraPDF tested": row.veraPdfTested,
-    "veraPDF passed": row.veraPdfPassed,
+    "% modified 2024 or later": row.modified2024Share, "PDF/UA tested": row.veraPdfTested,
+    "PDF/UA passed": row.veraPdfPassed,
     "Estimated pages failing basic checks": row.pagesFlagged,
     "Rough market size low ($)": row.marketSizeLow,
     "Rough market size high ($)": row.marketSizeHigh,
@@ -238,7 +238,7 @@ function pdfRows(rows) {
     Title: row.title || "", "Modified date": row.pdfModified || "",
     "Text extractable": flag(row.textExtractable), Scanned: flag(row.scanned),
     Bytes: row.bytes,
-    "veraPDF result": row.veraPdfCompliant == null ? "Not tested" : Number(row.veraPdfCompliant) ? "Pass" : "Fail",
+    "PDF/UA result": row.veraPdfCompliant == null ? "Not tested" : Number(row.veraPdfCompliant) ? "Pass" : "Fail",
     "Failed checks": row.veraPdfFailedChecks,
     "Failed rules": pdfRules(row.veraPdfFailedRules), "Measured on": row.measuredOn
   }));
@@ -318,7 +318,7 @@ async function exportExcel() {
       if (inventory.length) {
         const pdfSheet = XLSX.utils.json_to_sheet(inventory);
         pdfSheet["!autofilter"] = { ref: pdfSheet["!ref"] };
-        pdfSheet["!cols"] = [{ wch: 20 }, { wch: 14 }, { wch: 44 }, { wch: 64 }, { wch: 64 }, { wch: 8 }, { wch: 8 }, { wch: 16 }, { wch: 34 }, { wch: 14 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 12 }, { wch: 36 }, { wch: 14 }];
+        pdfSheet["!cols"] = [{ wch: 20 }, { wch: 14 }, { wch: 44 }, { wch: 64 }, { wch: 64 }, { wch: 8 }, { wch: 8 }, { wch: 16 }, { wch: 34 }, { wch: 14 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 20 }, { wch: 20 }, { wch: 36 }, { wch: 14 }];
         XLSX.utils.book_append_sheet(workbook, pdfSheet, "PDF inventory");
       }
     } catch (error) {
@@ -354,11 +354,14 @@ async function exportExcel() {
     ["State", "Both", "State or territory name."],
     ["Population", "City summary", "Most recent decennial Census population used for the 50,000+ target."],
     ["PDFs analyzed", "City summary", "PDFs in the random sample with a usable page count."],
+    ["PDF/UA tested", "City summary", "Number of sampled PDFs checked against PDF/UA-1, up to three per city."],
+    ["PDF/UA passed", "City summary", "Number of those PDFs that passed the automated checks."],
     ["Estimated pages failing basic checks", "City summary", "Sample-based page estimate for untagged, missing-language or scanned PDFs."],
     ["Tagged", "PDF inventory", "The file has a structure tree at the basic check level."],
     ["Scanned", "PDF inventory", "The file has no usable text layer by the sampler's check."],
-    ["veraPDF result", "PDF inventory", "Not tested, pass or fail for PDF/UA-1 structure only."],
-    ["Failed rules", "PDF inventory", "veraPDF rule IDs from the test, when tested."]
+    ["PDF/UA result", "PDF inventory", "Not tested, pass or fail for PDF/UA-1 structure only."],
+    ["Failed checks", "PDF inventory", "Number of individual checks that failed in a tested PDF."],
+    ["Failed rules", "PDF inventory", "Identifiers of PDF/UA-1 rules that failed the automated check."]
   ]);
   dictionary["!cols"] = [{ wch: 34 }, { wch: 18 }, { wch: 90 }];
   XLSX.utils.book_append_sheet(workbook, dictionary, "Data dictionary");

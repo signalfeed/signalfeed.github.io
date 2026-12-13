@@ -1,9 +1,7 @@
 """Lock the owner-approved home hero, pre-flight audience line and result standard.
 
-E2/E3 changed this copy by hand, and on Dec 12 the owner put the star back to
-"Public information, made useful." with "Bring us the messy version." moved into
-the lede. A later rebuild or copy pass should fail here instead of quietly
-dropping any of it.
+The homepage covers data analysis, documents and custom tools. Public-link
+restrictions still apply to intake and document work.
 """
 import re
 import unittest
@@ -13,17 +11,17 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
-STAR = "Public information, made useful."
+STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = ("A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. "
-           "Send it over, and we'll get the work done at a price that makes sense.")
+SUBHEAD = ("See which products are selling, how much a discount would cost or what changed in a supplier’s price list. "
+           "Tell us what you need, and we'll get the work done at a price that makes sense.")
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
             "to nonprofits and businesses.")
-TITLE = "SignalFeed — Public information, made useful."
-DESC = ("Public information, made useful. Messy PDFs, long reports and data you don't quite trust, "
-        "made usable and checked. Start with a $49 PDF check.")
+TITLE = "SignalFeed — Your information, made useful."
+DESC = ("Compare prices, track sales, rebuild a public PDF or request a custom tool. "
+        "Get a written quote and delivery date before you pay.")
 
 
 def plain(fragment):
@@ -54,12 +52,33 @@ class HomePositioningTest(unittest.TestCase):
         desc = re.search(r'<meta name="description" content="([^"]*)"', HOME).group(1)
         self.assertEqual(desc, DESC)
         self.assertLessEqual(len(desc), 160)
-        self.assertIn(desc, HOME)  # og and twitter descriptions match
+        self.assertIn(f'<meta name="twitter:title" content="{TITLE}">', HOME)
+        self.assertIn(f'<meta property="og:description" content="{DESC}">', HOME)
+        self.assertIn(f'<meta name="twitter:description" content="{DESC}">', HOME)
+
+    def test_services_cover_business_and_document_work(self):
+        self.assertIn('Three ways to put your information to work.', HOME)
+        self.assertIn('A public link to a text-based PDF', HOME)
+        self.assertIn('An editable dashboard, pricing model or research brief.', HOME)
+        self.assertIn('href="request.html?service=other">Request a custom tool', HOME)
+        self.assertIn('No private files, personal details or health data.', HOME)
+
+    def test_sales_graph_has_opaque_contrast_backings(self):
+        chart = HOME.split('class="mix-chart"', 1)[1].split('</svg>', 1)[0]
+        self.assertEqual(chart.count('<text '), 4)
+        self.assertEqual(chart.count('<rect '), 4)
+        self.assertIn('fill="#081c29"', chart)
+        self.assertIn('fill="#ffffff"', chart)
+        self.assertNotIn('fill="url(', chart)
+        for value in ['67%', '26%', '33%', '74%']:
+            self.assertIn('>' + value + '</text>', chart)
 
     def test_share_card_matches_the_star(self):
-        self.assertIn('content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg"', HOME)
+        self.assertIn('content="https://signalfeed.dev/assets/og/skills-20261212.jpg"', HOME)
         alt = re.search(r'<meta property="og:image:alt" content="([^"]*)"', HOME).group(1)
-        self.assertIn(STAR, alt)
+        self.assertIn("Your information. Made useful.", alt)
+        self.assertIn("a ticket sales model", alt)
+        self.assertIn('<meta name="twitter:image" content="https://signalfeed.dev/assets/og/skills-20261212.jpg">', HOME)
         self.assertNotIn("messy", alt.lower())
 
     def test_no_share_card_carries_the_messy_headline(self):
@@ -73,7 +92,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(STANDARD, PREFLIGHT)
 
     def test_public_intake_and_rebuild_scope(self):
-        self.assertIn("Share a public link only. Leave out personal, health and confidential information.", HOME)
+        self.assertIn("A description is enough. If you share a link, use a public one. Leave out personal, health and confidential information.", HOME)
         self.assertIn("Automated checks for rebuilt PDFs</strong><br>" + STANDARD, HOME)
         self.assertIn("Rebuilds are sold separately.</strong> " + STANDARD, PREFLIGHT)
 

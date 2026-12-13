@@ -14,6 +14,10 @@ class ExcelPackages(unittest.TestCase):
         with ZipFile(source) as book:
             self.assertIsNone(book.testzip())
             self.assertEqual(len(set(book.namelist())), len(book.namelist()))
+            if getattr(source,'name','') in {'sales-example.xlsx', 'show-planner.xlsx'}:
+                props = ET.fromstring(book.read('xl/workbook.xml')).find(NS+'calcPr')
+                self.assertEqual(props.get('calcMode','auto'),'auto')
+                self.assertIn(props.get('iterate','0'), ('0','false'))
             styles = ET.fromstring(book.read('xl/styles.xml'))
             for font in styles.find(NS+'fonts'):
                 parts = [e.tag.split('}')[-1] for e in font]
@@ -35,6 +39,7 @@ class ExcelPackages(unittest.TestCase):
     def test_downloads(self):
         paths = list(ROOT.rglob('*.xlsx'))
         self.assertIn(ROOT/'assets/studio/sales-example.xlsx', paths)
+        self.assertIn(ROOT/'assets/studio/show-planner.xlsx', paths)
         for path in paths:
             with self.subTest(file=path.name):
                 self.check_file(path)

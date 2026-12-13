@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-private-request>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1b2a">
+<meta name="robots" content="noindex,follow">
+<title>What changed in the price list? | SignalFeed.dev</title>
+<meta name="description" content="Compare two fictional product lists. See three price changes, an addition, a missing item and the rows that need a decision.">
+<link rel="canonical" href="https://signalfeed.dev/assets/studio/price-changes.html">
+<link rel="icon" href="/assets/signalfeed-mark.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What changed in the price list?","url":"https://signalfeed.dev/assets/studio/price-changes.html"}</script>
+<script src="/analytics.js?v=460d56e2" defer></script>
+<style>
+:root{--ink:#0a1b2a;--paper:#faf9f2;--mint:#81f2d3;--lime:#d9ff3f;--line:#cfd8d4;--muted:#465964;--serif:"Iowan Old Style",Georgia,serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.wrap{width:90%;max-width:1080px;margin:auto}
+header{color:var(--paper);background:radial-gradient(ellipse at 95% 85%,#104042 0,transparent 62%),var(--ink)}
+nav,.brand,.next{display:flex;align-items:center}
+nav,.next{justify-content:space-between;gap:18px;flex-wrap:wrap}
+nav{padding:24px 0;border-bottom:1px solid #ffffff38}
+.brand{font-size:1.2rem;font-weight:700;letter-spacing:-.05em;text-decoration:none}
+.brand svg{margin-right:10px}
+.brand span{font-weight:450;color:#b4ccd2}
+.tag{font:600 .76rem/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+nav .tag{color:var(--mint)}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:58px 0}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.8rem,5.6vw,4.7rem)}
+h1 em{color:var(--lime);display:block}
+.hero p{margin-top:20px;color:#d3e3e9;max-width:41ch;font-size:1.08rem}
+figure{padding:25px;border-radius:20px;border:1px solid #668c91;background:#081b29ad}
+figcaption{color:#d1e5eb;margin-bottom:15px}
+.plot{display:grid;align-items:center;grid-template-columns:6ch 1fr 4.5em;gap:14px;font-size:1rem;font-family:var(--mono);min-height:47px}
+.plot b,.plot span:first-child{font:600 1em/1.45 var(--mono)}
+.plot b{text-align:right;color:var(--mint)}
+.plot .track{position:relative;height:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#839fa6 calc(50% - .5px),#839fa6 calc(50% + .5px),transparent calc(50% + .5px))}
+.track i{position:absolute;left:50%;top:calc(50% - 3px);height:6px;background:var(--mint)}
+.track i::after{content:"";position:absolute;right:-5px;top:-2px;width:10px;height:10px;border-radius:50%;background:inherit}
+.down b{color:#ffc58f}
+.down i{left:0;background:#ffc58f}
+.down i::after{left:0}
+.plot.scale{min-height:0;grid-template-columns:6ch 1fr 4.5em;font-family:var(--mono)}.axis{display:flex;justify-content:space-between;color:#c3d6da;font:.82rem/1.5 var(--mono)}
+main{padding:45px 0 60px}
+h2{font-size:clamp(2rem,3.9vw,3rem)}
+main p{color:var(--muted);max-width:70ch;margin-top:10px}
+table{width:100%;margin-top:24px;border-collapse:collapse;text-align:right}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:620}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead{font-size:.86rem;color:var(--muted)}
+tbody th{font-family:var(--mono);font-size:.95rem}
+.up{color:#076452}
+.drop{color:#913b16}
+.note{font-size:.93rem}
+.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:26px 0}
+.flags article{border-top:2px solid #376e62;padding-top:12px}
+.flags p{margin-top:6px}
+.flags strong{font-size:1.05rem}
+section{margin-top:44px}
+details{border-block:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible{outline:3px solid #087262;outline-offset:4px}
+.next{margin-top:33px}
+.next p{margin:0;font-size:1.08rem}
+.next a{display:inline-flex;gap:1em;align-items:center;color:white;background:var(--ink);padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:640}
+.next a span{color:var(--lime)}
+.next a:hover{background:#12564c}
+.next a:focus-visible{outline-color:#12564c}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:34px 0}
+ h1 em{display:inline}.hero p{max-width:54ch}.flags{gap:16px}
+}
+@media(max-width:600px){
+ nav{padding:17px 0;gap:10px}.brand{font-size:1.09rem}.brand svg{width:26px;margin-right:6px}
+ nav .tag{font-size:.68rem;letter-spacing:.04em}
+ figure{padding:17px 14px}.plot{gap:7px;font-size:.87rem;min-height:40px}
+ .axis{font-size:.75rem}
+ .flags{grid-template-columns:1fr;gap:20px}
+ td,th{padding:10px 4px}table,thead,tbody th{font-size:.85rem}
+ main{padding:32px 0}section{margin-top:34px}
+}
+@media(max-width:360px){
+ .plot{font-size:.79rem}
+ table,thead,tbody th{font-size:.78rem}
+}
+@media print{
+ body,header,figure,.next a{background:white;color:var(--ink)}
+ header *,header .plot b,header .hero p,header .tag,.brand span{color:var(--ink)}
+ .hero,main{padding:15px 0}.next{display:none}
+ h1,h2{font-size:2rem}tr,article,figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="SignalFeed">
+      <a class="brand" href="/" aria-label="SignalFeed.dev home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#d9ff3f"><rect x="1" y="1" width="30" height="30" rx="9" stroke-width="2"/><path d="M6 20c3-6 5-6 8 0s5 6 11-9" stroke-width="2.4" stroke-linecap="round"/></svg>SignalFeed<span>.dev</span></a>
+      <span class="tag">Fictional example</span>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Two price lists. <em>Three changes.</em></h1>
+        <p>One price fell by $4.00. Two rose, one by just a cent. One more item looked unchanged until a second price turned up under the same code.</p>
+      </div>
+      <figure>
+        <figcaption class="tag">Change per unit · USD</figcaption>
+        <div class="plot"><span>AX-018</span><span class="track" aria-hidden="true"><i style="width:18.875%"></i></span><b>+$1.51</b></div>
+        <div class="plot"><span>QP-077</span><span class="track" aria-hidden="true"><i style="width:.125%"></i></span><b>+$0.01</b></div>
+        <div class="plot down"><span>ST-120</span><span class="track" aria-hidden="true"><i style="width:50%"></i></span><b>−$4.00</b></div>
+        <div class="plot scale" aria-hidden="true"><span></span><div class="axis"><span>−4</span><span>0</span><span>+4</span></div><span></span></div>
+      </figure>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Four products matched cleanly.</h2>
+  <p>Each code appears once in each list with a valid price. TR-041 held steady.</p>
+  <table aria-label="Previous and new unit prices in US dollars">
+    <thead><tr><th scope="col">Code</th><th scope="col">Prior</th><th scope="col">New</th><th scope="col">Change</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">AX-018</th><td>$12.49</td><td>$14.00</td><td class="up">+$1.51</td></tr>
+      <tr><th scope="row">QP-077</th><td>$20.19</td><td>$20.20</td><td class="up">+$0.01</td></tr>
+      <tr><th scope="row">ST-120</th><td>$45.00</td><td>$41.00</td><td class="drop">−$4.00</td></tr>
+      <tr><th scope="row">TR-041</th><td>$99.90</td><td>$99.90</td><td>$0.00</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><strong>Added</strong> &nbsp; ED-045 at $18.00 &nbsp; · &nbsp; <strong>Missing</strong> &nbsp; BR-301, previously $65.00</p>
+  <section>
+    <h2>Three questions before publishing.</h2>
+    <div class="flags">
+      <article><strong>Which price was right?</strong><p>BR-705 had two prior prices, $70.00 and $74.00. The new $74.00 could mean a $4.00 increase or no change at all.</p></article>
+      <article><strong>Which item was this?</strong><p>A $13.20 row on the prior list had no product code. It stays separate until the item is identified.</p></article>
+      <article><strong>How should it round?</strong><p>TS-440 went from $13.50 to a listed $13.555. Confirm the intended price in cents before applying it.</p></article>
+    </div>
+    <details><summary>How all 16 rows fit together</summary>
+      <p>The prior list has 9 rows and the new list has 7. Four matched products use 8 rows. The added and missing products account for 2 more. The duplicate product uses 3 rows across both files, the blank code uses 1 and the remaining 2 belong to the product with a three-decimal price.</p>
+      <p>Codes must match exactly after trimming spaces. Prices must be in US dollars with at most two decimal places. Changes are new prices minus prior prices. Unresolved rows stay out of the calculation.</p>
+    </details>
+  </section>
+  <div class="next">
+    <p>Have two lists to compare? Describe the columns and row counts.</p>
+    <a href="/request.html?service=other&amp;topic=prices">Request a quote <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+</body>
+</html>

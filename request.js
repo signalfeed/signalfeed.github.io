@@ -19,6 +19,7 @@
     report: ['pdf','PDF/UA-1 report','Free check','Send one public PDF link. The report covers automated checks and cannot establish full accessibility.', 'Anything else we should know?'],
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
     benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
+    prices: ['other','Price list comparison','Written quote','Compare two price lists by product code. Get a report of price changes, missing codes and rows that need attention. We’ll confirm the format and timing before you pay.', 'How many rows are in each list? Which column identifies a product, and how should we handle duplicate codes?'],
     permit: ['other','Permit-fee comparison','US$79 for up to 10 places','A comparison with sources and effective dates. We’ll confirm the scope before payment.', 'List the places, project types and any deadline.']
   };
   const requested = params.get('service');
@@ -53,8 +54,8 @@
     20:'Let visitors try different assumptions in a calculator and compare outcomes.',
     24:'Build an interactive graphic that lets readers explore the details behind a headline.',
     33:'Combine recurring exports into one table and flag rows that need attention.',
-    34:'Refresh a dashboard when a new file arrives and highlight the changes.',
-    36:'Rerun a forecast with new inputs and flag assumptions that moved.',
+    34:'Refresh a dashboard from the next export and highlight the changes.',
+    36:'Update a scenario model and flag the assumptions that changed.',
     40:'Turn each new reporting period into a chart with the same scale and labels.',
     48:'Give visitors a simple form that turns their answers into a tailored document.',
     65:'Collect comparable public figures alongside the source and date for each one.',
@@ -94,10 +95,11 @@
     const idea = combinations[mask] || combinations[pair];
     note.textContent = idea ? idea + ' We’ll confirm fit and quote your full request by email.' : intro;
     get('project-terms').hidden = !messageRequired(key);
-    get('budget-field').hidden = !['other', 'partner', 'pdf'].includes(key);
+    get('budget-field').hidden = !['other', 'partner', 'pdf', 'prices'].includes(key);
     get('brief-hint').hidden = key !== 'other';
     combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;
+    get('send-label').textContent = ['report','snapshot','preflight','partner','pdf'].includes(key) ? 'Send request' : 'Request a quote';
     message.required = messageRequired(key);
     get('message-label').textContent = key === 'other' ? 'What would you like to accomplish?' : message.required ? 'What do you need?' : 'Additional details (optional)';
     source.required = !message.required;
@@ -123,40 +125,11 @@
   });
   window.addEventListener('pageshow', showScope);
   showScope();
-  const descriptions = {
-    "dashboard": "Desk lamps account for 52.1% of revenue in this fictional 96-transaction sample.",
-    "pricing": "At $44.10 instead of $49, this fictional store needs 148 lamp sales instead of 133.",
-    "research": "Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh.",
-    "infographic": "This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June."
-};
-  descriptions.mix = 'In this fictional store, desk lamps account for 52.1% of revenue and 24.8% of units sold.';
-  descriptions.city = 'Concept illustration of a fictional city and its transit connections.';
-  const samples = ['city', 'dashboard', 'pricing', 'mix', 'infographic', 'research'];
   form.dataset.ready = 'true';
-  const dialog = get('samples');
-  const open = get('open-samples');
-  if (typeof dialog.showModal !== 'function') return;
-  let slide = 0;
-  function show(step) {
-    slide = (slide + step + samples.length) % samples.length;
-    const key = samples[slide];
-    get('sample-art').src = key === 'city' ? 'assets/studio/night-network.webp' : 'assets/studio/' + key + '.png';
-    get('sample-text').textContent = descriptions[key];
-    get('sample-position').textContent = 'Sample ' + (slide + 1) + ' of ' + samples.length;
-  }
-  open.hidden = false;
-  open.addEventListener('click', () => {
-    slide = Math.max(0,samples.indexOf(service.value));
-    show(0);
-    dialog.showModal();
-  });
-  get('sample-back').addEventListener('click', () => show(-1));
-  get('sample-next').addEventListener('click', () => show(1));
-  get('sample-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      show(e.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
+  window.sfQuoteMode = () => {
+    service.value = 'other';
+    get('service-offer').hidden = true;
+    message.setCustomValidity('');
+    showScope();
+  };
 })();

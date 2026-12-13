@@ -1,0 +1,47 @@
+.sf-pay, .sf-pay-error {
+  margin:0;
+  color:#112c39;
+  background:#f1f6f3;
+  border:1px solid #cddfd8;
+  border-radius:12px;
+  font:400 14px/1.43 var(--sans,system-ui,sans-serif);
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.sf-pay-error { padding:14px; }
+.sf-pay .sf-pay-note, .sf-pay .sf-pay-row, .sf-pay .sf-pay-options summary { padding:12px 14px; }
+.sf-pay p { margin:0; color:#324f59; font:inherit; }
+.sf-pay .sf-pay-title { display:block; color:#0f2835; font-size:16px; line-height:1.25; margin-bottom:5px; }
+.sf-pay .sf-pay-options { margin:0; border:0; }
+.sf-pay .sf-pay-options summary, .sf-pay .sf-pay-options .sf-pay-row {
+  margin:0;
+  border:0;
+  border-top:1px solid #cddfd8;
+}
+.sf-pay .sf-pay-options summary {
+  display:list-item;
+  font:650 14px/1.45 var(--sans,system-ui,sans-serif);
+  color:#185849;
+  cursor:pointer;
+}
+.sf-pay .sf-pay-options summary:hover { text-decoration:underline; }
+.sf-pay .sf-pay-confirm {
+  display:flex; align-items:start; gap:10px; cursor:pointer;
+  margin:12px 0 0; font:inherit; color:#0e2936;
+}
+.sf-pay .sf-pay-confirm input[type=checkbox] {
+  appearance:auto; border-radius:4px; flex:none; width:20px; height:20px; min-height:0;
+  accent-color:#146351; cursor:pointer; padding:0; margin:0;
+}
+.sf-pay .sf-pay-hint { display:block; margin-top:10px; color:#3e5d61; font-size:13px; }
+.sf-pay a.sf-pay-terms { color:#124f45; text-decoration:underline; text-underline-offset:2px; }
+.sf-pay a.sf-pay-link {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  background:#0e493e; color:white; text-decoration:none; font-weight:650;
+  border-radius:8px; padding:10px 12px; min-height:44px; margin-top:12px;
+}
+.sf-pay .sf-pay-link span { font-size:17px; }
+.sf-pay a.sf-pay-link:hover { background:#072e29; }
+.sf-pay :is(a,input,summary):focus-visible { outline:3px solid #135da7; outline-offset:2px; }
+.sf-pay .sf-pay-options summary:focus-visible { outline-offset:-4px; border-radius:8px; }
+@media (forced-colors:active) { .sf-pay a.sf-pay-link { border:1px solid LinkText; } }

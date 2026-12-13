@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const read = name=>fs.readFileSync(new URL('../'+name, import.meta.url),'utf8');
+const window={};
+vm.runInNewContext(read('interactive.js'),{window});
+const {evaluate,compare,venue}=window.sfInteractive;
+const rows=[[924,68],[468,94],[75,145],[303,48]];
+const result=evaluate(rows,150000);
+assert.equal(result.gross,132243);
+assert.equal(result.tickets,1770);
+assert.equal(result.full,178440);
+assert.equal(result.gap,17757);
+assert.match(result.line,/262 more Floor/);
+assert.match(evaluate(rows,132243).line,/Right on/);
+assert.match(evaluate(rows,178440).line,/Combine sections/);
+assert.match(evaluate(rows,178441).line,/sellout falls \$1/);
+assert.match(evaluate(rows,100000).line,/32,243 over target/);
+assert.equal(evaluate([[1201,68],...rows.slice(1)],150000),null);
+assert.equal(evaluate([[1200,0],...rows.slice(1)],150000),null);
+assert.equal(evaluate(rows,NaN),null);
+assert.equal((venue(rows).match(/h\.01/g)||[]).length,2400);
+for(const [i,rates] of [[0,[5,2,6,4]],[1,[4,3,7,5]]]) {
+  rates.forEach((rate,mode)=>assert.equal(compare(i,mode).rate,rate));
+}
+const page=read('request.html');
+for(const f of ['interactive.js','studio-entry.js','route-demo.js','sales-demo.js','catalog.js','basket.js','checkout-options.js']) {
+  assert(page.includes('src="'+f+'?v='));
+  assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon)\b/.test(read(f)));
+}
+assert(read('studio-entry.js').includes('prefers-reduced-motion'));
+assert(page.includes('data-private-request'));
+assert(fs.existsSync(new URL('../assets/studio/show-planner.xlsx',import.meta.url)));
+console.log('Revenue, capacity, ticket thresholds, 2400 plotted seats, four device comparisons and isolated demos checked.');
