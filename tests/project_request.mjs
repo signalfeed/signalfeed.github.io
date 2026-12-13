@@ -5,7 +5,10 @@ const read = path => fs.readFileSync(path,'utf8');
 const html = read('request.html');
 const services = [...html.matchAll(/<option value="(\w+)"/g)].map(m=>m[1]);
 assert.deepEqual(services,['other','dashboard','pricing','research','infographic','pdf']);
-assert(!/docs\.google|forms\.gle/.test(html+read('request.js')+read('request-send.js')));
+assert(!/docs\.google|forms\.gle/.test(read('request.js')+read('request-send.js')));
+assert.equal((html.match(/docs\.google/g)||[]).length,1);
+assert.match(html,/<section id="request-recovery"[^>]+hidden>/);
+assert.match(html,/<a href="https:\/\/docs.google.com\/forms\/[^"?]+viewform" target="_blank" rel="noopener noreferrer" id="request-fallback">/);
 const home = read('index.html');
 assert(!home.includes('href="#request"'));
 assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
@@ -69,11 +72,13 @@ function app(key, outcome, initialMessage=' Test only ') {
       static revokeObjectURL(){}
     },Blob,AbortController,clearTimeout,setTimeout:fn=>setTimeout(fn,5),
     fetch:async(url,opts)=>{
-      calls.push(JSON.parse(opts.body));
+      assert(opts.body instanceof URLSearchParams);
+      assert.deepEqual(Object.keys(opts.headers),['Accept']);
+      calls.push(Object.fromEntries(opts.body));
       assert.equal(opts.credentials,'omit');assert.equal(opts.method,'POST');assert(url.startsWith('https://formsubmit.co/ajax/'));
       if(outcome==='network')throw Error();
       if(outcome==='timeout')return new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error())));
-      return {ok:outcome!=='http',json:async()=>{if(outcome==='bad')throw Error();return {success:outcome==='http'?true:outcome}}};
+      return {ok:outcome!=='http',json:async()=>{if(outcome==='bad')throw Error();return outcome==='activate'?{success:true,message:'Please activate your form'}:{success:outcome==='http'?true:outcome}}};
     }});
   for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
@@ -236,10 +241,13 @@ for(let mask=1;mask<512;mask++){
   if(selected.length>1)assert(a.node('combination-note').textContent.includes('quote'));
   await a.submit();assert.equal(a.calls[0].outputs,selected.map(b=>b.value).join(', '));
 }
-for(const result of ['network','timeout','http','bad',false,'false',undefined]) {
+for(const result of ['network','timeout','http','bad','activate',false,'false',undefined]) {
   const a=app('pricing',result);await a.submit();
   assert.equal(a.controls.message.value,' Test only ');assert(!a.controls.message.disabled);
   assert(!a.form.dataset.sent);assert.match(a.node('request-status').textContent,/couldn’t confirm/);
+  assert.equal(a.node('request-recovery').hidden,false);
+  if(result==='timeout')assert.match(a.node('request-status').textContent,/35 seconds/);
+  await a.node('copy-brief').events.click();assert.match(a.node('copy-result').textContent,/Save a copy/);
   await a.submit();assert.equal(a.calls.length,2);
 }
 for(const [field,value] of [['source','javascript:test'],['source','https://a:b@host.test'],['message',' '],['website','spam'],['service','constructor']]){

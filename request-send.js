@@ -3,6 +3,8 @@
   const submit = document.getElementById('request-submit');
   const save = document.getElementById('save-brief');
   const status = document.getElementById('request-status');
+  const recovery = document.getElementById('request-recovery');
+  const copyResult = document.getElementById('copy-result');
   if (!form.dataset.ready) {
     status.textContent = 'The form didn’t finish loading. Reload this page before entering your details.';
     return;
@@ -63,7 +65,7 @@
     return data;
   }
   form.addEventListener('input',validate);
-  save.addEventListener('click', () => {
+  function briefText() {
     const data = brief();
     if (!data) return;
     const labels = {
@@ -73,7 +75,21 @@
     };
     const sections = Object.entries(labels).filter(([key]) => data[key])
       .map(([key, label]) => label + '\n' + data[key]);
-    const text = ['SignalFeed.dev — Project brief', ...sections].join('\n\n');
+    return ['SignalFeed.dev — Project brief', ...sections].join('\n\n');
+  }
+  document.getElementById('copy-brief').addEventListener('click', async () => {
+    const text = briefText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyResult.textContent = 'Brief copied. Paste it into the backup form.';
+    } catch {
+      copyResult.textContent = 'Copy is unavailable. Choose Save a copy, then open the saved text file.';
+    }
+  });
+  save.addEventListener('click', () => {
+    const text = briefText();
+    if (!text) return;
     const link = document.createElement('a');
     link.download = 'SignalFeed-project-brief.txt';
     link.href = URL.createObjectURL(new Blob([text+'\n'], {type:'text/plain;charset=utf-8'}));
@@ -92,43 +108,56 @@
       _template:'table', _url:'https://signalfeed.dev/request.html',
       source:'project-inquiry', ...data
     };
+    recovery.hidden = true;
+    copyResult.textContent = '';
     pending = true;
     const fields = [...form.querySelectorAll('select, input, textarea, button')];
     for (const id of ['edit-basket','remove-reference']) {
       const button=document.getElementById(id);
       if (button) fields.push(button);
     }
-    fields.forEach(field => { field.disabled = true; });
+    const enabled = fields.filter(field => !field.disabled && field !== save);
+    enabled.forEach(field => { field.disabled = true; });
     status.textContent = 'Sending your request…';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const slow = setTimeout(() => {
+      status.textContent = 'Still waiting for confirmation. You can save a copy while you wait.';
+    }, 8000);
+    const timer = setTimeout(() => controller.abort(), 35000);
     try {
       const result = await fetch(endpoint, {
         method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
-        headers:{'Content-Type':'application/json', Accept:'application/json'},
-        body:JSON.stringify(body), signal:controller.signal
+        // A browser-encoded form avoids a second, cross-origin OPTIONS round trip.
+        headers:{Accept:'application/json'},
+        body:new URLSearchParams(body), signal:controller.signal
       });
       const reply = await result.json();
-      if (!result.ok || ![true,'true'].includes(reply.success)) throw new Error('Unconfirmed');
-      form.reset();
-      form.dataset.sent = 'true';
-      document.getElementById('brief-summary').hidden = true;
-      document.getElementById('entry-mode').hidden = true;
-      document.getElementById('sample-use').hidden = true;
-      document.getElementById('page-title').textContent = 'Thank you.';
-      document.getElementById('page-title').nextElementSibling?.remove();
-      document.getElementById('brief-title').textContent = 'Request sent';
-      status.textContent = ['sizingdetails','pdfinventorydetails'].includes(dataKey)
-        ? 'We’ll match the website details to your checkout email. You won’t be charged again here.'
-        : 'We’ll reply by email within two business days. No payment was taken.';
+      if (!result.ok || ![true,'true'].includes(reply.success) ||
+          /activat|confirm your email|captcha/i.test(reply.message || '')) throw new Error('Unconfirmed');
     } catch {
       pending = false;
-      fields.forEach(field => { field.disabled = false; });
-      status.textContent = 'We couldn’t confirm delivery. Your answers are still here. Save a copy or try again.';
-    } finally {
-      clearTimeout(timer);
+      enabled.forEach(field => { field.disabled = false; });
+      recovery.hidden = false;
+      status.textContent = (controller.signal.aborted ? 'No response after 35 seconds. ' : '') +
+        'We couldn’t confirm delivery. Your answers are still here. Save a copy or use the backup form below.';
       status.focus();
+      return;
+    } finally {
+      clearTimeout(slow);
+      clearTimeout(timer);
     }
+    form.reset();
+    form.dataset.sent = 'true';
+    document.getElementById('brief-summary').hidden = true;
+    document.getElementById('entry-mode').hidden = true;
+    document.getElementById('sample-use').hidden = true;
+    document.getElementById('page-title').textContent = 'Thank you.';
+    document.getElementById('page-title').nextElementSibling?.remove();
+    document.getElementById('brief-title').textContent = 'Request accepted';
+    status.textContent = ['sizingdetails','pdfinventorydetails'].includes(dataKey)
+      ? 'We’ll match the website details to your checkout email. You won’t be charged again here.'
+      : 'We’ll reply by email within two business days. No payment was taken.';
+    status.focus();
   });
   save.hidden = false;
   submit.disabled = false;
