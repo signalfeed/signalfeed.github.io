@@ -4,17 +4,6 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const contract = JSON.parse(read('scripts/checkout_contract.json')).offers;
-const expected = new Map();
-for (const [id, sku] of [['income','income-expense-tracker-excel'], ['leave','pto-tracker-excel'], ['templates','qfybb']]) {
-  const { card, price, quantity, currency } = contract[sku];
-  assert.equal(currency, 'usd');
-  assert.equal(quantity, 1);
-  const order = read('order/' + sku + '.html');
-  assert(order.includes('href="' + card + '">Pay $' + price + ' on Stripe'));
-  assert(order.includes('The download page opens when payment clears.'));
-  expected.set(id, { card, price });
-}
 const published = read('preflight.html');
 assert(published.includes('id="pf-fit-title"'));
 const pdfLinks = [...published.matchAll(/href="(https:\/\/buy\.stripe\.com\/\w+)">Pay \$(\d+) on Stripe/g)];
@@ -23,7 +12,7 @@ for (const [,url,amount] of pdfLinks) {
   assert.equal(url, pdfLinks[0][1]);
   assert.equal(amount, '49');
 }
-expected.set('pdfcheck', { card: pdfLinks[0][1], price: 49 });
+const card = pdfLinks[0][1];
 
 class Node {
   constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.attrs = {}; }
@@ -45,19 +34,20 @@ const context = vm.createContext({ window, document: { createElement: tag => new
 vm.runInContext(read('catalog.js'), context);
 vm.runInContext(source, context);
 const catalog = Array.from(window.sfCatalog);
-assert.deepEqual(catalog.filter(el => el.ready).map(el => el.id).sort(), [...expected.keys()].sort());
+assert.deepEqual(catalog.filter(el => el.ready).map(el => el.id), ['pdfcheck']);
+const report = catalog.find(el => el.id === 'pdfcheck');
+assert.equal(report.price,49);
+const quoteOnly = catalog.filter(el => !el.ready);
+assert.equal(quoteOnly.length,14);
 const container = new Node('div');
 const render = ids => window.sfCheckout(container, ids);
-function verify(ids) {
+function verify(confirmed = false) {
   const anchors = container.payments;
-  assert.equal(anchors.length, ids.length);
-  for (const [i,id] of ids.entries()) {
-    const item = catalog.find(el => el.id === id);
-    const {card,price} = expected.get(id);
-    assert.equal(item.price, price);
-    assert.equal(anchors[i].href, card);
-    assert(anchors[i].textContent.includes('$' + price + ' USD by card on Stripe'));
-    assert(anchors[i].attrs['aria-label'].includes(item.title));
+  assert.equal(anchors.length, confirmed ? 1 : 0);
+  if (confirmed) {
+    assert.equal(anchors[0].href, card);
+    assert(anchors[0].textContent.includes('$49 USD by card on Stripe'));
+    assert(anchors[0].attrs['aria-label'].includes(report.title));
   }
   for (const link of container.links) {
     assert.equal(link.target, '_blank');
@@ -65,63 +55,65 @@ function verify(ids) {
     assert(link.attrs['aria-label'].includes('opens in a new tab'));
   }
 }
-for (const id of expected.keys()) {
-  render([id]);
-  assert(!container.all.some(el => el.tag === 'details'));
-  if (id === 'pdfcheck') {
-    verify([]);
-    assert.equal(container.links[0].href, 'preflight.html#pf-fit-title');
-    assert(!container.checkbox.checked);
-    for (const term of ['automated report','public link and page count','two business days','payment and the link',
-      'minus processing fees','report only','one public PDF (1–200 pages)','personal, student, medical or confidential']) {
-      assert(container.text.includes(term), term);
-    }
-    container.confirm(true);
-    verify([id]);
-    container.confirm(false);
-    verify([]);
-    container.confirm(true);
-    render([id]);
-    verify([]);
-    container.confirm(true);
-  } else {
-    assert(container.text.includes('Download after payment clears.'));
-  }
-  verify([id]);
+
+render(['pdfcheck']);
+assert(!container.all.some(el => el.tag === 'details'));
+verify();
+assert.equal(container.links[0].href, 'preflight.html#pf-fit-title');
+assert(!container.checkbox.checked);
+for (const term of ['automated report','public link and page count','two business days','payment and the link',
+  'minus processing fees','report only','one public PDF (1–200 pages)','personal, student, medical or confidential']) {
+  assert(container.text.includes(term), term);
 }
-for (const ids of [['income','leave'], ['templates','customweb'], ['pdfcheck','dashboard','leave','templates']]) {
-  render(ids);
-  const details = container.all.find(el => el.tag === 'details');
-  assert(details && !details.open && !('open' in details.attrs));
-  assert(container.text.includes('whole basket'));
-  assert(container.text.includes('only the named item'));
-  assert.equal(details.payments.length, container.payments.length);
-  verify(ids.filter(id => id !== 'pdfcheck' && expected.has(id)));
-  if (ids.includes('pdfcheck')) {
-    container.confirm(true);
-    verify(ids.filter(id => expected.has(id)));
-  }
-}
-for (const ids of [[],['dashboard'],['automation','customweb']]) {
+container.confirm(true);
+verify(true);
+container.confirm(false);
+verify();
+container.confirm(true);
+render(['pdfcheck']);
+verify();
+
+const quoteIds = quoteOnly.map(item => item.id);
+for (const ids of [[], quoteIds, ...quoteIds.map(id => [id])]) {
   render(ids);
   assert.equal(container.children.length, 0);
 }
-for (const ids of [null, undefined, 'income', [''], ['income','income'], ['income','__proto__'], ['income',null]]) {
-  render(['leave']);
+for (const ids of [['pdfcheck','dashboard'], ['customweb','pdfcheck'], [...quoteIds,'pdfcheck']]) {
+  render(ids);
+  const details = container.all.find(el => el.tag === 'details');
+  assert(details && !details.open && !('open' in details.attrs));
+  assert(container.text.includes('full selection'));
+  assert(container.text.includes('only the PDF report'));
+  verify();
+  container.confirm(true);
+  verify(true);
+  assert.equal(details.payments.length, 1);
+}
+
+function blocked(ids) {
   render(ids);
   assert.equal(container.links.length, 0);
   assert(!container.checkbox);
+  assert(container.text.includes('written quote'));
 }
-const income = catalog.find(el => el.id === 'income');
-const exceptIncome = catalog.filter(el => el.id !== 'income');
-for (const data of [undefined, [], exceptIncome, [...catalog, income],
-  ...[{ price: 11 },{ price: '12' },{ price: null },{ title: '' },{ ready: false }].map(change =>
-    [...exceptIncome, {...income,...change}])]) {
+for (const ids of [null, undefined, 'pdfcheck', [''], ['pdfcheck','pdfcheck'], ['pdfcheck','__proto__'], ['pdfcheck',null]]) {
+  render(['pdfcheck']);
+  container.confirm(true);
+  blocked(ids);
+}
+for (const data of [undefined, [], quoteOnly, [...catalog, report],
+  ...[{ price: 48 },{ price: '49' },{ price: null },{ title: '' },{ ready: false }].map(change =>
+    [...quoteOnly, {...report,...change}])]) {
   window.sfCatalog = data;
-  render(['leave','income']);
-  assert.equal(container.links.length, 0);
+  blocked(['dashboard','pdfcheck']);
 }
-window.sfCatalog = [...catalog, { id: 'new', title: 'Unverified', price: 12, ready: true }];
-render(['income','new']);
-assert.equal(container.links.length, 0);
-console.log('4 published URLs and prices match. PDF gate, mixed baskets, quote-only items and invalid data passed.');
+// A stale catalog must not bring back retired checkouts, even in a mixed basket.
+for (const id of ['income','leave','templates','unverified']) {
+  assert(!catalog.some(item => item.id === id));
+  for (const ready of [false,true]) {
+    window.sfCatalog = [...catalog, {id, title:'Unavailable', price:12, ready}];
+    blocked([id]);
+    blocked(['pdfcheck',id]);
+  }
+}
+console.log('Only the $49 PDF report can be paid for after confirmation. All 14 scoped services, mixed baskets and retired IDs tested.');

@@ -21,37 +21,26 @@
 .browse button[aria-pressed=true] {color:#0c544a;font-weight:680}
 .browse button[aria-pressed=true]::after {content:"";position:absolute;bottom:-1px;height:3px;left:7%;right:7%;background:#107564;border-radius:5px}
 .browse button:hover {background:#e5eee9;border-radius:8px}
-.sb-group {border-radius:18px;background:#fff;box-shadow:0 7px 26px #203a3910,0 0 0 1px #d4deda;overflow:hidden}
-.sf-basket .sb-heading {position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
-.sf-basket .sb-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding:0 14px;position:relative}
-.sb-row + .sb-row {border-top:1px solid #dfe7e5}
-.sf-basket .sb-row.sb-chosen {background:#e8f5eb}
-.sf-basket .sb-details {min-width:0}
-.sf-basket .sb-head {
-  cursor:pointer;list-style:none;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;
-  min-height:86px;gap:15px;padding:13px 0;line-height:1.29;border-radius:8px
-}
-.sf-basket .sb-head::-webkit-details-marker {display:none}
-.sf-basket .sb-label {min-width:0}
-.sf-basket .sb-title {font-size:1.03rem;font-weight:630;letter-spacing:-.025em}
-.sf-basket .sb-title::after {content:"";display:inline-block;width:7px;height:7px;border-right:1.6px solid #337261;border-bottom:1.6px solid #337261;margin:0 0 4px 9px;transform:rotate(45deg)}
-.sf-basket .sb-details[open] .sb-title::after {transform:rotate(225deg);margin-bottom:0}
-.sf-basket .sb-head:hover .sb-title {color:#0d6b60}
-.sf-basket .sb-caption {display:block;font-size:.835rem;font-weight:430;color:#49606a;margin-top:4px}
-.sf-basket .sb-art {width:100%;max-width:72px;height:auto;border-radius:10px;box-shadow:0 3px 7px #0a25381c}
-.sf-basket .sb-details p {padding:0 0 12px;font-size:.9rem;color:#324b51;max-width:49ch}
-.sf-basket .sb-details .sb-time {color:#0d5b50;font-weight:570}
-.sf-basket .sb-pick {display:flex;align-items:center;justify-content:flex-end;gap:14px;min-height:86px;padding:6px 0 6px 4px}
-.sf-basket .sb-price,.sf-basket .sb-amount,.sf-basket .sb-sum strong {white-space:nowrap;font-weight:610;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.sf-basket .sb-price {font-size:.97rem}
-.sf-basket .sb-icon {flex:none;width:37px;height:37px;display:flex;align-items:center;justify-content:center;
-  font:400 1.4rem/1 var(--sans);border-radius:50%;background:#f4f8f6;color:#0b554b;border:1px solid #8daba5}
-.sf-basket .sb-pick:hover .sb-icon {background:var(--sb-lime);color:#0a1b2a;border-color:#8ca652}
-.sf-basket .sb-chosen .sb-icon {background:#0b534b;color:#deff9b;font-size:1.1rem;border-color:#0b534b}
+.sb-group,.sb-list{min-width:0}
+.sb-group{display:grid;gap:12px}
+.sf-basket .sb-heading{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.sf-basket .sb-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;text-align:left;width:100%;padding:19px 20px;color:var(--sb-ink);background:#fff;border-radius:18px;border:1px solid #bdcfcc;box-shadow:0 3px 7px #0d283609}
+.sf-basket .sb-head{min-width:0;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:19px}
+.sf-basket .sb-label{min-width:0}
+.sf-basket .sb-title{font-size:1.15rem;font-weight:650;letter-spacing:-.035em;line-height:1.21}
+.sf-basket .sb-art{width:100%;height:auto;border-radius:12px;box-shadow:0 5px 11px #0c223322}
+.sf-basket .sb-cost{display:grid;gap:9px;text-align:center;justify-items:center}
+.sf-basket .sb-details{display:block;font-size:.917rem;line-height:1.44;color:#3a515a;margin-top:5px}
+.sf-basket .sb-time{display:block;color:#0c5a4f;margin-top:7px;font-size:.85rem;font-weight:610}
+.sf-basket .sb-price,.sf-basket .sb-amount,.sf-basket .sb-sum strong{white-space:nowrap;font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sf-basket .sb-icon{min-width:86px;padding:8px 9px;line-height:1.25;font-size:.87rem;font-weight:620;border-radius:18px;background:#e4f1ee;color:#09534a}
+.sf-basket .sb-pick:hover{border-color:#198475;box-shadow:0 6px 18px #0d283612}
+.sf-basket .sb-chosen .sb-pick{background:#ecf8f0;border-color:#086451;box-shadow:inset 0 0 0 1.5px #086451}
+.sf-basket .sb-chosen .sb-icon{color:#e8ff9b;background:#09554c}
 @media(prefers-reduced-motion:no-preference){
- .sb-art,.sb-icon,.sb-row,.sb-title::after {transition:transform .24s ease,background-color .24s ease}
- .sb-head:hover .sb-art {transform:translateY(-2px)}
- .sb-pick:hover .sb-icon {transform:scale(1.06)}
+ .sf-basket .sb-pick,.sf-basket .sb-art{transition:background-color .18s,box-shadow .18s,border-color .18s,transform .19s}
+ .sb-pick:hover .sb-art{transform:translateY(-2px)}
+ .sf-basket .sb-pick:active{transform:scale(.994)}
 }
 .sf-basket .sb-receipt {
   margin-top:24px; padding:18px; border-radius:12px;
@@ -95,22 +84,16 @@
   position:absolute; width:1px; height:1px; padding:0; margin:-1px;
   overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
 }
-@container (max-width:485px) {
-  .sf-basket .sb-row {padding:0 10px}
-  .sf-basket .sb-head {grid-template-columns:54px minmax(0,1fr);gap:10px}
-  .sf-basket .sb-title {font-size:.96rem}
-  .sf-basket .sb-caption {font-size:.8rem}
-  .sf-basket .sb-price {font-size:.89rem}
-  .sf-basket .sb-pick {gap:9px}
-  .sf-basket .sb-icon {width:33px;height:33px}
+@container (max-width:590px) {
+  .sf-basket .sb-pick{position:relative;display:block;padding:16px}
+  .sf-basket .sb-head{display:block}
+  .sf-basket .sb-art{position:absolute;left:15px;top:16px;width:62px}
+  .sf-basket .sb-title{display:flex;align-items:center;min-height:46px;margin-left:74px;font-size:1.05rem}
+  .sf-basket .sb-details{margin:12px 0;font-size:.9rem}
+  .sf-basket .sb-time{margin-top:7px}
+  .sf-basket .sb-cost{display:flex;justify-content:space-between;align-items:center}
 }
 @container (max-width:365px) {
-  .sf-basket .sb-head {grid-template-columns:44px minmax(0,1fr);gap:8px}
-  .sf-basket .sb-title {font-size:.9rem}
-  .sf-basket .sb-pick {flex-direction:column;justify-content:center;gap:4px}
-  .sf-basket .sb-row {padding:0 8px;gap:4px}
-  .sf-basket .sb-caption {font-size:.77rem}
-  .sf-basket .sb-price {font-size:.81rem}
   .sf-basket .sb-receipt { padding:14px; }
   .sf-basket .sb-actions { flex-wrap:wrap; gap:10px; }
   .sf-basket .sb-empty { font-size:.86rem; }

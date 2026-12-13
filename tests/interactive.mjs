@@ -20,6 +20,14 @@ assert.equal(evaluate([[1201,68],...rows.slice(1)],150000),null);
 assert.equal(evaluate([[1200,0],...rows.slice(1)],150000),null);
 assert.equal(evaluate(rows,NaN),null);
 assert.equal((venue(rows).match(/h\.01/g)||[]).length,2400);
+const points=[...venue(rows).matchAll(/M([0-9.]+),([0-9.]+)h/g)].map(m=>[Number(m[1]),Number(m[2])]);
+assert.equal(points.length,2400);
+for(let i=0;i<points.length;i++){
+ const [x,y]=points[i];
+ for(let j=0;j<i;j++){
+   const [a,b]=points[j]; if (Math.abs(a-x)<3.1)assert(Math.hypot(x-a,y-b)>=3.09);
+ }
+}
 for(const [i,rates] of [[0,[5,2,6,4]],[1,[4,3,7,5]]]) {
   rates.forEach((rate,mode)=>assert.equal(compare(i,mode).rate,rate));
 }

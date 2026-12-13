@@ -36,7 +36,7 @@
           <svg aria-hidden="true" width="33" height="33" viewBox="0 0 33 33" fill="currentColor">
             <rect y="18" width="8" height="15" rx="1"/><rect x="12" y="9" width="8" height="24" rx="1"/><rect x="24" width="8" height="33" rx="1"/>
           </svg>
-          <div><strong>Sales overview</strong><span>2026 · Fictional data · AUD</span></div>
+          <div><strong>Sales overview</strong><span>2026 · Fictional data · Australian dollars</span></div>
         </div>
         <div class="sf-sales-filters">${filter('Month', months)}${filter('Region', regions)}</div>
       </div>
@@ -97,7 +97,7 @@
       items.sort((a, b) => b.revenue - a.revenue);
       const share = item => (item.revenue / total * 100).toFixed(1);
       root.querySelector('.sf-sales-stats').innerHTML = `
-        <div>Revenue (AUD)<strong>${money(total)}</strong></div>
+        <div>Revenue<strong>${money(total)}</strong></div>
         <div>Units sold<strong>${units}</strong></div>
         <div>Top product by revenue<strong>${items[0].name} <span>${share(items[0])}%</span></strong></div>`;
       root.querySelector('.sf-sales-products tbody').innerHTML = items.map(item => `
@@ -110,7 +110,7 @@
       highlight = month.value ? months.indexOf(month.value) : monthly.indexOf(peak);
       bars.forEach((bar, i) => {
         bar.querySelector('i').style.height = monthly[i] / max * 100 + '%';
-        bar.setAttribute('aria-label', months[i] + ', ' + money(monthly[i]) + ' AUD');
+        bar.setAttribute('aria-label', months[i] + ', ' + money(monthly[i]) + ' Australian dollars');
         bar.setAttribute('aria-pressed', String(month.value === months[i]));
       });
       preview(highlight);

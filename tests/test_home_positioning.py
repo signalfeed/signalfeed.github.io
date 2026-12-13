@@ -13,8 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = ("See which products are selling, how much a discount would cost or what changed in a supplier’s price list. "
-           "Tell us what you need, and we'll get the work done at a price that makes sense.")
+SUBHEAD = "See which deliveries will miss a deadline, what drove a budget overrun or when to reorder. Get a working spreadsheet, a presentation or a custom tool built around your decision."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -63,15 +62,13 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('href="request.html?service=other">Request a custom tool', HOME)
         self.assertIn('No private files, personal details or health data.', HOME)
 
-    def test_sales_graph_has_opaque_contrast_backings(self):
-        chart = HOME.split('class="mix-chart"', 1)[1].split('</svg>', 1)[0]
-        self.assertEqual(chart.count('<text '), 4)
-        self.assertEqual(chart.count('<rect '), 4)
-        self.assertIn('fill="#081c29"', chart)
-        self.assertIn('fill="#ffffff"', chart)
-        self.assertNotIn('fill="url(', chart)
-        for value in ['67%', '26%', '33%', '74%']:
-            self.assertIn('>' + value + '</text>', chart)
+    def test_dispatch_pitch_and_direct_service_selection(self):
+        hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
+        for needle in ['data-map', 'data-delay', 'data-controls hidden', 'type="range"', 'data-preset', 'aria-live="polite"', 'href="request.html?mode=services">Choose services']:
+            self.assertIn(needle,hero)
+        self.assertNotIn('lamp',hero.lower())
+        self.assertNotIn('Build a basket',HOME)
+        self.assertNotIn('id="feature-story"',(ROOT/'request.html').read_text())
 
     def test_share_card_matches_the_star(self):
         self.assertIn('content="https://signalfeed.dev/assets/og/skills-20261212.jpg"', HOME)

@@ -9,12 +9,18 @@
   const mode = el('entry-mode'), basketRoot = el('basket'), pane = el('quote-pane');
   const dialog = el('samples'), open = el('open-samples');
   const initial = form.elements.service.value;
+  const serviceItem = () => {
+    const key=form.elements.service.value;
+    const names={deck:'presentation',reporting:'monthly',prices:'cleanup',excel:'automation'};
+    return byId(Object.hasOwn(names,key)?names[key]:key);
+  };
   const examples = [
     ['campaign','Ad results','Ad performance analysis','Compare existing booking figures by device. All figures and ads are fictional.',window.sfInteractive?.campaign],
     ['tickets','Ticket model','Concert ticket planner','Edit seats or prices to see what it would take to hit a sales target. Fictional concert.',window.sfInteractive?.tickets],
     ['routes','Dispatch','Delivery planner','Choose a route, then select a stop on the map or in the list. Fictional routes and times.',window.sfRouteDemo],
     ['sales','Sales','Sales dashboard','Filter 96 fictional sales by month and region. Download the Excel workbook to explore the rows.',window.sfSalesDemo],
-    ['pricing','Pricing','Discount analysis','At A$44.10 instead of A$49, a fictional store needs 148 lamp sales instead of 133 to protect revenue.'],
+    ['inventory','Stock planner','Inventory reorder planner','Fictional product. Change the time to delivery or daily demand to see how many cases to order.',window.sfInventoryDemo],
+    ['pricing','Pricing','Discount analysis','A 10% discount means selling 15 more units to match the original revenue. Fictional sales in Australian dollars.'],
     ['mix','Product mix','Product mix','In this fictional store, desk lamps account for 52.1% of revenue and 24.8% of units sold.'],
     ['infographic','Visual','Monthly sales graphic','This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June.'],
     ['research','Research','Scenario comparison','Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh.'],
@@ -48,13 +54,13 @@
   function changeMode(build, focus=false) {
     if (form.dataset.sent || (build && !basket)) return;
     if (build && !carriedService) {
-      const item=byId(form.elements.service.value);
-      if (item && item.price && !item.ready && !basket.items().includes(item.id)) basket.toggle(item.id);
+      const item=serviceItem();
+      if (item && !item.ready && !basket.items().includes(item.id)) basket.toggle(item.id);
       carriedService=true;
     }
     if (!build && basket) {
       selected=basket.items();
-      if (selected.length || (carriedService && byId(form.elements.service.value))) window.sfQuoteMode();
+      if (selected.length || (carriedService && serviceItem())) window.sfQuoteMode();
       summary();
     }
     el('mode-build').setAttribute('aria-pressed',String(build));
@@ -83,18 +89,20 @@
     new MutationObserver(sync).observe(basketRoot,{attributes:true,attributeFilter:['data-count']});
     const ideas=[
       ['Plan a promotion', 'See the sales lift you’d need before you change a price.', 'dashboard','pricing'],
+      ['Present a monthly review', 'Show where results diverged from budget and turn the main exceptions into slides.', 'variance','presentation'],
+      ['Set stock targets', 'Pair reorder quantities with a monthly report so you can update your next order.', 'inventory','monthly'],
       ['Make the case', 'Compare published figures, then show the finding that matters.', 'research','infographic'],
       ['Share the results', 'Explore the sales numbers and take one clear visual into the meeting.', 'dashboard','infographic']
     ];
     const starter=document.createElement('div');
     starter.className='starter';
-    starter.innerHTML='<p>Add two related deliverables at their standard prices. Shared items count once.</p>';
+    starter.innerHTML='<p>Choose a pair to add both items. Shared items count once.</p>';
     const pairs=[];
     for (const [title,why,a,b] of ideas) {
       const button=document.createElement('button');
       button.type='button';
       const first=byId(a),second=byId(b);
-      button.innerHTML=`<span class="pair-art"><img src="assets/studio/item-${a}.svg" alt=""><img src="assets/studio/item-${b}.svg" alt=""></span><span><b>${title}</b>${why}<small>${first.title} + ${second.title}</small></span><strong>$${first.price+second.price}</strong>`;
+      button.innerHTML=`<span class="pair-art"><img src="assets/studio/item-${a}.svg" alt=""><img src="assets/studio/item-${b}.svg" alt=""></span><span><b>${title}</b>${why}<small>${first.title} + ${second.title}</small></span><strong></strong>`;
       pairs.push({button,first,second});
       button.addEventListener('click',()=>{
         for(const key of [a,b]) if(!basket.items().includes(key))basket.toggle(key);
@@ -105,9 +113,11 @@
     function refreshPairs() {
       for(const {button,first,second} of pairs) {
         const left=[first,second].filter(x=>!basket.items().includes(x.id));
-        button.querySelector('strong').textContent=left.length ? '+ $'+left.reduce((n,i)=>n+i.price,0) : 'Added ✓';
+        const quoted=left.some(i=>i.price===null);
+        const amount=quoted?'By quote':'$'+left.reduce((n,i)=>n+i.price,0);
+        button.querySelector('strong').textContent=left.length ? (quoted?amount:'+ '+amount) : 'Added ✓';
         button.setAttribute('aria-disabled',String(!left.length));
-        button.setAttribute('aria-label',left.length ? 'Add '+left.map(i=>i.title).join(' and ')+' for $'+left.reduce((n,i)=>n+i.price,0) : 'Both items added. Remove individual items in your basket.');
+        button.setAttribute('aria-label',left.length ? 'Add '+left.map(i=>i.title).join(' and ')+(quoted?' for a written quote':' for '+amount) : 'Both items added. Remove individual items in your selection.');
       }
     }
     const options=basketRoot.querySelector('.sb-list');
@@ -115,10 +125,10 @@
     const filter=document.createElement('div');
     filter.className='browse';
     filter.setAttribute('role','group');
-    filter.setAttribute('aria-label','Filter basket options');
+    filter.setAttribute('aria-label','Filter services');
     const guide=basketRoot.querySelector('.sb-guide');
-    const names=['Services','Custom','Buy now','Pairs'];
-    const prompts=['Select a title for scope and timing. Prices in USD.','Choose what fits. We’ll quote the exact scope and timing by email.','Pay for an individual item on Stripe or request one quote for the set. Prices in USD.',''];
+    const names=['Services','Operations','PDF check','Pairs'];
+    const prompts=['Select a service to add it. Select again to remove it. Prices in US dollars.','Choose the work you need. We’ll quote the scope and timing by email.','Select the report to pay by card or include it in a quote.',''];
     function groupAt(i) {
       groups.forEach((group,n)=>{group.hidden=i!==n});
       guide.hidden=i===3;
@@ -135,21 +145,14 @@
     basketRoot.prepend(filter);
     refreshPairs();
     new MutationObserver(refreshPairs).observe(basketRoot,{attributes:true,attributeFilter:['data-count']});
-    groupAt(params.get('mode')==='buy'?2:0);
-    if (['basket','buy'].includes(params.get('mode'))) {
-      document.documentElement.setAttribute('data-buy-first','');
+    const inventoryFirst=params.get('mode')==='operations' || ['reporting','prices','inventory','excel'].includes(initial);
+    groupAt(params.get('mode')==='buy'?2:inventoryFirst?1:0);
+    if (['services','basket','buy','operations'].includes(params.get('mode'))) {
       changeMode(true);
     }
   }
-  const stories = {
-    tickets:['Pricing × Planning','Can we reach <em>$150,000?</em>'],
-    campaign:['Marketing × Statistics','Which ad led <em>on bookings?</em>'],
-    routes:['Operations × Mapping','Where’s the <em>next stop?</em>'],
-    sales:['Sales × Visualization','Which product <em>carries sales?</em>']
-  };
-  const storyKeys=Object.keys(stories).filter(k=>examples.some(e=>e[0]===k));
-  let scene=initial==='dashboard'?'sales':initial==='infographic'?'campaign':'tickets';
-  let current=0, split=false;
+  const scene=initial==='dashboard'?'sales':initial==='inventory'?'inventory':initial==='scenario'?'tickets':'routes';
+  let current=0;
   const pad=n=>String(n).padStart(2,'0');
   function transition(box, direction=1) {
     if (box.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -158,63 +161,6 @@
         {duration:365,easing:'cubic-bezier(.22,.75,.24,1)'});
     }
   }
-  function feature(dir) {
-    if(!storyKeys.length)return;
-    const ix=(Math.max(0,storyKeys.indexOf(scene))+dir+storyKeys.length)%storyKeys.length;
-    scene=storyKeys[ix];
-    const [discipline,title]=stories[scene];
-    el('feature-field').textContent=pad(ix+1)+' / '+discipline;
-    const box=el('feature-story');
-    let content;
-    if (scene==='campaign') {
-      content=`<div class="ad-pair">${[0,1].map(i=>`<div>${window.sfInteractive.poster(i)}<p>Ad ${i?'B':'A'}<b data-book></b></p></div>`).join('')}</div>
-        <div class="ad-switch" role="group" aria-label="Booking rate comparison"><button type="button">All visits</button><button type="button">Equal device mix</button></div>
-        <p id="takeaway" aria-live="polite"></p>`;
-    } else if (scene==='tickets') {
-      content=`<div class="mini-venue" aria-hidden="true"></div>
-        <div class="venue-totals"><span>Gross ticket sales</span><b id="gross-readout"></b></div>
-        <div class="ad-switch" role="group" aria-label="Concert sales scenario"><button type="button">Current sales</button><button type="button">Add 262 Floor tickets</button></div>
-        <p id="takeaway" aria-live="polite"></p>`;
-    } else if(scene==='routes'){
-      content=`<div class="mini-city"><span>3 routes · 15 stops</span></div>
-        <p class="proof">Select a stop on a courier’s route to see the arrival time and the number of parcels due.</p>`;
-    } else {
-      content=`<div class="mini-sales">${[['Revenue',52.1],['Units',24.8]].map(([label,n])=>`<div>${label} <b>${n}%</b><div><i style="width:${n}%"></i></div></div>`).join('')}</div><p class="proof">Desk lamps bring in over half of revenue on fewer than a quarter of units. Filter the sales to see where that changes.</p>`;
-    }
-    box.innerHTML='<h2>'+title+'</h2>'+content;
-    if (scene==='campaign') {
-      const buttons=box.querySelectorAll('button');
-      function flip(which) {
-        split=which;
-        box.querySelectorAll('[data-book]').forEach((b,i)=>b.textContent=window.sfInteractive.compare(i,split?3:0).rate.toFixed(1)+'%');
-        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===split)));
-        el('takeaway').textContent=split?'Ad B takes the lead when both ads get equal shares of mobile and desktop visits.':'Ad A had the higher booking rate. Compare both ads with the same share of desktop and mobile traffic.';
-        transition(box.querySelector('.ad-pair'),split?1:-1);
-      }
-      buttons.forEach((b,i)=>b.addEventListener('click',()=>flip(!!i)));
-      flip(split);
-    }
-    if (scene==='tickets') {
-      const buttons=box.querySelectorAll('button');
-      function project(add) {
-        const rows=[[924+(add?262:0),68],[468,94],[75,145],[303,48]];
-        const result=window.sfInteractive.evaluate(rows,150000);
-        const plan=box.querySelector('.mini-venue');
-        plan.innerHTML=window.sfInteractive.venue(rows);
-        el('gross-readout').textContent='$'+result.gross.toLocaleString('en-US');
-        el('takeaway').textContent=add?'At $68 each, those tickets put the show $59 over target with 14 Floor seats left.':'The show is $17,757 short. Only the Floor has enough seats left to close that gap on its own.';
-        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===add)));
-        transition(plan,add?1:-1);
-      }
-      buttons.forEach((button,i)=>button.addEventListener('click',()=>project(!!i)));
-      project(false);
-    }
-    el('feature').hidden=false;
-    if(dir)transition(box,dir);
-  }
-  el('feature-back').addEventListener('click',()=>feature(-1));
-  el('feature-next').addEventListener('click',()=>feature(1));
-  feature(0);
   if (typeof dialog.showModal !== 'function') return;
   const buttons=[],mounted=new Map(), stage=el('demo-work'), art=el('art-work'), scroller=el('lab-scroll');
   function show(index,direction=1) {
@@ -252,7 +198,6 @@
     show(Math.max(0,examples.findIndex(e=>e[0]===key)));
   }
   open.hidden=false;
-  el('small-demo').addEventListener('click',()=>launch(scene));
   open.addEventListener('click',()=>launch(scene));
   el('sample-close').addEventListener('click',()=>dialog.close());
   el('sample-use').addEventListener('click',()=>{

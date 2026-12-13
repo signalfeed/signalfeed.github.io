@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel dashboards, pricing and research | SignalFeed.dev</title>
-<meta name="description" content="See which products moved your sales with a $75 Excel dashboard. Try the example, compare four services or request a custom quote.">
+<title>Excel dashboards, analysis and PowerPoint | SignalFeed.dev</title>
+<meta name="description" content="Explore a $75 Excel dashboard, compare price lists or rebuild a monthly report. Request custom analysis and editable PowerPoint slides.">
 <meta name="theme-color" content="#f4f1e6">
 <link rel="canonical" href="https://signalfeed.dev/data-studio.html">
 <meta property="og:site_name" content="SignalFeed.dev">
-<meta property="og:title" content="Excel dashboards, pricing and research | SignalFeed.dev">
-<meta property="og:description" content="See which products moved your sales with a $75 Excel dashboard. Try the example, compare four services or request a custom quote.">
+<meta property="og:title" content="Excel dashboards, analysis and PowerPoint | SignalFeed.dev">
+<meta property="og:description" content="Explore a $75 Excel dashboard, compare price lists or rebuild a monthly report. Request custom analysis and editable PowerPoint slides.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/data-studio.html">
 <meta property="og:image" content="https://signalfeed.dev/assets/studio/mix.png">
@@ -17,8 +17,8 @@
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1800">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Excel dashboards, pricing and research | SignalFeed.dev">
-<meta name="twitter:description" content="See which products moved your sales with a $75 Excel dashboard. Try the example, compare four services or request a custom quote.">
+<meta name="twitter:title" content="Excel dashboards, analysis and PowerPoint | SignalFeed.dev">
+<meta name="twitter:description" content="Explore a $75 Excel dashboard, compare price lists or rebuild a monthly report. Request custom analysis and editable PowerPoint slides.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/studio/mix.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
 <link rel="stylesheet" href="studio.css?v=showcase4">
+<style>
+  #custom-analysis{scroll-margin-top:90px}
+  .studio-questions a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:17px 4px;border-top:1px solid var(--line-strong);text-decoration:none}
+  .studio-questions strong{font-size:1.04rem;line-height:1.35}
+  .studio-questions small{grid-column:1;color:var(--ink-soft);font-size:.96rem;line-height:1.45}
+  .studio-questions span{grid-column:2;grid-row:1/3;font-size:1.25rem}
+  .studio-questions a:is(:hover,:focus-visible) strong{text-decoration:underline;text-decoration-thickness:2px}
+  .studio-questions a:is(:hover,:focus-visible) span{background:var(--signal);color:var(--ink)}
+</style>
 <script defer src="showcase.js?v=3"></script>
 <script src="/analytics.js?v=460d56e2" defer></script>
 <script type="application/ld+json">
@@ -122,9 +131,9 @@
   <header class="intro">
     <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>SignalFeed.dev &nbsp; / &nbsp; Data studio</p>
     <h1>What do you want to <em>find out?</em></h1>
-    <p>See what changed in your sales, compare prices or turn research into a chart you can share. Choose one service or combine several in a single request.</p>
+    <p>Find out which products drove sales, how many orders would cover costs or what pushed spending over budget. Take the answer into your next meeting in an editable PowerPoint deck.</p>
   </header>
-  <div class="studio-explore"><a href="request.html?example=tickets">Try the interactive examples ↗</a><a href="request.html?mode=basket">Build a basket →</a></div>
+  <div class="studio-explore"><a href="request.html?example=tickets">Try the interactive examples ↗</a><a href="request.html?mode=services">Choose services →</a><a href="#custom-analysis">Custom analysis and slides ↓</a></div>
   <nav class="choices" aria-label="Start a project">
     <a href="request.html?service=dashboard">Excel sales dashboard <span>$75 →</span></a>
     <a href="request.html?service=pricing">Pricing analysis <span>$95 →</span></a>
@@ -139,12 +148,12 @@
       <p class="terms">$75 USD &nbsp; · &nbsp; 5 calendar days</p>
       <p>Filter revenue, units and average selling price by month and region. Get an editable Excel workbook, an update guide and a check against the totals in your sample.</p>
       <div class="sales-change">
-        <strong>Revenue rose A$37. What did that hide?</strong>
+        <strong>Revenue rose $37. What did that hide?</strong>
         <small>Fictional store · May to June · Australian dollars</small>
         <div class="sales-moves">
-          <span>Desk lamps</span><i aria-hidden="true"></i><b>+A$392</b>
-          <span>All other products</span><i class="loss" aria-hidden="true"></i><b>−A$355</b>
-          <span>Net change</span><i class="net" aria-hidden="true"></i><b>+A$37</b>
+          <span>Desk lamps</span><i aria-hidden="true"></i><b>+$392</b>
+          <span>All other products</span><i class="loss" aria-hidden="true"></i><b>−$355</b>
+          <span>Net change</span><i class="net" aria-hidden="true"></i><b>+$37</b>
         </div>
         <a href="request.html?service=dashboard&amp;example=sales">Try the dashboard with these figures <span aria-hidden="true">→</span></a>
       </div>
@@ -212,10 +221,27 @@
     </div>
   </section>
   </div>
+  <section id="custom-analysis" aria-labelledby="analysis-title">
+    <div class="description">
+      <p class="sec-index">Custom work / Written quote</p>
+      <h2 id="analysis-title">What decision is on the agenda?</h2>
+      <p>Get the figures behind a decision, a presentation that makes the case or both. We’ll agree on the inputs, scope, price and delivery date by email before you pay.</p>
+      <p><a href="assets/studio/price-changes.html">See how a duplicate code can hide a price increase →</a></p>
+    </div>
+    <nav class="studio-questions" aria-label="Request a custom quote">
+      <a href="request.html?service=other&amp;topic=reporting"><strong>Monthly Excel report rebuild</strong><small>Separate inputs from formulas, check totals and get a guide for next month’s update.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=prices"><strong>Price list comparison</strong><small>Match product codes across two files and flag changes, duplicates and missing items.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=deck"><strong>Editable PowerPoint slides</strong><small>Turn notes into a new deck or redesign existing slides around a clear recommendation.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=variance"><strong>Budget vs. actuals</strong><small>See which line items account for the biggest gaps between the plan and the results.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=mix"><strong>Sales and product mix</strong><small>Find the gains and losses behind a small change in total sales.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=scenario"><strong>Break-even scenarios</strong><small>Compare how many units you’d need to sell at different prices and costs.</small><span aria-hidden="true">→</span></a>
+      <a href="request.html?service=other&amp;topic=competitors"><strong>Competitor comparison</strong><small>Compare published prices and features side by side, with dates and source links.</small><span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
   <aside id="process">
     <h2>How it works</h2>
     <p>Use the project form to share your question and deadline. For source material, send public links or fictional examples only. Leave out personal, health and confidential data.</p>
-    <p>We’ll confirm scope, cost and delivery by email before you pay. The delivery window starts once payment and agreed inputs are in. One revision to layout or labels is included. New data or a different question needs a new quote.</p>
+    <p>We’ll confirm scope, cost and delivery by email before you pay. The delivery window starts once payment and agreed inputs are in. The four fixed-price services include one revision to layout or labels. New data or a different question needs a new quote.</p>
     <a href="request.html?service=other">Request a custom project ↗</a>
   </aside>
 </main>

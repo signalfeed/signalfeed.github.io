@@ -53,14 +53,14 @@ const sum = (data, key) => data.reduce((acc, row) => acc + row[key], 0);
 assert.equal(sum(rows, 'units'), 536);
 assert.equal(sum(rows, 'revenue'), 12497.5);
 
-// Match the homepage example to the actual shipped workbook.
+// Match the data studio example to the actual shipped workbook.
 const change = product => [4,5].map(m => sum(rows.filter(r=>r.month===m && (!product || r.product===product)), 'revenue'));
 const [may,june]=change();
 const [mayLamps,juneLamps]=change('Desk lamp');
 assert.deepEqual([may,june,mayLamps,juneLamps],[888.5,925.5,294,686]);
-const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-for (const fact of ['+'+'A$'+(juneLamps-mayLamps), '−A$'+(may-mayLamps-june+juneLamps), ((june/may-1)*100).toFixed(1)+'%', 'A$'+(june-may)+'.',
-  Math.round(100*mayLamps/may)+'% to '+Math.round(100*juneLamps/june)+'%']) assert(home.includes(fact),fact);
+const home=readFileSync(new URL('../data-studio.html',import.meta.url),'utf8');
+for(const fact of ['+$'+(juneLamps-mayLamps),'−$'+(may-mayLamps-june+juneLamps),'+$'+(june-may),
+ Math.round(100*mayLamps/may)+'% of sales in May to '+Math.round(100*juneLamps/june)+'% in June']) assert(home.includes(fact),fact);
 function verify() {
   const year = rows.filter(r => !region.value || region.value === r.region);
   const subset = year.filter(r => !month.value || month.value === months[r.month]);
@@ -79,7 +79,7 @@ function verify() {
   }
   bars.forEach((button, i) => {
     const value = sum(year.filter(row => row.month === i), 'revenue');
-    assert.equal(button['aria-label'], months[i] + ', ' + dollars(value) + ' AUD');
+    assert.equal(button['aria-label'], months[i] + ', ' + dollars(value) + ' Australian dollars');
     assert.equal(button['aria-pressed'], String(month.value === months[i]));
     assert.ok(parseFloat(button.style.height) > 0 && parseFloat(button.style.height) <= 100);
   });

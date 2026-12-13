@@ -40,13 +40,14 @@
       const leg = Math.round(length / 10);
       distance += leg;
       at += minutes;
-      return { place, parcels, point, leg, eta: time(at) };
+      return { place, parcels, point, leg, eta: time(at), minute:at };
     });
     const path = 'M' + [depot, ...stops.flatMap(stop => stop[3])].join(' L');
     return { name, color, tint, departure: time(start), deliveries, distance, minutes: at - start, path };
   }
 
   const routes = plans.map(route);
+  window.sfDeliveryPlan = {routes, depot};
   const paths = (d, stroke, width, extra = '') =>
     `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
   const road = (d, width) => paths(d, '#d4d8d8', width + 1.8) + paths(d, '#fff', width);

@@ -1,39 +1,32 @@
 (() => {
   'use strict';
 
-  // Existing one-item payment links only. No URL or quantity comes from the basket.
-  const offers = new Map([
-    ['income', {
-      price: 12, url: 'https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02',
-      scope: 'Income and expense workbook with a dashboard and monthly totals.'
-    }],
-    ['leave', {
-      price: 12, url: 'https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04',
-      scope: 'Leave tracker workbook with yearly balances and pending requests.'
-    }],
-    ['templates', {
-      price: 24, url: 'https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03',
-      scope: 'One ZIP with eight files for agendas, minutes, meeting notices and budgets.'
-    }],
-    ['pdfcheck', {
-      price: 49, url: 'https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06'
-    }]
+  // Only the public PDF report can be paid for here. The other services need a written scope.
+  const report = {
+    price: 49, url: 'https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06'
+  };
+  const byQuote = new Set([
+    'dashboard', 'pricing', 'research', 'infographic', 'presentation', 'variance', 'mix',
+    'scenario', 'competitors', 'inventory', 'cleanup', 'monthly', 'automation', 'customweb'
   ]);
 
   function resolve(ids) {
     const catalog = window.sfCatalog;
     if (!Array.isArray(catalog) || !Array.isArray(ids) || new Set(ids).size !== ids.length) return null;
-    const ready = [];
+    let ready = false;
     for (const id of ids) {
       if (typeof id !== 'string' || !id.trim()) return null;
       const matches = catalog.filter(item => item && item.id === id);
       if (matches.length !== 1) return null;
-      const item = matches[0], offer = offers.get(id);
-      if (typeof item.title !== 'string' || !item.title.trim() || item.ready !== Boolean(offer)) return null;
+      const item = matches[0], isReport = id === 'pdfcheck';
+      if (typeof item.title !== 'string' || !item.title.trim() || item.ready !== isReport) return null;
       if (item.price !== null && (!Number.isSafeInteger(item.price) || item.price <= 0)) return null;
-      if (!offer) continue;
-      if (item.price !== offer.price) return null;
-      ready.push({ title: item.title, offer });
+      if (!isReport) {
+        if (!byQuote.has(id)) return null;
+        continue;
+      }
+      if (item.price !== report.price) return null;
+      ready = item.title;
     }
     return ready;
   }
@@ -54,21 +47,15 @@
     return anchor;
   }
 
-  function option(parent, { title, offer }) {
+  function option(parent, title) {
     const row = add(parent, 'div', 'sf-pay-row');
     add(row, 'strong', 'sf-pay-title', title);
     const pay = slot => {
-      const label = 'Pay $' + offer.price + ' USD by card on Stripe';
-      const anchor = link(slot, offer.url, label, 'sf-pay-link');
+      const label = 'Pay $' + report.price + ' USD by card on Stripe';
+      const anchor = link(slot, report.url, label, 'sf-pay-link');
       anchor.setAttribute('aria-label', label + ' for ' + title + ' (opens in a new tab)');
       add(anchor, 'span', '', '↗').setAttribute('aria-hidden', 'true');
     };
-    if (offer.scope) {
-      add(row, 'p', '', offer.scope + ' Download after payment clears.');
-      pay(row);
-      return;
-    }
-
     const copy = add(row, 'p', '', 'After payment, submit the public link and page count. Your automated report arrives within two business days after we receive payment and the link. Full refund on request, minus processing fees. ');
     const terms = link(copy, 'preflight.html#pf-fit-title', 'Scope and refund terms', 'sf-pay-terms');
     terms.setAttribute('aria-label', 'Scope and refund terms (opens in a new tab)');
@@ -91,18 +78,18 @@
   window.sfCheckout = function(container, ids) {
     container.replaceChildren();
     const ready = resolve(ids);
-    if (!ready) {
+    if (ready === null) {
       add(container, 'p', 'sf-pay-error', 'Card checkout is unavailable for this selection. Request a written quote instead.');
       return;
     }
-    if (!ready.length) return;
+    if (!ready) return;
     const panel = add(container, 'div', 'sf-pay');
     let host = panel;
     if (ids.length > 1) {
-      add(panel, 'p', 'sf-pay-note', 'Request one written quote for your whole basket. Each card payment below covers only the named item.');
+      add(panel, 'p', 'sf-pay-note', 'Request one written quote for your full selection. The $49 card payment covers only the PDF report.');
       host = add(panel, 'details', 'sf-pay-options');
-      add(host, 'summary', '', ready.length === 1 ? 'Pay for one item separately' : 'Pay for individual items');
+      add(host, 'summary', '', 'Pay for the PDF report separately');
     }
-    for (const item of ready) option(host, item);
+    option(host, ready);
   };
 })();

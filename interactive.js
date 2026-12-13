@@ -30,14 +30,16 @@
       const c=n%50,r=Math.floor(n/50);
       seat(0,n,95+c*4.85+Math.floor(c/10)*5.2,56+4.35*r+6*Math.cos((c-24.5)*.086)+Math.floor(r/8)*4);
     }
-    function arc(i,count,across,radius,step){
+    // Separate the three tiers and leave clear aisles beside the boxes.
+    function tier(i,count,across,top,step){
       for(let n=0;n<count;n++){
-        const j=n%across, r=radius+Math.floor(n/across)*step;
-        const t=(j-(across-1)/2)/(across-1)*2.21+(Math.floor(j/(across/6))-2.5)*.032;
-        seat(i,n,224+r*Math.sin(t),30+r*.91*Math.cos(t));
+        const j=n%across, r=Math.floor(n/across);
+        const block=across===100?10:12;
+        const u=(j+Math.floor(j/block)*1.35)/(across-1+9*1.35)*2-1;
+        seat(i,n,224+u*(i===1?187:209),top+step*r-37*u*u);
       }
     }
-    arc(1,600,100,167,4.9); arc(3,480,120,210,5.3);
+    tier(1,600,100,187,4.8); tier(3,480,120,228,5.5);
     for(let n=0;n<120;n++){
       const c=n%5, r=Math.floor(n%60/5);
       seat(2,n,n<60?54+c*5:394-c*5,57+4.8*r+Math.floor(r/4)*5);

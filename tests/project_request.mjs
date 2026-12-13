@@ -13,7 +13,36 @@ for(const id of services) assert(home.includes('request.html?service='+id));
 const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
-const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmark','permit','prices']};
+const writtenTopics = {
+  deck: ['PowerPoint slide deck', /slide count/, /audience/],
+  variance: ['Budget vs. actuals', /categories/, /row counts/],
+  mix: ['Sales mix analysis', /returns and discounts/, /products and periods/],
+  scenario: ['Break-even analysis', /doesn’t predict demand/, /fixed costs, cost per unit/],
+  competitors: ['Competitor comparison', /dated public sources/, /number of items/],
+  reporting: ['Monthly Excel reporting', /no subscription/, /rows per month/],
+  inventory: ['Inventory reorder report', /No automatic purchases/, /thresholds, exceptions/],
+  excel: ['Excel automation feasibility', /tested in your required Excel version/, /platform and Excel version/],
+  prices: ['Price list comparison', /exact product code/, /duplicate rules/]
+};
+const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmark','permit',...Object.keys(writtenTopics)]};
+{
+  const window={};
+  vm.runInNewContext(read('catalog.js'),{window});
+  const catalog=Array.from(window.sfCatalog);
+  assert.deepEqual(catalog.map(item=>item.id),[
+    'dashboard','presentation','variance','pricing','mix','scenario','research','competitors','infographic',
+    'inventory','cleanup','monthly','automation','customweb','pdfcheck'
+  ]);
+  const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49};
+  assert.equal(new Set(catalog.map(item=>item.group)).size,3);
+  for(const item of catalog){
+    assert.equal(item.price,prices[item.id]??null);
+    assert.equal(item.ready,item.id==='pdfcheck');
+    assert(item.detail && item.timing);
+  }
+  assert.match(catalog.find(item=>item.id==='automation').detail,/testing in your required Excel version/);
+  assert.match(catalog.find(item=>item.id==='inventory').detail,/No automatic purchases/);
+}
 function app(key, outcome) {
   const handlers={}, calls=[], nodes={};
   const node=id=>nodes[id]??={value:'',textContent:'',children:[],dataset:{},events:{},
@@ -25,7 +54,7 @@ function app(key, outcome) {
   controls.service.value='other';
   controls.message.value=' Test only ';controls.email.value='example@example.invalid';
   const boxes=[...html.matchAll(/name="output" value="([^"]+)"/g)].map(m=>({value:m[1]}));
-  assert.equal(boxes.length,8);
+  assert.equal(boxes.length,9);
   const form=node('project-request');
   Object.assign(form,{elements:controls,querySelectorAll:q=>q.endsWith(':checked')?boxes.filter(b=>b.checked):q.includes('output')?boxes:Object.values(controls),
     reportValidity:()=>!controls.message.error&&!controls.source.error&&(!controls.source.required||!!controls.source.value),
@@ -45,7 +74,7 @@ function app(key, outcome) {
   for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
 }
-for (const key of ['', 'other', 'invalid', 'other&topic=partner']) {
+for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=constructor', 'other&topic=missing']) {
   const a=app(key,true);
   assert(a.node('service-offer').hidden);
   assert(!a.node('project-terms').hidden && !a.node('budget-field').hidden);
@@ -106,15 +135,47 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   assert.equal(a.controls.service.value,topic);
   assert(!a.node('service-offer').hidden);
   a.controls.deadline.value='This month';
+  if (Object.hasOwn(writtenTopics,topic)) {
+    const [title,scopeCheck,hintCheck]=writtenTopics[topic];
+    const [terms,description]=a.node('request-scope').children;
+    assert.equal(terms.textContent,'Written quote');
+    assert.match(description,scopeCheck);
+    assert.doesNotMatch(description,/[$]|USD ?[0-9]/);
+    assert.match(a.controls.message.placeholder,hintCheck);
+    assert.match(a.controls.message.placeholder,/deadline/);
+    assert.equal(a.node('send-label').textContent,'Request a quote');
+    assert(!a.node('budget-field').hidden && !a.node('project-terms').hidden);
+    assert(a.controls.message.required && !a.controls.source.required);
+    assert(a.node('combinations').hidden);
+    assert.equal(a.controls.service.children.at(-1).textContent,title);
+    a.controls.budget.value='By agreement';
+    a.node('save-brief').events.click();
+    const draft=await a.node('a').downloadBlob.text();
+    assert(draft.includes('Project\n'+title));
+    assert(draft.includes('Timing\nThis month'));
+    assert(draft.includes('Budget\nBy agreement'));
+    assert.equal(a.calls.length,0);
+    const mismatch=app('pdf&topic='+topic,true);
+    assert.equal(mismatch.controls.service.value,'pdf');
+    assert(!mismatch.calls.length);
+  }
   if (['snapshot','report'].includes(topic)) {
     a.controls.message.value='';await a.submit();assert.equal(a.calls.length,0);
     a.controls.source.value='https://example.org/';
   }
   await a.submit();assert.equal(a.calls.length,1);
   assert(!a.calls[0].service.startsWith('Custom'));
+  if (Object.hasOwn(writtenTopics,topic)) {
+    assert.equal(a.calls[0].service,writtenTopics[topic][0]);
+    assert.equal(a.calls[0]._subject,'SignalFeed project inquiry — '+writtenTopics[topic][0]);
+    assert.equal(a.calls[0].timing,'This month');
+    assert.equal(a.calls[0].budget,'By agreement');
+    assert(!('outputs' in a.calls[0]));
+  }
   assert.equal('timing' in a.calls[0],!['report','snapshot'].includes(topic));
 }
-for(let mask=1;mask<256;mask++){
+assert.equal(app("other",true).boxes[8].value,"Excel spreadsheet");
+for(let mask=1;mask<512;mask++){
   const a=app('other',true);
   a.boxes.forEach((box,i)=>box.checked=!!(mask&(1<<i)));
   a.handlers.change({target:{name:'output'}});
@@ -140,4 +201,4 @@ await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified direct routes, all 255 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified 15 catalog entries, 9 written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

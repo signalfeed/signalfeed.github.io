@@ -19,7 +19,15 @@
     report: ['pdf','PDF/UA-1 report','Free check','Send one public PDF link. The report covers automated checks and cannot establish full accessibility.', 'Anything else we should know?'],
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
     benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
-    prices: ['other','Price list comparison','Written quote','Compare two price lists by product code. Get a report of price changes, missing codes and rows that need attention. We’ll confirm the format and timing before you pay.', 'How many rows are in each list? Which column identifies a product, and how should we handle duplicate codes?'],
+    deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
+    variance: ['other','Budget vs. actuals','Written quote','Compare budgeted and actual spending by category for the same period. We’ll confirm how to match categories and flag missing entries.', 'Which differences matter most? Include the period, currency, row counts, categories to match and deadline.'],
+    mix: ['other','Sales mix analysis','Written quote','See which products account for the most units and revenue. We’ll confirm how to treat returns and discounts before comparing periods.', 'Which products and periods should we compare? Include the row count, currency, available columns and deadline.'],
+    scenario: ['other','Break-even analysis','Written quote','Compare the unit sales needed to cover costs under different assumptions. This model doesn’t predict demand.', 'Which scenarios should we compare? Describe the price, fixed costs, cost per unit, period, currency and deadline. Fictional figures are fine.'],
+    competitors: ['other','Competitor comparison','Written quote','Compare rival stores using dated public sources. We’ll confirm which products, prices or policies can be compared before payment.', 'Which stores and products should we compare? Include the market, number of items, public links if available and deadline.'],
+    reporting: ['other','Monthly Excel reporting','Written quote','Get a reusable Excel report showing what changed between two periods. Order one report at a time, with no subscription.', 'What should the report track? Include the periods, files, rows per month, Excel version, update frequency and first deadline.'],
+    inventory: ['other','Inventory reorder report','Written quote','See which products meet your reorder thresholds and which rows need attention. You decide what to order. No automatic purchases.', 'What triggers a reorder? Describe your stock columns, product count, thresholds, exceptions, update frequency and deadline.'],
+    excel: ['other','Excel automation feasibility','Written quote','Ask whether a repeated task can be simplified in Excel. This request covers feasibility only. A VBA macro would need to be tested in your required Excel version before we could offer it.', 'Which steps do you repeat? Include your platform and Excel version, macro restrictions, file and row counts, desired output and deadline.'],
+    prices: ['other','Price list comparison','Written quote','Compare two similarly structured price lists by exact product code. See price changes, missing codes and rows that need attention. We’ll confirm the format and timing before payment.', 'How many rows are in each list? Include the product code column, currency, duplicate rules and deadline.'],
     permit: ['other','Permit-fee comparison','US$79 for up to 10 places','A comparison with sources and effective dates. We’ll confirm the scope before payment.', 'List the places, project types and any deadline.']
   };
   const requested = params.get('service');
@@ -49,6 +57,14 @@
   const intro = note.textContent;
   // Each pair describes an idea, never an automatic quote or a promise of fit.
   const combinations = {
+    257:'Match the source table to your spreadsheet and flag missing or duplicate product codes.',
+    258:'Turn the rows in an Excel workbook into a dashboard you can filter by team or month.',
+    260:'Change a unit cost in Excel and see how many sales you’d need to break even.',
+    264:'Highlight the biggest change in your workbook in a chart you can present.',
+    272:'Let visitors try the calculation on your site and keep the assumptions in an editable workbook.',
+    288:'Turn repeated spreadsheet updates into a refreshable report with a list of exceptions.',
+    320:'Compare your options in Excel with a source, date and definition for every figure.',
+    384:'Get editable slides for the meeting and the spreadsheet behind each chart.',
     17:'Turn rows of public records into a site visitors can search by topic or date.',
     18:'Give visitors a dashboard where they can filter the figures that matter to them.',
     20:'Let visitors try different assumptions in a calculator and compare outcomes.',
@@ -95,7 +111,7 @@
     const idea = combinations[mask] || combinations[pair];
     note.textContent = idea ? idea + ' We’ll confirm fit and quote your full request by email.' : intro;
     get('project-terms').hidden = !messageRequired(key);
-    get('budget-field').hidden = !['other', 'partner', 'pdf', 'prices'].includes(key);
+    get('budget-field').hidden = !['other', 'partner', 'pdf'].includes(key) && terms !== 'Written quote';
     get('brief-hint').hidden = key !== 'other';
     combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;

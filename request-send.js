@@ -15,6 +15,9 @@
     pdf:'PDF accessibility', other:'Custom project or question',
     snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
     report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
+    deck:'PowerPoint slide deck', variance:'Budget vs. actuals', mix:'Sales mix analysis',
+    scenario:'Break-even analysis', competitors:'Competitor comparison', reporting:'Monthly Excel reporting',
+    inventory:'Inventory reorder report', excel:'Excel automation feasibility',
     prices:'Price list comparison', benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
   };
   let pending = false;
