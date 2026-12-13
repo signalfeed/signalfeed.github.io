@@ -14,18 +14,18 @@
 <link rel="stylesheet" href="inventory-demo.css?v=1">
 <link rel="stylesheet" href="basket.css?v=5">
 <link rel="stylesheet" href="checkout-options.css?v=1">
-<link rel="stylesheet" href="studio-entry.css?v=5">
+<link rel="stylesheet" href="studio-entry.css?v=6">
 <script defer src="inventory-demo.js?v=2"></script>
 <script defer src="catalog.js?v=4"></script>
 <script defer src="checkout-options.js?v=3"></script>
 <script defer src="basket.js?v=6"></script>
 <script defer src="sales-demo.js?v=3"></script>
-<script defer src="request.js?v=11"></script>
-<script defer src="studio-entry.js?v=8"></script>
+<script defer src="request.js?v=12"></script>
+<script defer src="studio-entry.js?v=9"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
-<script defer src="request-send.js?v=10"></script>
+<script defer src="request-send.js?v=11"></script>
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Start a project | SignalFeed.dev">
 <meta property="og:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
@@ -69,7 +69,9 @@
       <h2 class="sr-brief" id="brief-title" tabindex="-1">Your brief</h2>
       <div id="brief-summary" hidden>
         <div id="reference-block" hidden><span id="reference-name"></span><button id="remove-reference" type="button">Remove example</button></div>
-        <div id="selection-block" hidden><strong>Included in your quote request</strong><ul id="selection-list"></ul><button id="edit-basket" type="button">Edit selection</button></div>
+        <div id="selection-block" hidden><strong>Included in your quote request</strong><ul id="selection-list"></ul><button id="edit-basket" type="button">Edit selection</button>
+          <a hidden id="invoice-preview" href="invoice-comparison.html" rel="noopener noreferrer" target="_blank" aria-label="See the invoice example (opens in a new tab)">See the invoice example ↗</a>
+        </div>
       </div>
       <noscript><p class="notice">Sending is unavailable with JavaScript off. You can print your draft or enable JavaScript and reload before you start.</p></noscript>
       <form id="project-request" method="post">

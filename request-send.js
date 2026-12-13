@@ -21,7 +21,7 @@
     deck:'PowerPoint slide deck', variance:'Budget vs. actuals', mix:'Sales mix analysis',
     scenario:'Break-even analysis', competitors:'Competitor comparison', reporting:'Monthly Excel reporting',
     inventory:'Inventory reorder report', excel:'Excel automation feasibility',
-    prices:'Price list comparison', benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
+    invoices:'Invoice reconciliation', prices:'Price list comparison', benchmark:'Benchmarking brief ($149)', permit:'Permit-fee comparison ($79)'
   };
   let pending = false;
   function validate() {

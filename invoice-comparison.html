@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two invoice lists in Excel | SignalFeed.dev</title>
+<meta name="description" content="Try two invoice lists with identical totals and six hidden differences. Download the free Excel workbook or request a comparison of your own files.">
+<meta name="theme-color" content="#f4f1e6">
+<link rel="canonical" href="https://signalfeed.dev/invoice-comparison.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:title" content="Compare two invoice lists in Excel | SignalFeed.dev">
+<meta property="og:description" content="Try two invoice lists with identical totals and six hidden differences. Download the free Excel workbook or request a comparison of your own files.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/invoice-comparison.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/invoice-comparison.jpg">
+<meta property="og:image:alt" content="Both invoice lists total $17,951.53. On two invoices, a $350 shortfall offsets a $350 excess.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare two invoice lists in Excel | SignalFeed.dev">
+<meta name="twitter:description" content="Try two invoice lists with identical totals and six hidden differences. Download the free Excel workbook or request a comparison of your own files.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/invoice-comparison.jpg">
+<meta name="twitter:image:alt" content="Both invoice lists total $17,951.53. On two invoices, a $350 shortfall offsets a $350 excess.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css?v=3cad4e84">
+<link rel="stylesheet" href="invoice-comparison.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "WebPage",
+  "url": "https://signalfeed.dev/invoice-comparison.html",
+  "name": "Compare two invoice lists in Excel",
+  "description": "A fictional invoice comparison with an interactive preview and a free Excel workbook for matching invoice amounts, missing numbers and duplicate entries.",
+  "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed.dev"},
+  "isAccessibleForFree": true,
+  "mainEntity": {
+    "@type": "DigitalDocument", "name": "Invoice comparison workbook",
+    "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "url": "https://signalfeed.dev/assets/studio/invoice-comparison.xlsx",
+    "isAccessibleForFree": true
+  }
+}
+</script>
+<script defer src="invoice-comparison.js?v=1"></script>
+<script src="/analytics.js?v=84c305d7" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="sf-mark" viewBox="0 0 32 32">
+    <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="SignalFeed.dev home">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
+      <span class="word">SignalFeed</span><span class="dev">.dev</span>
+    </a>
+    <a class="studio-link" href="request.html?service=other&amp;topic=invoices&amp;from=invoice-example" referrerpolicy="no-referrer">Get a quote <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="spread">
+    <div class="lede">
+      <p class="series">Excel · Invoice reconciliation</p>
+      <h1>The totals <em>match.</em> <br>Do the invoices?</h1>
+      <p class="opening">Two lists agree to the cent. <strong>Six invoice IDs</strong> still need checking.</p>
+    </div>
+    <section id="compare" aria-label="Interactive invoice comparison">
+      <div class="mast">
+        <span>Fictional invoices</span>
+        <button type="button" id="restart" hidden><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M3 2v5h5"/><path d="M3.5 6A6.4 6.4 0 1 1 3 12"/></svg>Reset</button>
+      </div>
+      <div class="two-books">
+        <div><span>Supplier</span><strong>$17,951.53</strong></div>
+        <span aria-hidden="true">=</span>
+        <div><span>Ledger</span><strong>$17,951.53</strong></div>
+      </div>
+      <div id="progress">
+        <div class="meter" aria-hidden="true"></div>
+        <div id="score"><span>20 IDs match</span><strong>6 to check</strong></div>
+      </div>
+      <div id="groups" role="group" aria-label="Choose a difference" hidden>
+        <button type="button" aria-pressed="true">Amounts</button>
+        <button type="button" aria-pressed="false">Missing IDs</button>
+        <button type="button" aria-pressed="false">Duplicates</button>
+      </div>
+      <div id="detail">
+        <div id="viz">
+          <div class="entries" id="supplier-rows" role="group" aria-label="Supplier invoices">
+            <p><span>OR-142</span><strong>$1,825.75</strong></p>
+            <p class="cool"><span>OR-143</span><strong>$840.00</strong></p>
+          </div>
+          <svg viewBox="0 0 280 148" role="img" aria-label="The ledger is $350 lower on OR-142 and $350 higher on OR-143." preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="aqua"><stop stop-color="#67f4d4"/><stop offset="1" stop-color="#32b4ca"/></linearGradient>
+              <linearGradient id="sky"><stop stop-color="#739cf0"/><stop offset="1" stop-color="#c7ccff"/></linearGradient>
+              <linearGradient id="delta"><stop stop-color="#ffe796"/><stop offset=".55" stop-color="#ffb660"/><stop offset="1" stop-color="#ff866b"/></linearGradient>
+            </defs>
+            <g id="bands">
+              <path fill="url(#aqua)" d="M0 3H280V70C132 70 148 70 0 70Z"/>
+              <path fill="url(#delta)" d="M0 71C140 71 140 89 280 89V104C140 104 140 86 0 86Z"/>
+              <path fill="url(#sky)" d="M0 106H280V145H0Z"/>
+            </g>
+          </svg>
+          <div class="entries" id="ledger-rows" role="group" aria-label="Ledger entries">
+            <p><span>OR-142</span><strong>$1,475.75</strong></p>
+            <p class="cool"><span>OR-143</span><strong>$1,190.00</strong></p>
+          </div>
+        </div>
+        <p id="insight">The ledger is $350 short on OR-142 and $350 over on OR-143. The differences cancel out.</p>
+      </div>
+      <div class="try" hidden>
+        <button type="button" id="change" aria-pressed="false"><span>Try the supplier amounts</span><i aria-hidden="true"></i></button>
+      </div>
+      <p id="announce" class="sr" role="status" aria-atomic="true"></p>
+      <noscript>Open the workbook to see the unmatched numbers and duplicate entries as well.</noscript>
+    </section>
+    <div class="get">
+      <a class="btn btn-primary download" download href="assets/studio/invoice-comparison.xlsx">Download free workbook <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+      <p>Excel · 30 KB · No macros or sign-up</p>
+    </div>
+  </div>
+  <div class="notes">
+    <section>
+      <h2>Use the workbook</h2>
+      <p>On the <strong>Lists</strong> sheet, replace the yellow cells with invoice numbers and amounts. Keep leading zeros. Open <strong>Differences</strong> to find mismatches, missing numbers and duplicates.</p>
+      <p>Use up to 40 rows per list for one supplier in one currency. Check the original records before making any changes. The page uses fictional data. There’s no file upload.</p>
+    </section>
+    <section>
+      <h2>Want us to compare your files?</h2>
+      <p>Get a workbook that shows which rows agree and which need a decision. Describe the two files, row counts and deadline. Leave out private details.</p>
+      <p>We’ll confirm scope, price and delivery date by email before you pay.</p>
+      <a class="quote" href="request.html?service=other&amp;topic=invoices&amp;from=invoice-example" referrerpolicy="no-referrer">Get an invoice comparison quote <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><a href="data-studio.html">More Excel and PowerPoint examples ↗</a><a href="privacy.html">Privacy and analytics</a></footer>
+</body>
+</html>

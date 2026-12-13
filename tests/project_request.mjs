@@ -25,6 +25,7 @@ const writtenTopics = {
   reporting: ['Monthly Excel reporting', /no subscription/, /rows per month/],
   inventory: ['Inventory reorder report', /No automatic purchases/, /thresholds, exceptions/],
   excel: ['Excel automation feasibility', /tested in your required Excel version/, /platform and Excel version/],
+  invoices: ['Invoice reconciliation', /invoice number and amount/, /row count/],
   prices: ['Price list comparison', /exact product code/, /duplicate rules/]
 };
 const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinventory','sizingdetails','pdfinventorydetails'],other:['benchmark','permit',...Object.keys(writtenTopics)]};
@@ -131,6 +132,9 @@ for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=c
 for (const [query,entry] of [
   ['other&topic=jobs&from=jobs-guide','Job data guide'],
   ['other&topic=reporting&from=monthly-guide','Monthly Excel guide'],
+  ['other&topic=invoices&from=invoice-example','Invoice comparison example'],
+  ['other&topic=prices&from=invoice-example',undefined],
+  ['other&topic=invoices&from=other',undefined],
   ['other&topic=jobs&from=private',undefined],
   ['other&topic=deck&from=jobs-guide',undefined]
 ]) {
@@ -250,4 +254,4 @@ await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified 22 catalog entries, 9 written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified 22 catalog entries, ' + Object.keys(writtenTopics).length + ' written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

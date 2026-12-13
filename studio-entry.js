@@ -34,6 +34,7 @@
     el('reference-block').hidden = !reference;
     el('reference-name').textContent = reference ? 'Example · ' + reference : '';
     el('selection-block').hidden = !selected.length;
+    el('invoice-preview').hidden = !selected.includes('invoices');
     el('brief-summary').hidden = !reference && !selected.length;
     const list = el('selection-list');
     list.replaceChildren();
@@ -48,6 +49,7 @@
     const result = {};
     if (reference) result.reference = reference;
     if (initial==='jobs' && params.get('from')==='jobs-guide') result.entry='Job data guide';
+    if (initial==='invoices' && params.get('from')==='invoice-example') result.entry='Invoice comparison example';
     if (initial==='reporting' && params.get('from')==='monthly-guide') result.entry='Monthly Excel guide';
     if (selected.length) result.basket = selected.map(id => {
       const item=byId(id);
