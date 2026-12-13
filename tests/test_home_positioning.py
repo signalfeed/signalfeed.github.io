@@ -16,7 +16,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 STAR = "Public information, made useful."
 MESSY = "Bring us the messy version."
 SUBHEAD = ("A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. "
-           "Send it over, and we'll do the work, check every file, and show you what passed, at a price that makes sense.")
+           "Send it over, and we'll get the work done at a price that makes sense.")
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "

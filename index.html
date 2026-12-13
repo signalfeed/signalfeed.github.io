@@ -36,6 +36,51 @@
 {"@context":"https://schema.org","@type":"Service","name":"Text-based PDF rebuild","serviceType":"PDF accessibility remediation","provider":{"@id":"https://signalfeed.dev/#organization"},"areaServed":"United States","description":"Tag tree, reading order, title, language and alt text for text-based PDFs, with a PDF/UA-1 check. Scans are not accepted for rebuilds; the $49 pre-flight checks them. Forms get a pre-flight only. Tables are tagged, not repaired."}
 </script>
 <script src="/analytics.js?v=b376e9e1" defer></script>
+<style>
+  /* Project choices open the existing written intake without collecting any answers here. */
+  #request { background: var(--ink); color: var(--paper-light); }
+  #request .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(32px, 4vw, 52px);
+  }
+  #request .eyebrow, #request a svg, #request .request-other { color: var(--signal); }
+  #request h2 { font-size: 36px; font-size: clamp(2rem, 3.3vw, 2.875rem); margin: 12px 0; }
+  #request p:not(.eyebrow) { color: #d1d9df; font-size: 1rem; line-height: 1.5; max-width: 46ch; }
+  #request ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #request li a {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 16px 12px;
+    border-radius: 4px;
+    border: 1px solid #758691;
+    text-decoration: none;
+    font: 600 1rem/1.35 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  #request li strong { white-space: nowrap; color: var(--signal); }
+  #request li a:is(:hover, :focus-visible) strong { color: inherit; }
+  #request li a:is(:hover, :focus-visible) { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  #request li a:is(:hover, :focus-visible) svg { color: inherit; }
+  #request a:focus-visible { outline-color: var(--signal); }
+  #request .request-other { display: inline-block; padding: 12px 0; text-underline-offset: 4px; font-size: .9375rem; }
+  #request .request-other:hover { color: var(--paper-light); }
+  #request .request-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 6px; }
+  #request .request-note small { font-size: .875rem; color: #d1d9df; }
+  @media (max-width: 60rem) {
+    #request .wrap { grid-template-columns: minmax(0, 1fr); }
+    #request p:not(.eyebrow) { max-width: 64ch; }
+  }
+  @media (max-width: 34rem) {
+    #request ul { grid-template-columns: minmax(0, 1fr); }
+    #request li a { padding: 12px 14px; }
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,10 +153,10 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Public information · Documents · Data · Tools</span></p>
         <h1 id="hero-title">Public information,<br> <em>made</em> <span class="mark">useful.</span></h1>
-        <p class="lede"><strong>Bring us the messy version.</strong> A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. Send it over, and we'll do the work, check every file, and show you what passed, at a price that makes sense.</p>
+        <p class="lede"><strong>Bring us the messy version.</strong> A PDF a screen reader can't follow. A 300-page budget. A spreadsheet you don't quite trust. Send it over, and we'll get the work done at a price that makes sense.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-ga-event="preflight_home" href="preflight.html">Check one PDF — $49 <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project</a>
+          <a class="btn btn-ghost" href="#request">Start a project</a>
         </div>
         <p class="hero-note">Share a public link only. Leave out personal, health and confidential information.</p>
         <p class="hero-freebie"><a href="pdf-backlog-sizing.html">City backlog? $149 sizing <span aria-hidden="true">↗</span></a> · <a href="remediation-partners.html">Agency? White-label pages from $3 <span aria-hidden="true">↗</span></a> · <a href="#services">See what we do <span aria-hidden="true">↗</span></a></p>
@@ -170,6 +215,30 @@
     </div>
   </section>
 
+  <section id="request" aria-labelledby="request-title" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Data studio · USD</p>
+        <h2 id="request-title">What do you need?</h2>
+        <p>Choose a project to see a sample, what’s included and when it’s due. We’ll confirm the details by email before you pay.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="data-studio.html#dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
+          <li><a href="data-studio.html#pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
+          <li><a href="data-studio.html#research"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Market research brief</span><strong>$125</strong></a></li>
+          <li><a href="data-studio.html#infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
+        </ul>
+        <div class="request-note">
+          <a class="request-other" href="data-studio.html">Compare all four</a>
+          <a class="request-other" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=PDF%20accessibility%20request%3A%20">PDF accessibility ↗</a>
+          <a class="request-other" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform" referrerpolicy="no-referrer">Other project <span aria-hidden="true">↗</span></a>
+          <small>Public links only. No personal, health or confidential data.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- What we do -->
   <section class="section section-tint" id="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -217,7 +286,7 @@
                 <li><span class="line-label">Checked</span> Every figure links to the public record it came from.</li>
                 <li><span class="line-label">Limits</span> Public records only. No confidential data.</li>
               </ul>
-              <p class="service-tags">City indexes&nbsp;· Price benchmarks&nbsp;· Pay ranges&nbsp;· Permit fees</p>
+              <p class="service-tags"><a href="data-studio.html">Explore four data services from $65</a></p>
             </div>
             <div class="service-buy">
               <span class="service-price">Free<span>previews</span></span>
@@ -523,11 +592,11 @@
     <div class="wrap cta-grid">
       <div>
         <p class="cta-label">Start here</p>
-        <p class="cta-line" id="cta-title"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Not sure what you need? Send the file and we'll tell you what it takes, with a fixed quote.</a></p>
+        <p class="cta-line" id="cta-title"><a href="#request">Not sure what you need? Tell us what you’re trying to do.</a></p>
       </div>
       <div class="cta-actions">
         <p class="cta-sample"><a href="preflight.html">Start smaller: a $49 pre-flight check on one PDF. <span aria-hidden="true">↗</span></a></p>
-        <a class="btn btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-dark" href="#request">Start a project <span class="arrow" aria-hidden="true">↑</span></a>
         <a class="btn btn-outline" href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Prefer Upwork? Hire us there</a>
       </div>
     </div>
@@ -549,7 +618,7 @@
       <nav class="foot-col" aria-label="Services">
         <h2>What we do</h2>
         <a href="#services">Documents</a>
-        <a href="#services">Data</a>
+        <a href="data-studio.html">Data studio</a>
         <a href="#tools">Tools</a>
         <a href="#partner">Partner desk</a>
       </nav>
