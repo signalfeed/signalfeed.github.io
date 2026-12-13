@@ -17,6 +17,7 @@
     sizingdetails:'PDF estimate order details ($149)', pdfinventorydetails:'PDF inventory order details ($1,495)',
     snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
     report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
+    jobs:'Job postings spreadsheet',
     deck:'PowerPoint slide deck', variance:'Budget vs. actuals', mix:'Sales mix analysis',
     scenario:'Break-even analysis', competitors:'Competitor comparison', reporting:'Monthly Excel reporting',
     inventory:'Inventory reorder report', excel:'Excel automation feasibility',

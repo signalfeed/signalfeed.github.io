@@ -51,7 +51,7 @@ class FakeElement {
 
 class FakeFormData {
   constructor(form) {
-    this.entries = Object.entries(form.fields);
+    this.entries = Object.entries(form.fields).filter(([name]) => !form.controls[name].disabled);
   }
 
   *[Symbol.iterator]() {
@@ -69,10 +69,21 @@ function createHarness() {
   const status = new FakeElement("intake-status");
 
   form.fields = {
+    name: "Example buyer",
     email: "buyer@example.com",
+    stripe_receipt: "TEST-123",
     page_count: "200",
     file_url: "https://example.com/public.pdf",
+    notes: "Check the heading structure",
     confirm: "yes",
+    _next: "https://signalfeed.dev/preflight-received.html",
+  };
+  form.controls = Object.fromEntries(Object.keys(form.fields).map(name =>
+    [name, name === "page_count" ? pageInput : new FakeElement(name)]
+  ));
+  form.querySelectorAll = selector => {
+    assert.equal(selector, "input:enabled, textarea:enabled");
+    return Object.values(form.controls).filter(field => !field.disabled);
   };
   form.valid = true;
   form.reportValidity = () => form.valid;
@@ -257,6 +268,25 @@ test("timeout keeps details and shows the 15 second message", async () => {
   assert.equal(h.pageInput.value, "200");
 });
 
+test("pending order captures all fields before locking and permits corrections after a timeout", async () => {
+  const h = createHarness();
+  h.state.mode = "timeout";
+  await h.submit();
+  assert.ok(Object.values(h.form.controls).every(field => field.disabled));
+  const { _next, ...expected } = h.form.fields;
+  assert.deepEqual(JSON.parse(h.state.calls[0].options.body), expected);
+  await h.submit();
+  assert.equal(h.state.calls.length, 1);
+  h.getTimeout()();
+  await tick();
+  assert.ok(Object.values(h.form.controls).every(field => !field.disabled));
+  h.form.fields.notes = "Updated notes after timeout";
+  h.state.mode = "accept";
+  await h.retry();
+  assert.deepEqual(JSON.parse(h.state.calls[1].options.body), { ...expected, notes: h.form.fields.notes });
+  assert.equal(h.window.acceptances, 1);
+});
+
 test("200 pages is accepted", async () => {
   const h = createHarness();
   h.state.mode = "accept";
@@ -288,6 +318,7 @@ test("retry sends again after a rejected submission", async () => {
   h.setPages("200");
   await h.submit();
   assert.equal(h.errorBox.hidden, false);
+  assert.ok(Object.values(h.form.controls).every(field => !field.disabled));
 
   h.state.mode = "accept";
   await h.retry();

@@ -21,6 +21,7 @@ const writtenTopics = {
   mix: ['Sales mix analysis', /returns and discounts/, /products and periods/],
   scenario: ['Break-even analysis', /doesn’t predict demand/, /fixed costs, cost per unit/],
   competitors: ['Competitor comparison', /dated public sources/, /number of items/],
+  jobs: ['Job postings spreadsheet', /links to employer listings/, /roles, locations and dates/],
   reporting: ['Monthly Excel reporting', /no subscription/, /rows per month/],
   inventory: ['Inventory reorder report', /No automatic purchases/, /thresholds, exceptions/],
   excel: ['Excel automation feasibility', /tested in your required Excel version/, /platform and Excel version/],
@@ -109,6 +110,18 @@ for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=c
     assert(draft.includes(value));
     assert.equal(a.calls[0][({deadline:'timing',source:'public_link'})[key] || key],value);
   }
+}
+for (const [query,entry] of [
+  ['other&topic=jobs&from=jobs-guide','Job data guide'],
+  ['other&topic=reporting&from=monthly-guide','Monthly Excel guide'],
+  ['other&topic=jobs&from=private',undefined],
+  ['other&topic=deck&from=jobs-guide',undefined]
+]) {
+  const a=app(query,true);
+  await a.submit();
+  assert.equal(a.calls.length,1);
+  assert.equal(a.calls[0].entry,entry);
+  assert.equal(a.calls[0].message,'Test only');
 }
 for (const key of services) {
   const a=app(key,key==='pdf'?true:'true');

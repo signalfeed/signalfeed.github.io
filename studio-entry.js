@@ -47,6 +47,7 @@
   window.sfBriefExtras = () => {
     const result = {};
     if (reference) result.reference = reference;
+    if (initial==='jobs' && params.get('from')==='jobs-guide') result.entry='Job data guide';
     if (initial==='reporting' && params.get('from')==='monthly-guide') result.entry='Monthly Excel guide';
     if (selected.length) result.basket = selected.map(id => {
       const item=byId(id);
