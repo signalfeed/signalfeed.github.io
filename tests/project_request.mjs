@@ -46,7 +46,7 @@ const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinve
   assert.match(catalog.find(item=>item.id==='automation').detail,/testing in your required Excel version/);
   assert.match(catalog.find(item=>item.id==='inventory').detail,/No automatic purchases/);
 }
-function app(key, outcome) {
+function app(key, outcome, initialMessage=' Test only ') {
   const handlers={}, calls=[], nodes={};
   const node=id=>nodes[id]??={value:'',textContent:'',children:[],dataset:{},events:{},
     setCustomValidity(s){this.error=s},replaceChildren(){this.children=[]},append(...items){this.children.push(...items)},
@@ -55,7 +55,7 @@ function app(key, outcome) {
     showModal(){this.open=true},close(){this.open=false},click(){this.clicked=true}};
   const controls=Object.fromEntries(['service','message','email','website','organization','source','deadline','budget','materials','requirements'].map(k=>[k,node(k)]));
   controls.service.value='other';
-  controls.message.value=' Test only ';controls.email.value='example@example.invalid';
+  controls.message.value=initialMessage;controls.email.value='example@example.invalid';
   const boxes=[...html.matchAll(/name="output" value="([^"]+)"/g)].map(m=>({value:m[1]}));
   assert.equal(boxes.length,9);
   const form=node('project-request');
@@ -76,6 +76,23 @@ function app(key, outcome) {
     }});
   for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
+}
+{
+  const guide = read('job-application-tracker-excel.html');
+  const link = guide.match(/href="\/request\.html\?service=(other&amp;subject=[^"]+)"/);
+  assert(link, 'The job tracker inquiry must open the contact form directly');
+  const query = link[1].replaceAll('&amp;', '&');
+  const ask = 'Is the $12 Excel job application tracker with a dashboard and follow-up reminders available?';
+  const inquiry = app(query, true, '');
+  assert.equal(inquiry.controls.message.value, ask);
+  assert.equal(inquiry.calls.length, 0);
+  inquiry.controls.message.value += ' I use a Mac.';
+  await inquiry.submit();
+  assert.equal(inquiry.calls.length, 1);
+  assert.equal(inquiry.calls[0].service,'Custom project or question');
+  assert.equal(inquiry.calls[0].message, ask + ' I use a Mac.');
+  assert.equal(inquiry.calls[0].email,'example@example.invalid');
+  assert.equal(app(query, true, 'My own request').controls.message.value, 'My own request');
 }
 for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=constructor', 'other&topic=missing']) {
   const a=app(key,true);

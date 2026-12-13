@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track Job Applications in Excel</title>
-<meta name="description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<meta name="description" content="Download a free Excel job application tracker. Add follow-up reminders, count applications sent in seven days and compare response rates by source.">
 <link rel="canonical" href="https://signalfeed.dev/job-application-tracker-excel.html">
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Track Job Applications in Excel">
-<meta property="og:description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<meta property="og:description" content="Download a free Excel job application tracker. Add follow-up reminders, count applications sent in seven days and compare response rates by source.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://signalfeed.dev/job-application-tracker-excel.html">
 <meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
@@ -17,13 +17,13 @@
 <meta property="og:image:alt" content="Track Job Applications in Excel: SignalFeed.dev card over a printing press">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Track Job Applications in Excel">
-<meta name="twitter:description" content="How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).">
+<meta name="twitter:description" content="Download a free Excel job application tracker. Add follow-up reminders, count applications sent in seven days and compare response rates by source.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
 <meta name="theme-color" content="#071e23">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=54b375a2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to track job applications in Excel", "description": "How to track job applications in Excel with follow-up reminders and a response-rate dashboard, with the exact formulas (COUNTIFS; Mac and Windows).", "url": "https://signalfeed.dev/job-application-tracker-excel.html", "mainEntityOfPage": "https://signalfeed.dev/job-application-tracker-excel.html", "image": "https://signalfeed.dev/assets/og/signalfeed-20261211.jpg", "dateModified": "2026-12-09", "author": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
+<style>.prose code { overflow-wrap:anywhere; white-space:normal; }</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to track job applications in Excel", "description": "Download a free Excel job application tracker. Add follow-up reminders, count applications sent in seven days and compare response rates by source.", "url": "https://signalfeed.dev/job-application-tracker-excel.html", "mainEntityOfPage": "https://signalfeed.dev/job-application-tracker-excel.html", "image": "https://signalfeed.dev/assets/og/signalfeed-20261211.jpg", "dateModified": "2026-12-13", "author": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "alternateName": "SignalFeed.dev", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}, "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
 <script src="/analytics.js?v=460d56e2" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,50 +44,54 @@
 <div class="wrap">
 <p class="crumbs"><a href="./">SignalFeed.dev</a> / <a href="/guides.html">Guides</a> / How-to</p>
 <h1>How to track job applications in Excel</h1>
-<p class="article-meta">How-to · Last reviewed <time datetime="2026-12-09">December 2026</time> · Sources linked inline</p>
+<p class="article-meta">How-to · Last reviewed <time datetime="2026-12-13">December 2026</time> · Sources linked inline</p>
 </div></div>
 <div class="wrap article">
 <article class="prose">
-<p>Once a job search passes a dozen applications, it gets hard to remember who you heard back from, which follow-ups are due and which job boards actually lead anywhere. One table in Excel and a few formulas answer all three. Here's how to set it up.</p>
-<h2>1. One table, one row per application</h2>
-<p>On a sheet named <strong>Applications</strong>, type these headers and turn the range into a table (<em>Insert &gt; Table</em>). Name it <strong>Apps</strong> (<em>Table Design &gt; Table Name</em>) so the formulas below can use column names.</p>
+<p>See which applications need a follow-up and which job boards lead to interviews. <a href="/downloads/job-application-tracker-free.xlsx" download>Download the free Excel tracker</a> to start with five fictional examples, dropdowns and a count of days since you applied.</p>
+<p>To start fresh, clear the contents of A2:O6 on the Applications sheet. Keep the formulas in column P. Add rows inside the table and copy the formula down when needed.</p>
+<h2>1. Set up the Applications table</h2>
+<p>The free workbook already includes columns A through P. To build your own, put these headers in row 1 on a sheet named <strong>Applications</strong>. Select the range, choose <em>Insert &gt; Table</em> and name the table <strong>Apps</strong> under <em>Table Design</em>.</p>
 <ul>
-<li>Company, Role, Link, Source, WorkMode, Location, SalaryMin, SalaryMax, DateApplied, Stage, LastContact, NextStep, NextStepDate, Contact, Notes, DaysSinceApplied, FollowUpDue</li>
+<li>A to H — Company, Role, Link, Source, WorkMode, Location, SalaryMin, SalaryMax</li>
+<li>I to P — DateApplied, Stage, LastContact, NextStep, NextStepDate, Contact, Notes, DaysSinceApplied</li>
 </ul>
-<p>Add dropdowns with <em>Data &gt; Data Validation &gt; List</em>: Stage (Saved, Applied, Screening, Interviewing, Offer, Accepted, Rejected, Withdrew, No response), Source (Company site, LinkedIn, Indeed, Referral, Recruiter, Job fair, Other) and WorkMode (Remote, Hybrid, On-site). Consistent values are what make the counts below work.</p>
-<h2>2. Days since you applied</h2>
-<p>In DaysSinceApplied, row 2 (DateApplied is column I):</p>
+<p>Use <em>Data &gt; Data Validation &gt; List</em> for the dropdowns. Keep the stage names consistent so the formulas can count them.</p>
+<ul>
+<li>Stage — Saved, Applied, Screening, Interviewing, Offer, Accepted, Rejected, Withdrew, No response</li>
+<li>Source — Company site, LinkedIn, Indeed, Referral, Recruiter, Job fair, Other</li>
+<li>WorkMode — Remote, Hybrid, On-site</li>
+</ul>
+<h2>2. Count days since you applied</h2>
+<p>Enter the date you sent the application in I2. Use an Excel date without a time. Leave it blank for saved jobs. The free tracker uses this formula in P2.</p>
 <p><code>=IF(I2="","",TODAY()-I2)</code></p>
-<h2>3. Flag follow-ups that are due</h2>
-<p>In FollowUpDue, row 2 (Stage is column J, NextStepDate is column M):</p>
-<p><code>=IF(OR(J2="Accepted",J2="Rejected",J2="Withdrew"),"",IF(AND(M2&lt;&gt;"",M2&lt;=TODAY()),"Due",""))</code></p>
-<p>Closed applications never show as due. To highlight the whole row, select the table body, choose <em>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula</em>, and enter <code>=$Q2="Due"</code> with a yellow fill.</p>
-<h2>4. A small dashboard</h2>
-<p>On a Dashboard sheet, count applications by stage with one line per stage name in column A:</p>
-<p><code>=COUNTIF(Apps[Stage],A5)</code></p>
-<p>Applications actually sent (rows with a date applied):</p>
-<p><code>=COUNT(Apps[DateApplied])</code></p>
-<p>Applications that got any response, including a rejection:</p>
-<p><code>=SUM(COUNTIF(Apps[Stage],{"Screening","Interviewing","Offer","Accepted","Rejected"}))</code></p>
-<p>Divide that by applications sent for your response rate; do the same with <code>{"Interviewing","Offer","Accepted"}</code> for an interview rate. Follow-ups due now is <code>=COUNTIF(Apps[FollowUpDue],"Due")</code>, and applications in the last week is:</p>
-<p><code>=COUNTIFS(Apps[DateApplied],"&gt;="&amp;(TODAY()-7))</code></p>
-<h2>5. Which sources lead to interviews</h2>
-<p>With source names in column A, applications sent per source:</p>
-<p><code>=COUNTIFS(Apps[Source],A20,Apps[DateApplied],"&lt;&gt;")</code></p>
-<p>And how many reached an interview or later:</p>
-<p><code>=SUM(COUNTIFS(Apps[Source],A20,Apps[Stage],{"Interviewing","Offer","Accepted"}))</code></p>
-<p>After a few weeks this is the most useful number in the sheet: it shows where your time is paying off.</p>
-<h2>Limits worth knowing</h2>
-<ul>
-<li>These formulas work in Excel for Mac and Windows, including older versions, and in LibreOffice; none need XLOOKUP or dynamic arrays.</li>
-<li>The dashboard counts every row; only the "last 7 days" style lines filter by date.</li>
-<li>Saved jobs you never applied to don't count toward the rates, because they have no DateApplied.</li>
-</ul>
-<h2>Want it ready-made?</h2>
-<p>Just want a clean starting point? The <a href="/downloads/job-application-tracker-free.xlsx" download>free basic version</a> has the Applications table with the dropdowns from step 1 and days-since-applied; it leaves out the follow-up flag and dashboard.</p>
-
-<p>The finished workbook, with these formulas, the dropdowns, yellow follow-up highlighting, a dashboard (stages, response and interview rates, median salary midpoint, results by source) and a how-to sheet, is <a href="/order.html?item=Job+Application+Tracker+for+Excel&offer=job-application-tracker-excel">Job Application Tracker for Excel</a>, $12. Its columns match the layout above.</p>
-<p>This is a spreadsheet how-to, not career advice.</p>
+<p>A negative result means the date is in the future. Check the entry before using the report.</p>
+<h2>3. See which follow-ups are due</h2>
+<p>In the free tracker, filter Stage to open applications and sort NextStepDate from oldest to newest. You can add a flag by extending the table through column Q. Name the column <strong>FollowUpDue</strong> and enter this in Q2.</p>
+<p><code>=IF(OR(J2="Accepted",J2="Rejected",J2="Withdrew"),"",IF(AND(ISNUMBER(M2),M2&gt;0,M2&lt;TODAY()+1),"Due",""))</code></p>
+<p>Copy the formula down. To highlight due rows, select the table body from row 2. Under <em>Conditional Formatting</em>, add a formula rule using <code>=$Q2="Due"</code> and choose a fill color.</p>
+<h2>4. Build a dashboard</h2>
+<p>On a new sheet, enter the following formulas in column B. The counts use applications dated today or earlier. Leave DateApplied blank until you send an application.</p>
+<p><strong>B2 · Applications sent</strong></p>
+<p><code>=COUNTIFS(Apps[DateApplied],"&gt;=1",Apps[DateApplied],"&lt;"&amp;(TODAY()+1))</code></p>
+<p><strong>B3 · Responses, including rejections</strong></p>
+<p><code>=SUM(COUNTIFS(Apps[DateApplied],"&gt;=1",Apps[DateApplied],"&lt;"&amp;(TODAY()+1),Apps[Stage],{"Screening","Interviewing","Offer","Accepted","Rejected"}))</code></p>
+<p><strong>B4 · At the interview, offer or acceptance stage</strong></p>
+<p><code>=SUM(COUNTIFS(Apps[DateApplied],"&gt;=1",Apps[DateApplied],"&lt;"&amp;(TODAY()+1),Apps[Stage],{"Interviewing","Offer","Accepted"}))</code></p>
+<p>For the response rate use <code>=IF(B2=0,"",B3/B2)</code>. For the share at interview stage or beyond use <code>=IF(B2=0,"",B4/B2)</code>. Format both cells as percentages. A blank rate means there are no dated applications to compare.</p>
+<p><strong>B5 · Follow-ups due</strong> uses the column you added in step 3.</p>
+<p><code>=COUNTIF(Apps[FollowUpDue],"Due")</code></p>
+<p><strong>B6 · Applications sent in the last seven calendar days</strong> includes today and the previous six days.</p>
+<p><code>=COUNTIFS(Apps[DateApplied],"&gt;="&amp;(TODAY()-6),Apps[DateApplied],"&lt;"&amp;(TODAY()+1))</code></p>
+<h2>5. Compare sources</h2>
+<p>Put a source such as Referral in A20. Count the applications you sent through that source in B20.</p>
+<p><code>=COUNTIFS(Apps[Source],A20,Apps[DateApplied],"&gt;=1",Apps[DateApplied],"&lt;"&amp;(TODAY()+1))</code></p>
+<p>In C20, count how many are now at the interview, offer or acceptance stage.</p>
+<p><code>=SUM(COUNTIFS(Apps[Source],A20,Apps[DateApplied],"&gt;=1",Apps[DateApplied],"&lt;"&amp;(TODAY()+1),Apps[Stage],{"Interviewing","Offer","Accepted"}))</code></p>
+<p>In D20, use <code>=IF(B20=0,"",C20/B20)</code> and format it as a percentage. Copy the row down and change the source in column A.</p>
+<p>These formulas use the current stage. If you replace Interviewing with Rejected, the row still counts as a response but leaves the interview count. To count every interview you’ve had, keep a separate interview date.</p>
+<h2>Want the dashboard included?</h2>
+<p><a href="/request.html?service=other&amp;subject=Is+the+%2412+Excel+job+application+tracker+with+a+dashboard+and+follow-up+reminders+available%3F">Ask about the $12 Excel tracker</a> with a dashboard and follow-up reminders. We’ll confirm availability and timing by email before payment. Keep your job search details private. We only need the name of the workbook.</p>
 <p>More Excel how-tos: <a href="income-expense-tracker-excel.html">Track business income and expenses in Excel</a>, <a href="pto-tracker-excel.html">Track employee PTO and leave in Excel</a>, <a href="rental-property-tracker-excel.html">Track rent and expenses for a rental property in Excel</a>, <a href="tutoring-invoice-tracker-excel.html">Track tutoring sessions and invoices in Excel</a>.</p>
 </article>
 <aside class="aside" aria-label="Related">
