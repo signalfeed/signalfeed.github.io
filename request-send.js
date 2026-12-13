@@ -13,6 +13,8 @@
     dashboard:'Excel sales dashboard ($75)', pricing:'Pricing analysis ($95)',
     research:'Market research brief ($125)', infographic:'Data infographic ($65)',
     pdf:'PDF accessibility', other:'Custom project or question',
+    sizing:'PDF backlog estimate ($149)', pdfinventory:'PDF inventory and priority plan ($1,495)',
+    sizingdetails:'PDF estimate order details ($149)', pdfinventorydetails:'PDF inventory order details ($1,495)',
     snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
     report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
     deck:'PowerPoint slide deck', variance:'Budget vs. actuals', mix:'Sales mix analysis',
@@ -83,6 +85,7 @@
     validate();
     const data = brief();
     if (!form.reportValidity() || !data || controls.website.value) return;
+    const dataKey = controls.service.value;
     const body = {
       _subject:'SignalFeed project inquiry — '+data.service,
       _template:'table', _url:'https://signalfeed.dev/request.html',
@@ -114,7 +117,9 @@
       document.getElementById('page-title').textContent = 'Thank you.';
       document.getElementById('page-title').nextElementSibling?.remove();
       document.getElementById('brief-title').textContent = 'Request sent';
-      status.textContent = 'We’ll reply by email within two business days. No payment was taken.';
+      status.textContent = ['sizingdetails','pdfinventorydetails'].includes(dataKey)
+        ? 'We’ll match the website details to your checkout email. You won’t be charged again here.'
+        : 'We’ll reply by email within two business days. No payment was taken.';
     } catch {
       pending = false;
       fields.forEach(field => { field.disabled = false; });

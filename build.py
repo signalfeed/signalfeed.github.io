@@ -220,6 +220,10 @@ def web_ld(title, desc, slug):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
 
 def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
+    header = SITE_HEADER
+    if slug == 'pdf-backlog-sizing.html':
+        header = header.replace('href="/data/">Preview city data',
+                                'href="/request.html?service=pdf&amp;topic=sizing">Request a site check')
     title = fit_title(title)
     if "application/ld+json" not in extra:
         extra = web_ld(title, desc, slug) + extra
@@ -255,7 +259,7 @@ def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
 {paper_link}{extra}{GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{SITE_HEADER}
+{header}
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
@@ -578,8 +582,11 @@ for _page in (ROOT / "d").glob("*/index.html"):
     _t = _page.read_text()
     if 'data-delivery-kind="service"' in _t:
         # Service orders deliver by email after intake; they are not file downloads.
-        if "docs.google.com/forms" not in _t or "entry.1343052519" not in _t:
-            _dl.append(f"{_page.parent.name}: service delivery has no intake form")
+        _topic = re.search(r'href="/request\.html\?service=pdf&amp;topic=(sizingdetails|pdfinventorydetails)"', _t)
+        if (not _topic or 'id="project-request"' not in (ROOT / 'request.html').read_text()
+                or not all(_topic[1] + ':' in (ROOT / script).read_text()
+                           for script in ('request.js', 'request-send.js'))):
+            _dl.append(f"{_page.parent.name}: no working order-details intake route")
         continue
     _hrefs = [h for h in re.findall(r'href="([^"#]+)"', _t) if not h.startswith(("http", "/", "mailto"))]
     _file = _page.parent / _hrefs[0] if _hrefs else None

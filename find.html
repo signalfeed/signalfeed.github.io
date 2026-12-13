@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>State PDF backlog finder — SignalFeed</title>
-<meta name="description" content="Find the measured ADA Title II PDF backlog for your state: cities, counties, special districts, universities and state government. Source-linked, with limits.">
+<title>PDF accessibility by state | SignalFeed</title>
+<meta name="description" content="Compare samples from US public-sector websites by state. See how many PDFs lacked structure tags or searchable text and choose where to start reviewing files.">
 <meta name="theme-color" content="#f4f1e6">
 <link rel="canonical" href="https://signalfeed.dev/find.html">
 <meta property="og:site_name" content="SignalFeed.dev">
-<meta property="og:title" content="State PDF backlog finder — SignalFeed">
-<meta property="og:description" content="Pick a state and a sector to see the measured PDF backlog, with sample sizes and sources.">
+<meta property="og:title" content="PDF accessibility by state | SignalFeed">
+<meta property="og:description" content="Compare samples from US public-sector websites by state. See how many PDFs lacked structure tags or searchable text and choose where to start reviewing files.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/find.html">
 <meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
@@ -17,8 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="State PDF backlog finder — SignalFeed">
-<meta name="twitter:description" content="Pick a state and a sector to see the measured PDF backlog, with sample sizes and sources.">
+<meta name="twitter:title" content="PDF accessibility by state | SignalFeed">
+<meta name="twitter:description" content="Compare samples from US public-sector websites by state. See how many PDFs lacked structure tags or searchable text and choose where to start reviewing files.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,19 @@
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/analytics.js?v=460d56e2" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "State PDF backlog finder — SignalFeed", "description": "Find the measured ADA Title II PDF backlog for your state: cities, counties, special districts, universities and state government. Source-linked, with limits.", "url": "https://signalfeed.dev/find.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PDF accessibility by state | SignalFeed", "description": "Compare samples from US public-sector websites by state. See how many PDFs lacked structure tags or searchable text and choose where to start reviewing files.", "url": "https://signalfeed.dev/find.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
+<style>
+  .find-intro { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,54px) }
+  .find-hero h1 { max-width:19ch; font-size:clamp(38px,5.3vw,72px); text-wrap:balance }
+  .find-shortcuts { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:18px; font-weight:600; font-size:15px }
+  .find-shortcuts a { text-underline-offset:4px; text-decoration:underline }
+  .find-intro .btn { white-space:normal; text-align:center }
+  .find-explainer { padding:16px clamp(20px,3vw,28px); font-size:14px; line-height:1.55; color:var(--ink-soft); border-bottom:1px solid var(--line) }
+  .find-explainer p { margin:0 }
+  .find-explainer p + p { margin-top:6px }
+  @media(max-width:840px) { .find-intro { grid-template-columns:minmax(0,1fr) } }
+  @media(max-width:420px) { .find-hero h1 { font-size:clamp(30px,9.5vw,38px) } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +61,8 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html#services">What we do</a>
-      <a href="index.html#evidence">Evidence</a>
-      <a href="index.html#deadline">The deadline</a>
+      <a href="index.html#evidence">Examples</a>
+      <a href="title-ii-pdf-guide.html">ADA deadlines</a>
       <a href="index.html#tools">Tools</a>
       <a href="index.html#guides">Guides</a>
     </nav>
@@ -61,12 +73,12 @@
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
     <a href="index.html#services">What we do</a>
-    <a href="index.html#evidence">Evidence</a>
-    <a href="index.html#deadline">The deadline</a>
+    <a href="index.html#evidence">Examples</a>
+    <a href="title-ii-pdf-guide.html">ADA deadlines</a>
     <a href="index.html#tools">Tools</a>
     <a href="index.html#guides">Guides</a>
-    <a href="checker.html">Free PDF check <span aria-hidden="true">↗</span></a>
-    <a href="find.html">Backlog finder <span aria-hidden="true">↗</span></a>
+    <a href="checker.html">Free PDF accessibility check <span aria-hidden="true">↗</span></a>
+    <a href="find.html">PDF accessibility by state <span aria-hidden="true">↗</span></a>
     <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -74,10 +86,23 @@
 <main id="main" tabindex="-1">
 
   <section class="checker-hero find-hero" aria-labelledby="find-title">
-    <div class="wrap">
-      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Free tool · 156 state and sector pages</span></p>
-      <h1 id="find-title">Find your state's backlog.</h1>
-      <p class="lede">Pick a state and a sector to see what we measured: how many PDFs we sampled, how many had no structure tags, and how many were scans. Every page shows its method, sample and limits.</p>
+    <div class="wrap find-intro">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Free research · US public-sector websites</span></p>
+        <h1 id="find-title">PDF accessibility by state</h1>
+        <p class="lede">See where readers may have trouble using public documents. If you manage a government or university website, compare PDF samples from similar organizations to decide which files to check first.</p>
+        <nav class="find-shortcuts" aria-label="PDF and project options">
+          <a href="#find-q">Explore the samples</a>
+          <a href="checker.html">Check one PDF for free</a>
+          <a href="request.html">Start another project</a>
+        </nav>
+      </div>
+      <aside class="find-note find-note-dark" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">How many PDF pages are on your website?</h2>
+        <p>For $149, get an Excel workbook with a count of the PDF links we found and a page estimate based on a sample. Use it to plan a cleanup or compare quotes.</p>
+        <p>We’ll confirm the site first. We need at least 20 measurable PDFs on one public website. You’ll receive the workbook by email within 3 business days after payment.</p>
+        <a class="btn btn-light" data-ga-event="sizing_from_find" href="pdf-backlog-sizing.html">View $149 PDF backlog sizing <span class="arrow" aria-hidden="true">↗</span></a>
+      </aside>
     </div>
   </section>
 
@@ -85,19 +110,19 @@
     <div class="wrap">
       <div class="find-card">
         <div class="checker-head">
-          <span>BACKLOG FINDER / 48 STATES AND TERRITORIES</span>
-          <span class="checker-badge">Source-linked</span>
+          <span>46 states, DC and the US Virgin Islands</span>
+          <span class="checker-badge">Nov 26, 2026</span>
         </div>
 
-        <h2 class="find-title" id="find-card-title">Search the index.</h2>
+        <h2 class="find-title" id="find-card-title">Compare public websites</h2>
 
         <div class="find-controls">
           <div class="find-field">
-            <label for="find-q">State or territory</label>
+            <label for="find-q">State, DC or territory</label>
             <input id="find-q" type="search" placeholder="For example, Ohio or OH" autocomplete="off" spellcheck="false">
           </div>
           <fieldset class="find-sectors">
-            <legend>Sector</legend>
+            <legend>Organization type</legend>
             <div class="find-chips" id="find-chips"></div>
           </fieldset>
         </div>
@@ -107,11 +132,15 @@
           <button class="btn btn-ghost find-csv" id="find-csv" type="button" disabled>Download this view · CSV</button>
         </div>
 
-        <p class="find-cue">Each state lists its sectors below. Tap a figure to open its page.</p>
+        <div class="find-explainer" id="find-key">
+          <p><strong>Untagged</strong> PDFs lack structure that helps screen readers navigate headings and lists. <strong>Scanned</strong> PDFs may have no searchable text. A file can have both issues.</p>
+          <p>Percentages describe the sample only. They can’t establish compliance. Choose one organization type to see both measures. Open a result for sources and sample limits.</p>
+        </div>
+        <noscript><p class="find-explainer">Filtering needs JavaScript. <a href="title-ii-pdf-backlog-index.html">Browse the PDF accessibility research</a> instead.</p></noscript>
 
-        <div class="find-table-wrap" role="region" aria-label="State and sector backlog table" tabindex="0">
+        <div class="find-table-wrap" role="region" aria-label="PDF accessibility samples by location and organization type" aria-describedby="find-key" tabindex="0">
           <table class="find-table" id="find-table">
-            <caption>Measured PDF backlog by state and sector. Snapshot 26 November 2026.</caption>
+            <caption>PDF accessibility samples by location and organization type, November 26, 2026.</caption>
             <thead id="find-head"></thead>
             <tbody id="find-rows">
               <tr><td class="find-loading">Loading the index…</td></tr>
@@ -121,22 +150,20 @@
         <p class="find-empty" id="find-empty" hidden>No state matches that search. Try the full name or the two-letter abbreviation.</p>
 
         <div class="find-foot">
-          <p><strong>How to read a cell:</strong> the share is the part of the sampled PDFs with no structure tags. The small line is the number of PDFs in the sample. A dash means we have no page for that sector in that state.</p>
-          <p>These are signals from a sample, not a conformance audit. A low sample can miss documents on other parts of a website. <a href="title-ii-pdf-backlog-index.html">Read the method and limits&nbsp;↗</a></p>
-          <p>A state table is a starting point. For one public entity, the published $149 PDF backlog sizing puts its own documents into one Excel workbook in 3 business days. <a data-ga-event="sizing_from_find" href="pdf-backlog-sizing.html">See the $149 sizing</a>.</p>
+          <p>A dash means we have no sample for that group. <a href="title-ii-pdf-backlog-index.html">How we chose and measured the PDFs&nbsp;↗</a></p>
           <p>Something wrong with the finder? <a href="/bug-report.html?item=Backlog%20finder&amp;from=/find.html">Report a problem</a>.</p>
         </div>
       </div>
 
       <div class="find-notes">
         <div class="find-note">
-          <h2>Need the city-level rows?</h2>
+          <h2>Compare individual cities</h2>
           <p>The public preview is free to filter and export. The full rows are sold as a $19 city pack, a $49 state pack or a $199 national pack.</p>
           <a class="btn btn-ghost" href="https://signalfeed.dev/data/">Open the city data <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
         <div class="find-note find-note-dark">
-          <h2>Your state not here?</h2>
-          <p>We add states and sectors as we measure them. Tell us which one you need and we will say what a measurement takes.</p>
+          <h2>Missing a location?</h2>
+          <p>Tell us which location and type of organization you need. We’ll explain what we can measure.</p>
           <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Ask for a state <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -166,8 +193,8 @@
         <h2>Explore</h2>
         <a href="https://signalfeed.dev/offerings.html">All offerings</a>
         <a href="index.html#guides">Guides</a>
-        <a href="checker.html">Free PDF check</a>
-        <a href="find.html">Backlog finder</a>
+        <a href="checker.html">Free PDF accessibility check</a>
+        <a href="find.html">PDF accessibility by state</a>
       </nav>
       <nav class="foot-col" aria-label="Contact">
         <h2>Contact</h2>
@@ -188,6 +215,6 @@
 </footer>
 
 <script src="app.js?v=4"></script>
-<script type="module" src="find.js?v=2"></script>
+<script type="module" src="find.js?v=3"></script>
 </body>
 </html>

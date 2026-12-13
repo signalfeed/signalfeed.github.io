@@ -48,13 +48,13 @@ class BugReportPathTests(unittest.TestCase):
         index = read("title-ii-pdf-backlog-index.html")
         self.assertIn("$149 PDF backlog sizing", index)
         self.assertIn("3 business days", index)
-        self.assertIn("$1,495 service is for one public entity, delivered in 10 business days", index)
+        self.assertIn("$1,495 service covers one eligible city website, takes 10 business days", index)
         self.assertIn("credits the $149 sizing fee", index)
         self.assertIn('href="pdf-backlog-sizing.html"', index)
         self.assertIn('href="inventory-sample.html"', index)
 
     def test_generated_pages_keep_their_ctas_and_routes(self):
-        self.assertIn("$1,495 service is for one public entity", read("src/title-ii-pdf-backlog-index.json"))
+        self.assertIn("$1,495 service covers one eligible city website", read("src/title-ii-pdf-backlog-index.json"))
         self.assertIn("bug-report.html?item=Title%20II%20PDF%20Backlog%20Index", read("src/title-ii-pdf-backlog-index.json"))
         self.assertIn("bug-report.html?item=PDF%20remediation%20cost%20estimator", read("src/pdf-remediation-cost-estimator.json"))
 

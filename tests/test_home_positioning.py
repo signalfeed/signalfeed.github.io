@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = "See which products drove sales, where spending went over budget or what changed in a supplier’s price list. Get a working spreadsheet, a clear report or slides you can present."
+SUBHEAD = "Turn sales spreadsheets into a dashboard, explain a budget overrun in slides or get a PDF rebuilt with headings and image descriptions for screen readers. Have something else in mind? Tell us what you need."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -44,6 +44,23 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
         self.assertTrue(plain(lede).startswith(f"{MESSY} {SUBHEAD}"))
         self.assertIn(SUBHEAD, HOME)
+
+    def test_pdf_paths_explain_the_check_before_the_click(self):
+        intro = HOME.split('<div class="hero-copy">', 1)[1].split('<div class="hero-stage">', 1)[0]
+        self.assertIn('Analysis · Documents PDF remediation · Custom tools', plain(intro))
+        self.assertIn('missing heading tags, image descriptions and table headers', intro)
+        self.assertIn('href="checker.html" aria-label="Free PDF accessibility check"', intro)
+        self.assertIn('href="preflight.html" data-ga-event="preflight_home">Written report · $49', intro)
+        self.assertIn('PDF accessibility check', (ROOT/'checker.html').read_text())
+        self.assertIn('PDF accessibility report', PREFLIGHT)
+        self.assertIn('Rebuilds are sold separately.', PREFLIGHT)
+
+    def test_public_sector_research_has_its_own_path(self):
+        self.assertNotIn('id="countdown"', HOME)
+        self.assertIn('href="find.html">Explore PDF findings by state', HOME)
+        self.assertIn('href="pdf-backlog-sizing.html">Estimate your PDF workload', HOME)
+        self.assertIn('href="request.html?service=pdf">Request PDF remediation', HOME)
+        self.assertNotIn('one public entity', HOME.lower())
 
     def test_title_and_description(self):
         self.assertIn(f"<title>{TITLE}</title>", HOME)

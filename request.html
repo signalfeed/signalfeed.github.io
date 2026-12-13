@@ -16,16 +16,16 @@
 <link rel="stylesheet" href="checkout-options.css?v=1">
 <link rel="stylesheet" href="studio-entry.css?v=5">
 <script defer src="inventory-demo.js?v=2"></script>
-<script defer src="catalog.js?v=3"></script>
-<script defer src="checkout-options.js?v=2"></script>
-<script defer src="basket.js?v=5"></script>
+<script defer src="catalog.js?v=4"></script>
+<script defer src="checkout-options.js?v=3"></script>
+<script defer src="basket.js?v=6"></script>
 <script defer src="sales-demo.js?v=3"></script>
-<script defer src="request.js?v=9"></script>
-<script defer src="studio-entry.js?v=6"></script>
+<script defer src="request.js?v=10"></script>
+<script defer src="studio-entry.js?v=7"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
-<script defer src="request-send.js?v=8"></script>
+<script defer src="request-send.js?v=9"></script>
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Start a project | SignalFeed.dev">
 <meta property="og:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
@@ -58,7 +58,7 @@
     <div class="sheet-inner">
       <div class="entry-head">
         <h1 id="page-title"><span class="start-title">Start a <em>project.</em></span><span class="review-title">Review your <em>request.</em></span></h1>
-        <p>Describe the result you need or choose what to include. We’ll confirm the price and delivery date by email.</p>
+        <p id="intro-copy">Describe the result you need or choose what to include. We’ll confirm the price and delivery date by email.</p>
       </div>
       <div class="entry-mode" id="entry-mode" role="group" aria-label="How would you like to start?" hidden>
         <button type="button" id="mode-quote" aria-pressed="true" aria-controls="quote-pane">Get a quote</button>
@@ -75,8 +75,8 @@
       <form id="project-request" method="post">
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div id="service-offer" hidden>
-          <label for="service">Selected service</label>
-          <div class="picker">
+          <label id="service-label" for="service">Selected service</label>
+          <div class="picker" id="service-picker">
             <select id="service" name="service">
               <option value="other">Open brief — any project</option>
               <option value="dashboard">Excel sales dashboard — $75</option>
@@ -144,7 +144,7 @@
           </fieldset>
           <p id="combination-note" role="status" aria-atomic="true">Pick two or more to see how they can work together. We’ll confirm feasibility and price by email.</p>
         </details>
-        <div class="expectations">
+        <div class="expectations" id="expectations">
           <strong>What happens next?</strong>
           <p>We’ll email a quote or questions within two business days. You decide once you have the scope, price and delivery date.</p>
         </div>

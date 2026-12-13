@@ -10,7 +10,7 @@ const home = read('index.html');
 assert(!home.includes('href="#request"'));
 assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
 assert(!home.split('</header>')[0].includes('Start a project'));
-assert(home.includes('href="checker.html">Free PDF check'));
+assert(home.includes('href="checker.html">Free PDF accessibility check'));
 for(const id of services) assert(home.includes('request.html?service='+id));
 const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
@@ -26,16 +26,16 @@ const writtenTopics = {
   excel: ['Excel automation feasibility', /tested in your required Excel version/, /platform and Excel version/],
   prices: ['Price list comparison', /exact product code/, /duplicate rules/]
 };
-const topics = {pdf:['report','snapshot','partner','preflight'],other:['benchmark','permit',...Object.keys(writtenTopics)]};
+const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinventory','sizingdetails','pdfinventorydetails'],other:['benchmark','permit',...Object.keys(writtenTopics)]};
 {
   const window={};
   vm.runInNewContext(read('catalog.js'),{window});
   const catalog=Array.from(window.sfCatalog);
   assert.deepEqual(catalog.map(item=>item.id),[
-    'dashboard','presentation','research','infographic','scenario','variance','pricing','mix','competitors',
-    'inventory','cleanup','monthly','automation','customweb','pdfcheck'
+    'dashboard','monthly','presentation','research','infographic','consolidate','scenario','variance','pricing','mix','competitors','invoices',
+    'inventory','cleanup','automation','cleanrows','formulas','customweb','pdfcheck','rebuild','pdfexcel','sizing'
   ]);
-  const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49};
+  const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49, sizing:149};
   assert.equal(new Set(catalog.map(item=>item.group)).size,4);
   for(const item of catalog){
     assert.equal(item.price,prices[item.id]??null);
@@ -161,7 +161,17 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
     assert.equal(mismatch.controls.service.value,'pdf');
     assert(!mismatch.calls.length);
   }
-  if (['snapshot','report'].includes(topic)) {
+  const siteTopic = ['snapshot','sizing','pdfinventory','sizingdetails','pdfinventorydetails'].includes(topic);
+  if (siteTopic) {
+    assert.equal(a.node('link-label').textContent,'Public website address');
+    if (topic.endsWith('details')) {
+      assert(a.node('entry-mode').hidden && a.node('expectations').hidden);
+      assert.match(a.node('page-title').textContent,/details/);
+    }
+    assert.equal(a.node('send-label').textContent,topic.endsWith('details') ? 'Send order details' : 'Send request');
+    assert(!a.controls.message.required && a.controls.source.required);
+  }
+  if (siteTopic || topic==='report') {
     a.controls.message.value='';await a.submit();assert.equal(a.calls.length,0);
     a.controls.source.value='https://example.org/';
   }
@@ -174,7 +184,14 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
     assert.equal(a.calls[0].budget,'By agreement');
     assert(!('outputs' in a.calls[0]));
   }
-  assert.equal('timing' in a.calls[0],!['report','snapshot'].includes(topic));
+  assert.equal('timing' in a.calls[0],!siteTopic && topic!=='report');
+  if (siteTopic) {
+    assert.equal(a.calls[0].public_link,'https://example.org/');
+    if (topic.startsWith('sizing')) assert.match(a.calls[0].service,/\$149/);
+    if (topic.startsWith('pdfinventory')) assert.match(a.calls[0].service,/\$1,495/);
+    assert.equal(a.calls[0].service.includes('order details'),topic.endsWith('details'));
+    if (topic.endsWith('details')) assert.match(a.node('request-status').textContent,/checkout email/);
+  }
 }
 assert.equal(app("other",true).boxes[8].value,"Excel spreadsheet");
 for(let mask=1;mask<512;mask++){
@@ -203,4 +220,4 @@ await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified 15 catalog entries, 9 written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified 22 catalog entries, 9 written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

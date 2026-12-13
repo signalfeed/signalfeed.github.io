@@ -7,6 +7,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SizingScope(unittest.TestCase):
+    def test_estimates_are_site_based(self):
+        for page in ('pdf-backlog-sizing.html', 'order/pdf-backlog-sizing.html'):
+            text = (ROOT / page).read_text()
+            self.assertIn("one public website", text)
+            self.assertNotRegex(text.lower(), r"one public entity|one us public agency|one us city|role address")
+            self.assertIn("request.html?service=pdf&amp;topic=sizing", text)
+            self.assertNotIn("docs.google.com/forms", text)
+
     def test_scope(self):
         for page in ('pdf-backlog-sizing.html', 'order/pdf-backlog-sizing.html', 'offerings.html'):
             with self.subTest(page=page):

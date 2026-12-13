@@ -38,7 +38,7 @@ assert.deepEqual(catalog.filter(el => el.ready).map(el => el.id), ['pdfcheck']);
 const report = catalog.find(el => el.id === 'pdfcheck');
 assert.equal(report.price,49);
 const quoteOnly = catalog.filter(el => !el.ready);
-assert.equal(quoteOnly.length,14);
+assert.equal(quoteOnly.length,21);
 const container = new Node('div');
 const render = ids => window.sfCheckout(container, ids);
 function verify(confirmed = false) {
@@ -116,4 +116,4 @@ for (const id of ['income','leave','templates','unverified']) {
     blocked(['pdfcheck',id]);
   }
 }
-console.log('Only the $49 PDF report can be paid for after confirmation. All 14 scoped services, mixed baskets and retired IDs tested.');
+console.log('Only the $49 PDF report can be paid for after confirmation. All 21 scoped services, mixed baskets and retired IDs tested.');

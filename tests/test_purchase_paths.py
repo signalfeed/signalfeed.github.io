@@ -6,7 +6,6 @@ ORDER = ROOT / "order/pdf-backlog-sizing.html"
 DELIVERY = ROOT / "d/f8fbb1a1d6722d80d96453684b88f2dc/index.html"
 INVENTORY_ORDER = ROOT / "order/document-inventory.html"
 INVENTORY_DELIVERY = ROOT / "d/774f394e7fbc750d162464451f49f9b8/index.html"
-FORM = "docs.google.com/forms"
 
 
 class PurchasePathsTest(unittest.TestCase):
@@ -24,7 +23,7 @@ class PurchasePathsTest(unittest.TestCase):
         self.assertIn('href="/order/pdf-backlog-sizing.html"', self.catalog)
         self.assertIn("PDF backlog sizing", self.catalog)
         self.assertIn("$149", self.catalog)
-        self.assertIn("3 DAYS", self.catalog)
+        self.assertIn("3 BUSINESS DAYS", self.catalog)
         self.assertIn('id="sizing-order"', self.item)
         self.assertIn("Pay $149 for", self.item)
         self.assertIn("client_reference_id", self.item)
@@ -32,7 +31,7 @@ class PurchasePathsTest(unittest.TestCase):
     def test_order_page_has_published_scope_price_and_term(self):
         for phrase in (
             "$149",
-            "one US city, county, school district or public agency",
+            "one public website with at least 20 measurable PDFs",
             "3 business days",
             "full refund",
             "PDF links found",
@@ -43,18 +42,18 @@ class PurchasePathsTest(unittest.TestCase):
         ):
             self.assertIn(phrase, self.order)
         self.assertNotIn("buy.stripe.com", self.order)
-        self.assertIn(FORM, self.order)
-        self.assertIn("entry.1343052519", self.order)
+        self.assertIn('href="/request.html?service=pdf&amp;topic=sizing"', self.order)
+        self.assertNotIn("docs.google.com/forms", self.order)
 
     def test_delivery_page_is_a_marked_service_step(self):
         self.assertIn('data-delivery-kind="service"', self.delivery)
         self.assertIn('name="robots" content="noindex', self.delivery)
-        self.assertIn("Send the entity details", self.delivery)
+        self.assertIn("Send the website details", self.delivery)
         self.assertIn("3 business days", self.delivery)
         self.assertIn("full refund", self.delivery)
         self.assertIn("Nothing is charged on this page", self.delivery)
-        self.assertIn(FORM, self.delivery)
-        self.assertIn("entry.1343052519", self.delivery)
+        self.assertIn('href="/request.html?service=pdf&amp;topic=sizingdetails"', self.delivery)
+        self.assertNotIn("docs.google.com/forms", self.delivery)
         self.assertNotIn('href="pto-tracker-excel.xlsx"', self.delivery)
 
     def test_inventory_order_is_one_click_from_catalog(self):
@@ -66,7 +65,7 @@ class PurchasePathsTest(unittest.TestCase):
     def test_inventory_order_has_published_scope_price_and_term(self):
         for phrase in (
             "$1,495",
-            "one US city, county, school district or public agency",
+            "one eligible city website",
             "$149 sizing fee is credited",
             "10 business days",
             "priority list",
@@ -76,17 +75,17 @@ class PurchasePathsTest(unittest.TestCase):
         ):
             self.assertIn(phrase, self.inventory_order)
         self.assertNotIn("buy.stripe.com", self.inventory_order)
-        self.assertIn(FORM, self.inventory_order)
-        self.assertIn("entry.1343052519", self.inventory_order)
+        self.assertIn('href="/request.html?service=pdf&amp;topic=pdfinventory"', self.inventory_order)
+        self.assertNotIn("docs.google.com/forms", self.inventory_order)
 
     def test_inventory_delivery_is_a_marked_service_step(self):
         self.assertIn('data-delivery-kind="service"', self.inventory_delivery)
         self.assertIn('name="robots" content="noindex', self.inventory_delivery)
-        self.assertIn("Send the entity details", self.inventory_delivery)
+        self.assertIn("Send the website details", self.inventory_delivery)
         self.assertIn("10 business days", self.inventory_delivery)
         self.assertIn("Nothing is charged on this page", self.inventory_delivery)
-        self.assertIn(FORM, self.inventory_delivery)
-        self.assertIn("entry.1343052519", self.inventory_delivery)
+        self.assertIn('href="/request.html?service=pdf&amp;topic=pdfinventorydetails"', self.inventory_delivery)
+        self.assertNotIn("docs.google.com/forms", self.inventory_delivery)
 
     def test_workbench_is_the_comprehensive_free_tool_with_a_bug_path(self):
         self.assertIn('href="workbench.html"', self.catalog)

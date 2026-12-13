@@ -9,6 +9,13 @@
   const mode = el('entry-mode'), basketRoot = el('basket'), pane = el('quote-pane');
   const dialog = el('samples'), open = el('open-samples');
   const initial = form.elements.service.value;
+  // The order-details link is for an existing checkout, with payment verified separately.
+  if (initial === 'sizingdetails' || initial === 'pdfinventorydetails') {
+    el('page-title').textContent = initial === 'sizingdetails' ? 'PDF estimate details' : 'PDF inventory details';
+    el('brief-title').textContent = 'Send your website details';
+    for (const id of ['entry-mode','intro-copy','service-picker','service-label','expectations','open-samples']) el(id).hidden = true;
+    return;
+  }
   const serviceItem = () => {
     const key=form.elements.service.value;
     const names={deck:'presentation',reporting:'monthly',prices:'cleanup',excel:'automation'};

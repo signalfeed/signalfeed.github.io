@@ -35,7 +35,7 @@
 <a href="/#services">Services</a>
 <a href="/guides.html">Guides</a>
 <a href="/jobs/">Jobs</a>
-<a class="btn btn-primary" href="/data/">Preview city data</a>
+<a class="btn btn-primary" href="/request.html?service=pdf&amp;topic=sizing">Request a site check</a>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <div class="article-head brand-intro">
@@ -49,37 +49,26 @@
 </div></div>
 <div class="wrap article">
 <article class="prose">
-<p>For $149, get a workbook you can use to check a vendor quote or plan a document cleanup. It covers one US public agency website. We count the PDF links we find, measure a sample of files and estimate the page total. You’ll receive the workbook by email within three business days of payment.</p>
+<p>For $149, get an Excel workbook that estimates how many pages of PDFs are on one public website. Use it to plan an accessibility project or compare quotes. We count the PDF links we find and measure a sample of at least 20 files.</p>
+<p>We can size a business, nonprofit, government or personal site. The PDFs must be accessible without signing in. We’ll confirm the site is a fit before payment and email the workbook within 3 business days of payment.</p>
+<p><a class="btn btn-primary" href="request.html?service=pdf&amp;topic=sizing">Ask about your site</a></p>
+<h2>What you get</h2>
+<ul>
+<li>PDF link counts by folder, so you can see where to start.</li>
+<li>One row per measured PDF with its link, page count, size, date when available, and signs of missing tags or scanned text.</li>
+<li>Two estimates of total pages, a breakdown by file length and automated PDF/UA-1 results for a sample.</li>
+</ul>
 <h2>What the numbers mean</h2>
 <p>The link count covers the part of the site we could reach. Page counts and scan rates describe the files we measured. For planning, we multiply the link count by the median and the average number of pages in that sample. The results can differ sharply if a few files are unusually long.</p>
 <p>Neither figure is an exact count or a guaranteed upper or lower bound. Separate archives and other websites can contain additional documents. Ask vendors which files their quotes cover before comparing prices.</p>
 <p>For a quick first number before you buy anything, the free <a href="pdf-remediation-cost-estimator.html">cost estimator</a> turns a page count into a low, middle and high range from public contract prices.</p>
 <p>See a <a href="pdf-remediation-quote-check.html">worked example of checking a quote</a> (what $3, $8 and $15 per page add up to, and what to ask).</p>
-<h2>What you get</h2>
-<p>The workbook covers a single city, county, school district or public agency website.</p>
-<ul>
-<li><strong>Summary.</strong> A count of PDF links found, two page estimates, the shares of measured files that lack tags or searchable text, available dates and sample PDF/UA-1 results.</li>
-<li><strong>Page-count mix:</strong> how many files are short (under 10 pages), medium or long (200+), so you can scope the long ones separately.</li>
-<li><strong>Folders:</strong> which sections of the site hold the PDFs (for example planning, council packets, permits).</li>
-<li><strong>Documents:</strong> one row per analyzed PDF with its URL, pages, tagged, scanned, date and size, so you can spot-check anything.</li>
-<li><strong>README:</strong> the method and its limits in plain language.</li>
-</ul>
-<p>The one-time sizing fee is $149. If you later order the $1,495 inventory and priority plan, the $149 credit leaves $1,346 to pay. The larger order is optional.</p>
-<h2>How it works</h2>
-<ol>
-<li>If your site qualifies for direct payment, you can order the $149 workbook here. The price covers a sample-based estimate.</li>
-<li>Otherwise, send the agency name, website and any relevant bid link. We’ll confirm the scope in writing before payment.</li>
-<li>We measure a sample of public PDFs on the agency’s own website. We need at least 20 measurable files to prepare the workbook.</li>
-<li>After payment, we deliver the workbook by email within 3 business days. If the site blocks access or fewer than 20 PDFs can be measured, you receive a full refund, minus processing fees.</li>
-</ol>
 <div class="card" id="sizing-order" data-state="checking" style="margin:22px 0">
-<h2>PDF backlog sizing — $149</h2>
-<p>The $149 workbook covers one US city, county, school district or public agency. The site must allow access, have at least 20 PDF links and list a role address on its own domain. We deliver the estimate by email within 3 business days.</p>
-<p>We need to measure at least 20 PDFs to produce the workbook. Some links lead to files we can’t open. <a href="contact.html?subject=PDF%20sizing%20eligibility">Request a free site check before paying</a> if you’re unsure.</p>
-<p>If you’ve paid for sizing, your $149 credit brings the optional $1,495 inventory and priority plan to $1,346 for the same site. No subscription.</p>
-<p id="sizing-order-status" role="status">Checking this city's status…</p>
+<h2>PDF backlog estimate · $149</h2>
+<p>Send the website address to confirm coverage for free. If we’ve already checked the site, your order link may let you pay directly. If access is blocked or fewer than 20 PDFs can be measured after payment, you get a full refund, minus processing fees.</p>
+<p id="sizing-order-status" role="status">Checking site eligibility…</p>
 <div id="sizing-order-action"></div>
-<noscript><p><a class="btn btn-primary" href="contact.html">Request a sizing ($149)</a></p></noscript>
+<noscript><p><a class="btn btn-primary" href="request.html?service=pdf&amp;topic=sizing">Ask about your site</a></p></noscript>
 </div>
 <script>
 (function () {
@@ -88,18 +77,18 @@
   var action = document.getElementById('sizing-order-action');
   var params = new URLSearchParams(location.search);
   var slug = (params.get('city') || params.get('utm_content') || '').trim().toLowerCase();
-  var requestUrl = 'contact.html?subject=PDF%20sizing%20eligibility';
+  var requestUrl = 'request.html?service=pdf&topic=sizing';
   function requestPath(message) {
     box.dataset.state = 'unqualified';
     status.textContent = message;
     var link = document.createElement('a');
     link.className = 'btn btn-primary';
     link.href = requestUrl;
-    link.textContent = 'Request a sizing ($149)';
+    link.textContent = 'Check my site before payment';
     action.replaceChildren(link);
   }
   if (!/^[a-z0-9][a-z0-9-]{1,80}$/.test(slug)) {
-    requestPath('No checked city is attached to this link. Request a check before paying.');
+    requestPath('We’ll confirm by email whether we can measure the site.');
     return;
   }
   Promise.all([
@@ -117,11 +106,11 @@
     var qualified = city && city.qualified === true && city.crawl_status === 'ok' &&
       Number(city.pdf_links_found) >= 20 && city.address_on_city_domain === true;
     if (!qualified) {
-      requestPath('This city is not checked yet. Request a check before paying.');
+      requestPath('We’ll confirm eligibility by email before payment.');
       return;
     }
     if (!config.checkout_url) {
-      requestPath('The $149 payment link is not configured yet. Request a check and we will send it.');
+      requestPath('Request a written confirmation before payment.');
       return;
     }
     var url = new URL(config.checkout_url, location.href);
@@ -148,7 +137,7 @@
     }
     action.replaceChildren.apply(action, nodes);
   }).catch(function () {
-    requestPath('We could not check this city right now. Request a check before paying.');
+    requestPath('We couldn’t confirm site access here. Request a check by email.');
   });
 })();
 </script>
@@ -157,9 +146,10 @@
 <li>These are automated signals, not a conformance audit or legal opinion. A tagged PDF is not necessarily accessible.</li>
 <li>Separate meeting portals, document archives on other domains and private systems are outside the estimate.</li>
 <li>The sample can miss important files. For an exact project quote, confirm the files and page counts in scope.</li>
-<li>If the solicitation states volumes, those take precedence.</li>
+<li>If a bid specifies file or page counts, use those figures for the bid.</li>
 </ul>
-<p>For a broader comparison, see the <a href="title-ii-pdf-backlog-index.html">city backlog index</a> or the <a href="title-ii-pdf-backlog-counties.html">county edition</a>.</p>
+<p>Need a priority list too? For eligible city websites, we also offer a <a href="inventory-sample.html">$1,495 inventory and priority plan</a>. The $149 credit leaves $1,346 for the same site. For other sites, <a href="request.html?service=pdf">ask for a quote</a>.</p>
+<p>For public-sector comparisons, see the <a href="title-ii-pdf-backlog-index.html">city backlog index</a> or the <a href="title-ii-pdf-backlog-counties.html">county edition</a>.</p>
 </article>
 <aside class="aside" aria-label="Related">
 <div class="card"><h2>Free tool</h2><p>Check any PDF for basic structural warning signs. It runs in your browser; nothing is uploaded.</p><a class="btn btn-ghost" href="checker.html">Open the checker</a></div>

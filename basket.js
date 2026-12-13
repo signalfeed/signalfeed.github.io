@@ -159,8 +159,8 @@
       if (custom && !allCustom) {
         add(totals, 'p', '', 'This subtotal excludes ' + quantity(custom) + ' priced by quote.');
       }
-      if (ids.some(id => catalog.get(id).price && !catalog.get(id).ready)) {
-        add(totals,'p','','For fixed-price work, timing starts when we receive payment and the agreed materials. One layout or label revision is included. We’ll email the delivery date for the full request.');
+      if (ids.some(id => catalog.get(id).price && !catalog.get(id).ready && id !== 'sizing')) {
+        add(totals,'p','','For fixed-price dashboards, analysis, briefs and infographics, timing starts after payment and receipt of agreed materials. One layout or label revision is included. We’ll email the delivery date for the full request.');
       }
       const payCount = ids.filter(id=>catalog.get(id).ready).length;
       privacy.textContent='Public links only. Omit personal, medical and confidential details.'+

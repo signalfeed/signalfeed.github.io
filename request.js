@@ -10,10 +10,14 @@
     pricing: ['5 calendar days', 'An Excel model and a two-page PDF comparing revenue at up to three discounts on one product. This doesn’t predict demand or profit.', 'Which price, sales volume, period and discounts should we compare?'],
     research: ['7 calendar days', 'Up to five published figures in Excel and a two-page PDF with one chart. We’ll confirm source availability. No interviews, paid databases or original forecasts.', 'What question should we answer? Include the market, region and time period.'],
     infographic: ['4 calendar days', 'One editable PowerPoint page, a high-resolution PNG and a PDF. One clean table with up to 50 values in one unit. No research, cleanup or custom illustration.', 'Who will see the graphic and what should they remember?'],
-    pdf: ['Written quote', 'A pre-flight check for one PDF is $49. Text-based rebuilds are quoted separately. Scans and forms are eligible for checks only.', 'Which pages need work and by when? Include the paper size and who handles final testing and approval.']
+    pdf: ['Written quote', 'A $49 report lists automated accessibility failures and whether a rebuild would help. Text-based rebuilds are quoted separately. Scans and forms are eligible for checks only.', 'Which pages need work and by when? Include the paper size and who handles final testing and approval.']
   };
   // Special requests stay distinct from paid order intake.
   const topics = {
+    sizing: ['pdf','PDF backlog estimate','$149 · 3 business days after payment','Get a workbook with PDF link counts, estimated pages and accessibility flags for one public website. We’ll confirm we can measure at least 20 PDFs before payment.', 'Which pages or folders matter most? Add any deadline or public brief.'],
+    pdfinventory: ['pdf','PDF inventory and priority plan','$1,495 · 10 business days after payment','For one eligible city website. We’ll confirm coverage and credit any $149 sizing fee for the same site. Other websites can request a custom quote.', 'What should be prioritized? Include any deadline or relevant requirements.'],
+    sizingdetails: ['pdf','PDF estimate · order details','After checkout · $149 estimate','Use your checkout email and the agreed public website. We’ll match these details to your payment. Delivery is within 3 business days of payment.', 'Include any public project link or deadline.'],
+    pdfinventorydetails: ['pdf','PDF inventory · order details','After checkout · Inventory and priority plan','Use your checkout email and the agreed city website. We’ll match these details to your payment. Delivery is within 10 business days of payment.', 'Include any public project link or deadline.'],
     snapshot: ['pdf','PDF backlog snapshot','Free · Reply within two business days','We can send the results only to an email address on the site’s own domain. We’ll let you know if we can’t measure it.', 'Any specific section of the site?'],
     partner: ['pdf','Partner pilot or batch','Written quote','Share a representative public PDF and deadline. If known, include the page range or batch size, paper size, subcontract terms, who handles final accessibility testing and who approves the work.', 'What do you need and when?'],
     report: ['pdf','PDF/UA-1 report','Free check','Send one public PDF link. The report covers automated checks and cannot establish full accessibility.', 'Anything else we should know?'],
@@ -104,7 +108,8 @@
     14: 'Compare actual sales with the volume a price change would require, then share the gap in a single chart.',
     15: 'Connect the source figures to current performance, test a change and share the decision in one visual.'
   };
-  const messageRequired = key => !['report','snapshot'].includes(key);
+  const websiteTopics = new Set(['snapshot','sizing','pdfinventory','sizingdetails','pdfinventorydetails']);
+  const messageRequired = key => key !== 'report' && !websiteTopics.has(key);
   function showScope() {
     const key = service.value;
     const [terms, description, hint] = options[key] || options.other;
@@ -120,12 +125,13 @@
     get('brief-hint').hidden = key !== 'other';
     combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;
-    get('send-label').textContent = ['report','snapshot','preflight','partner','pdf'].includes(key) ? 'Send request' : 'Request a quote';
+    get('send-label').textContent = websiteTopics.has(key) && key.endsWith('details') ? 'Send order details' :
+      websiteTopics.has(key) || ['report','preflight','partner','pdf'].includes(key) ? 'Send request' : 'Request a quote';
     message.required = messageRequired(key);
     get('message-label').textContent = key === 'other' ? 'What would you like to accomplish?' : message.required ? 'What do you need?' : 'Additional details (optional)';
     source.required = !message.required;
     get('optional').hidden = source.required;
-    get('link-label').textContent = key === 'snapshot' ? 'Public site URL' : key === 'report' ? 'Public PDF link' : 'Public link';
+    get('link-label').textContent = websiteTopics.has(key) ? 'Public website address' : key === 'report' ? 'Public PDF link' : 'Public link';
     scope.replaceChildren();
     scope.hidden = !terms;
     if (!terms) return;
