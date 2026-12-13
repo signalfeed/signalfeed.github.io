@@ -9,7 +9,7 @@
 .choices span { white-space:nowrap; color: var(--signal); }
 .choices a:hover,.choices a:focus-visible { color:var(--ink); background:var(--signal); }
 .choices a:is(:hover,:focus-visible) span { color:inherit; }
-main section { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,84px); align-items:center; padding-block:clamp(42px,6vw,84px); border-bottom:1px solid var(--line-strong); }
+main section { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,84px); align-items:start; padding-block:clamp(42px,6vw,84px); border-bottom:1px solid var(--line-strong); }
 .description p:not(.sec-index) { margin-top:16px; max-width:55ch; }
 .terms { font-weight:700; font-size:1.1rem; }
 .scope, figcaption { color:var(--ink-soft); font-size:.94rem; }
@@ -45,7 +45,8 @@ a { text-underline-offset:4px; }
 .showcase-stage figcaption { padding:15px 0 0; min-height:6.5em; }
 .showcase-rail { margin-top:12px; }
 .showcase-rail button { flex:1; min-width:0; overflow:hidden; min-height:44px; background:var(--ink); }
-.showcase-rail img { width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:0; opacity:.7; }
+/* Cloned previews keep the source image dimensions; scale both axes for thumbnails. */
+.showcase-rail img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:0; opacity:.7; }
 .showcase-rail button:is([aria-pressed="true"],:hover) img { opacity:1; }
 .showcase-rail button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--signal),0 0 0 4px var(--ink); border-color:var(--ink); }
 .showcase-rail button:focus-visible { outline:3px solid #005ab5; outline-offset:5px; }
@@ -66,7 +67,7 @@ a { text-underline-offset:4px; }
   .showcase-stage img { animation:studio-in .24s ease-out; }
   @keyframes studio-in { from { opacity:.65; transform:translateY(3px); } }
 }
-.studio-live { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,84px); align-items:center; padding-block:clamp(42px,6vw,84px); border-bottom:1px solid var(--line-strong); }
+.studio-live { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,6vw,84px); align-items:start; padding-block:clamp(42px,6vw,84px); border-bottom:1px solid var(--line-strong); }
 .studio-live section { display:block; border:0; padding:0; }
 .studio-live section[hidden], .showcase-tools button[hidden] { display:none; }
 .studio-live .showcase-tools [data-play] { font-size:.87rem; font-weight:650; min-width:60px; }

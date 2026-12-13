@@ -97,7 +97,7 @@ caption { text-align: left; color: var(--muted); font-size: 14px; padding: 0 0 8
 .article-meta { color: var(--muted); font-size: 14px; }
 .article { display: grid; grid-template-columns: minmax(0, var(--readw)) 280px; gap: 56px; padding-top: 36px; padding-bottom: 72px; }
 @media (max-width: 980px) { .article { grid-template-columns: minmax(0, 1fr); gap: 0; } .aside { order: 2; } }
-.prose { min-width: 0; }
+.prose { min-width: 0; overflow-wrap: anywhere; }
 .prose h2 { font-size: 25px; letter-spacing: -.015em; line-height: 1.25; margin: 40px 0 10px; }
 .prose h3 { font-size: 19px; margin: 28px 0 6px; }
 .prose p, .prose li { color: var(--ink-2); }

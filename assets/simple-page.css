@@ -18,7 +18,8 @@
 }
 
 .simple-bar .wrap {
-  height: 64px;
+  height: auto;
+  min-height: 64px;
 }
 
 .simple-bar .brand {
@@ -468,7 +469,7 @@
 
 @media (max-width: 720px) {
   .simple-bar .wrap {
-    height: 60px;
+    min-height: 60px;
   }
 
   .simple-back {

@@ -63,6 +63,7 @@ body::before {
 a { color: inherit; }
 
 img, svg { display: block; max-width: 100%; }
+img { height: auto; }
 
 p, h1, h2, h3, ul, ol, figure { margin: 0; }
 
