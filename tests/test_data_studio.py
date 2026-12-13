@@ -22,7 +22,9 @@ class Studio(unittest.TestCase):
             self.assertIn(f'<span>{name}</span><strong>{price}</strong>', home)
             section = studio.split(f'<section id="{target}"')[1].split('</section>')[0]
             self.assertIn(price + ' USD', section)
-            form = urlsplit(unescape(re.search(r'href="(https://docs.google.com/forms/[^"]+)"', section)[1]))
-            self.assertTrue(form.path.endswith('/viewform'))
-            self.assertEqual(parse_qs(form.query)['entry.1343052519'][0].splitlines()[0], f'{name} ({price})')
+            form = urlsplit(re.search(r'class="btn btn-primary" href="([^"]+)"', section)[1])
+            self.assertEqual(form.path, 'request.html')
+            self.assertEqual(parse_qs(form.query), {'service': [target]})
+            request = (ROOT / 'request.html').read_text()
+            self.assertIn(f'value="{target}" required>{name} <b>{price}</b>', request)
             self.assertTrue((ROOT / f'assets/studio/{target}.png').is_file())

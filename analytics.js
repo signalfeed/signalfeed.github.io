@@ -15,6 +15,8 @@
     document.documentElement.setAttribute('data-sf-internal', '1');
     return;
   }
+  // Keep all vendors off the quote form, including form interaction tracking.
+  if (document.documentElement.hasAttribute && document.documentElement.hasAttribute("data-private-request")) return;
   // A download URL establishes neither payment nor its amount. Keep it private.
   if (/^\/d(?:\/|$)/i.test(location.pathname)) return;
   window.dataLayer = window.dataLayer || [];
@@ -137,6 +139,7 @@
     var a = t.closest('a');
     if (!a) return;
     var h = a.getAttribute('href') || '';
+    if (/^\/?request\.html(?:[?#]|$)/.test(h)) { ev('project_request_open', {}); return; }
     var named = a.getAttribute('data-ga-event');
     if (named) { ev(named, { link_url: h }); return; }
     if (/^mailto:/i.test(h)) { ev('contact_click', { method: 'email' }); return; }

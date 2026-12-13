@@ -1,0 +1,153 @@
+/* A folded letter on SignalFeed's paper. Site typography and colors live in styles.css. */
+.site-head { position: static; }
+.head-inner { justify-content: space-between; flex-wrap: wrap; height: auto; min-height: 74px; padding-block: 12px; gap: 10px; }
+.head-inner > a:last-child, .request-actions a, .request-note a {
+  font: 500 .92rem/1.5 var(--sans);
+  text-underline-offset: .22em;
+}
+.request-page {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px);
+  padding-block: clamp(34px, 4vw, 72px) 72px;
+}
+.request-intro { padding-top: 1.2rem; }
+.request-intro .folio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 .8rem/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.folio::before { content: ''; width: 34px; height: 10px; background: var(--signal); border: 1.5px solid; }
+.request-intro h1 {
+  margin: 28px 0 24px;
+  font: 400 4rem/1.03 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.request-intro em { display: block; font-weight: 400; }
+.request-intro h1 + p { max-width: 36ch; font-size: clamp(1.05rem, 1.45vw, 1.25rem); color: var(--ink-soft); }
+.flight { margin-top: 2.1rem; width: min(100%, 460px); }
+.request-sheet {
+  background: var(--paper-light);
+  padding: clamp(20px, 2.5vw, 38px);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--paper-deep), 6px 7px 0 var(--line);
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#project-request { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
+#project-request fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+#project-request legend, .request-field label {
+  display: block;
+  font-weight: 650;
+  padding: 0;
+  margin-bottom: 6px;
+}
+#project-request legend { width: 100%; margin-bottom: 12px; }
+#project-request legend span { float: right; margin-top: 2px; }
+#project-request legend span, .request-field label span, .request-field p, .request-note {
+  color: var(--ink-soft);
+  font-size: .9rem;
+  font-weight: 400;
+}
+.service-grid, .request-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.service-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font: 550 .9375rem/1.35 var(--sans);
+  padding: 12px 10px;
+  min-height: 50px;
+  background: #fffefa;
+  border: 1px solid #79838a;
+  border-radius: 4px;
+}
+.service-grid label:hover { background: var(--paper-deep); }
+.service-grid label:has(:checked) {
+  background: var(--signal);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.service-grid input { width: 1.05rem; height: 1.05rem; flex: none; accent-color: var(--ink); margin: 0; }
+.service-grid b { margin-left: auto; font: 600 .9rem/1 var(--mono); }
+#request-scope:empty, #request-status:empty { display: none; }
+#request-scope, #request-status {
+  padding: 12px 16px;
+  font-size: .925rem;
+  border-left: 3px solid;
+  background: var(--paper-deep);
+}
+#request-scope strong { display: block; margin-bottom: 4px; }
+#request-scope p, #request-privacy { margin-top: 7px; }
+#request-prompt { margin-bottom: 8px; }
+.request-field input, .request-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: #fffefa;
+  border-radius: 4px;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #75818b;
+}
+.request-field textarea { resize: vertical; min-height: 100px; }
+.request-field input::placeholder { color: #52616b; }
+.request-contact { gap: 18px; }
+.request-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
+#request-submit {
+  cursor: pointer;
+  color: var(--paper-light);
+  background: var(--ink);
+  padding: 13px 20px;
+  font-weight: 600;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+#request-submit span { color: var(--signal); margin-left: 10px; }
+#request-submit:enabled:hover, #request-submit:enabled:hover span { background: var(--signal); color: var(--ink); }
+#request-submit:disabled { cursor: default; background: var(--ink-soft); }
+@media (max-width: 64rem) {
+  .request-page { grid-template-columns: minmax(0, 1fr); max-width: 710px; gap: 26px; }
+  .request-intro { position: relative; padding: 0; }
+  .request-intro h1 { margin-block: 18px; font-size: 3.25rem; }
+  .request-intro h1 + p { max-width: none; }
+  .flight { position: absolute; right: 0; top: 0; width: 34%; margin: 0; }
+  .request-intro h1 { max-width: 66%; }
+}
+@media (max-width: 39rem) {
+  .request-page { padding-top: 24px; }
+  .flight { width: 24%; max-width: 92px; top: -10px; }
+  .request-intro h1 { margin-top: 30px; max-width: none; font-size: 2.5rem; }
+  .service-grid, .request-contact { grid-template-columns: minmax(0, 1fr); }
+  .request-sheet { padding: 20px 14px; margin-inline: -7px; }
+  .request-actions { flex-direction: column; align-items: stretch; text-align: center; }
+  .request-actions a { padding-block: 10px; }
+}
+@media (max-width: 24rem) {
+  .flight { display: none; }
+  #project-request legend span { float: none; display: block; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#project-request[data-sent] > :not(#request-status) { display:none; }
+#project-request[data-sent] #request-status { background:var(--signal-soft); font-size:1.125rem; padding:24px; }
+#project-request [hidden] { display:none; }
+.request-field input { min-height:48px; }
+#request-submit { min-height:54px; line-height:1.4; }
+.service-grid label:focus-within, #project-request :focus-visible { outline:3px solid #185888; outline-offset:3px; }
+#request-example { margin-top:-12px; }
+#request-example summary { cursor:pointer; padding:10px 0; font-size:.94rem; font-weight:600; }
+#request-example img { display:block; width:100%; height:auto; border:1px solid var(--line-strong); }
+#request-example a { display:block; padding:6px 0; font-size:.9rem; text-underline-offset:3px; }
+#request-example p { font-size:.9rem; color:var(--ink-soft); margin:10px 0; }
+#project-request[data-sent] #request-status { outline-offset:4px; }

@@ -56,7 +56,7 @@ GIT_DIRTY = git_dirty()
 GA4 = f'<script src="/analytics.js?v={ver("analytics.js")}" defer></script>'
 BASE = "https://signalfeed.dev/"
 UPWORK = "https://www.upwork.com/freelancers/~019a97d6c06c1b0e74"
-PROJECT = "https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform"  # SignalFeed inquiry form (Google Form on the brand account; no account needed)
+PROJECT = "request.html"  # Branded project request and alternate form
 CONTACT = "contact.html"  # public contact page; no street address is published
 ORDER_SRC = (ROOT / "order.html").read_text()
 _inv_src = re.search(r'<script type="application/json" id="checkout-inventory">(.*?)</script>', ORDER_SRC, re.S)

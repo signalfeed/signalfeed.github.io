@@ -29,7 +29,7 @@
   .contact-note{margin-top:1.2em;font-size:.95rem;opacity:.85}
   .contact-list li{margin:.45em 0}
 </style>
-<script src="/analytics.js?v=b376e9e1" defer></script>
+<script src="/analytics.js?v=460d56e2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contact SignalFeed", "description": "How to reach SignalFeed about an order, a correction or a question.", "url": "https://signalfeed.dev/contact.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}, "publisher": {"@type": "Organization", "@id": "https://signalfeed.dev/#organization", "name": "SignalFeed", "url": "https://signalfeed.dev/", "sameAs": ["https://www.linkedin.com/company/signalfeed-dev/"]}}</script>
 <link rel="stylesheet" href="/assets/paper.css?v=72ebf5f6">
 </head>
@@ -48,7 +48,7 @@
 
     <h2>Commission a service or ask a question</h2>
     <p>A service starts with the form, not a pay button. Tell us what you need: text-based PDFs to make accessible, a data question, a custom table, or a correction to a published page. For the $49 pre-flight on one PDF, <a href="preflight.html">start on the pre-flight page</a>. You don't need an account. The form asks for an email so we can reply.</p>
-    <p><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Service%20request%3A%20">Open the SignalFeed form</a></p>
+    <p><a class="btn btn-primary" href="request.html">Request a written quote</a></p>
     <h3>What happens next</h3>
     <ol>
       <li>You send the form with a public link and your deadline.</li>
@@ -79,7 +79,7 @@
       <li>If your organization prefers to hire through Upwork, <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">SignalFeed is on Upwork</a> too.</li>
     </ul>
 
-    <p class="contact-note">Do not send personal, student or medical information. We do not need it, and we do not store it.</p>
+    <p class="contact-note">Use a reply email and public sources only. Leave out personal, student, medical and confidential details.</p>
     <p class="contact-note">Orders are covered by our <a href="data-terms.html">Data Terms</a>. We do not take card details by email.</p>
   </div>
 </main>
@@ -92,9 +92,9 @@
   var note = document.getElementById('subject-note');
   note.textContent = 'Your note is about: ' + subject;
   note.hidden = false;
-  var form = document.querySelector('a[href*="viewform"]');
+  var form = document.querySelector('a[href="request.html"]');
   if (form) {
-    var url = new URL(form.href);
+    var url = new URL("https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform");
     url.searchParams.set('entry.1343052519', detail ? subject + '\n\n' + detail : subject);
     form.href = url.href;
   }
