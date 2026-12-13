@@ -34,6 +34,8 @@
     el('reference-block').hidden = !reference;
     el('reference-name').textContent = reference ? 'Example · ' + reference : '';
     el('selection-block').hidden = !selected.length;
+    el('delivery-summary').hidden = !selected.length || !form.elements.encrypted_delivery?.checked;
+    el('delivery-summary').textContent = 'Encrypted package requested · format and password handoff to be agreed.';
     el('invoice-preview').hidden = !selected.includes('invoices');
     el('brief-summary').hidden = !reference && !selected.length;
     const list = el('selection-list');
@@ -45,6 +47,7 @@
       list.append(li);
     });
   }
+  window.sfDeliverySummary = summary;
   window.sfBriefExtras = () => {
     const result = {};
     if (reference) result.reference = reference;
@@ -70,6 +73,13 @@
           field.value='';
         }
       }
+    }
+    if (basket && build !== pane.hidden) {
+      const encrypted=el('selection-encrypted-delivery');
+      if (build) {
+        encrypted.checked=Boolean(form.elements.encrypted_delivery?.checked);
+        basket.refresh();
+      } else if (form.elements.encrypted_delivery) form.elements.encrypted_delivery.checked=encrypted.checked;
     }
     if (build && !carriedService) {
       const item=serviceItem();

@@ -57,7 +57,7 @@ function app(key, outcome, initialMessage=' Test only ') {
     addEventListener(name,fn){this.events[name]=fn;handlers[name]=fn},focus(){this.focused=true},querySelector:node,
     setAttribute(key, value){this[key]=value},querySelectorAll:()=>[],scrollIntoView(){},
     showModal(){this.open=true},close(){this.open=false},click(){this.clicked=true}};
-  const controls=Object.fromEntries(['service','message','email','website','organization','source','deadline','budget','materials','requirements'].map(k=>[k,node(k)]));
+  const controls=Object.fromEntries(['service','message','email','website','organization','source','deadline','budget','materials','requirements','encrypted_delivery'].map(k=>[k,node(k)]));
   controls.service.value='other';
   controls.message.value=initialMessage;controls.email.value='example@example.invalid';
   const boxes=[...html.matchAll(/name="output" value="([^"]+)"/g)].map(m=>({value:m[1]}));
@@ -251,6 +251,31 @@ for(let mask=1;mask<512;mask++){
   assert.match(a.node('copy-result').textContent,/Brief copied/);
   assert.equal(a.calls.length,0);
   assert(!a.form.dataset.sent);
+}
+// A delivery requirement must survive direct send, copied backup brief and download.
+{
+  assert.match(html,/name="encrypted_delivery"[^>]*type="checkbox"/);
+  const a=app('other','clipboard');
+  a.controls.encrypted_delivery.checked=true;
+  await a.node('copy-brief').events.click();
+  assert.match(a.node('copy-brief').copied,/Encrypted delivery\nRequested — confirm package format and password handoff before delivery/);
+  a.node('save-brief').events.click();
+  assert.match(await a.node('a').downloadBlob.text(),/Encrypted delivery\nRequested/);
+  assert.equal(a.calls.length,0);
+  const sent=app('dashboard',true);
+  sent.controls.encrypted_delivery.checked=true;
+  await sent.submit();
+  assert.match(sent.calls[0].encrypted_delivery,/confirm package format and password handoff/);
+  assert.match(sent.node('request-status').textContent,/Encrypted delivery was requested/);
+  const plain=app('other',true);
+  plain.controls.encrypted_delivery.checked=false;
+  await plain.submit();
+  assert(!Object.hasOwn(plain.calls[0],'encrypted_delivery'));
+  const failed=app('other','network');
+  failed.controls.encrypted_delivery.checked=true;
+  await failed.submit();
+  assert.equal(failed.controls.encrypted_delivery.checked,true);
+  assert(!failed.form.dataset.sent);
 }
 for(const result of ['network','timeout','http','bad','activate',false,'false',undefined]) {
   const a=app('pricing',result);await a.submit();

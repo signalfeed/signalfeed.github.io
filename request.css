@@ -164,3 +164,13 @@ select { appearance:none; padding-right:40px; cursor:pointer; text-overflow:elli
 #request-submit { color:var(--ink); background:transparent; border:1px solid #738988; justify-content:center; padding:10px 12px; min-height:46px; }
 #request-submit svg { display:none; }
 #request-submit:enabled:hover { background:white; }
+
+/* File requirements are part of the brief, not a password collection form. */
+.file-delivery {border:1px solid #c5d3cd; border-radius:10px; padding:11px 13px; background:#eef3ed; margin-top:10px;}
+.file-delivery p {margin:0; font-size:.86rem; line-height:1.42; color:#354e54;}
+#project-request .delivery-option,.sf-basket .delivery-option {display:flex; align-items:center; gap:10px; min-height:44px; margin:4px 0 0; font-size:.94rem; font-weight:620; cursor:pointer;}
+#project-request .delivery-option input,.sf-basket .delivery-option input {appearance:auto; flex:none; width:18px; height:18px; min-height:18px; padding:0; margin:0; accent-color:#086451;}
+#project-request .delivery-option:focus-within,.sf-basket .delivery-option:focus-within {outline:3px solid #1463a4; outline-offset:3px; border-radius:4px;}
+.file-delivery .delivery-help {font-size:.82rem; color:#435b60;}
+#delivery-summary {flex-basis:100%; font-size:.86rem; line-height:1.4; margin:7px 0 0;}
+.sf-basket .sb-delivery-agreement {font-size:.88rem; line-height:1.45; padding:11px 13px; background:#e2eee7; border-left:3px solid #086451;}

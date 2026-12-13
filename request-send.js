@@ -57,6 +57,7 @@
     include('materials', controls.materials.value);
     include('requirements', controls.requirements.value);
     include('organization', controls.organization.value);
+    if (controls.encrypted_delivery?.checked) data.encrypted_delivery = 'Requested — confirm package format and password handoff before delivery.';
     if (key === 'other') {
       const outputs = [...form.querySelectorAll('[name="output"]:checked')].map(box => box.value);
       if (outputs.length) data.outputs = outputs.join(', ');
@@ -71,7 +72,7 @@
     const labels = {
       service:'Project', basket:'Requested items (USD)', reference:'Example reference', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
       timing:'Timing', budget:'Budget', materials:'Starting materials and volume',
-      requirements:'Success criteria and requirements', organization:'Organization', email:'Reply email'
+      requirements:'Success criteria and requirements', encrypted_delivery:'Encrypted delivery', organization:'Organization', email:'Reply email'
     };
     const sections = Object.entries(labels).filter(([key]) => data[key])
       .map(([key, label]) => label + '\n' + data[key]);
@@ -158,6 +159,7 @@
     status.textContent = ['sizingdetails','pdfinventorydetails'].includes(dataKey)
       ? 'We’ll match the website details to your checkout email. You won’t be charged again here.'
       : 'We’ll reply by email within two business days. No payment was taken.';
+    if (data.encrypted_delivery) status.textContent += ' Encrypted delivery was requested. We’ll confirm the package format and password handoff before delivery.';
     status.focus();
   });
   save.hidden = false;

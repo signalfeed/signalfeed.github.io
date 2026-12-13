@@ -9,7 +9,7 @@
 <meta name="description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
 
-<link rel="stylesheet" href="request.css?v=8">
+<link rel="stylesheet" href="request.css?v=9">
 <link rel="stylesheet" href="sales-demo.css?v=1">
 <link rel="stylesheet" href="inventory-demo.css?v=1">
 <link rel="stylesheet" href="basket.css?v=5">
@@ -18,14 +18,14 @@
 <script defer src="inventory-demo.js?v=2"></script>
 <script defer src="catalog.js?v=4"></script>
 <script defer src="checkout-options.js?v=3"></script>
-<script defer src="basket.js?v=6"></script>
+<script defer src="basket.js?v=7"></script>
 <script defer src="sales-demo.js?v=3"></script>
-<script defer src="request.js?v=12"></script>
-<script defer src="studio-entry.js?v=9"></script>
+<script defer src="request.js?v=13"></script>
+<script defer src="studio-entry.js?v=10"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
-<script defer src="request-send.js?v=13"></script>
+<script defer src="request-send.js?v=14"></script>
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Start a project | SignalFeed.dev">
 <meta property="og:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
@@ -69,7 +69,7 @@
       <h2 class="sr-brief" id="brief-title" tabindex="-1">Your brief</h2>
       <div id="brief-summary" hidden>
         <div id="reference-block" hidden><span id="reference-name"></span><button id="remove-reference" type="button">Remove example</button></div>
-        <div id="selection-block" hidden><strong>Included in your quote request</strong><ul id="selection-list"></ul><button id="edit-basket" type="button">Edit selection</button>
+        <div id="selection-block" hidden><strong>Included in your quote request</strong><ul id="selection-list"></ul><p id="delivery-summary" hidden></p><button id="edit-basket" type="button">Edit selection</button>
           <a hidden id="invoice-preview" href="invoice-comparison.html" rel="noopener noreferrer" target="_blank" aria-label="See the invoice example (opens in a new tab)">See the invoice example ↗</a>
         </div>
       </div>
@@ -112,6 +112,11 @@
           <div id="budget-field"><label for="budget">Budget <small>(optional)</small></label>
             <input name="budget" id="budget" maxlength="100" placeholder="Amount and currency">
           </div>
+        </div>
+        <div class="file-delivery" id="file-delivery">
+          <p>Private project storage. Delivery to approved recipients. We’ll agree access and retention with your quote.</p>
+          <label class="delivery-option" for="encrypted-delivery"><input name="encrypted_delivery" id="encrypted-delivery" type="checkbox" value="requested" aria-describedby="delivery-help"><span>Request encrypted delivery</span></label>
+          <p class="delivery-help" id="delivery-help">We’ll confirm the package format and password handoff before delivery. Don’t enter a password here.</p>
         </div>
         <details class="extra" id="project-details">
           <summary>More project details <small>(optional)</small></summary>

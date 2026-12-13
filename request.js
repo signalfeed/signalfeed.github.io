@@ -151,6 +151,7 @@
       showScope();
       message.setCustomValidity('');
     }
+    if (e.target.name === 'encrypted_delivery' && typeof window.sfDeliverySummary === 'function') window.sfDeliverySummary();
   });
   window.addEventListener('pageshow', showScope);
   showScope();

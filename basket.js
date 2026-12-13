@@ -72,6 +72,17 @@
     email.placeholder='you@example.com';
     const privacy=add(panel,'p','sb-contact-note');
     privacy.id='selection-privacy';
+    const delivery=add(panel,'div','file-delivery');
+    add(delivery,'p','','Private project storage. Delivery to approved recipients. We’ll agree access and retention with your quote.');
+    const deliveryLabel=add(delivery,'label','delivery-option');
+    deliveryLabel.setAttribute('for','selection-encrypted-delivery');
+    const encrypted=add(deliveryLabel,'input','delivery-checkbox');
+    encrypted.type='checkbox';encrypted.id='selection-encrypted-delivery';
+    encrypted.setAttribute('aria-describedby','selection-delivery-help');
+    add(deliveryLabel,'span','','Request encrypted delivery');
+    const deliveryHelp=add(delivery,'p','delivery-help','We’ll confirm the package format and password handoff before delivery. Don’t enter a password here.');
+    deliveryHelp.id='selection-delivery-help';
+    encrypted.addEventListener('change',()=>render(encrypted.checked?'Encrypted delivery requested. ':'Encrypted delivery request removed. '));
     const receipt = add(panel, 'div', 'sb-receipt');
     const scope = add(receipt, 'div', 'sb-scope');
     scope.id = 'selection-scope';
@@ -164,7 +175,7 @@
       }
       const payCount = ids.filter(id=>catalog.get(id).ready).length;
       privacy.textContent='Public links only. Omit personal, medical and confidential details.'+
-        (payCount?' Card payment does not send this message. Add PDF notes with the file link after payment.':'');
+        (payCount && !encrypted.checked?' Card payment does not send this message. Add PDF notes with the file link after payment.':'');
       quoteLabel.textContent=n?'Review request':'Request a quote';
       quote.setAttribute('aria-label',quoteLabel.textContent);
       amount.textContent = summary;
@@ -173,10 +184,12 @@
 
       // The checkout component alone decides what is available for this selection.
       checkout.replaceChildren();
-      if (typeof window.sfCheckout === 'function') window.sfCheckout(checkout, ids);
+      if (encrypted.checked && payCount) {
+        add(checkout,'p','sb-delivery-agreement','Encrypted delivery needs a written agreement before payment. Review your request so we can confirm the format and password handoff.');
+      } else if (typeof window.sfCheckout === 'function') window.sfCheckout(checkout, ids);
     }
 
-    const controller = {items, toggle};
+    const controller = {items, toggle, refresh:()=>render()};
     mounts.set(root, controller);
     render();
     return controller;
