@@ -97,8 +97,12 @@
       <details id="request-example" hidden>
         <summary>Preview a sample</summary>
         <img alt="">
-        <p></p>
-        <a target="_blank" rel="noopener noreferrer">Open full-size sample in a new tab ↗</a>
+        <p aria-live="polite" aria-atomic="true"></p>
+        <div class="preview-controls">
+          <button id="sample-back" type="button">← Previous</button>
+          <span id="sample-position"></span>
+          <button id="sample-next" type="button">Next →</button>
+        </div>
       </details>
       <div class="request-field">
         <label for="message">What do you need?</label>

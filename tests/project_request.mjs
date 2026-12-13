@@ -36,7 +36,13 @@ for (const key of services) {
   assert.equal(a.controls.service.value,key);
   const ex=a.node('request-example');ex.open=true;a.handlers.toggle();
   assert.equal(ex.hidden,['other','pdf'].includes(key));
-  if(!ex.hidden)assert(fs.existsSync(a.node('img').src));
+  if(!ex.hidden){
+    assert(fs.existsSync(a.node('img').src));
+    const slides=new Set();
+    for(let i=0;i<5;i++){slides.add(a.node('img').src);a.handlers.click()}
+    assert.equal(slides.size,5);
+    assert.equal(a.controls.service.value,key);
+  }
   assert(a.node('request-scope').children.length);
   await Promise.all([a.submit(),a.submit()]);
   assert.equal(a.calls.length,1);assert.equal(a.calls[0].message,'Test only');

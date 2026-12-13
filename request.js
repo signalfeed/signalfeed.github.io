@@ -42,15 +42,25 @@
     "research": "Five Berkeley Lab scenarios for US data center electricity use in 2030 span 578 to 782 TWh.",
     "infographic": "This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June."
 };
+  descriptions.mix = 'In this fictional store, desk lamps account for 52.1% of revenue and 24.8% of units sold.';
+  const samples = ['dashboard', 'pricing', 'mix', 'infographic', 'research'];
   const example = document.getElementById('request-example');
+  let slide = 0;
+  function renderSlide(step) {
+    slide = (slide + step + samples.length) % samples.length;
+    const key = samples[slide];
+    example.querySelector('img').src = 'assets/studio/' + key + '.png';
+    example.querySelector('p').textContent = descriptions[key];
+    document.getElementById('sample-position').textContent = (slide + 1) + ' / ' + samples.length;
+  }
+  document.getElementById('sample-back').addEventListener('click', () => renderSlide(-1));
+  document.getElementById('sample-next').addEventListener('click', () => renderSlide(1));
   function updateExample() {
     const key = form.elements.service.value;
     example.hidden = !Object.hasOwn(descriptions, key);
     if (example.hidden || !example.open) return;
-    const src = 'assets/studio/' + key + '.png';
-    example.querySelector('img').src = src;
-    example.querySelector('p').textContent = descriptions[key];
-    example.querySelector('a').href = src;
+    slide = samples.indexOf(key);
+    renderSlide(0);
   }
   example.addEventListener('toggle', updateExample);
   function showScope() {

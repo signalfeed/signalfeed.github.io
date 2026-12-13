@@ -148,6 +148,8 @@
 #request-example { margin-top:-12px; }
 #request-example summary { cursor:pointer; padding:10px 0; font-size:.94rem; font-weight:600; }
 #request-example img { display:block; width:100%; height:auto; border:1px solid var(--line-strong); }
-#request-example a { display:block; padding:6px 0; font-size:.9rem; text-underline-offset:3px; }
+.preview-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; font-size:.875rem; }
+.preview-controls button { min-height:44px; padding:8px; background:var(--ink); color:var(--paper-light); border:1px solid var(--ink); border-radius:4px; cursor:pointer; }
+.preview-controls button:hover { background:var(--signal); color:var(--ink); }
 #request-example p { font-size:.9rem; color:var(--ink-soft); margin:10px 0; }
 #project-request[data-sent] #request-status { outline-offset:4px; }
