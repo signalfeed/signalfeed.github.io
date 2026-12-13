@@ -12,16 +12,16 @@
 <link rel="stylesheet" href="request.css?v=6">
 <link rel="stylesheet" href="sales-demo.css?v=1">
 <link rel="stylesheet" href="inventory-demo.css?v=1">
-<link rel="stylesheet" href="basket.css?v=4">
+<link rel="stylesheet" href="basket.css?v=5">
 <link rel="stylesheet" href="checkout-options.css?v=1">
-<link rel="stylesheet" href="studio-entry.css?v=4">
+<link rel="stylesheet" href="studio-entry.css?v=5">
 <script defer src="inventory-demo.js?v=2"></script>
 <script defer src="catalog.js?v=3"></script>
 <script defer src="checkout-options.js?v=2"></script>
-<script defer src="basket.js?v=4"></script>
+<script defer src="basket.js?v=5"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <script defer src="request.js?v=9"></script>
-<script defer src="studio-entry.js?v=5"></script>
+<script defer src="studio-entry.js?v=6"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
@@ -57,7 +57,7 @@
   <section class="sheet" id="request-area" tabindex="-1" aria-labelledby="page-title">
     <div class="sheet-inner">
       <div class="entry-head">
-        <h1 id="page-title">Start a <em>project.</em></h1>
+        <h1 id="page-title"><span class="start-title">Start a <em>project.</em></span><span class="review-title">Review your <em>request.</em></span></h1>
         <p>Describe the result you need or choose what to include. We’ll confirm the price and delivery date by email.</p>
       </div>
       <div class="entry-mode" id="entry-mode" role="group" aria-label="How would you like to start?" hidden>
@@ -93,7 +93,7 @@
           <label id="message-label" for="message">What would you like to accomplish?</label>
           <p id="brief-hint">Who will use it, and what should they be able to do? A few sentences are enough.</p>
           <textarea name="message" id="message" maxlength="4000" rows="4" required placeholder="For example, turn our weekly reports into a searchable website that flags what changed." aria-describedby="brief-hint request-privacy"></textarea>
-          <p id="request-privacy">A description is enough. Use only public links or fictional examples. Leave out personal, medical and confidential details.</p>
+          <p id="request-privacy">Public links only. Leave out personal, medical and confidential details.</p>
         </div>
         <div class="pair">
           <div><label for="email">Reply email</label>
@@ -112,7 +112,7 @@
           </div>
         </div>
         <details class="extra" id="project-details">
-          <summary>Add project details <small>(optional)</small></summary>
+          <summary>More project details <small>(optional)</small></summary>
           <div class="info-fields">
             <div>
               <label for="materials">What are you starting with?</label>
@@ -146,7 +146,7 @@
         </details>
         <div class="expectations">
           <strong>What happens next?</strong>
-          <p>Expect an email within two business days with a quote or the questions we need to resolve. You’ll have the scope, price and delivery date before you decide.</p>
+          <p>We’ll email a quote or questions within two business days. You decide once you have the scope, price and delivery date.</p>
         </div>
         <div class="actions">
           <button id="request-submit" type="submit" disabled><span id="send-label">Request a quote</span>

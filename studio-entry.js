@@ -73,11 +73,23 @@
     }
     el('mode-build').setAttribute('aria-pressed',String(build));
     el('mode-quote').setAttribute('aria-pressed',String(!build));
+    const area=el('request-area');
+    const reviewing=!build && selected.length>0 && form.elements.service.value==='other';
+    area.classList.toggle('choosing',build);
+    area.classList.toggle('reviewing',reviewing);
+    // Show timing and budget in place if the buyer already provided either.
+    const terms=el('project-terms'), extra=el('project-details');
+    if (reviewing && !form.elements.deadline.value && !form.elements.budget.value) {
+      extra.querySelector('.info-fields').prepend(terms);
+    } else if (extra.contains(terms)) {
+      extra.before(terms);
+    }
     pane.hidden=build;
     basketRoot.hidden=!build;
     if (focus) {
       el(build?'mode-build':'brief-title').focus({preventScroll:true});
-      mode.scrollIntoView({block:'nearest'});
+      const target=reviewing?el('brief-summary'):mode;
+      target.scrollIntoView({block:'nearest'});
     }
   }
   el('remove-reference').addEventListener('click',()=>{if(freeze())return;reference=null;summary();form.elements.message.focus()});
@@ -100,12 +112,9 @@
     filter.className='browse';
     filter.setAttribute('role','group');
     filter.setAttribute('aria-label','Filter services');
-    const guide=basketRoot.querySelector('.sb-guide');
     const names=['Reports','Analysis','Tools','PDFs'];
-    const prompts=['Select any combination. Prices in US dollars.','Select any combination. Prices in US dollars.','Choose the work you need for a written quote.','Pay for one report or include it in your request.'];
     function groupAt(i) {
       groups.forEach((group,n)=>{group.hidden=i!==n});
-      guide.textContent=prompts[i];
       [...filter.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
       transition(groups[i]);
     }

@@ -43,46 +43,55 @@
       const pick = button(row, 'sb-pick', item.title, () => toggle(item.id));
       pick.id = 'scope-' + item.id;
       add(pick, 'span', 'sb-title', item.title);
-      const cost = add(pick, 'span', 'sb-cost');
-      add(cost, 'span', 'sb-price', price(item));
-      const icon = add(cost, 'span', 'sb-icon', '+');
+      add(pick, 'span', 'sb-price', price(item));
+      const icon = add(pick, 'span', 'sb-icon', '+');
       icon.setAttribute('aria-hidden', 'true');
       choices.set(item.id, {row, pick, icon});
     }
     if (!catalog.size) guide.textContent = 'Tell us what you have in mind for a custom quote.';
 
-    const receipt = add(panel, 'div', 'sb-receipt');
-    const heading = add(receipt, 'h3', 'sb-receipt-title', 'Your selection');
-    heading.tabIndex = -1;
-    const lines = add(receipt, 'ul', 'sb-lines');
-    const totals = add(receipt, 'div', 'sb-totals');
-    const contact = add(receipt, 'div', 'sb-contact');
+    // Contact fields stay mounted even while a buyer edits or clears the list.
+    const contact = add(panel, 'div', 'sb-contact');
     const field = (id, title, tag) => {
-      const label=add(contact,'label','',title);
+      const group=add(contact,'div','sb-field');
+      const label=add(group,'label','',title);
       label.setAttribute('for',id);
-      const input=add(contact,tag);
+      const input=add(group,tag);
       input.id=id;
       input.setAttribute('aria-describedby','selection-privacy');
       return input;
     };
-    const message=field('selection-message','What should we know about your project?','textarea');
+    const message=field('selection-message','Project details and deadline','textarea');
     message.maxLength=4000;
-    message.rows=3;
-    message.placeholder='Who will use it? Include the result you need and any deadline.';
+    message.rows=2;
+    message.placeholder='For example, turn our sales files into an Excel dashboard by Friday.';
     const email=field('selection-email','Reply email','input');
     email.type='email';
     email.maxLength=254;
     email.autocomplete='email';
     email.placeholder='you@example.com';
-    const privacy=add(contact,'p','sb-contact-note');
+    const privacy=add(panel,'p','sb-contact-note');
     privacy.id='selection-privacy';
+    const receipt = add(panel, 'div', 'sb-receipt');
+    const scope = add(receipt, 'div', 'sb-scope');
+    scope.id = 'selection-scope';
+    scope.hidden = true;
+    const heading = add(scope, 'h3', 'sb-receipt-title');
+    heading.tabIndex = -1;
+    const lines = add(scope, 'ul', 'sb-lines');
+    const totals = add(scope, 'div', 'sb-totals');
     const checkout = add(panel, 'div', 'sb-checkout');
     const actions = add(panel, 'div', 'sb-actions');
-    const empty = add(actions, 'span', 'sb-empty', 'Have another idea?');
-    const review = button(actions, 'sb-review', 'Review selection', () => {
-      heading.focus({preventScroll:true});
-      heading.scrollIntoView({block:'start'});
+    const empty = add(actions, 'span', 'sb-empty', 'Prices in USD');
+    const review = button(actions, 'sb-review', 'Scope and timing', () => {
+      scope.hidden = !scope.hidden;
+      updateReview();
+      if (!scope.hidden) {
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'nearest'});
+      }
     });
+    review.setAttribute('aria-controls', scope.id);
     const count = add(review, 'span', 'sb-count');
     const amount = add(review, 'span', 'sb-amount');
     const quote = button(actions, 'sb-quote', 'Request a quote', () => onQuote(items()));
@@ -91,6 +100,12 @@
     const status = add(panel, 'span', 'sb-status');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-atomic', 'true');
+
+    function updateReview() {
+      count.textContent = scope.hidden ? quantity(selected.size) + ' · Details' : 'Hide details';
+      review.setAttribute('aria-expanded', String(!scope.hidden));
+      review.setAttribute('aria-label', count.textContent + ', ' + amount.textContent + ', scope and timing');
+    }
 
     function toggle(id) {
       if (!catalog.has(id)) return;
@@ -112,7 +127,8 @@
         pick.setAttribute('aria-pressed', String(active));
         pick.setAttribute('aria-label', (active ? 'Remove ' : 'Add ') + item.title + ', ' + price(item));
       }
-      heading.textContent='Your selection · '+quantity(n);
+      heading.textContent='Scope and timing · '+quantity(n);
+      if (!n) scope.hidden = true;
       empty.hidden = n > 0;
       receipt.hidden = review.hidden = n === 0;
       lines.replaceChildren();
@@ -144,16 +160,15 @@
         add(totals, 'p', '', 'This subtotal excludes ' + quantity(custom) + ' priced by quote.');
       }
       if (ids.some(id => catalog.get(id).price && !catalog.get(id).ready)) {
-        add(totals,'p','','For fixed-price studio work, timing starts after payment and receipt of agreed materials. One layout or label revision is included. We’ll confirm the schedule for the whole set by email.');
+        add(totals,'p','','For fixed-price work, timing starts when we receive payment and the agreed materials. One layout or label revision is included. We’ll email the delivery date for the full request.');
       }
       const payCount = ids.filter(id=>catalog.get(id).ready).length;
-      privacy.textContent='Review your message and selections before sending. Use public links only. Leave out personal, medical and confidential details.'+
-        (payCount?' Card payment does not send this message. For the PDF report, add notes with the file link after payment.':'');
+      privacy.textContent='Public links only. Omit personal, medical and confidential details.'+
+        (payCount?' Card payment does not send this message. Add PDF notes with the file link after payment.':'');
       quoteLabel.textContent=n?'Review request':'Request a quote';
       quote.setAttribute('aria-label',quoteLabel.textContent);
-      count.textContent = payCount ? (n===1 ? 'Review & pay' : 'Review & payment options') : 'Review ' + quantity(n);
       amount.textContent = summary;
-      review.setAttribute('aria-label', count.textContent + ' in your selection, ' + summary);
+      updateReview();
       if (message) status.textContent = message + (n ? quantity(n) + ', ' + summary : 'Your selection is empty.');
 
       // The checkout component alone decides what is available for this selection.
