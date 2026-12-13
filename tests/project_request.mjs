@@ -20,17 +20,20 @@ function app(key, outcome) {
     setCustomValidity(s){this.error=s},replaceChildren(){this.children=[]},append(...items){this.children.push(...items)},
     addEventListener(name,fn){this.events[name]=fn;handlers[name]=fn},focus(){this.focused=true},querySelector:node,
     showModal(){this.open=true},close(){this.open=false},click(){this.clicked=true}};
-  const controls=Object.fromEntries(['service','message','email','website','organization','source'].map(k=>[k,node(k)]));
+  const controls=Object.fromEntries(['service','message','email','website','organization','source','deadline','budget','materials','requirements'].map(k=>[k,node(k)]));
   controls.service.value='other';
   controls.message.value=' Test only ';controls.email.value='example@example.invalid';
   const boxes=[...html.matchAll(/name="output" value="([^"]+)"/g)].map(m=>({value:m[1]}));
-  assert.equal(boxes.length,4);
+  assert.equal(boxes.length,8);
   const form=node('project-request');
   Object.assign(form,{elements:controls,querySelectorAll:q=>q.endsWith(':checked')?boxes.filter(b=>b.checked):q.includes('output')?boxes:Object.values(controls),
     reportValidity:()=>!controls.message.error&&!controls.source.error&&(!controls.source.required||!!controls.source.value),
     reset(){controls.message.value=''}});
-  const context=vm.createContext({document:{getElementById:node,createElement:node},window:node('window'),location:{search:'?service='+key},
-    URLSearchParams,URL,Blob,AbortController,clearTimeout,setTimeout:fn=>setTimeout(fn,5),
+  const context=vm.createContext({document:{getElementById:node,createElement:node},window:node('window'),location:{search:key?'?service='+key:''},
+    URLSearchParams,URL:class extends URL {
+      static createObjectURL(blob){ node('a').downloadBlob=blob; return 'blob:offline'; }
+      static revokeObjectURL(){}
+    },Blob,AbortController,clearTimeout,setTimeout:fn=>setTimeout(fn,5),
     fetch:async(url,opts)=>{
       calls.push(JSON.parse(opts.body));
       assert.equal(opts.credentials,'omit');assert.equal(opts.method,'POST');assert(url.startsWith('https://formsubmit.co/ajax/'));
@@ -41,19 +44,53 @@ function app(key, outcome) {
   for (const path of ['request.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
 }
+for (const key of ['', 'other', 'invalid', 'other&topic=partner']) {
+  const a=app(key,true);
+  assert(a.node('service-offer').hidden);
+  assert(!a.node('project-terms').hidden && !a.node('budget-field').hidden);
+  assert(!a.node('brief-hint').hidden);
+  assert(a.controls.message.required && !a.controls.source.required);
+  assert(!a.calls.length);
+  await a.submit();
+  assert.equal(a.calls[0].service,'Custom project or question');
+  assert.equal(a.calls[0].email,'example@example.invalid');
+  assert(!('timing' in a.calls[0]) && !('budget' in a.calls[0]));
+}
+{
+  const a=app('',true);
+  const optional={
+    deadline:'Next quarter', budget:'USD 300–500', materials:'5 files weekly', requirements:'Opens on mobile',
+    organization:'Example Co', source:'https://example.org/'
+  };
+  for (const [key,value] of Object.entries(optional)) a.controls[key].value=' '+value+' ';
+  a.boxes[4].checked=true;
+  a.boxes[5].checked=true;
+  a.handlers.change({target:{name:'output'}});
+  assert.match(a.node('combination-note').textContent,/tailored document/);
+  a.node('save-brief').events.click();
+  assert(!a.calls.length);
+  const draft=await a.node('a').downloadBlob.text();
+  assert.match(draft,/Budget\nUSD 300–500/);
+  assert.match(draft,/Website or app, Automation/);
+  await a.submit();
+  for (const [key,value] of Object.entries(optional)) {
+    assert(draft.includes(value));
+    assert.equal(a.calls[0][({deadline:'timing',source:'public_link'})[key] || key],value);
+  }
+}
 for (const key of services) {
   const a=app(key,key==='pdf'?true:'true');
   assert.equal(a.controls.service.value,key);
   a.node('open-samples').events.click();
   assert(a.node('samples').open);
   const slides=new Set();
-  for(let i=0;i<5;i++){
+  for(let i=0;i<6;i++){
     const slide=a.node('sample-art').src;
     assert(fs.existsSync(slide));slides.add(slide);a.node('sample-next').events.click();
   }
   a.node('sample-close').events.click();
   assert(!a.node('samples').open);
-  assert.equal(slides.size,5);
+  assert.equal(slides.size,6);
   assert.equal(a.controls.service.value,key);
   if(key!=='other') assert(a.node('request-scope').children.length);
   a.node('save-brief').events.click();assert(a.node('a').clicked);assert(!a.calls.length);
@@ -65,14 +102,17 @@ for (const key of services) {
 for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   const a=app(service+'&topic='+topic,true);
   assert.equal(a.controls.service.value,topic);
+  assert(!a.node('service-offer').hidden);
+  a.controls.deadline.value='This month';
   if (['snapshot','report'].includes(topic)) {
     a.controls.message.value='';await a.submit();assert.equal(a.calls.length,0);
     a.controls.source.value='https://example.org/';
   }
   await a.submit();assert.equal(a.calls.length,1);
   assert(!a.calls[0].service.startsWith('Custom'));
+  assert.equal('timing' in a.calls[0],!['report','snapshot'].includes(topic));
 }
-for(let mask=1;mask<16;mask++){
+for(let mask=1;mask<256;mask++){
   const a=app('other',true);
   a.boxes.forEach((box,i)=>box.checked=!!(mask&(1<<i)));
   a.handlers.change({target:{name:'output'}});
@@ -90,12 +130,12 @@ for(const [field,value] of [['source','javascript:test'],['source','https://a:b@
   const a=app('dashboard',true);a.controls[field].value=value;await a.submit();assert.equal(a.calls.length,0);
 }
 const a=app('invalid',true);assert.equal(a.controls.service.value,'other');
-a.boxes[0].checked=true;
+a.boxes[0].checked=true;a.controls.budget.value='hidden budget';
 a.controls.service.value='pricing';a.handlers.change({target:{name:'service'}});
 assert.match(a.node('request-scope').children[0].textContent,/5 calendar days/);
 assert.equal(a.controls.message.value,' Test only ');
-await a.submit();assert(!('outputs' in a.calls[0]));
+await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls[0]));
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified direct routes, all 15 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified direct routes, all 255 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

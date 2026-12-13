@@ -36,9 +36,19 @@
     if (!Object.hasOwn(services, key)) return null;
     const data = {
       service: services[key], email: controls.email.value.trim(),
-      message: controls.message.value.trim(), organization: controls.organization.value.trim(),
-      public_link: controls.source.value.trim()
+      message: controls.message.value.trim()
     };
+    const include = (field, value) => {
+      if (value.trim()) data[field] = value.trim();
+    };
+    include('public_link', controls.source.value);
+    if (!document.getElementById('project-terms').hidden) {
+      include('timing', controls.deadline.value);
+      if (!document.getElementById('budget-field').hidden) include('budget', controls.budget.value);
+    }
+    include('materials', controls.materials.value);
+    include('requirements', controls.requirements.value);
+    include('organization', controls.organization.value);
     if (key === 'other') {
       const outputs = [...form.querySelectorAll('[name="output"]:checked')].map(box => box.value);
       if (outputs.length) data.outputs = outputs.join(', ');
@@ -49,7 +59,14 @@
   save.addEventListener('click', () => {
     const data = brief();
     if (!data) return;
-    const text = ['SignalFeed.dev — Project brief',data.service,data.outputs,data.message,data.public_link,data.organization,data.email].filter(Boolean).join('\n\n');
+    const labels = {
+      service:'Project', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
+      timing:'Timing', budget:'Budget', materials:'Starting materials and volume',
+      requirements:'Success criteria and requirements', organization:'Organization', email:'Reply email'
+    };
+    const sections = Object.entries(labels).filter(([key]) => data[key])
+      .map(([key, label]) => label + '\n' + data[key]);
+    const text = ['SignalFeed.dev — Project brief', ...sections].join('\n\n');
     const link = document.createElement('a');
     link.download = 'SignalFeed-project-brief.txt';
     link.href = URL.createObjectURL(new Blob([text+'\n'], {type:'text/plain;charset=utf-8'}));

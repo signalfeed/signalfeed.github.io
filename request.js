@@ -5,11 +5,11 @@
   const params = new URLSearchParams(location.search);
   const scope = get('request-scope');
   const options = {
-    other: ['', '', 'What would you like back, who will use it and when do you need it?'],
-    dashboard: ['5 calendar days', 'An editable Excel dashboard and update guide for one clean table. Up to 300 rows, one year, four products, four regions and one currency. No cleanup, macros or live connections.', 'What should the dashboard answer? Include row, product and region counts and any deadline.'],
-    pricing: ['5 calendar days', 'An Excel model and a two-page PDF comparing revenue at up to three discounts on one product. This doesn’t predict demand or profit.', 'Which price, sales volume, period and discounts should we compare? Include any deadline.'],
-    research: ['7 calendar days', 'Up to five published figures in Excel and a two-page PDF with one chart. We’ll confirm source availability. No interviews, paid databases or original forecasts.', 'What question should we answer? Include the market, region, time period and any deadline.'],
-    infographic: ['4 calendar days', 'One editable PowerPoint page, a high-resolution PNG and a PDF. One clean table with up to 50 values in one unit. No research, cleanup or custom illustration.', 'Who will see the graphic and what should they remember? Include any deadline.'],
+    other: ['', '', 'For example, turn our weekly reports into a searchable website that flags what changed.'],
+    dashboard: ['5 calendar days', 'An editable Excel dashboard and update guide for one clean table. Up to 300 rows, one year, four products, four regions and one currency. No cleanup, macros or live connections.', 'What should the dashboard answer? Include row, product and region counts.'],
+    pricing: ['5 calendar days', 'An Excel model and a two-page PDF comparing revenue at up to three discounts on one product. This doesn’t predict demand or profit.', 'Which price, sales volume, period and discounts should we compare?'],
+    research: ['7 calendar days', 'Up to five published figures in Excel and a two-page PDF with one chart. We’ll confirm source availability. No interviews, paid databases or original forecasts.', 'What question should we answer? Include the market, region and time period.'],
+    infographic: ['4 calendar days', 'One editable PowerPoint page, a high-resolution PNG and a PDF. One clean table with up to 50 values in one unit. No research, cleanup or custom illustration.', 'Who will see the graphic and what should they remember?'],
     pdf: ['Written quote', 'A pre-flight check for one PDF is $49. Text-based rebuilds are quoted separately. Scans and forms are eligible for checks only.', 'Which pages need work and by when? Include the paper size and who handles final testing and approval.']
   };
   // Special requests stay distinct from paid order intake.
@@ -33,6 +33,7 @@
     service.append(extra);
     service.value = topic;
   }
+  get('service-offer').hidden = service.value === 'other';
   if (requested === 'other' && !topic && !message.value) {
     const field = (name, max) => (params.get(name) || '').replace(/[\x00-\x09\x0b-\x1f<>\x7f]/g, ' ').trim().slice(0,max);
     message.value = [field('subject',180), field('body',1500)].filter(Boolean).join('\n\n');
@@ -45,7 +46,30 @@
   const combo = get('combinations');
   const note = get('combination-note');
   const intro = note.textContent;
+  // Each pair describes an idea, never an automatic quote or a promise of fit.
   const combinations = {
+    17:'Turn rows of public records into a site visitors can search by topic or date.',
+    18:'Give visitors a dashboard where they can filter the figures that matter to them.',
+    20:'Let visitors try different assumptions in a calculator and compare outcomes.',
+    24:'Build an interactive graphic that lets readers explore the details behind a headline.',
+    33:'Combine recurring exports into one table and flag rows that need attention.',
+    34:'Refresh a dashboard when a new file arrives and highlight the changes.',
+    36:'Rerun a forecast with new inputs and flag assumptions that moved.',
+    40:'Turn each new reporting period into a chart with the same scale and labels.',
+    48:'Give visitors a simple form that turns their answers into a tailored document.',
+    65:'Collect comparable public figures alongside the source and date for each one.',
+    66:'Compare markets on a dashboard with a source behind each figure.',
+    68:'Use published benchmarks to choose assumptions for a scenario model.',
+    72:'Turn a research question into a visual with sources readers can check.',
+    80:'Publish a searchable guide that links each finding to its original source.',
+    96:'Track changes to public notices and summarize the new information.',
+    129:'Pair a short report with the editable source table behind it.',
+    130:'Keep a dashboard for exploration and a concise presentation for the decision.',
+    132:'Explain which assumption changes the recommendation in a short decision brief.',
+    136:'Use one visual to summarize a longer report for readers with less time.',
+    144:'Turn a long guide into a searchable site with a printable companion.',
+    160:'Convert recurring submissions into consistent reports with exceptions flagged.',
+    192:'Turn conflicting public sources into a briefing that explains where they disagree.',
     3: 'Trace a spike in your dashboard back to the rows that explain it.',
     5: 'Pair a price model with a source table so you can check every assumption before changing a price.',
     6: 'See the extra sales a discount would require alongside the volume you actually sell.',
@@ -58,17 +82,24 @@
     14: 'Compare actual sales with the volume a price change would require, then share the gap in a single chart.',
     15: 'Connect the source figures to current performance, test a change and share the decision in one visual.'
   };
+  const messageRequired = key => !['report','snapshot'].includes(key);
   function showScope() {
     const key = service.value;
     const [terms, description, hint] = options[key] || options.other;
     combo.hidden = key !== 'other';
     if (combo.hidden) combo.open = false;
     const mask = outputs.reduce((n, box, i) => box.checked ? n | (1 << i) : n, 0);
-    note.textContent = combinations[mask] ? combinations[mask] + ' We’ll quote the combination by email.' : intro;
-    combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + outputs.filter(o=>o.checked).length + ')' : 'Explore combinations';
+    const chosen = outputs.filter(box => box.checked);
+    const pair = outputs.reduce((result, box, i) => box.checked && chosen.indexOf(box) < 2 ? result | (1 << i) : result, 0);
+    const idea = combinations[mask] || combinations[pair];
+    note.textContent = idea ? idea + ' We’ll confirm fit and quote your full request by email.' : intro;
+    get('project-terms').hidden = !messageRequired(key);
+    get('budget-field').hidden = !['other', 'partner', 'pdf'].includes(key);
+    get('brief-hint').hidden = key !== 'other';
+    combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;
-    message.required = !['report','snapshot'].includes(key);
-    get('message-label').textContent = message.required ? 'What do you need?' : 'Additional details (optional)';
+    message.required = messageRequired(key);
+    get('message-label').textContent = key === 'other' ? 'What would you like to accomplish?' : message.required ? 'What do you need?' : 'Additional details (optional)';
     source.required = !message.required;
     get('optional').hidden = source.required;
     get('link-label').textContent = key === 'snapshot' ? 'Public site URL' : key === 'report' ? 'Public PDF link' : 'Public link';
@@ -99,7 +130,8 @@
     "infographic": "This fictional example shows lamp revenue rising from 33% of sales in May to 74% in June."
 };
   descriptions.mix = 'In this fictional store, desk lamps account for 52.1% of revenue and 24.8% of units sold.';
-  const samples = ['dashboard', 'pricing', 'mix', 'infographic', 'research'];
+  descriptions.city = 'Concept illustration of a fictional city and its transit connections.';
+  const samples = ['city', 'dashboard', 'pricing', 'mix', 'infographic', 'research'];
   form.dataset.ready = 'true';
   const dialog = get('samples');
   const open = get('open-samples');
@@ -108,7 +140,7 @@
   function show(step) {
     slide = (slide + step + samples.length) % samples.length;
     const key = samples[slide];
-    get('sample-art').src = 'assets/studio/' + key + '.png';
+    get('sample-art').src = key === 'city' ? 'assets/studio/night-network.webp' : 'assets/studio/' + key + '.png';
     get('sample-text').textContent = descriptions[key];
     get('sample-position').textContent = 'Sample ' + (slide + 1) + ' of ' + samples.length;
   }
