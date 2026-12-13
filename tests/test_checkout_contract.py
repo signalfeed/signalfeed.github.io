@@ -1,6 +1,7 @@
 import ast
 import json
 import re
+import subprocess
 import unittest
 from copy import deepcopy
 from pathlib import Path
@@ -11,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class OfflineCheckoutTests(unittest.TestCase):
+    def test_actual_basket_checkout_matrix(self):
+        subprocess.run(['node', str(ROOT / 'tests/checkout_matrix.mjs')], cwd=ROOT, check=True, timeout=60)
+
     def test_reviewed_inventory_and_drift(self):
         source = (ROOT / 'order.html').read_text()
         inventory = json.loads(re.search(r'id="checkout-inventory">(.*?)</script>', source, re.S)[1])

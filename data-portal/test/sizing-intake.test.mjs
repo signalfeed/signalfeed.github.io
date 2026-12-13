@@ -139,11 +139,20 @@ test("the live intake verifies the Stripe session and writes the record", async 
   } finally { fixture.restoreFetch(); }
 });
 
-test("the live intake rejects an unqualified city and a wrong amount", async () => {
+test("the live intake rejects unqualified, unpaid and mismatched payments", async () => {
   for (const [label, options, expected] of [
     ["unqualified city", { sessionOverrides: { client_reference_id: "not-a-city" } }, 403],
+    ["withdrawn city", { sessionOverrides: { client_reference_id: "casa-grande-q79889" } }, 403],
     ["wrong amount", { sessionOverrides: { amount_total: 4900, amount_subtotal: 4900 } }, 403],
-    ["unpaid", { sessionOverrides: { payment_status: "unpaid" } }, 403]
+    ["unpaid", { sessionOverrides: { payment_status: "unpaid" } }, 403],
+    ["unfinished checkout", { sessionOverrides: { status: "open" } }, 403],
+    ["expired checkout", { sessionOverrides: { status: "expired" } }, 403],
+    ["wrong payment link", { sessionOverrides: { payment_link: "plink_unrelated" } }, 403],
+    ["wrong currency", { sessionOverrides: { currency: "eur" } }, 403],
+    ["wrong quantity", { lineItemOverrides: { quantity: 2 } }, 403],
+    ["wrong product", { lineItemOverrides: { price: { ...lineItems.data[0].price, product: "prod_unrelated" } } }, 403],
+    ["wrong price", { lineItemOverrides: { price: { ...lineItems.data[0].price, id: "price_unrelated" } } }, 403],
+    ["subscription", { lineItemOverrides: { price: { ...lineItems.data[0].price, type: "recurring" } } }, 403]
   ]) {
     const fixture = makeFixture(options);
     try {
@@ -165,8 +174,32 @@ test("the live intake accepts only a live session id", async () => {
 
 test("the shared city list matches the public gate exactly", () => {
   const gate = JSON.parse(fs.readFileSync(new URL("../../data/sizing-qualified.json", import.meta.url), "utf8"));
-  const expected = Object.fromEntries(gate.cities.map(city => [city.slug, city.city]));
+  const expected = Object.fromEntries(gate.cities.filter(city => city.qualified === true && city.crawl_status === "ok" &&
+    Number(city.pdf_links_found) >= 20 && city.address_on_city_domain === true).map(city => [city.slug, city.city]));
   assert.deepEqual(SIZING_CITIES, expected);
+  assert(!Object.hasOwn(SIZING_CITIES, "casa-grande-q79889"), "A withdrawn eligibility flag must disable paid intake too");
+});
+
+test("every city offered checkout records its verified payment once", async () => {
+  const gate = JSON.parse(fs.readFileSync(new URL("../../data/sizing-qualified.json", import.meta.url), "utf8"));
+  const offered = gate.cities.filter(city => city.qualified === true && city.crawl_status === "ok" &&
+    Number(city.pdf_links_found) >= 20 && city.address_on_city_domain === true);
+  assert(offered.length > 23, "Exercise the expanded eligibility source, not the former copied list");
+  for (const city of offered) {
+    const fixture = makeFixture({ sessionOverrides: { client_reference_id: city.slug } });
+    try {
+      const response = await call(fixture.env, `/api/sizing-intake?session_id=${sessionId}`);
+      assert.equal(response.status, 200, city.slug);
+      const data = await response.json();
+      assert.equal(data.record.city, city.city);
+      assert.equal(data.record.city_slug, city.slug);
+      assert.equal(data.record.amount_cents, 14900);
+      assert.equal(data.record.status, "paid_live");
+      const again = await call(fixture.env, `/api/sizing-intake?session_id=${sessionId}`);
+      assert.equal((await again.json()).record.order_reference, data.record.order_reference);
+      assert.equal(fixture.db.rows.size, 1, city.slug);
+    } finally { fixture.restoreFetch(); }
+  }
 });
 
 test("generated-style session ids with dashes and underscores are valid", () => {

@@ -1,140 +1,98 @@
-"""B11: pin the live FormSubmit intake to the Delivery field contract.
+"""Pin the migrated paid-intake fields to the first-party native/API contract.
 
-delivery/49-intake-fields.json (Make.Money, Delivery) is the only definition of
-the form's fields, controls, required flags, values and bounds. This test reads
-that file and checks preflight-intake.html against it, so a renamed or dropped
-field fails here instead of in a paid order.
-
-The contract lives in the operations repo. Set SIGNALFEED_CONTRACT when it is
-somewhere else. Without the file this class skips; the Make.Money suite always
-enforces the same contract.
+The former optional external FormSubmit schema used different names. This
+explicit contract keeps every paid-order detail while requiring names the
+shared durable receiver actually accepts; no external fixture is needed.
 """
-import json
-import os
-import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = (ROOT / "preflight-intake.html").read_text()
-BOUND_ATTRS = {"minimum": "min", "maximum": "max", "step": "step"}
+HTML = (ROOT / 'preflight-intake.html').read_text()
+SCRIPT = (ROOT / 'preflight-intake.js').read_text()
+SERVICE = 'Paid PDF pre-flight details ($49)'
+ENTRY = 'Paid pre-flight intake; materials = PDF page count; payment claimed, verify Stripe receipt'
+CONSENT = 'I confirm this is one public PDF of 1–200 pages with no personal, student, medical or confidential information. I understand this sends a link, not the file, and payment is verified separately.'
+EXPECTED = {
+    'service': ('input', {'type':'hidden', 'value':SERVICE}, False),
+    'entry': ('input', {'type':'hidden', 'value':ENTRY}, False),
+    'website': ('input', {'type':'text', 'hidden':None, 'autocomplete':'off'}, False),
+    'organization': ('input', {'type':'text', 'maxlength':'120'}, False),
+    'email': ('input', {'type':'email', 'maxlength':'254'}, True),
+    'reference': ('input', {'type':'text', 'maxlength':'500'}, False),
+    'materials': ('input', {'type':'number', 'min':'1', 'max':'200', 'step':'1'}, True),
+    'source': ('input', {'type':'url', 'maxlength':'1000'}, True),
+    'message': ('textarea', {'maxlength':'4000'}, False),
+    'requirements': ('input', {'type':'checkbox', 'value':CONSENT}, True),
+}
 
 
-def contract_candidates():
-    env = os.environ.get("SIGNALFEED_CONTRACT")
-    if env:
-        yield Path(env)
-    yield ROOT / "delivery" / "49-intake-fields.json"
-    yield ROOT.parent / "Make.Money" / "delivery" / "49-intake-fields.json"
-    yield Path.home() / "Documents" / "ChatGPT" / "Make.Money" / "delivery" / "49-intake-fields.json"
+class IntakeParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.fields = {}
+        self.form = None
+        self.active = False
+        self.submit = None
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == 'form' and values.get('id') == 'preflight-intake':
+            self.active = True
+            self.form = values
+        if self.active and tag in ('input', 'textarea') and 'name' in values:
+            self.fields.setdefault(values['name'], []).append((tag, values))
+        if self.active and tag == 'button' and values.get('type') == 'submit':
+            self.submit = values
+
+    def handle_endtag(self, tag):
+        if tag == 'form':
+            self.active = False
 
 
-def load_live_form():
-    for path in contract_candidates():
-        if path.is_file():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if "live_form" in data:
-                return data["live_form"]
-    return None
+class PreflightFieldContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.parsed = IntakeParser()
+        cls.parsed.feed(HTML)
 
+    def test_native_endpoint_and_enabled_submit(self):
+        self.assertEqual(self.parsed.form['action'], 'https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/project-request-form')
+        self.assertEqual(self.parsed.form['method'].lower(), 'post')
+        self.assertNotIn('disabled', self.parsed.submit)
 
-LIVE = load_live_form()
-
-
-def named_tags():
-    found = {}
-    for tag in re.findall(r"<(?:input|textarea)\b[^>]*>", HTML):
-        match = re.search(r'name="([^"]+)"', tag)
-        if match:
-            found.setdefault(match.group(1), []).append(tag)
-    return found
-
-
-class FormBehaviourTest(unittest.TestCase):
-    """Behavior the field names do not cover."""
-
-    def test_form_posts_directly_to_formsubmit(self):
-        self.assertIn('action="https://formsubmit.co/', HTML)
-        self.assertIn('method="POST"', HTML)
-
-    def test_confirmation_only_after_formsubmit_accepts(self):
-        self.assertIn("payload.success !== true", HTML)
-        self.assertIn("payload.success !== 'true'", HTML)
-        self.assertIn("if (!response.ok", HTML)
-        self.assertIn("accepted = true", HTML)
-        self.assertIn("if (accepted)", HTML)
-        self.assertIn("var nextPage = 'preflight-received.html'", HTML)
-        self.assertLess(
-            HTML.index("if (accepted)"),
-            HTML.index("window.location.assign(nextPage)"),
-        )
-        self.assertNotIn("mode: 'no-cors'", HTML)
-        self.assertNotIn("form.submit()", HTML)
-
-    def test_failure_keeps_details_and_offers_retry_and_fallback(self):
-        self.assertIn('id="intake-error"', HTML)
-        self.assertIn('id="intake-retry"', HTML)
-        self.assertIn("Your details are still on this page", HTML)
-        self.assertIn("docs.google.com/forms", HTML)
-        self.assertIn("TIMEOUT_MS = 15000", HTML)
-        self.assertIn("AbortController", HTML)
-
-    def test_refund_path_wording_is_kept(self):
-        self.assertIn(
-            "If we cannot open it, it has personal information, or it is over 200 pages, we refund the $49, minus processing fees.",
-            HTML,
-        )
-
-    def test_page_count_script_matches_the_contract_bounds(self):
-        if not LIVE:
-            self.skipTest("delivery/49-intake-fields.json not found; set SIGNALFEED_CONTRACT")
-        spec = LIVE["fields"]["page_count"]
-        low, high = spec["minimum"], spec["maximum"]
-        self.assertIn(f"pages < {low} || pages > {high}", HTML)
-        self.assertIn(f"Enter a whole number from {low} to {high}", HTML)
-
-
-@unittest.skipUnless(LIVE, "delivery/49-intake-fields.json not found; set SIGNALFEED_CONTRACT")
-class LiveIntakeContractTest(unittest.TestCase):
-    def test_form_posts_to_the_contract_action_and_endpoint(self):
-        self.assertIn(f'action="{LIVE["form_action"]}"', HTML)
-        self.assertIn(f"'{LIVE['endpoint']}'", HTML)
-
-    def test_every_live_field_matches_the_contract(self):
-        tags = named_tags()
-        for name, spec in LIVE["fields"].items():
+    def test_every_field_and_no_unsupported_control(self):
+        self.assertEqual(set(self.parsed.fields), set(EXPECTED))
+        for name, (tag, attrs, required) in EXPECTED.items():
             with self.subTest(field=name):
-                self.assertIn(name, tags, f"missing form field {name}")
-                tag = tags[name][0]
-                if spec["html_type"] == "textarea":
-                    self.assertTrue(tag.startswith("<textarea"), tag)
-                else:
-                    self.assertIn(f'type="{spec["html_type"]}"', tag, tag)
-                self.assertEqual("required" in tag, spec["required"], f"{name}: required flag changed")
-                if spec.get("value") is not None:
-                    self.assertIn(f'value="{spec["value"]}"', tag, tag)
-                for attr, value in spec.get("attrs", {}).items():
-                    self.assertIn(f'{attr}="{value}"', tag, tag)
-                for key, attr in BOUND_ATTRS.items():
-                    if key in spec:
-                        self.assertIn(f'{attr}="{spec[key]}"', tag, tag)
+                matches = self.parsed.fields[name]
+                self.assertEqual(len(matches), 1)
+                actual_tag, actual = matches[0]
+                self.assertEqual(actual_tag, tag)
+                self.assertEqual('required' in actual, required)
+                for key, value in attrs.items():
+                    self.assertIn(key, actual)
+                    self.assertEqual(actual[key], value)
 
-    def test_every_named_field_is_in_the_contract(self):
-        allowed = set(LIVE["fields"]) | set(LIVE["controls"])
-        self.assertEqual(set(named_tags()) - allowed, set(), "a new form field needs a contract entry")
+    def test_payment_consent_and_scope_remain_explicit(self):
+        self.assertIn(SERVICE, SCRIPT)
+        self.assertIn(ENTRY, SCRIPT)
+        self.assertIn(CONSENT, HTML)
+        self.assertIn('this form does not verify payment', HTML)
+        self.assertIn('still need to verify the Stripe payment', HTML)
+        self.assertIn('up to 200 pages', HTML)
+        self.assertIn('not a conformance certificate or a screen-reader test', HTML)
+        self.assertIn('full refund minus processing fees even after delivery', HTML)
 
-    def test_control_fields_match_the_contract(self):
-        tags = named_tags()
-        for name, spec in LIVE["controls"].items():
-            with self.subTest(control=name):
-                self.assertIn(name, tags, f"missing form control {name}")
-                tag = tags[name][0]
-                self.assertIn(f'type="{spec["html_type"]}"', tag, tag)
-                if spec.get("value") is not None:
-                    self.assertIn(f'value="{spec["value"]}"', tag, tag)
-                for attr, value in spec.get("attrs", {}).items():
-                    self.assertIn(f'{attr}="{value}"', tag, tag)
+    def test_enhancement_is_verified_and_never_navigates_to_a_provider(self):
+        self.assertIn('intake-client.js?v=2', HTML)
+        self.assertIn('await window.sfIntake.send(data,attempt.request_id', SCRIPT)
+        self.assertLess(SCRIPT.index('await window.sfIntake.send('), SCRIPT.index("form.dataset.sent='true'"))
+        for forbidden in ('formsubmit.co', 'docs.google.com/forms', 'window.open', 'window.location', 'mode: \'no-cors\''):
+            self.assertNotIn(forbidden, HTML + SCRIPT)
+        self.assertIn('data-private-request', HTML)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()

@@ -75,7 +75,7 @@ async function token(uid = userId, overrides = {}) {
 
 function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false,
   tier = nationalTier, reference = userId, extraScopes = [] } = {}) {
-  const state = { entitlements: new Map(), events: new Set(), stripeCalls: [] };
+  const state = { entitlements: new Map(), events: new Set(), stripeCalls: [], captures: [], captureTable:false };
   const dbAsset = { ...asset };
   const db = {
     prepare(sql) {
@@ -102,6 +102,15 @@ function setup({ charge = {}, session = {}, lineItem = {}, stripeFailure = false
           throw new Error(`Unexpected D1 first(): ${sql}`);
         },
         async run() {
+          if (sql.includes("CREATE TABLE IF NOT EXISTS webhook_capture")) {
+            state.captureTable=true;
+            return {success:true};
+          }
+          if (sql.includes("INSERT INTO webhook_capture")) {
+            assert(state.captureTable);
+            state.captures.push({received_at:values[0],signature:values[1],body:values[2]});
+            return {success:true};
+          }
           if (sql.includes("INSERT OR IGNORE INTO purchase_entitlements")) {
             if (!state.entitlements.has(values[0])) state.entitlements.set(values[0], {
               stripe_session_id: values[0], user_id: values[1], asset_id: values[2],
@@ -273,6 +282,65 @@ test("another account cannot claim a checkout session", async () => {
   } finally { fixture.restoreFetch(); }
 });
 
+for (const [tier,reference] of [
+  [nationalTier,userId],
+  [stateTier,`${userId}|state|Texas`],
+  [cityTier,`${userId}|city|Texas|Example City`]
+]) for (const paymentStatus of ["no_payment_required","paid"]) {
+  test(`production full-discount ${tier.tier_id} checkout stays active with ${paymentStatus} and no intent`,async()=>{
+    const fixture=setup({tier,reference,session:{payment_status:paymentStatus,payment_intent:null,
+      amount_total:0,total_details:{amount_discount:tier.price_cents}}});
+    try {
+      const access=await call(fixture.env,"/api/access",{method:"POST",bearer:await token(),body:{sessionId}});
+      assert.equal(access.status,200);
+      assert.equal((await access.json()).tierId,tier.tier_id);
+      const records=await call(fixture.env,"/api/records",{bearer:await token()});
+      assert.equal(records.status,200,'A live recheck must not revoke an existing fully discounted purchase');
+      assert.equal(fixture.state.entitlements.get(sessionId).status,"active");
+      assert(!fixture.state.stripeCalls.some(path=>path.startsWith('/v1/payment_intents/')));
+    } finally {fixture.restoreFetch();}
+  });
+}
+
+for (const [label,session,lineItem] of [
+  ['partial discount',{amount_total:9900,total_details:{amount_discount:10000}},{}],
+  ['incorrect full discount',{amount_total:0,total_details:{amount_discount:19899}},{}],
+  ['missing discount',{amount_total:0,total_details:{}},{}],
+  ['incorrect subtotal',{amount_total:0,amount_subtotal:19899,total_details:{amount_discount:19900}},{}],
+  ['unpaid discounted session',{amount_total:0,payment_status:'unpaid',total_details:{amount_discount:19900}},{}],
+  ['wrong discounted product',{amount_total:0,total_details:{amount_discount:19900}},{price:{id:'price_wrong',product:'prod_wrong'}}],
+  ['full-price session without intent',{amount_total:19900,payment_status:'paid',total_details:{amount_discount:0}},{}]
+]) {
+  test(`production discount gate rejects ${label}`,async()=>{
+    const fixture=setup({session:{payment_status:'no_payment_required',payment_intent:null,...session},lineItem});
+    try {
+      const response=await call(fixture.env,'/api/access',{method:'POST',bearer:await token(),body:{sessionId}});
+      assert.equal(response.status,403);
+      assert.equal(fixture.state.entitlements.size,0);
+    } finally {fixture.restoreFetch();}
+  });
+}
+
+test('production webhook capture retains the exact raw body and signature without granting access',async()=>{
+  const fixture=setup();
+  try {
+    const raw='{ "type": "internal.capture.fixture", "literal": "\\n & café" }';
+    const signature='t=1797180000,v1=local-capture-fixture';
+    const captured=await call(fixture.env,'/api/webhook-capture',{method:'POST',origin:null,body:raw,
+      headers:{'Stripe-Signature':signature}});
+    assert.equal(captured.status,200);
+    assert.equal(await captured.text(),'');
+    assert.equal(fixture.state.captures.length,1);
+    assert.equal(fixture.state.captures[0].body,raw);
+    assert.equal(fixture.state.captures[0].signature,signature);
+    assert(Number.isFinite(Date.parse(fixture.state.captures[0].received_at)));
+    assert.equal(fixture.state.entitlements.size,0);
+    assert.equal(fixture.state.events.size,0);
+    assert.equal(fixture.state.stripeCalls.length,0);
+    assert.equal((await call(fixture.env,'/api/webhook-capture')).status,404);
+  } finally {fixture.restoreFetch();}
+});
+
 test("a city scope must match the tier", async () => {
   const fixture = setup({ tier: stateTier, reference: `${userId}|city|Texas|Example City` });
   try {
@@ -343,6 +411,22 @@ test("valid state webhook records the state scope", async () => {
     assert.equal(fixture.state.entitlements.get(sessionId).scope_type, "state");
     assert.equal(fixture.state.entitlements.get(sessionId).scope_value, "Texas");
   } finally { fixture.restoreFetch(); }
+});
+
+test('a signed production full-discount webhook grants the matching account without an intent',async()=>{
+  const fixture=setup({session:{amount_total:0,payment_status:'no_payment_required',payment_intent:null,
+    total_details:{amount_discount:nationalTier.price_cents}}});
+  try {
+    const event={id:'evt_full_discount_fixture',type:'checkout.session.completed',livemode:true,
+      data:{object:{id:sessionId,client_reference_id:userId}}};
+    const signed=await signedWebhook(event);
+    const response=await call(fixture.env,'/api/stripe-webhook',{method:'POST',body:signed.raw,
+      headers:{'Stripe-Signature':signed.header}});
+    assert.equal(response.status,200);
+    assert.equal(fixture.state.entitlements.get(sessionId).status,'active');
+    assert.equal(fixture.state.events.size,1);
+    assert(!fixture.state.stripeCalls.some(path=>path.startsWith('/v1/payment_intents/')));
+  } finally {fixture.restoreFetch();}
 });
 
 test("Stripe permission failures are retried instead of acknowledged as completed events", async () => {

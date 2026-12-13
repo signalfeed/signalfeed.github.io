@@ -1,0 +1,129 @@
+{
+  "verified_on": "2026-12-13",
+  "method": "Read-only Stripe API GET via the existing signalfeed account. No checkout sessions, payment intents, charges or orders created.",
+  "operations": [
+    "GetPaymentLinks with expanded data.line_items",
+    "GetPaymentLinksPaymentLinkLineItems with expanded data.price.product"
+  ],
+  "scope": "Choose Services immediate-payment PDF report and separate qualified-city PDF sizing checkout",
+  "links": [
+    {
+      "id": "plink_1UlDMyFBxz2CHWOCKRt4mImU",
+      "url": "https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06",
+      "active": true,
+      "livemode": true,
+      "currency": "usd",
+      "allow_promotion_codes": false,
+      "payment_method_types": [
+        "card"
+      ],
+      "after_completion": {
+        "redirect": {
+          "url": "https://signalfeed.dev/preflight-intake.html?paid=1"
+        },
+        "type": "redirect"
+      },
+      "items": [
+        {
+          "quantity": 1,
+          "adjustable_quantity": null,
+          "amount_total": 4900,
+          "description": "PDF Pre-Flight Check",
+          "price": {
+            "id": "price_1UlDMKFBxz2CHWOCQIBAt737",
+            "active": true,
+            "currency": "usd",
+            "unit_amount": 4900,
+            "type": "one_time",
+            "recurring": null
+          },
+          "product": {
+            "id": "prod_Vmmwf9r3bDbg9K",
+            "active": true,
+            "name": "PDF Pre-Flight Check",
+            "description": "One PDF up to 200 pages. A written report on PDF/UA-1, tags, title, language, headings, alt text, tables, forms and scans, with a rebuild fit call. No rebuild. If we cannot open the file, it has personal information, or it is over 200 pages, the $49 is refunded."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plink_1UlJhXFBxz2CHWOCURabZQPw",
+      "url": "https://buy.stripe.com/28E4gzfpx9qidfe2Qs3ks07",
+      "active": true,
+      "livemode": true,
+      "currency": "usd",
+      "allow_promotion_codes": false,
+      "payment_method_types": [
+        "card"
+      ],
+      "after_completion": {
+        "redirect": {
+          "url": "https://signalfeed.dev/sizing-intake.html?session_id={CHECKOUT_SESSION_ID}&payment_status=paid&amount_total=14900&offer=pdf-backlog-sizing"
+        },
+        "type": "redirect"
+      },
+      "items": [
+        {
+          "quantity": 1,
+          "adjustable_quantity": null,
+          "amount_total": 14900,
+          "description": "PDF backlog sizing - one US entity",
+          "price": {
+            "id": "price_1UlJhXFBxz2CHWOCYCrWQWyf",
+            "active": true,
+            "currency": "usd",
+            "unit_amount": 14900,
+            "type": "one_time",
+            "recurring": null
+          },
+          "product": {
+            "id": "prod_VmtUuRVKC5VhA3",
+            "active": true,
+            "name": "PDF backlog sizing - one US entity",
+            "description": "One US city, county, school district or public agency website with a successful crawl, 20 or more PDFs found, and a role address on the entity's own domain. Includes an Excel workbook with Summary, Page-count mix, Folders, Documents and README. The $149 is credited toward the $1,495 PDF backlog inventory and priority plan. One-time USD. No subscription."
+          }
+        }
+      ]
+    }
+  ],
+  "template_offers": [
+    {
+      "offer": "pto-tracker-excel",
+      "url": "https://buy.stripe.com/28E6oHb9hfOG0ss8aM3ks04",
+      "active": true,
+      "livemode": true,
+      "quantity": 1,
+      "product": "PTO & Leave Tracker for Excel",
+      "unit_amount": 1200,
+      "currency": "usd",
+      "type": "one_time"
+    },
+    {
+      "offer": "qfybb",
+      "url": "https://buy.stripe.com/dRm3cv4KTfOGeji62E3ks03",
+      "active": true,
+      "livemode": true,
+      "quantity": 1,
+      "product": "SignalFeed full template pack",
+      "unit_amount": 2400,
+      "currency": "usd",
+      "type": "one_time"
+    },
+    {
+      "offer": "income-expense-tracker-excel",
+      "url": "https://buy.stripe.com/14AdR90uD8me4II1Mo3ks02",
+      "active": true,
+      "livemode": true,
+      "quantity": 1,
+      "product": "Income & Expense Tracker for Excel",
+      "unit_amount": 1200,
+      "currency": "usd",
+      "type": "one_time"
+    }
+  ],
+  "limitations": [
+    "The available account is live; no test-mode account or zero-charge payment test was used.",
+    "Checkout UI and cancellation/return navigation require root's browser validation.",
+    "A paid=1 preflight query parameter is a claim, not proof of payment; the first-party intake explicitly requires payment verification before work begins."
+  ]
+}

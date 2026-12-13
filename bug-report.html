@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-private-request>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=54b375a2">
 <link rel="stylesheet" href="/assets/simple-page.css?v=7c9c1163">
 <script src="/analytics.js?v=84c305d7" defer></script>
+<style>.simple-page [hidden] { display:none !important; }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Report a problem — SignalFeed.dev","description":"Report a problem with a SignalFeed order, delivery page or the PDF workbench.","url":"https://signalfeed.dev/bug-report.html","isPartOf":{"@type":"WebSite","name":"SignalFeed.dev","url":"https://signalfeed.dev/"}}</script>
 </head>
 <body class="simple-page">
@@ -51,7 +52,7 @@
       </div>
       <h2 id="bug-form-title">What went wrong?</h2>
 
-      <form class="simple-form" id="bug-form" novalidate>
+      <form class="simple-form" id="bug-form" method="post" novalidate>
         <div class="simple-field">
           <label for="bug-item">Which item or page?</label>
           <select id="bug-item" name="item" required>
@@ -75,7 +76,7 @@
 
         <div class="simple-field">
           <label for="bug-page">Page where it happened</label>
-          <input id="bug-page" name="page" type="url" inputmode="url" placeholder="https://signalfeed.dev/..." required>
+          <input id="bug-page" name="page" type="url" maxlength="1000" inputmode="url" placeholder="https://signalfeed.dev/..." required>
           <p class="simple-form-note">Use the order, delivery or workbench page, including the full address.</p>
         </div>
 
@@ -96,17 +97,26 @@
 
         <div class="simple-field">
           <label for="bug-email">Email for a reply</label>
-          <input id="bug-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <input id="bug-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
           <p class="simple-form-note">We use this only to reply. Do not include patient, student or other personal information.</p>
         </div>
 
-        <button class="btn btn-primary" type="submit" data-ga-event="bug_report_open">Open the SignalFeed form</button>
-        <p class="simple-form-note">This page does not send anything. It opens the SignalFeed form in a new tab with these details filled in. Press Send there to finish.</p>
-        <p class="simple-form-note" id="bug-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary" type="submit" id="bug-submit" disabled>Send report</button>
+        <p class="simple-form-note">Your confirmation and a complete copy of the report appear here after SignalFeed receives it.</p>
+        <p class="simple-form-note" id="bug-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <p class="simple-form-note">Having trouble? <a href="/contact-intake.html?subject=Website%20problem%20report">Use the simple SignalFeed form</a>.</p>
       </form>
 
+      <div id="bug-received" hidden tabindex="-1" role="status">
+        <h2>Report received.</h2>
+        <p>SignalFeed saved your complete report. We’ll use the email you provided if we need more information.</p>
+        <p>Your reference: <code id="bug-reference" style="overflow-wrap:anywhere"></code></p>
+        <details><summary>View your report</summary><pre id="bug-receipt-brief" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre></details>
+        <p><button class="btn btn-primary" id="bug-edit" type="button">Send an update</button> <a href="/">Back to SignalFeed</a></p>
+      </div>
       <noscript>
-        <p class="simple-form-note">JavaScript is off. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">Open the SignalFeed form</a> and include the page, what happened and an email for a reply.</p>
+        <style>#bug-form { display: none; }</style>
+        <p class="simple-form-note">JavaScript is off. <a href="/contact-intake.html?subject=Website%20problem%20report">Use the simple SignalFeed form</a> and include the page, what happened and an email for a reply.</p>
       </noscript>
     </section>
 
@@ -127,48 +137,7 @@
   </div>
 </footer>
 
-<script>
-(() => {
-  const form = document.getElementById('bug-form');
-  if (!form) return;
-  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform';
-  const MESSAGE_ENTRY = 'entry.1343052519';
-  const EMAIL_ENTRY = 'entry.279396479';
-  const item = document.getElementById('bug-item');
-  const page = document.getElementById('bug-page');
-  const what = document.getElementById('bug-what');
-  const steps = document.getElementById('bug-steps');
-  const expected = document.getElementById('bug-expected');
-  const params = new URLSearchParams(location.search);
-  const requested = params.get('item') || '';
-  if (requested) {
-    const match = [...item.options].find(o => o.value.toLowerCase().includes(requested.toLowerCase()));
-    if (match) item.value = match.value;
-  }
-  const from = params.get('from') || document.referrer;
-  if (from) {
-    try { page.value = new URL(from, location.origin).href; } catch (e) { /* leave blank */ }
-  }
-  if (params.get('what')) what.value = params.get('what');
-  if (params.get('steps')) steps.value = params.get('steps');
-  if (params.get('expected')) expected.value = params.get('expected');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const status = document.getElementById('bug-status');
-    const lines = [
-      'Bug report: ' + item.value,
-      'Page: ' + page.value.trim(),
-      'What happened: ' + what.value.trim(),
-      'Steps to reproduce: ' + (steps.value.trim() || '(not given)'),
-      'Expected: ' + (expected.value.trim() || '(not given)')
-    ];
-    const target = FORM + '?usp=pp_url&' + MESSAGE_ENTRY + '=' + encodeURIComponent(lines.join('\n')) +
-      '&' + EMAIL_ENTRY + '=' + encodeURIComponent(document.getElementById('bug-email').value.trim());
-    status.textContent = 'The SignalFeed form opened in a new tab. Press Send there to finish.';
-    window.open(target, '_blank', 'noopener');
-  });
-})();
-</script>
+<script defer src="intake-client.js?v=2"></script>
+<script defer src="bug-report.js?v=1"></script>
 </body>
 </html>

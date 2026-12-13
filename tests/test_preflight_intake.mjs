@@ -1,330 +1,95 @@
-import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import test from "node:test";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(path.join(root, "preflight-intake.html"), "utf8");
-const scriptMatch = html.match(/<script>\s*(\(\(\) => \{[\s\S]*?\}\)\(\);)\s*<\/script>/);
-if (!scriptMatch) throw new Error("inline intake script not found");
-const script = scriptMatch[1];
-
-const realSetTimeout = globalThis.setTimeout;
-const realClearTimeout = globalThis.clearTimeout;
-const tick = () => new Promise((resolve) => realSetTimeout(resolve, 0));
-
-class FakeElement {
-  constructor(id) {
-    this.id = id;
-    this.value = "";
-    this.hidden = false;
-    this.disabled = false;
-    this.textContent = "";
-    this.customValidity = "";
-    this.focused = false;
-    this.listeners = new Map();
-  }
-
-  addEventListener(type, listener) {
-    this.listeners.set(type, listener);
-  }
-
-  dispatch(type, event = {}) {
-    const listener = this.listeners.get(type);
-    if (listener) listener(event);
-  }
-
-  setCustomValidity(message) {
-    this.customValidity = message;
-  }
-
-  reportValidity() {
-    return !this.customValidity;
-  }
-
-  focus() {
-    this.focused = true;
-  }
+// Paid intake uses the same verified API and native first-party endpoint.
+// Every submission below is captured by a fixture, never sent to the network.
+import assert from 'node:assert/strict';
+import {fixture} from './intake_fixture.mjs';
+const service='Paid PDF pre-flight details ($49)';
+const entry='Paid pre-flight intake; materials = PDF page count; payment claimed, verify Stripe receipt';
+const draftKey='sf_preflight_recovery_v1';
+function ready(app,pages='200'){
+  app.fill('intake-name','Fictional QA & Co.');app.fill('intake-email','qa+preflight@example.invalid');
+  app.fill('intake-receipt','TEST-STRIPE-123');app.fill('intake-pages',pages);
+  app.fill('intake-file','https://example.org/public.pdf?year=2026&kind=qa');
+  app.fill('intake-notes','Check headings & lists — café.\nThis is a fictional test.');app.get('intake-confirm').checked=true;
 }
-
-class FakeFormData {
-  constructor(form) {
-    this.entries = Object.entries(form.fields).filter(([name]) => !form.controls[name].disabled);
-  }
-
-  *[Symbol.iterator]() {
-    yield* this.entries;
-  }
-}
-
-function createHarness() {
-  const form = new FakeElement("form");
-  const pageInput = new FakeElement("intake-pages");
-  const submitButton = new FakeElement("submit");
-  const errorBox = new FakeElement("intake-error");
-  const errorText = new FakeElement("intake-error-text");
-  const retryButton = new FakeElement("intake-retry");
-  const status = new FakeElement("intake-status");
-
-  form.fields = {
-    name: "Example buyer",
-    email: "buyer@example.com",
-    stripe_receipt: "TEST-123",
-    page_count: "200",
-    file_url: "https://example.com/public.pdf",
-    notes: "Check the heading structure",
-    confirm: "yes",
-    _next: "https://signalfeed.dev/preflight-received.html",
-  };
-  form.controls = Object.fromEntries(Object.keys(form.fields).map(name =>
-    [name, name === "page_count" ? pageInput : new FakeElement(name)]
-  ));
-  form.querySelectorAll = selector => {
-    assert.equal(selector, "input:enabled, textarea:enabled");
-    return Object.values(form.controls).filter(field => !field.disabled);
-  };
-  form.valid = true;
-  form.reportValidity = () => form.valid;
-  form.querySelector = (selector) => {
-    if (selector === "#intake-pages") return pageInput;
-    if (selector === 'button[type="submit"]') return submitButton;
-    return null;
-  };
-
-  pageInput.value = "200";
-  submitButton.textContent = "Send the file details";
-  errorBox.hidden = true;
-  errorText.textContent = "We could not confirm that the form was sent. Your details are still on this page.";
-  retryButton.disabled = false;
-  status.hidden = true;
-
-  const elements = {
-    "intake-pages": pageInput,
-    "intake-error": errorBox,
-    "intake-error-text": errorText,
-    "intake-retry": retryButton,
-    "intake-status": status,
-  };
-
-  const window = {
-    acceptances: 0,
-    sfPreflightAccepted() { this.acceptances++; },
-    location: {
-      assigned: null,
-      assign(url) {
-        this.assigned = url;
-      },
-    },
-  };
-
-  const document = {
-    querySelector(selector) {
-      return selector === ".intake-form" ? form : null;
-    },
-    getElementById(id) {
-      return elements[id] || null;
-    },
-  };
-
-  const state = { mode: "accept", calls: [] };
-  const fetch = (url, options) => {
-    state.calls.push({ url, options });
-    return new Promise((resolve, reject) => {
-      if (options.signal) {
-        options.signal.addEventListener("abort", () => {
-          const error = new Error("Aborted");
-          error.name = "AbortError";
-          reject(error);
-        });
-      }
-      if (state.mode === "accept") {
-        resolve({ ok: true, json: async () => ({ success: "true" }) });
-      } else if (state.mode === "reject") {
-        resolve({
-          ok: true,
-          json: async () => ({ success: "false", message: "FormSubmit refused the submission." }),
-        });
-      } else if (state.mode === "network") {
-        reject(new TypeError("Failed to fetch"));
-      }
-    });
-  };
-
-  let timeoutCallback = null;
-  const setTimeoutFake = (callback, delay) => {
-    if (delay === 15000) {
-      timeoutCallback = callback;
-      return 1;
-    }
-    return realSetTimeout(callback, delay);
-  };
-  const clearTimeoutFake = (id) => {
-    if (id === 1) {
-      timeoutCallback = null;
-      return;
-    }
-    realClearTimeout(id);
-  };
-
-  const errors = [];
-  const consoleFake = {
-    error(...args) {
-      errors.push(args);
-    },
-  };
-
-  const context = vm.createContext({
-    document,
-    window,
-    FormData: FakeFormData,
-    fetch,
-    AbortController,
-    setTimeout: setTimeoutFake,
-    clearTimeout: clearTimeoutFake,
-    console: consoleFake,
+for(let pages=1;pages<=200;pages++){
+  const app=fixture('preflight');ready(app,String(pages));await app.submit();
+  assert.equal(app.calls.length,1);assert.equal(app.nativeCalls.length,0);
+  const {data,id}=app.calls[0];
+  assert.deepEqual(data,{
+    service,email:'qa+preflight@example.invalid',message:app.get('intake-notes').value,
+    public_link:app.get('intake-file').value,materials:String(pages),requirements:app.get('intake-confirm').value,
+    organization:'Fictional QA & Co.',reference:'TEST-STRIPE-123',entry
   });
-  vm.runInContext(script, context);
-
-  return {
-    form,
-    pageInput,
-    submitButton,
-    errorBox,
-    errorText,
-    retryButton,
-    status,
-    window,
-    state,
-    errors,
-    getTimeout: () => timeoutCallback,
-    setPages(value) {
-      pageInput.value = value;
-      form.fields.page_count = value;
-    },
-    async submit() {
-      form.dispatch("submit", { preventDefault() {} });
-      await tick();
-      await tick();
-    },
-    async retry() {
-      retryButton.dispatch("click");
-      await tick();
-      await tick();
-    },
-  };
+  assert.equal(app.form.hidden,true);assert.equal(app.form.dataset.sent,'true');
+  assert.equal(app.get('intake-received').hidden,false);assert.equal(app.get('intake-reference').textContent,id);
+  assert(app.get('intake-receipt-brief').textContent.includes('payment claimed, verify Stripe receipt'));
+  assert(app.get('intake-receipt-brief').textContent.includes('materials = PDF page count'));
+  assert.equal(app.get('intake-pages').value,String(pages));
+  assert.equal(app.stored.has(draftKey),false);
+  await app.submit();assert.equal(app.calls.length,1,'Confirmed details must not silently resubmit');
 }
-
-test("accepted submission redirects only after FormSubmit accepts", async () => {
-  const h = createHarness();
-  h.state.mode = "accept";
-  h.setPages("200");
-  await h.submit();
-
-  assert.equal(h.state.calls.length, 1);
-  assert.equal(h.window.location.assigned, "preflight-received.html");
-  assert.equal(h.window.acceptances, 1);
-  assert.equal(h.errorBox.hidden, true);
-  assert.match(h.status.textContent, /Details received/);
-  assert.equal(h.state.calls[0].options.headers.Accept, "application/json");
-  assert.equal(JSON.parse(h.state.calls[0].options.body).page_count, "200");
-});
-
-test("rejected submission keeps details and shows retry plus fallback", async () => {
-  const h = createHarness();
-  h.state.mode = "reject";
-  h.setPages("200");
-  await h.submit();
-
-  assert.equal(h.state.calls.length, 1);
-  assert.equal(h.window.location.assigned, null);
-  assert.equal(h.window.acceptances, 0);
-  assert.equal(h.errorBox.hidden, false);
-  assert.match(h.errorText.textContent, /could not confirm/);
-  assert.equal(h.retryButton.disabled, false);
-  assert.equal(h.submitButton.disabled, false);
-  assert.equal(h.pageInput.value, "200");
-  assert.equal(h.form.fields.email, "buyer@example.com");
-});
-
-test("timeout keeps details and shows the 15 second message", async () => {
-  const h = createHarness();
-  h.state.mode = "timeout";
-  h.setPages("200");
-  await h.submit();
-
-  assert.equal(h.state.calls.length, 1);
-  assert.equal(typeof h.getTimeout(), "function");
-  h.getTimeout()();
-  await tick();
-  await tick();
-
-  assert.equal(h.window.location.assigned, null);
-  assert.equal(h.window.acceptances, 0);
-  assert.equal(h.errorBox.hidden, false);
-  assert.match(h.errorText.textContent, /15 seconds/);
-  assert.equal(h.retryButton.disabled, false);
-  assert.equal(h.pageInput.value, "200");
-});
-
-test("pending order captures all fields before locking and permits corrections after a timeout", async () => {
-  const h = createHarness();
-  h.state.mode = "timeout";
-  await h.submit();
-  assert.ok(Object.values(h.form.controls).every(field => field.disabled));
-  const { _next, ...expected } = h.form.fields;
-  assert.deepEqual(JSON.parse(h.state.calls[0].options.body), expected);
-  await h.submit();
-  assert.equal(h.state.calls.length, 1);
-  h.getTimeout()();
-  await tick();
-  assert.ok(Object.values(h.form.controls).every(field => !field.disabled));
-  h.form.fields.notes = "Updated notes after timeout";
-  h.state.mode = "accept";
-  await h.retry();
-  assert.deepEqual(JSON.parse(h.state.calls[1].options.body), { ...expected, notes: h.form.fields.notes });
-  assert.equal(h.window.acceptances, 1);
-});
-
-test("200 pages is accepted", async () => {
-  const h = createHarness();
-  h.state.mode = "accept";
-  h.setPages("200");
-  await h.submit();
-
-  assert.equal(h.state.calls.length, 1);
-  assert.equal(JSON.parse(h.state.calls[0].options.body).page_count, "200");
-  assert.equal(h.window.location.assigned, "preflight-received.html");
-  assert.equal(h.window.acceptances, 1);
-});
-
-test("201 pages is blocked before any request", async () => {
-  const h = createHarness();
-  h.state.mode = "accept";
-  h.setPages("201");
-  await h.submit();
-
-  assert.equal(h.state.calls.length, 0);
-  assert.equal(h.window.location.assigned, null);
-  assert.equal(h.window.acceptances, 0);
-  assert.match(h.pageInput.customValidity, /1 to 200/);
-  assert.equal(h.pageInput.focused, true);
-});
-
-test("retry sends again after a rejected submission", async () => {
-  const h = createHarness();
-  h.state.mode = "reject";
-  h.setPages("200");
-  await h.submit();
-  assert.equal(h.errorBox.hidden, false);
-  assert.ok(Object.values(h.form.controls).every(field => !field.disabled));
-
-  h.state.mode = "accept";
-  await h.retry();
-
-  assert.equal(h.state.calls.length, 2);
-  assert.equal(h.window.location.assigned, "preflight-received.html");
-  assert.equal(h.window.acceptances, 1);
-  assert.equal(h.errorBox.hidden, true);
-});
+for(const [field,value] of [
+  ['intake-pages',''],['intake-pages','0'],['intake-pages','201'],['intake-pages','-1'],['intake-pages','1.5'],['intake-pages','NaN'],
+  ['intake-email','bad'],['intake-email','a@b'],['intake-file',''],['intake-file','javascript:alert(1)'],['intake-file','https://user:password@example.org/private.pdf']
+]){
+  const app=fixture('preflight');ready(app);app.fill(field,value);await app.submit();
+  assert.equal(app.calls.length,0,field+'='+value);assert.equal(app.nativeCalls.length,0);assert.equal(app.stored.has(draftKey),false);
+}
+{
+  const app=fixture('preflight');ready(app);app.get('intake-confirm').checked=false;await app.submit();
+  assert.equal(app.calls.length,0,'The explicit public-file consent is required');
+  const noNotes=fixture('preflight');ready(noNotes,'1');
+  noNotes.fill('intake-name','');noNotes.fill('intake-receipt','');noNotes.fill('intake-notes','');await noNotes.submit();
+  assert.equal(noNotes.calls.length,1);assert(!('message' in noNotes.calls[0].data));assert(!('reference' in noNotes.calls[0].data));assert(!('organization' in noNotes.calls[0].data));
+}
+for(const noScript of [false,true]){
+  const app=fixture('preflight',{noScript,missingClient:!noScript});ready(app,'200');await app.submit();
+  assert.equal(app.calls.length,0);assert.equal(app.nativeCalls.length,1);
+  const {action,method,body}=app.nativeCalls[0];
+  assert.equal(action,'https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/project-request-form');assert.equal(method,'post');
+  assert.equal(body.service,service);assert.equal(body.entry,entry);assert.equal(body.materials,'200');
+  assert.equal(body.organization,'Fictional QA & Co.');assert.equal(body.email,'qa+preflight@example.invalid');assert.equal(body.reference,'TEST-STRIPE-123');
+  assert.equal(body.source,app.get('intake-file').value);assert.equal(body.message,app.get('intake-notes').value);assert.equal(body.requirements,app.get('intake-confirm').value);
+}
+{
+  const app=fixture('preflight');ready(app);app.fill('intake-name','O'.repeat(120));app.fill('intake-receipt','R'.repeat(500));
+  app.fill('intake-file','https://example.org/'.padEnd(1000,'p'));app.fill('intake-notes','Maximum notes — café & + 20%\n'.padEnd(4000,'n'));
+  await app.submit();assert.equal(app.calls.length,1);
+  for(const [field,key] of [['intake-name','organization'],['intake-receipt','reference'],['intake-file','public_link'],['intake-notes','message']])assert.equal(app.calls[0].data[key],app.get(field).value);
+  await app.click('intake-download');assert.equal(await app.blobs[0].text(),app.get('intake-receipt-brief').textContent+'\n');
+  assert(app.downloads[0].download.includes(app.calls[0].id));
+}
+{
+  const pending=fixture('preflight',{deferred:true});ready(pending);const first=pending.submit();await pending.submit();
+  assert.equal(pending.calls.length,1);assert(!pending.form.dataset.sent);assert(pending.fields.every(field=>field.disabled));
+  pending.resolve();await first;assert.equal(pending.form.dataset.sent,'true');assert(pending.fields.every(field=>!field.disabled));
+  const timeout=fixture('preflight',{deferred:true});ready(timeout);const sending=timeout.submit();timeout.expire();await sending;
+  assert(!timeout.form.dataset.sent);assert.equal(timeout.get('intake-error').hidden,false);assert.match(timeout.get('intake-error-text').textContent,/could not confirm/);
+  assert(timeout.fields.every(field=>!field.disabled));assert.equal(timeout.get('intake-pages').value,'200');
+  const failure=fixture('preflight',{failures:1});ready(failure);await failure.submit();
+  assert.equal(failure.get('intake-error').hidden,false);await failure.click('intake-retry');
+  assert.equal(failure.calls.length,2);assert.equal(failure.calls[0].id,failure.calls[1].id);assert.equal(failure.get('intake-error').hidden,true);
+  await failure.click('intake-edit');failure.fill('intake-notes','Updated details.');await failure.submit();assert.notEqual(failure.calls[1].id,failure.calls[2].id);
+}
+{
+  const original=fixture('preflight',{lostResponses:1});ready(original);await original.submit();
+  assert.equal(original.serverRecords.size,1);assert(!original.form.dataset.sent);
+  const raw=original.stored.get(draftKey);assert(raw);
+  for(const navigation of ['reload','back_forward']){
+    const restored=fixture('preflight',{stored:new Map(original.stored),navigation,serverRecords:original.serverRecords});
+    assert.equal(restored.calls.length,0);assert(!restored.form.dataset.sent);assert(restored.get('intake-confirm').checked);
+    assert.equal(restored.get('intake-pages').value,'200');assert.equal(restored.get('intake-receipt').value,'TEST-STRIPE-123');
+    await restored.submit();assert.equal(restored.calls[0].id,original.calls[0].id);assert.deepEqual(restored.calls[0].data,original.calls[0].data);
+    assert.equal(original.serverRecords.size,1,'Uncertain reload retry must not duplicate an accepted paid-file request');assert.equal(restored.stored.has(draftKey),false);
+  }
+  const native=fixture('preflight',{stored:new Map(original.stored),navigation:'reload',missingClient:true});await native.submit();
+  assert.equal(native.nativeCalls[0].body.request_id,original.calls[0].id);assert.equal(native.nativeCalls[0].body.materials,'200');
+  const fresh=fixture('preflight',{stored:new Map(original.stored)});assert.equal(fresh.stored.has(draftKey),false);
+  for(const change of [draft=>draft.savedAt=Date.now()-31*60*1000,draft=>draft.savedAt=Date.now()+60000,draft=>draft.route+='?different',draft=>draft.confirm=false,
+    draft=>draft.fields.message='x'.repeat(4001),draft=>draft.attempt.request_id='bad',draft=>draft.fields.entry='Payment verified']){
+    const invalid=JSON.parse(raw);change(invalid);const app=fixture('preflight',{stored:new Map([[draftKey,JSON.stringify(invalid)]]),navigation:'reload'});
+    assert.equal(app.stored.has(draftKey),false);assert.equal(app.calls.length,0);
+  }
+  const blocked=fixture('preflight',{storageBlocked:true});ready(blocked);await blocked.submit();assert.equal(blocked.form.dataset.sent,'true');
+}
+console.log('Verified every 1–200-page preflight request, native/enhanced complete field mapping, full consent/payment-unverified wording, optional and maximum fields, invalid inputs, exact receipt download, duplicate/timeout retry, and cold acceptance-uncertain recovery.');

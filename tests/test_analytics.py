@@ -90,14 +90,17 @@ class AnalyticsAssetTest(unittest.TestCase):
         self.assertNotIn("e.target.value", self.js)
         self.assertLess(len(self.js.encode("utf-8")), 12000)
 
-    def test_preflight_acceptance_is_required_without_rewriting_urls(self):
+    def test_private_preflight_receipt_does_not_redirect_or_track_answers(self):
         self.assertIn('sf_campaign_v2', self.js)
         self.assertIn('sessionStorage.removeItem(marker)', self.js)
         self.assertNotIn('history.replaceState', self.js)
         intake = (ROOT / 'preflight-intake.html').read_text()
         self.assertNotIn('sf_campaign_v1', intake)
-        self.assertLess(intake.index('if (accepted)'), intake.index('window.sfPreflightAccepted()'))
-        self.assertLess(intake.index('window.sfPreflightAccepted()'), intake.index('window.location.assign(nextPage)'))
+        self.assertIn('data-private-request', intake)
+        script = (ROOT / 'preflight-intake.js').read_text()
+        self.assertLess(script.index('await window.sfIntake.send('), script.index("form.dataset.sent='true'"))
+        self.assertNotIn('window.sfPreflightAccepted()', script)
+        self.assertNotIn('window.location.assign', script)
 
     def test_preflight_negotiation_event_is_real(self):
         stage = (ROOT / "preflight-stage.html").read_text()
@@ -154,12 +157,13 @@ class AnalyticsAssetTest(unittest.TestCase):
         html = (ROOT / "preflight-intake.html").read_text()
         self.assertNotIn('name="robots" content="noindex"', html)
         self.assertIn('rel="canonical" href="https://signalfeed.dev/preflight-intake.html"', html)
-        self.assertIn('action="https://formsubmit.co/1454ef10ae5c317041bde90277e8f747"', html)
-        for field in ("email", "stripe_receipt", "file_url", "page_count", "notes"):
+        self.assertIn('action="https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/project-request-form"', html)
+        for field in ("email", "reference", "source", "materials", "message", "requirements"):
             self.assertIn('name="%s"' % field, html)
-        self.assertIn('value="https://signalfeed.dev/preflight-received.html"', html)
-        self.assertIn("New $49 pre-flight order — SignalFeed", html)
-        self.assertIn("docs.google.com/forms", html)
+        self.assertIn('data-private-request', html)
+        self.assertIn('value="Paid PDF pre-flight details ($49)"', html)
+        self.assertIn('payment claimed, verify Stripe receipt', html)
+        self.assertNotIn("docs.google.com/forms", html)
         self.assertIn('id="intake-retry"', html)
         self.assertIn('id="intake-error"', html)
         self.assertIn('min="1" max="200"', html)
@@ -193,7 +197,8 @@ class AnalyticsAssetTest(unittest.TestCase):
 
         version = hashlib.sha1((ROOT / "analytics.js").read_bytes()).hexdigest()[:8]
         # The Google verification file is a token, not a served page.
-        pages = [p for p in ROOT.rglob("*.html") if "src" not in p.parts and not p.name.startswith("google")]
+        pages = [p for p in ROOT.rglob("*.html")
+                 if "src" not in p.parts and "node_modules" not in p.parts and not p.name.startswith("google")]
         self.assertGreater(len(pages), 280)
         for page in pages:
             text = page.read_text(errors="replace")

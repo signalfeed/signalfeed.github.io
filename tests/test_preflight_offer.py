@@ -27,9 +27,7 @@ class PreflightOffer(unittest.TestCase):
         ]:
             page = (ROOT / filename).read_text()
             self.assertIn(f'href="request.html?service={service}&amp;topic={topic}"', page)
-            for link in re.findall(r'href="([^"]+)"', page):
-                if 'docs.google.com/forms' in link:
-                    self.assertIn('Feedback%3A', link, filename)
+            self.assertNotIn('docs.google.com/forms', page, filename)
         order = (ROOT / 'order.html').read_text()
         self.assertIn('request.html?service=other&topic=permit', order)
         self.assertNotIn('docs.google.com/forms', order)

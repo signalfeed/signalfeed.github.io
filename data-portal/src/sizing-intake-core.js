@@ -1,37 +1,21 @@
 // Shared $149 sizing intake rules. The Worker and the local test harness use
 // this file so the tested path and the live path use the same validation.
+import sizingGate from "../../data/sizing-qualified.json" with { type: "json" };
+
 export const SIZING_PRICE_CENTS = 14900;
 export const SIZING_CREDIT_TOWARD_CENTS = 149500;
 export const SIZING_PAYMENT_LINK_ID = "plink_1UlJhXFBxz2CHWOCURabZQPw";
 export const SIZING_PRICE_ID = "price_1UlJhXFBxz2CHWOCYCrWQWyf";
 export const SIZING_PRODUCT_ID = "prod_VmtUuRVKC5VhA3";
 
-// Public only: the qualified slugs from data/sizing-qualified.json.
-export const SIZING_CITIES = Object.freeze({
-  "tucson-q18575": "Tucson",
-  "oakland-q17042": "Oakland",
-  "lincoln-q28260": "Lincoln",
-  "glendale-q51682": "Glendale",
-  "grand-prairie-q51694": "Grand Prairie",
-  "gainesville-q487999": "Gainesville",
-  "miramar-q745168": "Miramar",
-  "coral-springs-q505557": "Coral Springs",
-  "ann-arbor-q485172": "Ann Arbor",
-  "lakeland-q639452": "Lakeland",
-  "renton-q679952": "Renton",
-  "albany-q24861": "Albany",
-  "o-fallon-q959924": "O'Fallon",
-  "cheektowaga-q1068849": "Cheektowaga",
-  "lakewood-q838757": "Lakewood",
-  "doral-q1784180": "Doral",
-  "broomfield-q492819": "Broomfield",
-  "kalamazoo-q167155": "Kalamazoo",
-  "margate-q989468": "Margate",
-  "casa-grande-q79889": "Casa Grande",
-  "la-crosse-q936780": "La Crosse",
-  "marana-q762743": "Marana",
-  "enid-q984361": "Enid"
-});
+// Import the public eligibility source at build time. A separate copied list
+// can allow checkout for a city that the paid-order receiver then rejects.
+// Keep the predicate identical to pdf-backlog-sizing.html's payment gate.
+export const SIZING_CITIES = Object.freeze(Object.fromEntries(
+  sizingGate.cities.filter(city => city.qualified === true && city.crawl_status === "ok" &&
+    Number(city.pdf_links_found) >= 20 && city.address_on_city_domain === true)
+    .map(city => [city.slug, city.city])
+));
 
 const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9_-]+$/;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,80}$/;

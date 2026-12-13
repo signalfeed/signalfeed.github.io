@@ -9,7 +9,7 @@
 <meta name="description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
 <link rel="stylesheet" href="styles.css?v=3cad4e84">
 
-<link rel="stylesheet" href="request.css?v=8">
+<link rel="stylesheet" href="request.css?v=9">
 <link rel="stylesheet" href="sales-demo.css?v=1">
 <link rel="stylesheet" href="inventory-demo.css?v=1">
 <link rel="stylesheet" href="basket.css?v=5">
@@ -21,11 +21,12 @@
 <script defer src="basket.js?v=6"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <script defer src="request.js?v=12"></script>
-<script defer src="studio-entry.js?v=9"></script>
+<script defer src="studio-entry.js?v=11"></script>
 <link rel="canonical" href="https://signalfeed.dev/request.html">
 <meta name="robots" content="noindex,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Start a project","url":"https://signalfeed.dev/request.html"}</script>
-<script defer src="request-send.js?v=13"></script>
+<script defer src="intake-client.js?v=2"></script>
+<script defer src="request-send.js?v=16"></script>
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="Start a project | SignalFeed.dev">
 <meta property="og:description" content="Tell SignalFeed what you need. Get a written scope, price and delivery date before you pay.">
@@ -73,8 +74,11 @@
           <a hidden id="invoice-preview" href="invoice-comparison.html" rel="noopener noreferrer" target="_blank" aria-label="See the invoice example (opens in a new tab)">See the invoice example ↗</a>
         </div>
       </div>
-      <noscript><p class="notice">Use the backup form below to write and send your request. Copy your text manually if JavaScript is off.</p></noscript>
-      <form id="project-request" method="post">
+      <noscript><p class="notice">You can send your brief below with JavaScript off. Describe any services you’d like included; your receipt will show every detail we receive.</p></noscript>
+      <form id="project-request" method="post" action="https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/project-request-form" accept-charset="UTF-8">
+        <input type="hidden" name="basket" id="native-basket">
+        <input type="hidden" name="reference" id="native-reference">
+        <input type="hidden" name="entry" id="native-entry">
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div id="service-offer" hidden>
           <label id="service-label" for="service">Selected service</label>
@@ -150,21 +154,33 @@
           <strong>What happens next?</strong>
           <p>We’ll email a quote or questions within two business days. You decide once you have the scope, price and delivery date.</p>
         </div>
-        <section id="request-recovery" aria-label="Another way to send your request">
-          <strong>Use SignalFeed’s backup form</strong>
-          <p>Direct sending is having trouble. Copy your brief, open the form in a new tab, then paste it and enter your reply email. Choose Submit there to finish.</p>
-          <button type="button" class="save" id="copy-brief">1. Copy brief</button>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform" target="_blank" rel="noopener noreferrer" id="request-fallback">2. Open backup form ↗</a>
+        <p id="delivery-note">You’ll receive a request reference and a copy of the details we receive. We’ll confirm scope, price and delivery date by email.</p>
+        <section id="request-recovery" aria-label="Another way to send your request" hidden>
+          <strong>Another way to send your request</strong>
+          <p>Your answers are preserved. Try sending again to check the same request reference. You can also send with the basic form: it keeps every selected service and project detail and opens SignalFeed’s confirmation page.</p>
+          <button type="button" class="save" id="send-basic">Send with the basic form</button>
+          <button type="button" class="save" id="copy-brief">Copy my brief</button>
           <p role="status" id="copy-result"></p>
         </section>
         <div class="actions">
-          <button id="request-submit" type="submit" disabled><span id="send-label" hidden>Request a quote</span>Try direct send instead
+          <button id="request-submit" type="submit" aria-describedby="delivery-note"><span id="send-label">Request a quote</span>
             <svg aria-hidden="true" width="25" height="20" viewBox="0 0 25 20" fill="none" stroke="#d9ff3f" stroke-width="2"><path d="M1 10h22m-9-9 9 9-9 9"/></svg>
           </button>
           <button class="save" id="save-brief" type="button" hidden>Save a copy</button>
         </div>
+        <p class="form-alternate">Starting a separate request? <a href="contact-intake.html" target="_blank" rel="noopener noreferrer">Open the standalone project form</a>.</p>
         <p id="request-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
       </form>
+      <section id="request-receipt" class="request-receipt" tabindex="-1" aria-labelledby="receipt-title" hidden>
+        <div class="receipt-mark" aria-hidden="true">✓</div>
+        <p class="receipt-eyebrow">A clear next step</p>
+        <h2 id="receipt-title">Thank you for the brief.</h2>
+        <p>We’ll review the scope and email a quote or any questions within two business days. You decide once we agree on the work, price and delivery date.</p>
+        <dl class="receipt-meta"><div><dt>Your request reference</dt><dd id="receipt-reference"></dd></div><div><dt>We’ll reply to</dt><dd id="receipt-email"></dd></div></dl>
+        <details class="receipt-details"><summary>Review everything we received</summary><pre id="receipt-brief"></pre></details>
+        <div class="receipt-actions"><button id="receipt-save" type="button">Save your receipt <span aria-hidden="true">↓</span></button><a href="request.html">Start another request</a></div>
+        <p class="receipt-note">This confirms your request was received. Work begins only after scope and payment terms are agreed.</p>
+      </section>
       </div>
       <div class="fine-print"><span>No account needed</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy <span aria-hidden="true">↗</span></a></div>
     </div>

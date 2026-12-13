@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-private-request>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1b2a">
+<meta name="robots" content="noindex">
+<title>Send a request | SignalFeed.dev</title>
+<meta name="description" content="Send a project request, feedback, website problem or order question directly to SignalFeed. Get a receipt with your complete request and a reference to keep.">
+<link rel="canonical" href="https://signalfeed.dev/contact-intake.html">
+<meta property="og:site_name" content="SignalFeed.dev">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Send a request | SignalFeed.dev">
+<meta property="og:description" content="Projects, questions and website help. A direct way to reach SignalFeed, with a receipt for your complete request.">
+<meta property="og:url" content="https://signalfeed.dev/contact-intake.html">
+<meta property="og:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<meta property="og:image:alt" content="SignalFeed.dev">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Send a request | SignalFeed.dev">
+<meta name="twitter:description" content="Projects, questions and website help. Send your details and keep the receipt.">
+<meta name="twitter:image" content="https://signalfeed.dev/assets/og/signalfeed-20261211.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="styles.css?v=3cad4e84">
+<link rel="stylesheet" href="contact-intake.css?v=1">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Send a request | SignalFeed.dev","url":"https://signalfeed.dev/contact-intake.html","isPartOf":{"@type":"WebSite","name":"SignalFeed.dev","url":"https://signalfeed.dev/"}}</script>
+<script defer src="intake-client.js?v=2"></script>
+<script defer src="contact-intake.js?v=1"></script>
+</head>
+<body class="contact-intake-page">
+<a class="skip" href="#main">Skip to request form</a>
+<header class="contact-bar">
+  <div class="contact-width">
+    <a class="contact-brand" href="/" aria-label="SignalFeed.dev home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>SignalFeed<span class="contact-domain">.dev</span></span>
+    </a>
+    <a class="contact-return" href="request.html?mode=services">Choose services</a>
+  </div>
+</header>
+<main id="main" class="contact-width contact-layout" tabindex="-1">
+  <div class="contact-intro">
+    <p class="contact-eyebrow">Projects · Questions · Support</p>
+    <h1>A direct way<br>to reach us.</h1>
+    <p>Tell us what you need and where to reply. We’ll keep the complete request and give you a reference you can use later.</p>
+    <div class="contact-expectations">
+      <h2>Before you send</h2>
+      <p>Share public links or fictional examples. Leave out personal records, medical information, passwords and card details.</p>
+      <p>For a paid order, include your checkout email and order reference. This form does not take payment or verify an order.</p>
+    </div>
+    <p class="contact-small">No account needed. <a href="privacy.html">How we use your information</a>.</p>
+  </div>
+  <section class="contact-card" aria-labelledby="contact-form-title">
+    <div class="contact-card-head">
+      <h2 id="contact-form-title">Send a request</h2>
+      <span>No payment here</span>
+    </div>
+    <form id="contact-intake" method="post" action="https://signalfeed-data-portal.aaron-signalfeed.workers.dev/api/project-request-form" accept-charset="UTF-8">
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-field">
+        <label for="contact-service">What is this about?</label>
+        <div class="contact-select">
+          <select id="contact-service" name="service" required>
+            <option value="Custom project or question">Project request</option>
+            <option value="Website feedback">Feedback</option>
+            <option value="Website problem report">Website problem</option>
+            <option value="Invoice request">Invoice request</option>
+            <option value="Paid pre-flight details">Paid preflight details</option>
+          </select>
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+      </div>
+      <div class="contact-field">
+        <label for="contact-message">Your request</label>
+        <textarea id="contact-message" name="message" rows="6" maxlength="4000" required aria-describedby="contact-message-hint" placeholder="Describe the result you need, your question or what went wrong."></textarea>
+        <p class="contact-hint" id="contact-message-hint">Include the details and timing that will help us respond.</p>
+      </div>
+      <div class="contact-field">
+        <label for="contact-email">Reply email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="you@example.com">
+      </div>
+      <div class="contact-field">
+        <label for="contact-source">Public link <span>(optional)</span></label>
+        <input id="contact-source" name="source" type="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="1000" placeholder="https://">
+      </div>
+      <div class="contact-field">
+        <label for="contact-organization">Organization <span>(optional)</span></label>
+        <input id="contact-organization" name="organization" autocomplete="organization" maxlength="120">
+      </div>
+      <button id="contact-submit" class="contact-primary" type="submit">Send request</button>
+      <p class="contact-hint">A SignalFeed receipt confirms we saved your request. Keep its reference if you contact us again.</p>
+      <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+      <noscript><p class="contact-hint">Your SignalFeed receipt opens after you submit this form.</p></noscript>
+    </form>
+    <div id="contact-receipt" class="contact-receipt" hidden tabindex="-1" role="status" aria-live="polite">
+      <p class="contact-receipt-mark">Received by SignalFeed</p>
+      <h2>We have your request.</h2>
+      <p>The complete request below has been saved. Keep your reference and a copy of the receipt.</p>
+      <dl class="contact-reference"><dt>Request reference</dt><dd id="contact-reference"></dd></dl>
+      <details class="contact-receipt-details" open>
+        <summary>Your complete request</summary>
+        <pre id="contact-receipt-brief"></pre>
+      </details>
+      <div class="contact-receipt-actions">
+        <button class="contact-primary" id="contact-download" type="button">Download receipt</button>
+        <button class="contact-text-button" id="contact-edit" type="button">Send an update</button>
+      </div>
+      <a class="contact-home" href="/">Back to SignalFeed</a>
+    </div>
+  </section>
+</main>
+<footer class="contact-footer contact-width">
+  <p>SignalFeed.dev</p>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></nav>
+</footer>
+</body>
+</html>

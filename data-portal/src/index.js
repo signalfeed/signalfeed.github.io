@@ -1,4 +1,5 @@
 import { recordFromSession, SIZING_PAYMENT_LINK_ID } from "./sizing-intake-core.js";
+import { handleProjectRequest, handleProjectRequestForm, retryProjectNotifications } from "./project-intake.js";
 
 const ASSET_ID = "title-ii-pdf-backlog-national";
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -137,8 +138,7 @@ async function getPaidSession(sessionId, expectedUid, env) {
   if (!/^cs_live_[A-Za-z0-9]+$/.test(sessionId)) return null;
   const session = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}`, env);
   if (!session || session.id !== sessionId || session.status !== "complete" ||
-      session.payment_status !== "paid" || session.mode !== "payment" ||
-      session.currency !== "usd" || !session.payment_link || !session.payment_intent) return null;
+      session.mode !== "payment" || session.currency !== "usd" || !session.payment_link) return null;
 
   const scope = parseClientReference(session.client_reference_id);
   if (!scope || scope.uid !== expectedUid || !await scopeExists(scope, env)) return null;
@@ -149,13 +149,20 @@ async function getPaidSession(sessionId, expectedUid, env) {
     .bind(session.payment_link).first();
   if (!tier || tier.asset_id !== ASSET_ID || tier.scope_type !== scope.type ||
       !Number.isInteger(tier.price_cents) || !Number.isInteger(session.amount_total) ||
-      session.amount_total !== tier.price_cents || session.amount_subtotal !== tier.price_cents) return null;
+      !Number.isInteger(session.amount_subtotal)) return null;
 
-  const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
-  const intent = await stripeJson(`payment_intents/${encodeURIComponent(paymentIntentId)}?expand[]=latest_charge`, env);
-  const charge = intent?.latest_charge;
-  if (!intent || intent.id !== paymentIntentId || intent.status !== "succeeded" || !charge ||
-      charge.paid !== true || charge.refunded || charge.disputed || Number(charge.amount_refunded || 0) > 0) return null;
+  const discount = Number(session.total_details?.amount_discount || 0);
+  const fullyDiscounted = session.amount_total === 0 && session.amount_subtotal === tier.price_cents && discount === tier.price_cents;
+  const paymentComplete = session.payment_status === "paid" || session.payment_status === "no_payment_required" && fullyDiscounted;
+  if (!paymentComplete || session.amount_total !== tier.price_cents && !fullyDiscounted) return null;
+  if (!fullyDiscounted) {
+    if (session.amount_total !== tier.price_cents || session.amount_subtotal !== tier.price_cents || !session.payment_intent) return null;
+    const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
+    const intent = await stripeJson(`payment_intents/${encodeURIComponent(paymentIntentId)}?expand[]=latest_charge`, env);
+    const charge = intent?.latest_charge;
+    if (!intent || intent.id !== paymentIntentId || intent.status !== "succeeded" || !charge ||
+        charge.paid !== true || charge.refunded || charge.disputed || Number(charge.amount_refunded || 0) > 0) return null;
+  }
 
   const items = await stripeJson(`checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`, env);
   const item = items?.data?.length === 1 ? items.data[0] : null;
@@ -356,9 +363,20 @@ async function handleWebhook(request, env) {
   }
 }
 
-async function route(request, env) {
+async function route(request, env, context) {
   const url = new URL(request.url);
+  if (url.pathname === "/api/project-request") return handleProjectRequest(request, env, context);
+  if (url.pathname === "/api/project-request-form") return handleProjectRequestForm(request, env, context);
   if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return handleWebhook(request, env);
+  if (url.pathname === "/api/webhook-capture" && request.method === "POST") {
+    const rawBody = await request.text();
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS webhook_capture (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, received_at TEXT NOT NULL,
+      signature TEXT NOT NULL, body TEXT NOT NULL)`).run();
+    await env.DB.prepare("INSERT INTO webhook_capture (received_at, signature, body) VALUES (?, ?, ?)")
+      .bind(new Date().toISOString(), request.headers.get("Stripe-Signature") || "", rawBody).run();
+    return new Response(null, { status: 200 });
+  }
 
   const origin = corsOrigin(request, env);
   if (request.method === "OPTIONS") return new Response(null, { status: origin ? 204 : 403, headers: origin ? {
@@ -435,8 +453,13 @@ async function route(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    try { return await route(request, env); }
+  async fetch(request, env, context) {
+    try { return await route(request, env, context); }
     catch { return json({ error: "The data portal is temporarily unavailable." }, 500, corsOrigin(request, env)); }
+  },
+  async scheduled(controller, env, context) {
+    const delivery = retryProjectNotifications(env);
+    if (typeof context?.waitUntil === "function") context.waitUntil(delivery);
+    else await delivery;
   }
 };

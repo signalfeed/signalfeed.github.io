@@ -36,6 +36,11 @@
     el('selection-block').hidden = !selected.length;
     el('invoice-preview').hidden = !selected.includes('invoices');
     el('brief-summary').hidden = !reference && !selected.length;
+    const extras = window.sfBriefExtras ? window.sfBriefExtras() : {};
+    for (const key of ['basket','reference','entry']) {
+      const input = el('native-'+key);
+      if (input) input.value = extras[key] || '';
+    }
     const list = el('selection-list');
     list.replaceChildren();
     selected.forEach(id => {
@@ -142,6 +147,20 @@
       changeMode(true);
     }
   }
+  // Browser Back may reload this document instead of preserving its JS state.
+  // The sender saves these catalog IDs with the submitted brief for tab-local recovery.
+  window.sfRequestState = () => ({items:basket ? basket.items() : [],reference:reference || null,carriedService});
+  window.sfRestoreRequestState = state => {
+    if (!state || !basket) return;
+    for (const id of basket.items()) basket.toggle(id);
+    for (const id of new Set(Array.isArray(state.items) ? state.items : [])) if (byId(id)) basket.toggle(id);
+    reference = examples.some(item => item[2] === state.reference) ? state.reference : null;
+    carriedService = Boolean(state.carriedService);
+    for (const name of ['message','email']) el('selection-'+name).value = form.elements[name].value;
+    changeMode(false);
+    summary();
+  };
+  summary();
   const scene=({deck:'slides',inventory:'inventory',prices:'prices',research:'research',infographic:'infographic'})[initial] || 'sales';
   let current=0;
   const pad=n=>String(n).padStart(2,'0');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-private-request>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,7 +78,7 @@
     <div class="wrap">
       <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text">Feedback · 4 questions · about 1 minute</span></p>
       <h1 id="feedback-title">Tell us what to fix.</h1>
-      <p class="lede">Your answers go to the SignalFeed inbox and help us decide what to build and fix next. No list, no marketing, and no answers stored on this page.</p>
+      <p class="lede">Your answers help us decide what to build and fix next. Send them here and get a reference you can keep. No marketing list.</p>
     </div>
   </section>
 
@@ -95,10 +95,10 @@
 
         <noscript>
           <style>#feedback-form { display: none; }</style>
-          <p class="feedback-noscript">The survey needs JavaScript to fill the form. You can <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform">open the SignalFeed form</a> and write your feedback there.</p>
+          <p class="feedback-noscript">JavaScript is off. <a href="/contact-intake.html?subject=Website%20feedback">Use the simple SignalFeed form</a> to send your feedback.</p>
         </noscript>
 
-        <form class="feedback-body" id="feedback-form" novalidate>
+        <form class="feedback-body" id="feedback-form" method="post" novalidate>
           <div class="feedback-error" id="feedback-error" role="alert" tabindex="-1" hidden></div>
 
           <fieldset class="q" id="q-purpose" aria-describedby="purpose-error">
@@ -143,26 +143,28 @@
 
           <div class="q">
             <label class="q-label" for="email">Email, so we can reply <span class="req">Required</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-note email-error" required>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="email-note email-error" required>
             <p class="field-note" id="email-note">We use it only to reply. We do not add you to a list or share it.</p>
             <p class="field-error" id="email-error" hidden>Enter an email address so we can reply.</p>
           </div>
 
           <div class="feedback-submit">
-            <button class="btn btn-primary" type="submit">Open the form to send <span class="arrow" aria-hidden="true">↗</span></button>
-            <p class="feedback-step">Your answers open in the SignalFeed form in a new tab, already filled in. Press <strong>Submit</strong> there to finish. Nothing is sent from this page.</p>
+            <button class="btn btn-primary" type="submit" id="feedback-submit" disabled>Send feedback</button>
+            <p class="feedback-step">Your confirmation and a complete copy of your feedback appear here after SignalFeed receives it.</p>
           </div>
-          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <p class="field-note">Having trouble? <a href="/contact-intake.html?subject=Website%20feedback">Use the simple SignalFeed form</a>.</p>
         </form>
 
-        <div class="feedback-done" id="feedback-done" hidden tabindex="-1">
-          <h2>One more step.</h2>
-          <p>Your answers opened in a new tab, filled in. Press <strong>Submit</strong> there to finish. Nothing is sent until you do.</p>
+        <div class="feedback-done" id="feedback-done" hidden tabindex="-1" role="status">
+          <h2>Feedback received.</h2>
+          <p>SignalFeed saved your complete feedback. We’ll use the email you provided if we need to reply.</p>
+          <p>Your reference: <code id="feedback-reference" style="overflow-wrap:anywhere"></code></p>
+          <details><summary>View your feedback</summary><pre id="feedback-receipt-brief" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre></details>
           <p class="feedback-done-actions">
-            <a class="btn btn-primary" id="feedback-reopen" href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform" target="_blank" rel="noopener">Open the form again</a>
-            <button class="btn btn-ghost" id="feedback-edit" type="button">Change my answers</button>
+            <a class="btn btn-primary" href="/">Back to SignalFeed</a>
+            <button class="btn btn-ghost" id="feedback-edit" type="button">Send an update</button>
           </p>
-          <p class="field-note">If no tab opened, your browser may have blocked it. Use the button above.</p>
         </div>
       </div>
 
@@ -172,7 +174,7 @@
           <li>Your answers decide what we build and fix next.</li>
           <li>We ask for an email only so we can reply.</li>
           <li>We do not add you to a list, and we do not share your answers.</li>
-          <li>No answers are stored on this page. The form does the sending.</li>
+          <li>Your confirmation includes the complete feedback and a reference you can keep.</li>
         </ul>
         <p class="checker-note">Short by design: four questions, every scale point labeled, and no question about you that we do not need.</p>
         <p class="checker-note">Need a quote instead? <a href="request.html">Start a project</a>.</p>
@@ -211,7 +213,7 @@
         <h2>Contact</h2>
         <a href="contact.html">Contact us</a>
         <a href="feedback.html" aria-current="page">Feedback survey</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Feedback%3A%20">Send feedback</a>
+        <a href="/request.html?service=other&amp;subject=Website%20feedback">Send feedback</a>
         <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Upwork</a>
         <a href="https://signalfeeddev.substack.com/subscribe">Newsletter</a>
         <a href="https://signalfeed.dev/accessibility.html">Accessibility</a>
@@ -226,6 +228,7 @@
 </footer>
 
 <script src="app.js?v=4"></script>
-<script type="module" src="feedback.js?v=2"></script>
+<script defer src="intake-client.js?v=2"></script>
+<script defer src="feedback.js?v=3"></script>
 </body>
 </html>

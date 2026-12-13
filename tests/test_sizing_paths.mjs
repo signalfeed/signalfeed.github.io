@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { recordFromSession, SIZING_PAYMENT_LINK_ID, SIZING_PRICE_ID, SIZING_PRODUCT_ID } from '../data-portal/src/sizing-intake-core.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const script = (file, marker) => [...read(file).matchAll(/<script>([\s\S]*?)<\/script>/g)]
@@ -35,6 +36,17 @@ test('Only previously qualified sites get their own direct payment route', async
       assert.equal(result.state,'qualified');
       assert.equal(target.origin,'https://example.invalid');
       assert.equal(target.searchParams.get('client_reference_id'), city.slug);
+      // Follow the actual page's advertised client_reference_id into the
+      // paid-order validator. A client-only city used to fail after payment.
+      const recorded = recordFromSession({
+        id:'cs_live_offline_fixture',livemode:true,mode:'payment',status:'complete',payment_status:'paid',
+        currency:'usd',amount_total:14900,amount_subtotal:14900,payment_link:SIZING_PAYMENT_LINK_ID,
+        client_reference_id:target.searchParams.get('client_reference_id')
+      },{data:[{quantity:1,amount_subtotal:14900,amount_total:14900,price:{
+        id:SIZING_PRICE_ID,product:SIZING_PRODUCT_ID,type:'one_time',currency:'usd',unit_amount:14900
+      }}]});
+      assert(!recorded.error,city.slug+': '+recorded.error);
+      assert.equal(recorded.record.city,city.city);
       if (!success++) assert.deepEqual(await route(city.slug,{}),ask);
     }
   }
