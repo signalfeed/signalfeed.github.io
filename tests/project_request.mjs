@@ -96,10 +96,13 @@ function app(key, outcome, initialMessage=' Test only ') {
       calls.push(details);
       if(outcome==='network')throw Error();
       if(outcome==='timeout')return new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error())));
-      return {status:outcome==='http'?400:outcome==='rate'?429:200,json:async()=>{
-        if(outcome==='bad')throw Error();
-        if(outcome==='errors')return {errors:[{}],inlineMessage:'accepted'};
-        return {inlineMessage:[true,'true','http','rate'].includes(outcome)?'Thank you':outcome==='empty'?' ':null};
+      return {status:outcome==='http'?400:outcome==='rate'?429:200,text:async()=>{
+        if(outcome==='bad')return '<html>Oops</html>';
+        if(outcome==='errors')return JSON.stringify({errors:[{}],inlineMessage:'accepted'});
+        if(outcome==='empty')return '';
+        if(outcome==='no-copy')return '{}';
+        if(outcome==='blank')return JSON.stringify({inlineMessage:'',errors:[]});
+        return JSON.stringify([true,'true','http','rate'].includes(outcome)?{inlineMessage:'Thank you'}:{success:false});
       }};
     }});
   for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
@@ -298,7 +301,14 @@ for(let mask=1;mask<512;mask++){
   assert.equal(failed.controls.encrypted_delivery.checked,true);
   assert(!failed.form.dataset.sent);
 }
-for(const result of ['network','timeout','http','bad','rate','empty','errors',false,'false',undefined]) {
+for(const result of ['empty','no-copy','blank']){
+  const a=app('other',result);
+  await a.submit();await a.submit();
+  assert.equal(a.calls.length,1);
+  assert.equal(a.form.dataset.sent,'true');
+  assert.equal(a.node('request-recovery').hidden,true);
+}
+for(const result of ['network','timeout','http','bad','rate','errors',false,'false',undefined]) {
   const a=app('pricing',result);await a.submit();
   assert.equal(a.controls.message.value,' Test only ');assert(!a.controls.message.disabled);
   assert(!a.form.dataset.sent);assert.match(a.node('request-status').textContent,/couldn’t confirm/);

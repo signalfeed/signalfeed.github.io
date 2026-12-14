@@ -135,9 +135,12 @@
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify(body), signal:controller.signal
       });
-      const reply = await result.json();
-      if (result.status !== 200 || reply?.errors || typeof reply?.inlineMessage !== 'string' ||
-          !reply.inlineMessage.trim()) throw new Error('Unconfirmed');
+      // HubSpot confirms acceptance with HTTP 200. Thank-you text is optional.
+      if (result.status !== 200) throw new Error('Unconfirmed');
+      const text = (await result.text()).trim();
+      const reply = text ? JSON.parse(text) : {};
+      if (reply?.status === 'error' || reply?.errors?.length || reply?.success === false)
+        throw new Error('Rejected');
     } catch {
       pending = false;
       enabled.forEach(field => { field.disabled = false; });
