@@ -10,7 +10,7 @@
     return;
   }
   const controls = form.elements;
-  const endpoint = 'https://formsubmit.co/ajax/1454ef10ae5c317041bde90277e8f747';
+  const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af';
   const services = {
     dashboard:'Excel sales dashboard ($75)', pricing:'Pricing analysis ($95)',
     research:'Market research brief ($125)', infographic:'Data infographic ($65)',
@@ -66,11 +66,10 @@
     return data;
   }
   form.addEventListener('input',validate);
-  function briefText() {
-    const data = brief();
+  function briefText(data = brief()) {
     if (!data) return;
     const labels = {
-      service:'Project', basket:'Requested items (USD)', reference:'Example reference', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
+      service:'Project', entry:'Entry point', basket:'Requested items (USD)', reference:'Example reference', message:'Goal', outputs:'Ideas to explore', public_link:'Public link',
       timing:'Timing', budget:'Budget', materials:'Starting materials and volume',
       requirements:'Success criteria and requirements', encrypted_delivery:'Encrypted delivery', organization:'Organization', email:'Reply email'
     };
@@ -100,17 +99,21 @@
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (pending) return;
+    if (pending || form.dataset.sent) return;
     validate();
     const data = brief();
     if (!form.reportValidity() || !data || controls.website.value) return;
     const dataKey = controls.service.value;
+    // Keep each proposal together in its submission, including repeat inquiries.
     const body = {
-      _subject:'SignalFeed project inquiry — '+data.service,
-      _template:'table', _url:'https://signalfeed.dev/request.html',
-      source:'project-inquiry', ...data
+      fields: [
+        {objectTypeId:'0-1', name:'email', value:data.email},
+        {objectTypeId:'0-1', name:'message', value:briefText(data)+'\n\nPermission to store and respond to this request granted.'}
+      ],
+      context: {pageUri:'https://signalfeed.dev/request.html',
+        pageName:data.basket ? 'Choose services' : 'Start a project'}
     };
-    recovery.hidden = false;
+    recovery.hidden = true;
     copyResult.textContent = '';
     pending = true;
     const fields = [...form.querySelectorAll('select, input, textarea, button')];
@@ -125,23 +128,22 @@
     const slow = setTimeout(() => {
       status.textContent = 'Still waiting for confirmation. You can save a copy while you wait.';
     }, 8000);
-    const timer = setTimeout(() => controller.abort(), 35000);
+    const timer = setTimeout(() => controller.abort(), 18000);
     try {
       const result = await fetch(endpoint, {
         method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
-        // A browser-encoded form avoids a second, cross-origin OPTIONS round trip.
-        headers:{Accept:'application/json'},
-        body:new URLSearchParams(body), signal:controller.signal
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(body), signal:controller.signal
       });
       const reply = await result.json();
-      if (!result.ok || ![true,'true'].includes(reply.success) ||
-          /activat|confirm your email|captcha/i.test(reply.message || '')) throw new Error('Unconfirmed');
+      if (result.status !== 200 || reply?.errors || typeof reply?.inlineMessage !== 'string' ||
+          !reply.inlineMessage.trim()) throw new Error('Unconfirmed');
     } catch {
       pending = false;
       enabled.forEach(field => { field.disabled = false; });
       recovery.hidden = false;
-      status.textContent = (controller.signal.aborted ? 'No response after 35 seconds. ' : '') +
-        'We couldn’t confirm delivery. Your answers are still here. Save a copy or use the backup form above.';
+      status.textContent = (controller.signal.aborted ? 'No response after 18 seconds. ' : '') +
+        'We couldn’t confirm delivery. Your answers are still here. Save a copy or use the backup form below.';
       status.focus();
       return;
     } finally {
@@ -162,6 +164,8 @@
     if (data.encrypted_delivery) status.textContent += ' Encrypted delivery was requested. We’ll confirm the package format and password handoff before delivery.';
     status.focus();
   });
+  recovery.hidden = true;
+  document.getElementById('copy-brief').hidden = false;
   save.hidden = false;
   submit.disabled = false;
 })();

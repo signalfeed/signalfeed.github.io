@@ -10,6 +10,8 @@ assert.equal((html.match(/docs\.google/g)||[]).length,1);
 assert.match(html,/<section id="request-recovery" aria-label="Another way to send your request">/);
 assert.match(html,/<a href="https:\/\/docs.google.com\/forms\/[^"?]+viewform" target="_blank" rel="noopener noreferrer" id="request-fallback">/);
 const home = read('index.html');
+assert.match(html, /id="request-consent" required/);
+assert(home.includes('href="request.html?mode=services">Choose services'));
 assert(!home.includes('href="#request"'));
 assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
 assert(!home.split('</header>')[0].includes('Start a project'));
@@ -73,13 +75,32 @@ function app(key, outcome, initialMessage=' Test only ') {
       static revokeObjectURL(){}
     },Blob,AbortController,clearTimeout,setTimeout:fn=>setTimeout(fn,5),
     fetch:async(url,opts)=>{
-      assert(opts.body instanceof URLSearchParams);
-      assert.deepEqual(Object.keys(opts.headers),['Accept']);
-      calls.push(Object.fromEntries(opts.body));
-      assert.equal(opts.credentials,'omit');assert.equal(opts.method,'POST');assert(url.startsWith('https://formsubmit.co/ajax/'));
+      assert.equal(url,'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af');
+      assert.equal(opts.headers['Content-Type'],'application/json');
+      assert.equal(opts.credentials,'omit');assert.equal(opts.method,'POST');
+      const {fields,context}=JSON.parse(opts.body);
+      assert.deepEqual(fields.map(f=>[f.objectTypeId,f.name]),[['0-1','email'],['0-1','message']]);
+      assert.deepEqual(context,{pageUri:'https://signalfeed.dev/request.html',pageName:'Start a project'});
+      const labels={'Project':'service','Entry point':'entry','Goal':'message','Ideas to explore':'outputs',
+        'Public link':'public_link','Timing':'timing','Budget':'budget','Starting materials and volume':'materials',
+        'Success criteria and requirements':'requirements','Encrypted delivery':'encrypted_delivery',
+        'Organization':'organization','Reply email':'email'};
+      assert(fields[1].value.endsWith('Permission to store and respond to this request granted.'));
+      const details={};
+      for (const part of fields[1].value.split('\n\n').slice(1,-1)) {
+        const [title,...value]=part.split('\n');
+        assert(Object.hasOwn(labels,title));
+        details[labels[title]]=value.join('\n');
+      }
+      assert.equal(fields[0].value,details.email);
+      calls.push(details);
       if(outcome==='network')throw Error();
       if(outcome==='timeout')return new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error())));
-      return {ok:outcome!=='http',json:async()=>{if(outcome==='bad')throw Error();return outcome==='activate'?{success:true,message:'Please activate your form'}:{success:outcome==='http'?true:outcome}}};
+      return {status:outcome==='http'?400:outcome==='rate'?429:200,json:async()=>{
+        if(outcome==='bad')throw Error();
+        if(outcome==='errors')return {errors:[{}],inlineMessage:'accepted'};
+        return {inlineMessage:[true,'true','http','rate'].includes(outcome)?'Thank you':outcome==='empty'?' ':null};
+      }};
     }});
   for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
@@ -169,7 +190,7 @@ for (const key of services) {
   a.node('save-brief').events.click();assert(a.node('a').clicked);assert(!a.calls.length);
   await Promise.all([a.submit(),a.submit()]);
   assert.equal(a.calls.length,1);assert.equal(a.calls[0].message,'Test only');
-  assert.equal(a.calls[0].source,'project-inquiry');
+  assert.equal(a.node('request-recovery').hidden,true);
   assert.equal(a.form.dataset.sent,'true');assert(a.node('request-status').focused);
 }
 for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
@@ -219,7 +240,7 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   assert(!a.calls[0].service.startsWith('Custom'));
   if (Object.hasOwn(writtenTopics,topic)) {
     assert.equal(a.calls[0].service,writtenTopics[topic][0]);
-    assert.equal(a.calls[0]._subject,'SignalFeed project inquiry — '+writtenTopics[topic][0]);
+
     assert.equal(a.calls[0].timing,'This month');
     assert.equal(a.calls[0].budget,'By agreement');
     assert(!('outputs' in a.calls[0]));
@@ -277,12 +298,12 @@ for(let mask=1;mask<512;mask++){
   assert.equal(failed.controls.encrypted_delivery.checked,true);
   assert(!failed.form.dataset.sent);
 }
-for(const result of ['network','timeout','http','bad','activate',false,'false',undefined]) {
+for(const result of ['network','timeout','http','bad','rate','empty','errors',false,'false',undefined]) {
   const a=app('pricing',result);await a.submit();
   assert.equal(a.controls.message.value,' Test only ');assert(!a.controls.message.disabled);
   assert(!a.form.dataset.sent);assert.match(a.node('request-status').textContent,/couldn’t confirm/);
   assert.equal(a.node('request-recovery').hidden,false);
-  if(result==='timeout')assert.match(a.node('request-status').textContent,/35 seconds/);
+  if(result==='timeout')assert.match(a.node('request-status').textContent,/18 seconds/);
   await a.node('copy-brief').events.click();assert.match(a.node('copy-result').textContent,/Save a copy/);
   await a.submit();assert.equal(a.calls.length,2);
 }

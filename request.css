@@ -152,18 +152,14 @@ select { appearance:none; padding-right:40px; cursor:pointer; text-overflow:elli
 #combinations label:focus-within { outline:3px solid #135fa3; outline-offset:2px; }
 #combination-note { font-size:.94rem; background:#e9efe5; padding:13px 16px; border-left:3px solid #236558; margin-top:12px; }
 
-#request-recovery { padding:16px; background:white; border-left:4px solid #076861; line-height:1.5; overflow-wrap:anywhere; }
+#request-recovery { padding:16px; background:#e5efe9; border-left:4px solid #076861; line-height:1.5; overflow-wrap:anywhere; }
 #request-recovery p { margin:6px 0; }
-#request-recovery a,#request-recovery button { display:inline-block; color:#06594e; font-weight:650; padding:12px 4px; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
-#request-recovery button { margin-right:12px; }
-#request-recovery a:focus-visible,#request-recovery button:focus-visible { outline:3px solid #1257a0; outline-offset:3px; }
-
-#request-recovery { background:#e5efe9; }
-#request-recovery button,#request-recovery a { margin:6px 4px 0 0; background:white; padding:12px; border-radius:8px; text-decoration:none; }
+#request-recovery a,#request-recovery button { display:inline-block; margin:6px 4px 0 0; background:white; color:#06594e; font-weight:650; padding:12px; min-height:44px; border-radius:8px; text-decoration:none; }
 #request-recovery a { background:#0a1b2a; color:white; }
-#request-submit { color:var(--ink); background:transparent; border:1px solid #738988; justify-content:center; padding:10px 12px; min-height:46px; }
-#request-submit svg { display:none; }
-#request-submit:enabled:hover { background:white; }
+#request-recovery a:focus-visible,#request-recovery button:focus-visible,.actions :focus-visible { outline:3px solid #1257a0; outline-offset:3px; }
+
+#project-request #request-consent { width:18px; height:18px; min-height:18px; flex:none; appearance:auto; accent-color:#086451; padding:0; }
+#project-request label[for="request-consent"] { font-size:.88rem; font-weight:400; line-height:1.5; margin:0; }
 
 /* File requirements are part of the brief, not a password collection form. */
 .file-delivery {border:1px solid #c5d3cd; border-radius:10px; padding:11px 13px; background:#eef3ed; margin-top:10px;}
