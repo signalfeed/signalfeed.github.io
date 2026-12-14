@@ -60,6 +60,7 @@ render(['pdfcheck']);
 assert(!container.all.some(el => el.tag === 'details'));
 verify();
 assert.equal(container.links[0].href, 'preflight.html#pf-fit-title');
+assert.equal(container.links[1].href,'preflight-intake.html');
 assert(!container.checkbox.checked);
 for (const term of ['automated report','public link and page count','two business days','payment and the link',
   'minus processing fees','report only','one public PDF (1–200 pages)','personal, student, medical or confidential']) {

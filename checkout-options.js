@@ -60,6 +60,8 @@
     const copy = add(row, 'p', '', 'After payment, submit the public link and page count. Your automated report arrives within two business days after we receive payment and the link. Full refund on request, minus processing fees. ');
     const terms = link(copy, 'preflight.html#pf-fit-title', 'Scope and refund terms', 'sf-pay-terms');
     terms.setAttribute('aria-label', 'Scope and refund terms (opens in a new tab)');
+    const resume = link(add(row, 'p'), 'preflight-intake.html', 'Already paid? Send your PDF details', 'sf-pay-terms');
+    resume.setAttribute('aria-label', 'Already paid? Send your PDF details (opens in a new tab)');
     const label = add(row, 'label', 'sf-pay-confirm');
     const check = add(label, 'input');
     check.type = 'checkbox';

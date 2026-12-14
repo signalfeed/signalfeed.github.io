@@ -70,6 +70,7 @@ function createHarness() {
 
   form.fields = {
     name: "Example buyer",
+    source:"preflight-intake", payment_status:"payment claimed; verify Stripe receipt", _honey:"",
     email: "buyer@example.com",
     stripe_receipt: "TEST-123",
     page_count: "200",
@@ -140,11 +141,11 @@ function createHarness() {
         });
       }
       if (state.mode === "accept") {
-        resolve({ ok: true, json: async () => ({ success: "true" }) });
+        resolve({ok:true,status:200,text:async()=>url.includes('formsubmit.co')?'{"success":"true"}':'{}'});
       } else if (state.mode === "reject") {
         resolve({
-          ok: true,
-          json: async () => ({ success: "false", message: "FormSubmit refused the submission." }),
+          ok: true,status:200,
+          text: async () => JSON.stringify({errors:[{}]}),
         });
       } else if (state.mode === "network") {
         reject(new TypeError("Failed to fetch"));
@@ -216,7 +217,17 @@ function createHarness() {
   };
 }
 
-test("accepted submission redirects only after FormSubmit accepts", async () => {
+function primary(call) {
+  assert.equal(call.url,'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af');
+  const {fields,context}=JSON.parse(call.options.body);
+  assert.equal(context.pageUri,'https://signalfeed.dev/preflight-intake.html');
+  assert.deepEqual(fields.map(f=>f.name),['email','message']);
+  const order=JSON.parse(fields[1].value);
+  assert.equal(order.email,fields[0].value);
+  assert.equal(order.payment_status,'payment claimed; verify Stripe receipt');
+  return order;
+}
+test("accepted submission redirects only after the intake accepts" , async () => {
   const h = createHarness();
   h.state.mode = "accept";
   h.setPages("200");
@@ -228,7 +239,7 @@ test("accepted submission redirects only after FormSubmit accepts", async () => 
   assert.equal(h.errorBox.hidden, true);
   assert.match(h.status.textContent, /Details received/);
   assert.equal(h.state.calls[0].options.headers.Accept, "application/json");
-  assert.equal(JSON.parse(h.state.calls[0].options.body).page_count, "200");
+  assert.equal(primary(h.state.calls[0]).page_count, "200");
 });
 
 test("rejected submission keeps details and shows retry plus fallback", async () => {
@@ -274,7 +285,8 @@ test("pending order captures all fields before locking and permits corrections a
   await h.submit();
   assert.ok(Object.values(h.form.controls).every(field => field.disabled));
   const { _next, ...expected } = h.form.fields;
-  assert.deepEqual(JSON.parse(h.state.calls[0].options.body), expected);
+  const {_honey,...publicFields}=expected;
+  assert.deepEqual(primary(h.state.calls[0]), publicFields);
   await h.submit();
   assert.equal(h.state.calls.length, 1);
   h.getTimeout()();
@@ -283,6 +295,7 @@ test("pending order captures all fields before locking and permits corrections a
   h.form.fields.notes = "Updated notes after timeout";
   h.state.mode = "accept";
   await h.retry();
+  assert.match(h.state.calls[1].url,/^https:\/\/formsubmit\.co\/ajax\//);
   assert.deepEqual(JSON.parse(h.state.calls[1].options.body), { ...expected, notes: h.form.fields.notes });
   assert.equal(h.window.acceptances, 1);
 });
@@ -294,7 +307,7 @@ test("200 pages is accepted", async () => {
   await h.submit();
 
   assert.equal(h.state.calls.length, 1);
-  assert.equal(JSON.parse(h.state.calls[0].options.body).page_count, "200");
+  assert.equal(primary(h.state.calls[0]).page_count, "200");
   assert.equal(h.window.location.assigned, "preflight-received.html");
   assert.equal(h.window.acceptances, 1);
 });
@@ -327,4 +340,16 @@ test("retry sends again after a rejected submission", async () => {
   assert.equal(h.window.location.assigned, "preflight-received.html");
   assert.equal(h.window.acceptances, 1);
   assert.equal(h.errorBox.hidden, true);
+});
+
+test("no automatic forwarding, no second submission after acceptance", async()=>{
+  const h=createHarness();
+  await h.submit();await h.submit();
+  assert.equal(h.state.calls.length,1);
+  assert.equal(h.window.acceptances,1);
+});
+test("honeypot blocks sending", async()=>{
+  const h=createHarness();h.form.fields._honey='filled';await h.submit();
+  assert.equal(h.state.calls.length,0);
+  assert.equal(h.window.location.assigned,null);
 });
