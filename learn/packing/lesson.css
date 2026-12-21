@@ -1,0 +1,137 @@
+:root {color-scheme:light;--ink:#0b2035;--muted:#485d70;--line:#dce2e7;--blue:#133dd6;--mint:#88e8ce;--lime:#d9ff55;--paper:#f6f6f1;--good:#00604e}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.48 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap {width:min(1080px,92%);margin-inline:auto}
+a {color:inherit;text-underline-offset:3px}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid var(--blue);outline-offset:4px}
+h2:focus {outline:none}
+button:disabled {cursor:default;opacity:1}
+[hidden] {display:none!important}
+.site,.brand,nav,.project,.foot,aside,.meter,.ticks,.quantity {display:flex;align-items:center}
+.site,.foot,aside,.meter {justify-content:space-between;gap:16px}
+.site {min-height:86px}
+.brand,nav a,.detail {text-decoration:none;font-weight:650}
+.brand {gap:9px;font-size:1.22rem;letter-spacing:-.05em}
+nav {gap:27px;font-size:.88rem}
+.project {border-radius:9px;background:var(--ink);color:white;padding:10px 16px;gap:12px}
+.project span,.detail span {font-size:1.18em;line-height:1}
+.project:hover {background:var(--blue)}
+.pdf:hover,.detail:hover,.brand:hover {text-decoration:underline}
+.lesson {overflow:hidden;background:white;border-radius:22px;border:1px solid #d8dfe0;box-shadow:0 9px 26px #0b203509}
+.intro {display:grid;grid-template-columns:56% 44%;position:relative;isolation:isolate;align-items:center;overflow:hidden;background:var(--ink);color:white}
+.intro::after {content:"";position:absolute;inset:0 0 0 52%;background-image:radial-gradient(#98b7d636 .88px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(to right,transparent,#000 38%);z-index:-1}
+.copy {padding:36px 4px 36px clamp(28px,4vw,52px)}
+.boxes {width:100%;height:auto;max-height:272px;align-self:center}
+p,h1,h2 {margin:0}
+.kicker,.meter {text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:.12em}
+.kicker {color:var(--mint);display:flex;align-items:center;gap:11px}
+.kicker b {color:#87a2b6}
+.kicker span {width:8px;height:8px;border-radius:50%;background:var(--lime)}
+h1 {font-size:clamp(2.75rem,5.35vw,4.55rem);letter-spacing:-.055em;line-height:1.07;margin:17px 0 14px;font-weight:720}
+.copy p:last-child {font-size:clamp(1rem,1.47vw,1.18rem);line-height:1.49;max-width:27em;color:#e0e8f1;letter-spacing:-.01em}
+.activity {display:grid;grid-template-columns:1fr 1.08fr;padding:36px clamp(28px,4vw,52px) 32px;column-gap:clamp(24px,4.3vw,56px)}
+.counts h2 {font-size:1.42rem;letter-spacing:-.035em}
+table {width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin-top:9px;line-height:1.35}
+td,th {padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody th {font-weight:520}
+th:first-child {text-align:left;padding-left:0}
+td:last-child,th:last-child {padding-right:3px}
+th span {display:inline-block;text-align:center;line-height:27px;min-width:27px;background:var(--mint);font-size:.83rem;font-weight:700;margin-right:12px;border-radius:6px;vertical-align:middle}
+tr:nth-child(2) span {background:#aaccff}
+tr:nth-child(3) span {background:var(--lime)}
+thead th {font-size:.86rem;font-weight:540;color:var(--muted);padding-block:6px 10px}
+tfoot td,tfoot th {font-weight:700;padding-top:17px;border-bottom:none}
+td s {color:#506570;display:inline-block;font-size:.88rem;margin-right:9px}
+td strong {color:var(--good)}
+.practice {border-left:1px solid var(--line);padding:5px 0 4px clamp(24px,4.3vw,56px);min-width:0}
+.meter {color:var(--blue);letter-spacing:.095em}
+.ticks {gap:4px;width:28%;min-width:72px}
+.ticks i {height:5px;flex:1;background:#e0e6f1;border-radius:4px}
+.ticks .on {background:var(--blue)}
+#question {font-size:clamp(1.65rem,2.6vw,2.12rem);line-height:1.15;letter-spacing:-.043em;margin:23px 0 9px;text-wrap:balance;scroll-margin-top:40px}
+#hint {color:var(--muted);max-width:29em}
+#options {display:flex;gap:10px;margin-top:23px;flex-wrap:wrap}
+#options:empty,#response:empty {display:none}
+.choice,#next,.quantity button {border:1.5px solid #abbad0;min-height:51px;font-weight:620;letter-spacing:-.01em;border-radius:10px;background:white;padding:10px 12px;line-height:1.28}
+.choice {flex:1}
+.choice.wide {text-align:left;flex:1 0 100%;padding-left:17px;min-height:45px}
+.choice:not(:disabled):hover {background:#edf2ff;color:#1335a0;border-color:var(--blue)}
+.choice.off {color:var(--muted)}
+.choice.correct {background:#dcf8ed;border-color:var(--good);color:var(--good)}
+.choice.retry {border-color:#b5491c;background:#fff3e9;color:#8b3308}
+#response {font-size:.96rem;margin-top:16px;color:var(--good);font-weight:540}
+#response.retry {color:#8b3308}
+#next,.quantity button {background:var(--blue);color:white;border-color:var(--blue);padding:12px 21px;margin-top:14px}
+#next:hover,.quantity button:hover {background:#0e2da7}
+.quantity {gap:14px;flex-wrap:wrap}
+.quantity button {margin:0}
+.quantity input {background:white;width:96px;min-height:50px;text-align:center;border:1.5px solid #93a8bd;border-radius:10px;font-weight:620;font-size:1.18rem}
+.foot {min-height:56px;border-top:1px solid var(--line);background:#fbfcfb;padding:6px clamp(28px,4vw,52px);font-size:.84rem;color:var(--muted)}
+.reset {padding:8px 0;white-space:nowrap;min-height:42px;background:none;border:none;font-weight:620}
+.reset span {font-size:1rem;margin-right:3px}
+.reset:hover {color:var(--blue)}
+aside {padding:25px 4px 34px;color:var(--muted);font-size:.91rem}
+aside strong {color:var(--ink);font-weight:650}
+.detail {color:var(--blue);white-space:nowrap}
+@media (max-width:900px) {
+ .activity {column-gap:26px;padding-inline:26px}
+ .practice {padding-left:26px}
+ .choice {padding-inline:8px}
+ #options {gap:7px}
+}
+@media (max-width:760px) {
+ .wrap {width:min(94%,610px)}
+ .site {min-height:69px;flex-wrap:wrap;gap:10px;padding-block:10px}
+ nav,.foot {flex-wrap:wrap}
+ nav {gap:12px}
+ .brand {font-size:1.07rem;gap:5px}
+ .brand img {width:24px;height:24px}
+ .project {padding:10px 12px;font-size:.83rem;gap:5px}
+ .intro {grid-template-columns:minmax(0,1fr) 30%;padding:23px 0 23px 21px;align-items:end}
+ .copy {display:contents}
+ .kicker {grid-column:1;grid-row:1;gap:7px;font-size:.68rem;flex-wrap:wrap}
+ h1 {grid-column:1;grid-row:2;margin:12px 0 0;font-size:clamp(1.85rem,6.8vw,2.85rem);align-self:start}
+ .boxes {grid-column:2;grid-row:1 / 3;width:100%}
+ .intro::after {left:68%}
+ .copy p:last-child {grid-column:1 / -1;margin:12px 21px 0 0;font-size:.94rem;line-height:1.42;max-width:35em}
+ .activity {display:block;padding:20px 22px 24px}
+ .counts h2 {font-size:1.13rem}
+ table {margin-top:4px;font-size:.95rem}
+ td,th {padding-block:7px}
+ tfoot td,tfoot th {padding-top:10px}
+ th span {line-height:22px;min-width:22px;margin-right:8px;font-size:.76rem}
+ thead th {padding-block:4px 7px;font-size:.8rem}
+ .practice {border:0;border-top:1px solid var(--line);padding:18px 0 0;margin-top:10px}
+ #question {margin:12px 0 7px;font-size:1.52rem}
+ #hint {font-size:.96rem}
+ #options {margin-top:14px}
+ .choice {min-height:48px}
+ .foot {padding:7px 22px;font-size:.8rem}
+ aside {align-items:flex-start;flex-direction:column;gap:12px;padding:19px 7px 25px}
+ .lesson {border-radius:15px}
+}
+@media(max-width:540px) {
+ .pdf {display:none}
+ .wrap {width:calc(100% - 28px)}
+ .intro {padding:20px 0 20px 17px;grid-template-columns:minmax(0,1fr) 32%}
+ .copy p:last-child {margin-right:17px}
+ .kicker {font-size:.61rem}
+ .activity,.foot {padding-inline:17px}
+ .foot {gap:8px}
+}
+@media(max-width:360px) {
+ .wrap {width:calc(100% - 18px)}
+ .brand {font-size:.98rem}
+ .intro {padding:17px 0 17px 13px;grid-template-columns:minmax(0,1fr) 29%}
+ .copy p:last-child {margin-right:13px}
+ .kicker {font-size:.57rem}
+ h1 {font-size:1.63rem;margin-top:9px}
+ .activity,.foot {padding-inline:13px}
+ .choice {font-size:.91rem}
+ td,th {padding-inline:3px}
+ .quantity {gap:8px}
+ .quantity input {width:76px}
+}
+@media (forced-colors:active) {.ticks .on {outline:2px solid currentColor}}

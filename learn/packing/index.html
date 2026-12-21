@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-private-request>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A three-page PDF turned into a short, interactive packing check. Compare the glove sizes, fix the order and see the result.">
+<meta name="theme-color" content="#0b2035">
+<title>Ready to ship? A packing exercise | SignalFeed</title>
+<!-- web -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Ready to ship? A packing exercise","url":"https://signalfeed.dev/learn/packing/","inLanguage":"en","learningResourceType":"Interactive exercise","teaches":"Check item quantities by size when order totals match.","isAccessibleForFree":true,"author":{"@type":"Organization","name":"SignalFeed","url":"https://signalfeed.dev/"}}
+</script>
+<script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="canonical" href="https://signalfeed.dev/learn/packing/">
+<link rel="icon" href="/assets/signalfeed-mark.svg" type="image/svg+xml">
+<!-- /web -->
+<link rel="stylesheet" href="lesson.css">
+<script defer src="progress.js"></script>
+<script defer src="lesson.js"></script>
+</head>
+<body>
+<!-- web -->
+<header class="site wrap">
+  <a class="brand" href="/" aria-label="signalfeed.dev home"><img src="/assets/signalfeed-mark.svg" alt="" width="29" height="29">signalfeed.dev</a>
+  <nav aria-label="Project links">
+    <a class="pdf" href="source.pdf" target="_blank" rel="noopener" aria-label="Original PDF, 3 pages, opens in a new tab">Original PDF <span aria-hidden="true">↗</span></a>
+    <a class="project" href="/request.html">Start a project <span aria-hidden="true">→</span></a>
+  </nav>
+</header>
+<!-- /web -->
+<main class="wrap">
+  <div class="lesson">
+    <div class="intro">
+      <div class="copy">
+        <p class="kicker"><span aria-hidden="true"></span> Packing check <b> / </b> 1 minute</p>
+        <h1>Ready to ship?</h1>
+        <p>A shop ordered 240 pairs of gloves. The packing list shows 240, too. Check the sizes before the order goes out.</p>
+      </div>
+      <img class="boxes" src="parcels.svg" alt="" width="462" height="254">
+    </div>
+    <div class="activity">
+      <section class="counts" aria-labelledby="listTitle">
+        <h2 id="listTitle">Packing list</h2>
+        <table aria-labelledby="listTitle">
+          <thead><tr><th scope="col">Size</th><th scope="col">Ordered</th><th scope="col">Packed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span aria-hidden="true">S</span>Small</th><td>60</td><td>48</td></tr>
+            <tr><th scope="row"><span aria-hidden="true">M</span>Medium</th><td>100</td><td>100</td></tr>
+            <tr><th scope="row"><span aria-hidden="true">L</span>Large</th><td>80</td><td>92</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total pairs</th><td>240</td><td>240</td></tr></tfoot>
+        </table>
+      </section>
+      <section class="practice" aria-labelledby="question">
+        <div class="meter"><span id="stage">Step 1 of 3</span><span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <h2 id="question" tabindex="-1">Which size is short?</h2>
+        <p id="hint">Compare the packed pairs with the order.</p>
+        <div id="options"></div>
+        <p id="response" role="status" aria-atomic="true"></p>
+        <button id="next" type="button" hidden></button>
+        <noscript><p>Turn on JavaScript to try the exercise. The order is short 12 small pairs. Swap 12 large pairs for 12 small pairs and check each size again.</p></noscript>
+      </section>
+    </div>
+    <div class="foot"><span id="note">Fictional order</span><button class="reset" id="restart" type="button" hidden><span aria-hidden="true">↺</span> Start over</button></div>
+  </div>
+  <!-- web -->
+  <aside><p><strong>From PDF to practice.</strong> Compare the <a href="source.pdf" target="_blank" rel="noopener" aria-label="Three-page original PDF, opens in a new tab">three-page original</a> with this interactive version.</p>
+  <a class="detail" href="/request.html">Adapt a document <span aria-hidden="true">→</span></a></aside>
+  <!-- /web -->
+</main>
+</body>
+</html>
