@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-private-request>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,follow">
+  <title>After Dark · Three sound postcards | SignalFeed</title>
+  <meta name="description" content="Play three miniature soundscapes from an imaginary city. A fictional podcast site with original music and artwork by SignalFeed.">
+  <meta name="theme-color" content="#101110">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CreativeWork","name":"After Dark","description":"A fictional podcast site featuring three original musical sketches and illustrations.","url":"https://signalfeed.dev/listen/after-dark/","inLanguage":"en","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"SignalFeed","url":"https://signalfeed.dev/"}}
+  </script>
+  <link rel="canonical" href="https://signalfeed.dev/listen/after-dark/">
+  <link rel="icon" href="/assets/signalfeed-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="player.css">
+  <script src="/analytics.js?v=84c305d7" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="mast"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M7 16v4m5-10v16m6-20v24m6-17v10m5-8v6" fill="none" stroke="#121110" stroke-width="2.3" stroke-linecap="round"/></svg>After Dark</div>
+    <a class="brand" href="/">signalfeed.dev <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="feature" aria-label="Episode player">
+      <img class="art" id="art" width="640" height="640" src="diner.svg" alt="A diner with amber windows on a rainy street, illustrated at night.">
+      <div class="info">
+        <div class="eyebrow"><span class="disc"></span> Fictional podcast <span aria-hidden="true">/</span> <span id="number">Episode 03</span></div>
+        <h1 id="title">Rain at the diner</h1>
+        <p id="description">The last table by the window. A few soft piano chords drift through the rain as the city settles down.</p>
+        <audio controls preload="metadata" src="diner.mp3" id="audio" aria-label="Rain at the diner"></audio>
+        <div class="deck" hidden>
+          <button id="play" aria-label="Play Rain at the diner">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.53-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <div class="seek">
+            <div class="signal">
+              <svg color="#848481" id="wave" viewBox="0 0 304 48" preserveAspectRatio="none" aria-hidden="true">
+                <defs><clipPath id="cut"><rect id="fill" width="0" height="48"/></clipPath></defs>
+                <path id="peaks" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round"/>
+                <use color="#efbc6d" href="#peaks" clip-path="url(#cut)" stroke-width="3"/>
+              </svg>
+              <input id="seek" type="range" min="0" max="24" value="0" step=".1" aria-label="Playback position" aria-valuetext="0 seconds of 24">
+            </div>
+            <div class="times" aria-hidden="true"><span id="elapsed">0:00</span><span id="length">0:24</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m10 14 4-4m-2.5-3.5 2-2a4.25 4.25 0 0 1 6 6l-3 3a4.25 4.25 0 0 1-5 .74m1 3.26-2 2a4.25 4.25 0 0 1-6-6l3-3a4.25 4.25 0 0 1 5-.74"/></svg><span>Copy episode link</span></button>
+          <a id="file" href="diner.mp3" download="After-Dark-Rain-at-the-diner.mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download MP3</a>
+        </div>
+        <div id="notice" role="status"></div>
+        <input id="url" aria-label="Episode link" readonly hidden>
+      </div>
+    </section>
+    <section class="episodes" aria-labelledby="episodes">
+      <div class="heading"><h2 id="episodes">All episodes</h2><span>Three sound postcards from an imaginary city</span></div>
+      <ol reversed>
+        <li><a class="episode" href="diner.mp3" data-id="diner"><img alt="" src="diner.svg" width="56" height="56"><span class="n">03</span><strong>Rain at the diner</strong><span class="runtime">0:24</span><span class="dot"></span></a></li>
+        <li><a class="episode" href="platform.mp3" data-id="platform"><img alt="" src="platform.svg" width="56" height="56"><span class="n">02</span><strong>The last train home</strong><span class="runtime">0:20</span><span class="dot"></span></a></li>
+        <li><a class="episode" href="harbour.mp3" data-id="harbour"><img alt="" src="harbour.svg" width="56" height="56"><span class="n">01</span><strong>Harbour lights</strong><span class="runtime">0:22</span><span class="dot"></span></a></li>
+      </ol>
+    </section>
+  </main>
+  <footer><span>Original music and illustrations by <a href="/">signalfeed.dev</a></span>
+    <a class="request" href="/request.html?service=other">Request a website <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
