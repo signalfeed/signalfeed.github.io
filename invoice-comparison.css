@@ -13,14 +13,19 @@ body { overflow-x:visible }
 .series { display:flex; align-items:center; gap:13px; line-height:1.5 }
 .series:before { content:""; width:12px; height:12px; background:var(--signal); border:1.6px solid var(--ink); transform:rotate(45deg); flex:none }
 h1 { margin:24px 0 18px; font:500 clamp(3.1rem,5.25vw,4.65rem)/1 var(--serif); letter-spacing:-.043em; text-wrap:balance }
-h1 em { font-weight:400; background:linear-gradient(transparent 48%,var(--signal) 48% 92%,transparent 92%); padding:0 .055em 0 0 }
+h1 em {
+  font-weight:400;
+  background:linear-gradient(var(--signal),var(--signal)) 0 0 / 100% .94em no-repeat;
+  padding:.09em .095em 0 .065em;
+  margin-inline:-.065em -.04em;
+}
 .opening { font-size:clamp(1.075rem,1.55vw,1.255rem); line-height:1.53; max-width:36ch; color:var(--ink-soft) }
 .opening strong { color:var(--ink); font-weight:650; white-space:nowrap }
 .get { grid-column:1; grid-row:3 }
 .get .download { gap:18px; max-width:100%; min-height:54px; padding:14px 21px; white-space:normal; text-align:left; line-height:1.33; font-size:1rem }
 .download svg { flex:none }
 .get p { color:#405364; margin-top:10px; letter-spacing:0 }
-#compare { position:relative; isolation:isolate; grid-area:1/2/-1/3; color:#f8fcff; background:radial-gradient(ellipse at 17% 0,#123c4e,transparent 65%),linear-gradient(145deg,#0b2637,#061523 82%); --aqua:#7bf4df; --light:#c7dce8; border-radius:12px; padding:14px clamp(20px,2.4vw,36px) 25px; font-variant-numeric:tabular-nums; box-shadow:0 20px 35px -20px #051f3a70; border:1px solid #17384a }
+#compare { container-type:inline-size; position:relative; isolation:isolate; grid-area:1/2/-1/3; color:#f8fcff; background:radial-gradient(ellipse at 17% 0,#123c4e,transparent 65%),linear-gradient(145deg,#0b2637,#061523 82%); --aqua:#7bf4df; --light:#c7dce8; border-radius:12px; padding:14px clamp(20px,2.4vw,36px) 25px; font-variant-numeric:tabular-nums; box-shadow:0 20px 35px -20px #051f3a70; border:1px solid #17384a }
 #compare:before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:radial-gradient(circle at 1px 1px,#badfee2e .75px,transparent 1px) 50% / 13px 13px; mask-image:linear-gradient(160deg,#0006,#0000 39%,#0003 54%,#0000 80%) }
 #compare button { border:0; background:none; cursor:pointer; min-height:44px; line-height:1.32 }
 #compare button:focus-visible { outline:3px solid var(--signal); outline-offset:3px }
@@ -125,6 +130,18 @@ footer a { font-size:.85rem; color:var(--ink-soft) }
   #groups button { font-size:.775rem; overflow-wrap:anywhere }
   .entries strong { font-size:.855rem }
   #viz { gap:6px }
+}
+/* Keep the prices intact when enlarged text leaves too little room for two columns. */
+@container (max-width:16rem) {
+  .mast, #score { flex-wrap:wrap }
+  .two-books { display:grid; justify-content:start }
+  .two-books>span, #viz svg { display:none }
+  .two-books div:last-child, .entries:last-child { text-align:left }
+  #groups, #viz { grid-template-columns:1fr }
+  .entries { grid-auto-rows:auto; gap:.4rem }
+  .entries::before { content:attr(aria-label); font-weight:600 }
+  .entries + svg + .entries { padding-top:.5rem; border-top:1px solid #365268 }
+  #change span { overflow-wrap:anywhere }
 }
 @media (prefers-reduced-motion:reduce) {
   #change i:after { transition:none }
