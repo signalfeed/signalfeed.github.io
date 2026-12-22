@@ -9,17 +9,34 @@ function node(){return {children:[],style:{setProperty(k,v){this[k]=v}},dataset:
 const products=[];
 const fields=Array.from({length:4},()=>({querySelector(){return {replaceChildren(b){products.push(b)}}},cells:[node(),node(),node()],querySelectorAll(){return this.cells}}));
 const nodes={};
-const host={classList:{remove(){}},addEventListener(){},querySelectorAll(s){assert.equal(s,'tbody tr');return fields},querySelector(s){
+const host={classList:{add(){},remove(){}},contains(){return false},addEventListener(){},querySelectorAll(s){assert.equal(s,'tbody tr');return fields},querySelector(s){
   assert(html.includes(s.slice(1,-1)),s);
   return nodes[s]??=node();
 }};
 const document={getElementById:id=>id==='signal-demo'?host:null,createElement:node};
-const window={matchMedia:()=>({matches:true})};
-const ctx=vm.createContext({window,document,clearTimeout});
+// Exercise the entrance animation. Reduced motion alone hides month changes on scroll.
+let enter,finish;
+class IntersectionObserver {
+  constructor(callback){enter=()=>callback([{isIntersecting:true}])}
+  observe(){}
+  disconnect(){}
+}
+const window={matchMedia:()=>({matches:false}),IntersectionObserver};
+const ctx=vm.createContext({window,document,IntersectionObserver,clearTimeout,setTimeout(fn){finish=fn}});
 for (const f of ['sales-demo.js','shop-sheet.js'])vm.runInContext(read(f),ctx);
 const chart=nodes['[data-chart]'].children;
 assert.equal(chart.length,12);
-assert.equal(nodes['[data-total]'].textContent,'$925.50');
+function checkOpening(){
+  assert.equal(nodes['[data-period]'].textContent,'Jun sales');
+  assert.equal(nodes['[data-total]'].textContent,'$925.50');
+  assert.equal(nodes['[data-change]'].textContent,'+$37.00 vs May');
+  assert.equal(chart[5]['aria-pressed'],'true');
+}
+checkOpening();
+enter();
+checkOpening();
+finish();
+checkOpening();
 assert.equal(fields[0].cells[2].textContent,'+$392.00');
 const data=window.sfShopData;
 const cents=s=>Math.round(parseFloat(s.replace(/[$,+]/g,'').replace('−','-'))*100);

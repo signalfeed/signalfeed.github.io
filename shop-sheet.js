@@ -73,22 +73,21 @@
     get('spoken').textContent=months[i]+', '+money(current.total)+', '+current.count+' units. '+products[activeProduct]+' accounted for '+get('share').textContent+' of sales.';
     if (!prefersStill && get('table').animate) get('table').animate([{opacity:.65,transform:'translateY(2px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
   }
-  function walkthrough(){
+  function animateBars(){
     stop();
     if(prefersStill)return;
     sheet.classList.add('sheet-playing');
-    render(4);
-    timer=setTimeout(()=>{render(5);sheet.classList.remove('sheet-playing')},1550);
+    timer=setTimeout(()=>sheet.classList.remove('sheet-playing'),650);
   }
   sheet.addEventListener('pointerdown',stop);
   sheet.addEventListener('focusin',stop);
-  render(5);
+  render(activeMonth);
   get('controls').hidden=false;
   if(!prefersStill && 'IntersectionObserver' in window) {
     const observer=new IntersectionObserver(entries=>{
       if(!entries.some(entry=>entry.isIntersecting))return;
       observer.disconnect();
-      if(!sheet.contains(document.activeElement))walkthrough();
+      if(!sheet.contains(document.activeElement))animateBars();
     },{threshold:.45});
     observer.observe(sheet);
     for(const event of ['pointerdown','focusin'])sheet.addEventListener(event,()=>observer.disconnect(),{once:true});
