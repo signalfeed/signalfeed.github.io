@@ -68,7 +68,7 @@ for(const type of ['moon','price','documents']){
 }
 function card(kicker,lines,sub,type='documents',feature=false){
  const size=lines.some(l=>l.length>19)?54:lines.some(l=>l.length>=17)?61:69;
- const yt=lines.length===3?242:282;
+ const yt=lines.length===3?270:282;
  const title=lines.map((l,i)=>text(65,yt+i*(size+14),l,size,i===lines.length-1?red:plum,'letter-spacing="-2.3"'+(feature&&i?' font-style="italic"':''),'Georgia,serif')).join('');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${xml(lines.join(' '))}">${defs}
 ${rect(0,0,1200,630,0,paper)}${rect(692,0,508,630,0,'url(#field)')}${plate(type,946,315,.965)}
