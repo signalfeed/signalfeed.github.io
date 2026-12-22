@@ -16,10 +16,23 @@ NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
 class InvoiceExample(unittest.TestCase):
     def test_reviewed_workbook_and_demo(self):
-        # This is the exact release opened and exercised in Excel for Mac.
+        # Exact branded download. Check the underlying Mac Excel release too,
+        # excluding only the new artwork and its header-cell replacements.
         self.assertEqual(sha256(SHEET.read_bytes()).hexdigest(),
-                         '3b9f86ffc8dc5ecc3361618ce62ba61a679e125a775cecd5f3f852a43940281f')
+                         '864d04d5e484e6a25cfd1649782bc212241f197c5895817bcd77333ede1ed0fe')
         with ZipFile(SHEET) as book:
+            content = sha256()
+            for name in sorted(book.namelist()):
+                if name == '[Content_Types].xml' or name.startswith(('xl/media/', 'xl/drawings/', 'xl/worksheets/_rels/')):
+                    continue
+                data = book.read(name)
+                if re.fullmatch(r'xl/worksheets/sheet[1-3]\.xml', name):
+                    data = re.sub(rb'<x:drawing [^>]+/>', b'', data)
+                    data = re.sub(rb'<x:c r="([HN]2)" s="7"/>',
+                                  rb'<x:c r="\1" s="7" t="str"><x:v>SignalFeed</x:v></x:c>', data)
+                content.update(name.encode() + b'\0' + data)
+            self.assertEqual(content.hexdigest(),
+                             '1dce3ef7b744ff4ee8cbbc6677cc0e3f33f657eff7d4836a0d14351ed803d754')
             self.assertIsNone(book.testzip())
             self.assertFalse(any('vbaProject' in f or 'externalLinks' in f for f in book.namelist()))
             def cells(n):

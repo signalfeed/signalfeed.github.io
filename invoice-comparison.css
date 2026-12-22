@@ -97,8 +97,8 @@ footer a { font-size:.85rem; color:var(--ink-soft) }
   :root { --pad:16px }
   .head-inner { min-height:60px; padding-block:7px; gap:4px 8px }
   .brand { gap:8px; font-size:17px }
-  .brand-mark { width:24px; height:24px }
-  .brand .dev { display:none }
+
+
   .studio-link { font-size:.86rem; padding:7px 11px }
   .series { font-size:.72rem; gap:9px }
   h1 { font-size:clamp(2.25rem,10.4vw,3.2rem); margin-block:13px 9px }

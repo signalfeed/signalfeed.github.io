@@ -1,0 +1,49 @@
+"""Protect the visible name, shared links and private intake on future rebuilds."""
+from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SignalFeedIdentity(unittest.TestCase):
+    def test_every_public_page_carries_the_domain(self):
+        for path in ROOT.rglob('*.html'):
+            if (path.relative_to(ROOT).parts[0] in {'src', 'tests', 'downloads', 'node_modules', '.git'}
+                    or path.name.startswith('google') or path.name == 'verapdf-pdf-ua-errors.html'):
+                continue
+            page = path.read_text()
+            if not re.search(r'<html\b', page, re.I):
+                continue
+            with self.subTest(page=path.name):
+                logos = re.findall(r'<img class="sf-wordmark[^>]+>', page)
+                self.assertTrue(logos)
+                for img in logos:
+                    self.assertIn('alt="SignalFeed.dev"', img)
+                    file = 'signalfeed-dark.svg' if 'sf-inverse' in img else 'signalfeed.svg'
+                    self.assertIn(f'src="/assets/brand/{file}"', img)
+                    self.assertTrue((ROOT/'assets/brand'/file).is_file())
+                self.assertIn('/assets/brand/identity.css?v=', page)
+                self.assertIn('/assets/signalfeed-mark.svg', page)
+                self.assertIn('/assets/brand/apple-touch-icon.png', page)
+                self.assertNotIn('card over a printing press', page)
+                for image in re.findall(r'content="https://signalfeed.dev/(assets/og/[^"?]+)', page):
+                    self.assertTrue((ROOT/image).is_file(), image)
+
+    def test_examples_and_intake(self):
+        home = (ROOT/'index.html').read_text()
+        self.assertLess(home.index('id="evidence"'), home.index('id="services"'))
+        for target in ('invoice-comparison.html', 'listen/after-dark/', 'learn/packing/',
+                       'request.html', 'request.html?mode=services'):
+            self.assertIn(f'href="{target}"', home)
+        self.assertIn('id="project-request"', (ROOT/'request.html').read_text())
+        for file in ('moon', 'price', 'documents'):
+            drawing = ElementTree.parse(ROOT/f'assets/brand/{file}.svg')
+            self.assertEqual(drawing.getroot().get('viewBox'), '0 0 720 280')
+        for file in ('invoice-comparison', 'show-planner'):
+            with ZipFile(ROOT/f'assets/studio/{file}.xlsx') as book:
+                self.assertEqual(book.read('xl/media/signalfeed.png'),
+                                 (ROOT/'assets/brand/signalfeed-signature.png').read_bytes())
+                self.assertFalse(any(b'TargetMode="External"' in book.read(p) for p in book.namelist()))

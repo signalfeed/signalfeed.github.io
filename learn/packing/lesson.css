@@ -87,7 +87,7 @@ aside strong {color:var(--ink);font-weight:650}
  nav,.foot {flex-wrap:wrap}
  nav {gap:12px}
  .brand {font-size:1.07rem;gap:5px}
- .brand img {width:24px;height:24px}
+
  .project {padding:10px 12px;font-size:.83rem;gap:5px}
  .intro {grid-template-columns:minmax(0,1fr) 30%;padding:23px 0 23px 21px;align-items:end}
  .copy {display:contents}

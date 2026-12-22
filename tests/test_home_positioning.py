@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = "Turn sales spreadsheets into a dashboard, explain a budget overrun in slides or get a PDF rebuilt with headings and image descriptions for screen readers. Have something else in mind? Tell us what you need."
+SUBHEAD = "Get a dashboard, report or slide deck that explains what changed and why."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -44,6 +44,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
         self.assertTrue(plain(lede).startswith(f"{MESSY} {SUBHEAD}"))
         self.assertIn(SUBHEAD, HOME)
+        self.assertLessEqual(len(plain(lede).split()), 21)
 
     def test_pdf_paths_explain_the_check_before_the_click(self):
         intro = HOME.split('<div class="hero-copy">', 1)[1].split('<div class="hero-stage">', 1)[0]

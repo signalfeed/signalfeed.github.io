@@ -131,7 +131,8 @@ for _s, _t in (("title-ii-pdf-backlog-counties.html", "Title II PDF Backlog Inde
                ("title-ii-pdf-backlog-special-districts.html", "Title II PDF Backlog Index: special district websites")):
     if (ROOT / "src" / _s.replace(".html", ".json")).exists():  # appear only once the edition is published
         GUIDES.insert(next(i for i, g in enumerate(GUIDES) if g[0] == "title-ii-pdf-backlog-index.html") + 1, (_s, _t, "Data"))
-LOGO = '''<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg>'''
+LOGO = '<img class="sf-wordmark" src="/assets/brand/signalfeed.svg" width="176" height="27" alt="SignalFeed.dev">'
+BRAND_CSS = f'<link rel="stylesheet" href="/assets/brand/identity.css?v={ver("assets/brand/identity.css")}">'
 
 SITE_HEADER = (ROOT / "src/site-header.html").read_text().strip()
 PDF_PROOF = (ROOT / "src/pdf-remediation-proof.html").read_text().strip()
@@ -220,7 +221,7 @@ def web_ld(title, desc, slug):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
 
 def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
-    header = SITE_HEADER
+    header = SITE_HEADER.replace('sf-wordmark sf-inverse', 'sf-wordmark').replace('signalfeed-dark.svg', 'signalfeed.svg') if paper else SITE_HEADER
     if slug == 'pdf-backlog-sizing.html':
         header = header.replace('href="/data/">Preview city data',
                                 'href="/request.html?service=pdf&amp;topic=sizing">Request a site check')
@@ -228,13 +229,15 @@ def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
     if "application/ld+json" not in extra:
         extra = web_ld(title, desc, slug) + extra
     og = og_image(og or slug.replace(".html", ""))
-    img_alt = og_alt or f"{title}: SignalFeed.dev card over a printing press"
+    img_alt = og_alt or f"{title} | SignalFeed.dev"
     paper_link = f'<link rel="stylesheet" href="/assets/paper.css?v={ver("assets/paper.css")}">\n' if paper else ""
     theme = "#f4f1e6" if paper else "#071e23"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -256,14 +259,15 @@ def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ver('assets/site.css')}">
-{paper_link}{extra}{GA4}</head>
+{paper_link}{extra}{BRAND_CSS}
+{GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {header}
 '''
 
 FOOT = f'''<footer class="site-footer"><div class="wrap">
-<div><a class="brand" href="/">{LOGO}<span>SignalFeed.dev</span></a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
+<div><a class="brand" href="/" aria-label="SignalFeed.dev home">{LOGO}</a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
 <a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
@@ -701,6 +705,8 @@ for _offer, _meta in _inv.items():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf1">
 <meta name="theme-color" content="#071e23">
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">
@@ -719,10 +725,12 @@ for _offer, _meta in _inv.items():
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/{_OG[_offer]}">
 <style>body{{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1a1a1a}}.buy{{display:inline-block;background:#12643a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600}}.note{{color:#444}}.skip{{position:absolute;left:-9999px}}.skip:focus{{position:static;display:inline-block;margin:8px 0;padding:6px 10px;background:#fff;color:#12643a;outline:2px solid #0b6b52;outline-offset:2px}}</style>
 <script type="application/ld+json">{_offer_ld}</script>
+{BRAND_CSS}
 {GA4}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home">{LOGO}</a>
 <p><a href="/{_PAGE[_offer]}">Back to the item page</a></p>
 <h1>{_LABEL[_offer]}</h1>
 <p><strong>${_price} one-time</strong></p>

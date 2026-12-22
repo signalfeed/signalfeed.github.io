@@ -20,11 +20,10 @@
 <meta name="twitter:title" content="SignalFeed — Your information, made useful.">
 <meta name="twitter:description" content="Compare prices, track sales, rebuild a public PDF or request a custom tool. Get a written quote and delivery date before you pay.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1b2a'/%3E%3Cpath d='M7 20c3-6 5-6 8 0s5 6 10-8' fill='none' stroke='%23d9ff3f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=0318f9ee">
+<link rel="stylesheet" href="styles.css?v=2f1458ff">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"SignalFeed","url":"https://signalfeed.dev/","description":"SignalFeed provides data analysis, accessible document services and custom tools for businesses and organizations."}
@@ -100,7 +99,7 @@
     .hero-cta{gap:9px}.hero-cta .btn{flex:1 1 auto;padding:11px 10px;min-height:45px}
     .hero .eyebrow {font-size:.67rem;letter-spacing:.06em}
   }
-  .pdf-ways{margin-top:22px;padding:15px 0 0;border-top:1px solid #a6b2ae;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;font-size:.91rem}
+  .pdf-ways{margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;font-size:.91rem}
   .hero .eyebrow-mark{flex:none}
   .hero .eyebrow-text{display:flex;flex-wrap:wrap;column-gap:1.8em;overflow:hidden;line-height:1.6}
   .hero .eyebrow-text span{position:relative}
@@ -111,12 +110,11 @@
   .pdf-path{margin-top:2rem;padding:1.4rem 0;border-block:1px solid var(--line-soft);display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .pdf-path p{line-height:1.55;color:var(--ink-soft);max-width:48ch;margin:.5rem 0}
   .pdf-path h3{font-size:1.45rem;letter-spacing:-.03em}
-  .pdf-path a{display:inline-flex;align-items:center;min-height:44px;margin-right:1em;font-weight:600;color:#0b534e;text-underline-offset:.22em}
+  .pdf-path a{display:inline-flex;align-items:center;min-height:44px;margin-right:1em;font-weight:600;color:#760c28;text-underline-offset:.22em}
   @media(max-width:720px){.pdf-path{grid-template-columns:1fr;gap:18px}}
   .pdf-ways .pdf-free{display:none}
   .pdf-ways p{width:100%;margin:4px 0 0;color:var(--ink-soft);font-size:.92rem;line-height:1.42}
-  .pdf-ways strong{width:100%;font-size:.75rem;text-transform:uppercase;font-family:var(--mono);letter-spacing:.08em;color:#415769}
-  .pdf-ways a{display:inline-flex;align-items:center;min-height:44px;color:#0b534e;font-weight:600;text-underline-offset:4px}
+  .pdf-ways a{display:inline-flex;align-items:center;min-height:44px;color:#760c28;font-weight:600;text-underline-offset:4px}
   .pdf-ways .pdf-free{white-space:nowrap}
   .site-head .head-cta{font-size:.875rem;letter-spacing:-.015em}
   @media(min-width:561px) and (max-width:660px){.site-head .head-cta{font-size:.8rem;padding-inline:10px}.site-head .head-inner{gap:10px}}
@@ -126,8 +124,8 @@
     .hero .pdf-ways a:nth-of-type(even){justify-content:flex-end;text-align:right}
     .hero .pdf-ways p{margin:4px 0}
   }
-  .pdf-ways a:hover{color:#092936;text-decoration-thickness:2px}
-  .shop{width:100%;max-width:580px;overflow:hidden;border-radius:20px;background:#091b2c;color:#f5f8fc;box-shadow:0 25px 50px #07192938,0 4px 6px #102c3715;font-variant-numeric:tabular-nums;--pad:clamp(16px,2vw,26px);--accent:#ddff54}
+  .pdf-ways a:hover{color:#40081b;text-decoration-thickness:2px}
+  .shop{width:100%;max-width:580px;overflow:hidden;border-radius:20px;background:#091b2c;color:#f5f8fc;box-shadow:0 25px 50px #07192938,0 4px 6px #102c3715;font-variant-numeric:tabular-nums;--pad:clamp(16px,2vw,26px);--accent:#ffcc6e}
   .shop [hidden]{display:none!important}
   .shop .sky{padding:21px var(--pad) 16px;position:relative;isolation:isolate;background:#081321}
   .shop .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 29%;z-index:0}
@@ -171,8 +169,8 @@
     .shop.sheet-playing button i{animation:bar-in .65s cubic-bezier(.25,.7,.25,1) both}
     @keyframes bar-in{from{transform:scaleY(.04);opacity:.25}to{transform:scaleY(1);opacity:1}}
   }
-  @media(max-width:820px){.pdf-ways{margin-top:13px;padding-top:6px;gap:0 15px;font-size:.86rem}.pdf-ways strong{width:100%}.shop{max-width:100%}}
-  @media(max-width:560px){.pdf-ways{justify-content:space-between;gap:0 5px}.pdf-ways strong{font-size:.71rem}.pdf-ways .pdf-free{display:inline-flex;gap:6px}.pdf-ways p{margin:0;font-size:.88rem}.hero-cta .btn{font-size:.91rem}.shop{border-radius:16px;--pad:15px}.hero-grid{gap:10px}.hero h1{font-size:clamp(2rem,10.6vw,3.2rem)}.shop table{font-size:.82rem}.shop .shop-key{font-size:.8rem}.shop [data-chart] button{font-size:.675rem}}
+  @media(max-width:820px){.pdf-ways{gap:0 15px;font-size:.86rem}.shop{max-width:100%}}
+  @media(max-width:560px){.pdf-ways{justify-content:space-between;gap:0 5px}.pdf-ways .pdf-free{display:inline-flex;gap:6px}.pdf-ways p{margin:0;font-size:.88rem}.hero-cta .btn{font-size:.91rem}.shop{border-radius:16px;--pad:15px}.hero-grid{gap:10px}.hero h1{font-size:clamp(2rem,10.6vw,3.2rem)}.shop table{font-size:.82rem}.shop .shop-key{font-size:.8rem}.shop [data-chart] button{font-size:.675rem}}
   @media(max-width:365px){.hero-cta .arrow{display:none}.hero-cta .btn{font-size:.82rem;padding:9px 7px}.pdf-ways{font-size:.78rem}.shop{--pad:11px}.shop table,.shop thead th{font-size:.75rem}.shop [data-chart] button{font-size:.595rem}.shop .sky h2{font-size:.65rem}}
   @media(forced-colors:active){.shop [data-chart] button[aria-pressed=true]{outline:2px solid Highlight}.shop [data-chart] button i{border:1px solid ButtonText}.shop [data-chart] button b{background:Highlight;forced-color-adjust:none}}
 
@@ -183,28 +181,22 @@
 .hero-file-note {max-width:49ch; margin:12px 0 0; color:#435a60; font-size:.86rem; line-height:1.45;}
 @media(max-width:600px){.hero-file-note {font-size:.8rem; margin-top:10px;}}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf1">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=a1879bda">
 </head>
-<body>
+<body class="sf-landing">
 <a class="skip" href="#main">Skip to content</a>
-
-<svg class="svg-defs" aria-hidden="true" focusable="false">
-  <symbol id="sf-mark" viewBox="0 0 32 32">
-    <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
-    <path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-  </symbol>
-</svg>
 
 <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="SignalFeed.dev home">
-      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
-      <span class="word">SignalFeed</span><span class="dev">.dev</span>
-    </a>
+    <a class="brand" href="#top" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg" width="176" height="27" alt="SignalFeed.dev"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#services">What we do</a>
       <a href="#evidence">Examples</a>
+      <a href="#services">What we do</a>
       <a href="#how">Delivery</a>
       <a href="#tools">Tools</a>
       <a href="#guides">Guides</a>
@@ -215,8 +207,8 @@
     </button>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
-    <a href="#services">What we do</a>
     <a href="#evidence">Examples</a>
+    <a href="#services">What we do</a>
     <a href="#how">Delivery</a>
     <a href="#tools">Tools</a>
     <a href="#guides">Guides</a>
@@ -245,9 +237,9 @@
       </g>
       <g stroke="currentColor" stroke-width="1" stroke-dasharray="2 7" opacity=".55">
         <path d="M352 92v96M352 188h-64M352 188h82"/>
-        <circle cx="352" cy="188" r="5" fill="#d9ff3f" stroke="#0a1b2a"/>
+        <circle cx="352" cy="188" r="5" fill="#ffb637" stroke="#0a1b2a"/>
         <path d="M290 470h150M440 470v58"/>
-        <circle cx="290" cy="470" r="5" fill="#d9ff3f" stroke="#0a1b2a"/>
+        <circle cx="290" cy="470" r="5" fill="#ffb637" stroke="#0a1b2a"/>
       </g>
     </svg>
 
@@ -255,20 +247,22 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text"><span>Analysis · Documents</span> <span>PDF remediation · Custom tools</span></span></p>
         <h1 id="hero-title">Your information,<br> <em>made</em> <span class="mark">useful.</span></h1>
-        <p class="lede"><strong>Bring us the messy version.</strong> Turn sales spreadsheets into a dashboard, explain a budget overrun in slides or get a PDF rebuilt with headings and image descriptions for screen readers. Have something else in mind? Tell us what you need.</p>
+        <p class="lede"><strong>Bring us the messy version.</strong> Get a dashboard, report or slide deck that explains what changed and why.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="request.html?mode=services">Choose services</a>
         </div>
-        <p class="hero-file-note">Private project storage. Delivery to approved recipients. Encrypted packages by agreement.</p>
-        <nav class="pdf-ways" aria-label="PDF accessibility">
-          <strong>PDF accessibility</strong>
-          <p id="pdf-purpose">Check for missing heading tags, image descriptions and table headers that screen readers rely on.</p>
-          <a class="pdf-free" href="checker.html" aria-label="Free PDF accessibility check">Free check <span aria-hidden="true">↗</span></a>
-          <a href="preflight.html" data-ga-event="preflight_home">Written report · $49</a>
-          <a href="pdf-backlog-sizing.html">Site estimate · $149</a>
-          <a href="remediation-partners.html">Agency pricing</a>
-        </nav>
+        <p class="hero-file-note">You’ll know the price and delivery date before you pay.</p>
+        <details class="hero-pdf">
+          <summary>PDF accessibility checks and pricing</summary>
+          <nav class="pdf-ways" aria-label="PDF accessibility">
+            <p id="pdf-purpose">Check for missing heading tags, image descriptions and table headers that screen readers rely on.</p>
+            <a class="pdf-free" href="checker.html" aria-label="Free PDF accessibility check">Free check <span aria-hidden="true">↗</span></a>
+            <a href="preflight.html" data-ga-event="preflight_home">Written report · $49</a>
+            <a href="pdf-backlog-sizing.html">Site estimate · $149</a>
+            <a href="remediation-partners.html">Agency pricing</a>
+          </nav>
+        </details>
       </div>
       <div class="hero-stage">
         <section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">
@@ -330,12 +324,70 @@
     </div>
   </section>
 
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="sec-index">01 — Examples</p>
+          <h2 id="evidence-title">What changed, and why?</h2>
+        </div>
+        <a class="link-arrow" href="request.html?example=sales">Try the examples <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="stats">
+        <div class="stat">
+          <img class="evidence-art" src="assets/brand/moon.svg" width="720" height="280" alt="" loading="lazy">
+          <p class="stat-kicker">Sales · Fictional shop · AUD</p>
+          <p class="stat-num">+$37</p>
+          <p class="stat-copy">June sales barely moved. Moon globes gained $392 while the other products lost $355.</p>
+          <a class="link-arrow" href="#signal-demo">Compare months ↗</a>
+        </div>
+        <div class="stat">
+          <img class="evidence-art" src="assets/brand/price.svg" width="720" height="280" alt="" loading="lazy">
+          <p class="stat-kicker">Supplier prices · Example</p>
+          <p class="stat-num">+$0.01</p>
+          <p class="stat-copy">Even a one-cent increase shows up. A product with two conflicting prices stays out of the totals.</p>
+          <a class="link-arrow" href="assets/studio/price-changes.html">Compare price lists ↗</a>
+        </div>
+        <div class="stat">
+          <img class="evidence-art" src="assets/brand/documents.svg" width="720" height="280" alt="" loading="lazy">
+          <p class="stat-kicker">City PDFs · Nov 2026</p>
+          <p class="stat-num">2<span> / 907</span></p>
+          <p class="stat-copy">Only two city PDFs in our sample passed the automated PDF/UA-1 check. A pass alone can’t establish accessibility.</p>
+          <a class="link-arrow" href="title-ii-pdf-backlog-index.html">See the sample and limits ↗</a>
+        </div>
+      </div>
+      <nav class="work-links" aria-label="More interactive examples">
+        <a href="invoice-comparison.html">
+          <svg class="tile-art" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="#091d2a"/>
+            <path d="M10 23h60M10 57h60" stroke="#4b6272" stroke-dasharray="2 3"/>
+            <path d="M10 25C44 25 36 55 70 55" fill="none" stroke="#ffbc4b" stroke-width="7"/>
+            <path d="M10 55C44 55 36 25 70 25" fill="none" stroke="#65e9d4" stroke-width="7"/>
+            <g fill="#fff5df"><circle cx="10" cy="25" r="4"/><circle cx="70" cy="25" r="4"/><circle cx="10" cy="55" r="4"/><circle cx="70" cy="55" r="4"/></g>
+          </svg>
+          <span><small>Excel workbook</small>Spot a $350 discrepancy</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="learn/packing/">
+          <img class="tile-art parcels" width="80" height="80" src="learn/packing/parcels.svg" alt="" loading="lazy">
+          <span><small>Training exercise</small>Check a packing list</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="listen/after-dark/">
+          <img class="tile-art" width="80" height="80" src="listen/after-dark/diner.svg" alt="" loading="lazy">
+          <span><small>Podcast website</small>Listen to After Dark</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
   <!-- What we do -->
   <section class="section section-tint" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <header class="section-head">
         <div>
-          <p class="sec-index">01 — What we do</p>
+          <p class="sec-index">02 — What we do</p>
           <h2 id="services-title">Three ways to put your information to work.</h2>
           <p class="section-intro"><a href="assets/studio/price-changes.html">Compare two supplier price lists</a> before updating your store. Turn weekly sales into a dashboard. Give customers a calculator they can use to choose a plan.</p>
           <p class="result-standard"><strong>Automated checks for rebuilt PDFs</strong><br>Every file is checked against PDF/UA before it ships, and you get the report. We don't offer manual audits or screen-reader testing.</p>
@@ -406,6 +458,19 @@
         </li>
       </ul>
 
+      <div class="pdf-path" id="deadline">
+        <div>
+          <h3>How many PDF pages are on your site?</h3>
+          <p>For $149, get a workbook with a count of PDF links found on one public website, an estimated page count and accessibility flags from a sample. Delivery within three business days of payment.</p>
+          <a href="pdf-backlog-sizing.html">Estimate your PDF workload ↗</a>
+        </div>
+        <div>
+          <h3>Planning accessibility work for a public agency?</h3>
+          <p>Explore sampled government and university PDFs by state. See where missing tags or scanned pages could make documents harder to read with a screen reader.</p>
+          <a href="find.html">Explore PDF findings by state ↗</a>
+          <a href="title-ii-pdf-guide.html">ADA Title II deadlines ↗</a>
+        </div>
+      </div>
       <div class="partner" id="partner">
         <div>
           <p class="on-dark-label">For accessibility agencies</p>
@@ -421,51 +486,6 @@
     </div>
     <div class="wrap"><p class="service-tags" style="margin:6px 0 0;padding-top:10px">Not ready for a rebuild? <a href="preflight.html">Get a written PDF accessibility report for $49</a>.</p></div>
 </section>
-
-  <section class="section" id="evidence" aria-labelledby="evidence-title">
-    <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="sec-index">02 — Examples</p>
-          <h2 id="evidence-title">What changed, and why?</h2>
-        </div>
-        <a class="link-arrow" href="request.html?example=sales">Try the examples <span aria-hidden="true">↗</span></a>
-      </header>
-      <div class="stats">
-        <div class="stat">
-          <p class="stat-kicker">Sales · Fictional shop</p>
-          <p class="stat-num">+$37</p>
-          <p class="stat-copy">June sales barely moved. Moon globes gained $392 while the other products lost $355.</p>
-          <a class="link-arrow" href="#signal-demo">Compare months ↗</a>
-        </div>
-        <div class="stat">
-          <p class="stat-kicker">Supplier prices · Example</p>
-          <p class="stat-num">+$0.01</p>
-          <p class="stat-copy">Even a one-cent increase shows up. A product with two conflicting prices stays out of the totals.</p>
-          <a class="link-arrow" href="assets/studio/price-changes.html">Compare price lists ↗</a>
-        </div>
-        <div class="stat">
-          <p class="stat-kicker">City PDFs · Nov 2026</p>
-          <p class="stat-num">2<span> / 907</span></p>
-          <p class="stat-copy">Only two city PDFs in our sample passed the automated PDF/UA-1 check. A pass alone can’t establish accessibility.</p>
-          <a class="link-arrow" href="title-ii-pdf-backlog-index.html">See the sample and limits ↗</a>
-        </div>
-      </div>
-      <div class="pdf-path" id="deadline">
-        <div>
-          <h3>How many PDF pages are on your site?</h3>
-          <p>For $149, get a workbook with a count of PDF links found on one public website, an estimated page count and accessibility flags from a sample. Delivery within three business days of payment.</p>
-          <a href="pdf-backlog-sizing.html">Estimate your PDF workload ↗</a>
-        </div>
-        <div>
-          <h3>Planning accessibility work for a public agency?</h3>
-          <p>Explore sampled government and university PDFs by state. See where missing tags or scanned pages could make documents harder to read with a screen reader.</p>
-          <a href="find.html">Explore PDF findings by state ↗</a>
-          <a href="title-ii-pdf-guide.html">ADA Title II deadlines ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Process -->
   <section class="section" id="how" aria-labelledby="how-title">
@@ -666,10 +686,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand brand-light" href="#top" aria-label="SignalFeed.dev home">
-          <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sf-mark"></use></svg>
-          <span class="word">SignalFeed</span><span class="dev">.dev</span>
-        </a>
+        <a class="brand brand-light" href="#top" aria-label="SignalFeed.dev home"><img class="sf-wordmark sf-inverse" src="/assets/brand/signalfeed-dark.svg" width="176" height="27" alt="SignalFeed.dev"></a>
         <p>Your information, made useful. Analysis, documents and custom tools for everyday work.</p>
         
       </div>

@@ -1,35 +1,90 @@
-// Render 1200x630 share cards: a real frame of the hero press footage + brand + page title. Run: node og_cards.mjs
-import fs from "node:fs";
-import puppeteer from "puppeteer";
-const pages = JSON.parse(fs.readFileSync("og_pages.json", "utf8"));
-const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
-const p = await b.newPage(); await p.setViewport({ width: 1200, height: 630 });
-for (const pg of pages) {
-  const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap');
-  *{margin:0;box-sizing:border-box} body{width:1200px;height:630px;overflow:hidden;background:#05070d;font-family:Inter,system-ui,sans-serif;color:#f2f5fb;position:relative}
-  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.15) brightness(.8)}
-  .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.95) 0%,rgba(5,7,13,.82) 45%,rgba(5,7,13,.25) 80%,rgba(5,7,13,.1) 100%),linear-gradient(180deg,transparent 60%,rgba(5,7,13,.8))}
-  .c{position:absolute;inset:0;padding:64px 70px;display:flex;flex-direction:column}
-  .brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:28px}
-  .brand svg{width:44px;height:44px}
-  .eb{margin-top:auto;font:500 18px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6ff0d2}
-  h1{font-size:${pg.size || 64}px;line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:16px 0 18px;max-width:760px}
-  h1 span{background:linear-gradient(90deg,#fff,#8fb0ff 60%,#6ff0d2);-webkit-background-clip:text;color:transparent}
-  .sub{font-size:24px;color:#c3cbdb;max-width:720px}
-  .hud{position:absolute;inset:26px;border:1px solid transparent}
-  .hud:before,.hud:after{content:"";position:absolute;width:26px;height:26px;border:2px solid rgba(143,176,255,.7)}
-  .hud:before{top:0;left:0;border-right:0;border-bottom:0}.hud:after{bottom:0;right:0;border-left:0;border-top:0}
-  .url{position:absolute;right:70px;top:72px;font:500 16px 'JetBrains Mono',monospace;color:#949fb5;letter-spacing:.06em}
-  </style></head><body>
-  <video id="v" src="https://videos.pexels.com/video-files/29906414/12837347_1280_720_24fps.mp4" muted playsinline preload="auto"></video>
-  <div class="shade"></div><div class="hud"></div>
-  <div class="c"><div class="brand"><svg viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#6ff0d2"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#g)" stroke-width="2"/><path d="M7 20c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/></svg>SignalFeed</div>
-  <div class="eb">${pg.eyebrow}</div><h1>${pg.title}</h1><div class="sub">${pg.sub}</div></div>
-  </body></html>`;
-  await p.setContent(html, { waitUntil: "domcontentloaded", timeout: 60000 }); await new Promise(r => setTimeout(r, 1500));
-  await p.evaluate(async t => { const v = document.getElementById("v"); await new Promise(r => { if (v.readyState >= 2) r(); else v.addEventListener("loadeddata", r, { once: true }); }); v.currentTime = t; await new Promise(r => v.addEventListener("seeked", r, { once: true })); await document.fonts.ready; }, pg.t || 6);
-  await p.screenshot({ path: `assets/og/${pg.slug}.jpg`, type: "jpeg", quality: 86 });
-  console.log("card", pg.slug);
+// Render from the approved outlines. Run node og_cards.mjs with sharp available.
+// No website visits, account access, tracking requests or live data are needed.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const sharp = require('sharp');
+process.chdir(fileURLToPath(new URL('.', import.meta.url)));
+const write = (file,data) => fs.writeFileSync(file,data);
+const xml = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function word(x,y,w,inverse=false){
+  const svg=fs.readFileSync('assets/brand/signalfeed'+(inverse?'-dark':'')+'.svg','utf8');
+  return `<g transform="translate(${x} ${y}) scale(${w/1980})" aria-label="SignalFeed.dev">${svg.slice(svg.indexOf('<g '),svg.lastIndexOf('</svg>'))}</g>`;
 }
-await b.close();
+const paper='#fff9ed',gold='#ffb638',blush='#ffb191',red='#8b1836',wine='#520820',plum='#2d0b19',ink='#112339';
+const series=(length,fn)=>Array.from({length},(_,i)=>fn(i)).join('');
+const line=(d,c,w=1,attrs='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${attrs}/>`;
+const dot=(x,y,r,c,attrs='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${attrs}/>`;
+const rect=(x,y,w,h,r,c,attrs='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${attrs}/>`;
+const text=(x,y,s,size,c=ink,attrs='',face='Helvetica Neue,Arial,sans-serif')=>`<text x="${x}" y="${y}" font-family="${face}" fill="${c}" font-size="${size}" ${attrs}>${xml(s)}</text>`;
+const stroke=(x,y,r,c,w,dash='')=>dot(x,y,r,'none',`stroke="${c}" stroke-width="${w}" ${dash}`);
+const wrap=(group,inside)=>`<g transform="${group}">${inside}</g>`;
+const star=(x,y,n,c)=>`<path transform="translate(${x} ${y}) scale(${n/10})" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z" fill="${c}"/>`;
+function moon(){
+ const ring=(r,v,color)=>stroke(0,0,r,color,12,`stroke-dasharray="${2*Math.PI*r*v} 1500" transform="rotate(-90)"`);
+ return stroke(0,0,200,'#714151',12)+stroke(0,0,170,'#714151',12)+
+ series(72,i=>wrap(`rotate(${i*5})`,line('M0 -222v'+(i%3?5:11),'#925969',2)))+
+ ring(200,.521,gold)+ring(170,.248,'#ffecd2')+
+ dot(0,0,122,'url(#planet)')+
+ '<path d="M-69 -101A122 122 0 1 0 98 73A132 132 0 0 1 -69 -101Z" fill="#7a0926" opacity=".26"/>'+
+ dot(-35,-44,31,'#ce552c','opacity=".30"')+dot(44,-70,15,'#d26125','opacity=".32"')+dot(48,17,40,'#a43a25','opacity=".28"')+dot(8,66,13,'#9f2e21','opacity=".34"')+
+ stroke(-16,-6,144,'#ffda83',1,'opacity=".33"')+star(-123,-89,12,paper)+star(127,80,7,paper);
+}
+function documents(){
+ const sheet=(c)=>`<path d="M-118-149H54L118-85V149H-118Z" fill="${c}"/>`;
+ return wrap('rotate(-17) translate(-23 4)',sheet('#c84c46'))+wrap('rotate(11) translate(19 6)',sheet(gold))+
+ sheet(paper)+'<path d="M54-149V-85H118Z" fill="#e8b1a2"/>'+rect(-79,-99,88,12,2,wine)+
+ series(5,i=>rect(-79,-50+29*i,[164,138,163,150,85][i],7,2,'#a07878'))+dot(93,114,59,gold)+line('M65 114l21 21 37-45',plum,10,'stroke-linejoin="round" stroke-linecap="round"');
+}
+function table(){
+ return wrap('translate(-22 10) rotate(-11)',rect(-148,-111,296,222,11,'#cc5352'))+
+ wrap('translate(11 -11) rotate(6)',rect(-149,-115,298,230,10,paper)+rect(-124,-88,244,26,3,red)+
+ series(4,i=>rect(-123,-45+i*35,69,22,2,'#e6cbbf')+rect(-44,-45+i*35,[91,124,63,155][i],22,2,i===3?gold:'#ad2c43')))+dot(109,97,63,gold)+line('M81 98h55m-27-28v55',plum,10,'stroke-linecap="round"');
+}
+function price(){
+ const tag=c=>'<path d="M-125 -71L-48 -148H126V149H-125Z" fill="'+c+'"/>';
+ return wrap('translate(-16 -12) rotate(19)',tag('#df6651'))+wrap('rotate(-13)',tag(paper)+dot(-64,-76,18,plum)+
+ line('M-64 -75 C-168 -115 -166 -202 -78 -205 C-10 -208 0 -165 -19 -148',gold,7)+series(16,i=>rect(-88+i*11,72,(i%3+1)*2,41,0,ink))+text(3,35,'1¢',117,red,'font-weight="700" text-anchor="middle" letter-spacing="-6"'));
+}
+function book(){
+ return '<path d="M-174-90Q-86-105 0-57Q86-105 174-90V133Q74 112 0 162Q-74 112-174 133Z" fill="'+gold+'"/>'+
+ series(2,i=>wrap('scale('+(i?1:-1)+' 1)','<path d="M0-82 Q48-137 151-129V113 Q49 108 0 146Z" fill="'+(i?paper:'#f4d9bf')+'"/>'+
+ series(6,j=>line(`M25 ${-68+j*28}q37-33 102-30`,j?'#b28d81':red,j?5:10))))+line('M0 -82V146',plum,3);
+}
+const defs=`<defs>
+<radialGradient id="planet" cx="65%" cy="22%" r="86%"><stop stop-color="#fff2c5"/><stop offset=".53" stop-color="#ffba43"/><stop offset="1" stop-color="#df5128"/></radialGradient>
+<linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c081d"/><stop offset="1" stop-color="#71132b"/></linearGradient>
+</defs>`;
+const art={moon:moon(),documents:documents(),price:price(),table:table(),book:book()};
+function plate(type,x,y,size){
+ return wrap(`translate(${x} ${y}) scale(${size})`,
+  series(44,i=>dot((i*131+93)%560-280,(i*43+11)%560-280,i%5===0?1.9:1,'#fcd3a2','opacity=".55"'))+
+  (type==='moon'?'':stroke(0,0,211,'#ae6671',1)+stroke(0,0,236,'#9e4d5d',1,'stroke-dasharray="2 8"'))+art[type]+star(-188,-182,13,gold)+star(178,152,9,blush));
+}
+for(const type of ['moon','price','documents']){
+ const artwork=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280">${defs}${rect(0,0,720,280,0,'url(#field)')}${series(18,i=>line(`M-15 ${30+i*10}Q195 ${-120+i*17} 375 ${144+i*3}T750 ${15+i*12}`,'#ffbda8',1.3,'opacity=".18"'))}${plate(type,360,140,type==='moon'?.505:.495)}${star(620,68,7,gold)}${star(123,173,9,paper)}</svg>\n`;
+ write('assets/brand/'+type+'.svg',artwork);
+}
+function card(kicker,lines,sub,type='documents',feature=false){
+ const size=lines.some(l=>l.length>19)?54:lines.some(l=>l.length>=17)?61:69;
+ const yt=lines.length===3?242:282;
+ const title=lines.map((l,i)=>text(65,yt+i*(size+14),l,size,i===lines.length-1?red:plum,'letter-spacing="-2.3"'+(feature&&i?' font-style="italic"':''),'Georgia,serif')).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${xml(lines.join(' '))}">${defs}
+${rect(0,0,1200,630,0,paper)}${rect(692,0,508,630,0,'url(#field)')}${plate(type,946,315,.965)}
+${word(67,56,252)}${line('M68 136H620','#d8c4bc',2)}
+${dot(77,185,7,gold)}${text(97,192,kicker,19,wine,'font-weight="700" letter-spacing="2"')}
+${title}${line('M68 464H620','#d8c4bc',2)}
+${sub.map((l,i)=>text(68,519+i*36,l,26,ink,'font-weight="500"')).join('')}
+</svg>\n`;
+}
+const rows=JSON.parse(fs.readFileSync('og_pages.json','utf8'));
+for(const row of rows){
+ const [k,ls,sub,kind,main]=[row.section,row.lines,row.caption,row.art,row.feature];
+ const svg=card(k,ls,sub,kind,main), jpg=await sharp(Buffer.from(svg)).jpeg({quality:92,chromaSubsampling:'4:4:4',mozjpeg:true}).toBuffer();
+ for(const name of row.files){
+  if(fs.existsSync('assets/og/'+name+'.svg')) write('assets/og/'+name+'.svg',svg);
+  write('assets/og/'+name+'.jpg',jpg)
+ }
+}
+console.log('Built', rows.length,'distinct covers and',rows.reduce((n,r)=>n+r.files.length,0),'share paths.');

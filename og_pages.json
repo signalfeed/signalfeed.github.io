@@ -1,93 +1,370 @@
 [
- {
-  "slug": "index",
-  "eyebrow": "Documents · Data · Tools",
-  "title": "Public information, made <span>useful.</span>",
-  "sub": "Documents, data and tools. Start with a $49 PDF pre-flight check.",
-  "t": 8
- },
- {
-  "slug": "title-ii-pdf-guide",
-  "eyebrow": "Guide · ADA Title II",
-  "title": "ADA Title II and your PDFs",
-  "sub": "Deadlines, exceptions and a checklist for public bodies.",
-  "t": 12
- },
- {
-  "slug": "section-504-patient-pdfs",
-  "eyebrow": "Guide · HHS Section 504",
-  "title": "Section 504 and your patient PDFs",
-  "sub": "The 2027 deadline and a checklist for healthcare providers.",
-  "t": 16
- },
- {
-  "slug": "accessible-word-to-pdf",
-  "eyebrow": "How-to · Word to PDF",
-  "title": "Make a Word document accessible",
-  "sub": "Step by step, before you save it as a PDF.",
-  "t": 20
- },
- {
-  "slug": "accessible-meeting-agendas",
-  "eyebrow": "How-to · Agendas & minutes",
-  "title": "Accessible meeting agendas",
-  "sub": "Structure, packets, votes and a pre-posting checklist.",
-  "t": 24
- },
- {
-  "slug": "accessible-budget-tables",
-  "eyebrow": "How-to · Tables",
-  "title": "Accessible budget tables",
-  "sub": "Readable headers and matching PDF and web versions.",
-  "t": 28
- },
- {
-  "slug": "scanned-minutes-accessible",
-  "eyebrow": "How-to · Scanned documents",
-  "title": "Making scanned minutes accessible",
-  "sub": "OCR, structure and review without changing the record.",
-  "t": 32
- },
- {
-  "slug": "online-store-accessibility-checklist",
-  "eyebrow": "Checklist · Online stores",
-  "title": "Online store accessibility checklist",
-  "sub": "Test your shop in an hour against WCAG 2.2 AA.",
-  "t": 36
- },
- {
-  "slug": "pdf-remediation-before-after",
-  "eyebrow": "Samples · PDF/UA-1",
-  "title": "Before and after: <span>three city PDFs</span>",
-  "sub": "Originals, remediated files and veraPDF reports to download.",
-  "t": 10
- },
- {
-  "slug": "title-ii-accessibility-training",
-  "eyebrow": "Training · ADA Title II",
-  "title": "Train staff to publish <span>accessible documents.</span>",
-  "sub": "Role-based, hands-on sessions with measured results.",
-  "t": 14
- },
- {
-  "slug": "remediation-partners",
-  "eyebrow": "Partners · White-label",
-  "title": "White-label PDF remediation",
-  "sub": "Unbranded files and veraPDF reports for agencies that serve local government.",
-  "t": 12
- },
- {
-  "slug": "book-formatting-sample",
-  "eyebrow": "Sample · EPUB 3 + KDP paperback",
-  "title": "Book formatting sample",
-  "sub": "A validated EPUB and a 5x8 print interior.",
-  "t": 10
- },
- {
-  "slug": "title-ii-pdf-backlog-index",
-  "eyebrow": "Data · ADA Title II · April 26, 2027",
-  "title": "Title II PDF Backlog Index",
-  "sub": "11,839 PDFs from 253 US cities: 39.5% untagged.",
-  "t": 10
- }
+  {
+    "files": [
+      "orbit-studio"
+    ],
+    "section": "FICTIONAL PLANETARIUM SHOP",
+    "lines": [
+      "Your information,",
+      "made useful."
+    ],
+    "caption": [
+      "Moon globes made up 52.1% of revenue",
+      "and 24.8% of units sold."
+    ],
+    "art": "moon",
+    "feature": true
+  },
+  {
+    "files": [
+      "index",
+      "signalfeed-20261211",
+      "signalfeed-20261212",
+      "skills-20261212"
+    ],
+    "section": "REPORTS AND TOOLS",
+    "lines": [
+      "Your information,",
+      "made useful."
+    ],
+    "caption": [
+      "Explore interactive examples and get",
+      "a written quote for your project."
+    ],
+    "art": "table",
+    "feature": true
+  },
+  {
+    "files": [
+      "invoice-comparison"
+    ],
+    "section": "EXCEL RECONCILIATION",
+    "lines": [
+      "The totals match.",
+      "Do the invoices?"
+    ],
+    "caption": [
+      "Both files total $17,951.53. A $350 shortage",
+      "hides an equal overcharge."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "accessible-budget-tables"
+    ],
+    "section": "BUDGET TABLES",
+    "lines": [
+      "Make the numbers",
+      "easier to follow."
+    ],
+    "caption": [
+      "Connect each value to the right",
+      "row and column headings."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "accessible-meeting-agendas"
+    ],
+    "section": "MEETING AGENDAS",
+    "lines": [
+      "An agenda that’s",
+      "easy to navigate."
+    ],
+    "caption": [
+      "Give readers a clear route to the item",
+      "they came for."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "accessible-word-to-pdf"
+    ],
+    "section": "DOCUMENT GUIDE",
+    "lines": [
+      "From Word to an",
+      "accessible PDF"
+    ],
+    "caption": [
+      "Start with structure in the source file.",
+      "Check the exported PDF."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "online-store-accessibility-checklist"
+    ],
+    "section": "ONLINE STORES",
+    "lines": [
+      "Accessibility",
+      "checklist"
+    ],
+    "caption": [
+      "Review the path from a product page",
+      "to checkout."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "book-formatting-sample"
+    ],
+    "section": "FICTIONAL BOOK SAMPLE",
+    "lines": [
+      "The East Window"
+    ],
+    "caption": [
+      "See the same book in print and EPUB."
+    ],
+    "art": "book",
+    "feature": false
+  },
+  {
+    "files": [
+      "full-template-pack"
+    ],
+    "section": "PUBLIC MEETINGS",
+    "lines": [
+      "Meeting",
+      "templates"
+    ],
+    "caption": [
+      "Start with an agenda, meeting minutes,",
+      "a public notice or a budget table."
+    ],
+    "art": "book",
+    "feature": false
+  },
+  {
+    "files": [
+      "income-expense-tracker-excel"
+    ],
+    "section": "EXCEL TEMPLATE",
+    "lines": [
+      "Income and",
+      "expenses"
+    ],
+    "caption": [
+      "Track revenue, costs and profit",
+      "month by month."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "pto-tracker-excel"
+    ],
+    "section": "EXCEL TEMPLATE",
+    "lines": [
+      "Time off,",
+      "in one place"
+    ],
+    "caption": [
+      "Track leave balances and see",
+      "who’s out."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "scanned-minutes-accessible"
+    ],
+    "section": "DOCUMENT GUIDE",
+    "lines": [
+      "Making scanned",
+      "minutes accessible"
+    ],
+    "caption": [
+      "A page image needs text and structure",
+      "before readers can navigate it."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "section-504-patient-pdfs"
+    ],
+    "section": "SECTION 504",
+    "lines": [
+      "Patient PDFs"
+    ],
+    "caption": [
+      "A guide to document accessibility",
+      "and the Section 504 requirements."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "title-ii-accessibility-training"
+    ],
+    "section": "ACCESSIBILITY TRAINING",
+    "lines": [
+      "Train staff to",
+      "publish accessible",
+      "documents."
+    ],
+    "caption": [
+      "Title II training for public agencies."
+    ],
+    "art": "book",
+    "feature": false
+  },
+  {
+    "files": [
+      "title-ii-pdf-guide"
+    ],
+    "section": "ADA TITLE II",
+    "lines": [
+      "Title II and",
+      "your PDFs"
+    ],
+    "caption": [
+      "Identify documents, set priorities",
+      "and plan the next step."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "title-ii-index-20261208"
+    ],
+    "section": "PUBLIC DATA",
+    "lines": [
+      "Title II PDF",
+      "Backlog Index"
+    ],
+    "caption": [
+      "657 cities in scope. Measurements for",
+      "303 cities in 42 states. 13,721 PDFs."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "agency-pdf-20261212",
+      "remediation-partners"
+    ],
+    "section": "FOR AGENCIES",
+    "lines": [
+      "White-label",
+      "PDF production"
+    ],
+    "caption": [
+      "Five-page pilot for $15.",
+      "Public, text-based PDFs."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "pdf-backlog-20261212",
+      "title-ii-pdf-backlog-index"
+    ],
+    "section": "PUBLIC RECORDS",
+    "lines": [
+      "The Title II",
+      "PDF backlog"
+    ],
+    "caption": [
+      "Explore public records, scope",
+      "and measurement limits."
+    ],
+    "art": "table",
+    "feature": false
+  },
+  {
+    "files": [
+      "pdf-example-20261212",
+      "pdf-remediation-before-after"
+    ],
+    "section": "BEFORE AND AFTER",
+    "lines": [
+      "A meeting notice,",
+      "rebuilt for reading."
+    ],
+    "caption": [
+      "Compare two versions of the same",
+      "fictional meeting notice."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "agenda-watch-20261212"
+    ],
+    "section": "AGENDA WATCH",
+    "lines": [
+      "Data centers on",
+      "local agendas"
+    ],
+    "caption": [
+      "A weekly list with links to public",
+      "meeting records."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "packing-example"
+    ],
+    "section": "INTERACTIVE LESSON",
+    "lines": [
+      "Ready to ship?"
+    ],
+    "caption": [
+      "Try a short packing exercise built",
+      "from a fictional instruction sheet."
+    ],
+    "art": "documents",
+    "feature": false
+  },
+  {
+    "files": [
+      "after-dark"
+    ],
+    "section": "AUDIO EXAMPLE",
+    "lines": [
+      "After Dark"
+    ],
+    "caption": [
+      "Listen to three original audio postcards."
+    ],
+    "art": "moon",
+    "feature": false
+  },
+  {
+    "files": [
+      "pdf-inventory-title-ii"
+    ],
+    "section": "SAMPLE REPORT",
+    "lines": [
+      "Document inventory",
+      "and priority plan"
+    ],
+    "caption": [
+      "See the file counts, estimated pages",
+      "and which documents to address first."
+    ],
+    "art": "documents",
+    "feature": false
+  }
 ]

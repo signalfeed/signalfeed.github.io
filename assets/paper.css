@@ -7,14 +7,14 @@
 
 :root {
   color-scheme: light;
-  --paper: #f4f1e6;
-  --paper-light: #fbf8ee;
-  --paper-deep: #ece7d8;
-  --signal: #d9ff3f;
+  --paper: #faf7ef;
+  --paper-light: #fffdf8;
+  --paper-deep: #f1eae0;
+  --signal: #ffbf48;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 }
 
-html { background: #f4f1e6; }
+html { background: #faf7ef; }
 
 body {
   background: var(--paper);
@@ -23,9 +23,9 @@ body {
 
 /* ---------------------------------------------------------------- articles */
 body:not(.preflight-page) {
-  --bg: #f4f1e6;
-  --bg-soft: #ece7d8;
-  --bg-card: #fbf8ee;
+  --bg: #faf7ef;
+  --bg-soft: #f1eae0;
+  --bg-card: #fffdf8;
   --ink: #0a1b2a;
   --ink-2: #2d3d4b;
   --muted: #5a6875;
@@ -33,24 +33,24 @@ body:not(.preflight-page) {
   --line-strong: rgba(10, 27, 42, 0.34);
   --accent: #0a1b2a;
   --accent-2: #4a5b6a;
-  --accent-ink: #d9ff3f;
+  --accent-ink: #ffbf48;
   --accent-soft: rgba(217, 255, 63, 0.28);
   --ok: #1f7a4d;
   --bad: #a33223;
   --warn: #7a5600;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px rgba(10, 27, 42, 0.1);
   /* White stays the card surface; text that used it is set to ink below. */
-  --sf-white: #fbf8ee;
+  --sf-white: #fffdf8;
   --sf-night-copy: #2d3d4b;
   --sf-ink: #0a1b2a;
   --sf-copy: #2d3d4b;
   --sf-muted: #5a6875;
-  --sf-lime: #d9ff3f;
+  --sf-lime: #ffbf48;
   --sf-green: #1f4d3f;
   --sf-copper: #8a4a22;
-  --sf-copper-ink: #fbf8ee;
-  --sf-paper: #fbf8ee;
-  --sf-paper-soft: #ece7d8;
+  --sf-copper-ink: #fffdf8;
+  --sf-paper: #fffdf8;
+  --sf-paper-soft: #f1eae0;
   --sf-line: rgba(10, 27, 42, 0.16);
   --sf-line-strong: rgba(10, 27, 42, 0.34);
 }
@@ -58,7 +58,7 @@ body:not(.preflight-page) {
 body:not(.preflight-page) a { color: #0a1b2a; }
 
 body:not(.preflight-page) .site-header {
-  background: #f4f1e6;
+  background: #faf7ef;
   border-bottom: 1px solid var(--line);
 }
 
@@ -66,7 +66,7 @@ body:not(.preflight-page) .site-header .brand,
 body:not(.preflight-page) .site-header .nav a { color: #0a1b2a; }
 
 body:not(.preflight-page) .site-footer {
-  background: #ece7d8;
+  background: #f1eae0;
   border-top: 1px solid var(--line);
   color: #2d3d4b;
 }
@@ -76,7 +76,7 @@ body:not(.preflight-page) .site-footer p,
 body:not(.preflight-page) .site-footer span { color: #2d3d4b; }
 
 body:not(.preflight-page) .article-head {
-  background: #ece7d8;
+  background: #f1eae0;
   color: #0a1b2a;
   border-bottom: 1px solid var(--line);
 }
@@ -92,7 +92,7 @@ body:not(.preflight-page) .btn-ghost {
 }
 
 body:not(.preflight-page) .card {
-  background-color: #fbf8ee;
+  background-color: #fffdf8;
   background-image: none;
   border: 1px solid var(--line);
   box-shadow: 0 18px 40px rgba(10, 27, 42, 0.08);
@@ -145,9 +145,9 @@ body:not(.preflight-page) .prose h2::before {
   vertical-align: 0.28em;
 }
 
-/* The lime card */
+/* The highlighted card */
 body:not(.preflight-page) .bench-price {
-  background: #fbf8ee;
+  background: #fffdf8;
   border: 1px solid var(--line-strong);
   border-top: 4px solid var(--signal);
   border-radius: 6px;
@@ -164,20 +164,20 @@ body:not(.preflight-page) .btn-primary {
 /* The page's palette is paired: night is the page, white is the card surface,
    night-copy is text on the page. Keep that pairing, move it to paper. */
 body.preflight-page {
-  --sf-night: #f4f1e6;
-  --sf-night-raised: #ece7d8;
+  --sf-night: #faf7ef;
+  --sf-night-raised: #f1eae0;
   --sf-night-line: rgba(10, 27, 42, 0.2);
-  --sf-white: #fbf8ee;
+  --sf-white: #fffdf8;
   --sf-night-copy: #2d3d4b;
   --sf-copy: #2d3d4b;
   --sf-muted: #5a6875;
   --sf-ink: #0a1b2a;
-  --sf-lime: #d9ff3f;
+  --sf-lime: #ffbf48;
   --sf-green: #1f4d3f;
   --sf-copper: #8a4a22;
-  --sf-copper-ink: #fbf8ee;
-  --sf-paper: #fbf8ee;
-  --sf-paper-soft: #ece7d8;
+  --sf-copper-ink: #fffdf8;
+  --sf-paper: #fffdf8;
+  --sf-paper-soft: #f1eae0;
   --sf-line: rgba(10, 27, 42, 0.16);
   --sf-line-strong: rgba(10, 27, 42, 0.34);
   background: var(--sf-night);
@@ -185,7 +185,7 @@ body.preflight-page {
 }
 
 body.preflight-page .site-header {
-  background: #f4f1e6;
+  background: #faf7ef;
   border-bottom: 1px solid var(--sf-night-line);
 }
 
@@ -226,7 +226,7 @@ body.preflight-page .pf-bar-buy:hover,
 body.preflight-page .pf-price-amount strong,
 body.preflight-page .pf-buy-card .pf-request a { color: #0a1b2a; }
 
-body.preflight-page .pf-btn { background: #d9ff3f; border-color: #0a1b2a; }
+body.preflight-page .pf-btn { background: #ffbf48; border-color: #0a1b2a; }
 body.preflight-page .pf-btn:hover { background: #c8f02a; }
 
 body.preflight-page .pf-btn-ghost {
@@ -236,7 +236,7 @@ body.preflight-page .pf-btn-ghost {
 }
 
 body.preflight-page .pf-bar,
-body.preflight-page .pf-bar strong { background: #ece7d8; color: #0a1b2a; }
+body.preflight-page .pf-bar strong { background: #f1eae0; color: #0a1b2a; }
 
 body.preflight-page .pf-report-call,
 body.preflight-page .pf-report-call strong,
@@ -248,17 +248,17 @@ body.preflight-page .pf-buy-card { color: #0a1b2a; }
 
 body.preflight-page .pf-buy-card .pf-muted,
 body.preflight-page .pf-buy-card p { color: #2d3d4b; }
-body.preflight-page .pf-bar .pf-bar-buy { background: #d9ff3f; color: #0a1b2a; }
+body.preflight-page .pf-bar .pf-bar-buy { background: #ffbf48; color: #0a1b2a; }
 
 body.preflight-page .pf-stamp {
-  background: #d9ff3f;
+  background: #ffbf48;
   color: #0a1b2a;
   border-color: #0a1b2a;
   box-shadow: 4px 4px 0 rgba(10, 27, 42, 0.18);
 }
 
 body.preflight-page .pf-report {
-  background: #fbf8ee;
+  background: #fffdf8;
   border-color: rgba(10, 27, 42, 0.2);
   color: #0a1b2a;
   box-shadow: 0 18px 40px rgba(10, 27, 42, 0.12);

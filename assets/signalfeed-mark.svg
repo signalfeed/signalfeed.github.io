@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100" role="img" aria-label="SignalFeed mark">
-  <rect x="7" y="7" width="86" height="86" rx="25" fill="#fff" stroke="#77a9a6" stroke-width="6"/>
-  <path d="M20 61c9-19 17-19 26 0s17 19 34-24" fill="none" stroke="#285c91" stroke-width="7" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-label="SignalFeed"><title>SignalFeed</title>
+<rect width="1254" height="1254" fill="#61041c"/>
+<path fill="#fdf9f1" d="M208 795L276 716C310 751 357 777 404 777C446 777 474 759 474 732C474 708 453 698 391 682C296 659 231 629 231 547C231 458 308 401 416 401C484 401 537 424 576 460L523 535C484 506 446 490 404 490C365 490 341 508 341 532C341 555 362 564 421 579C527 605 589 635 589 725C589 812 513 878 400 878C318 878 256 844 208 795ZM623 866V407H942V501H731V587H921V683H731V866Z"/>
+<circle cx="968" cy="796.5" r="69.5" fill="#ffa800"/></svg>

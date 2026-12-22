@@ -1,100 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4f1e6"/>
-      <stop offset="1" stop-color="#ece7d8"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0a1b2a" flood-opacity=".14"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="630" fill="url(#fade)"/>
-
-  <!-- contour lines, like the site hero -->
-  <g fill="none" stroke="#0a1b2a" stroke-width="1" opacity=".10">
-    <path d="M840 -40c120 60 150 170 96 268s-176 150-232 236"/>
-    <path d="M880 -20c110 55 138 158 88 248s-164 138-216 218"/>
-    <path d="M920 0c100 50 126 145 80 228s-152 126-200 200"/>
-    <path d="M960 20c90 45 114 132 72 208s-140 114-184 182"/>
-    <path d="M1000 40c80 40 102 119 64 188s-128 102-168 164"/>
-  </g>
-  <g fill="none" stroke="#0a1b2a" stroke-width="1" stroke-dasharray="2 7" opacity=".28">
-    <path d="M1096 78v54M1096 132h-42M1096 132h68"/>
-    <circle cx="1096" cy="132" r="4" fill="#d9ff3f" stroke="#0a1b2a"/>
-  </g>
-
-  <!-- header -->
-  <g transform="translate(72 58)">
-    <rect width="40" height="40" rx="12" fill="none" stroke="#0a1b2a" stroke-width="2.2"/>
-    <path d="M8 25c4-8 6.5-8 10.5 0s6.5 8 14-10" fill="none" stroke="#0a1b2a" stroke-width="2.8" stroke-linecap="round"/>
-    <text x="56" y="28" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0a1b2a">SignalFeed<tspan fill="#5a6875">.dev</tspan></text>
-    <text x="57" y="46" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="#5a6875">PUBLIC INFORMATION STUDIO</text>
-  </g>
-
-  <!-- headline -->
-  <g transform="translate(72 176)">
-    <rect y="-26" width="34" height="2" fill="#0a1b2a" opacity=".5"/>
-    <text x="46" y="-20" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#2d3d4b">DOCUMENTS · DATA · TOOLS</text>
-    <text y="52" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">Public information,</text>
-    <rect x="150" y="70" width="164" height="52" rx="2" fill="#d9ff3f"/>
-    <text y="118" font-family="Iowan Old Style, Georgia, serif" font-size="56" font-weight="700" letter-spacing="-1.8" fill="#0a1b2a">made <tspan font-style="italic">useful.</tspan></text>
-    <text y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">PDFs rebuilt. Public records made comparable.</text>
-    <text y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" fill="#2d3d4b">Small tools that help people decide.</text>
-  </g>
-
-  <!-- entry offer -->
-  <g transform="translate(72 424)">
-    <rect width="424" height="52" rx="26" fill="#0a1b2a"/>
-    <text x="24" y="33" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#d9ff3f">Start with a $49 PDF pre-flight check</text>
-    <text x="388" y="33" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f4f1e6">↗</text>
-  </g>
-
-  <!-- specimen work card, same as the home page -->
-  <g filter="url(#shadow)" transform="translate(700 148)">
-    <rect width="428" height="384" rx="6" fill="#fbf8ee" stroke="#0a1b2a" stroke-opacity=".18"/>
-    <g transform="translate(30 30)">
-      <rect width="30" height="30" rx="9" fill="none" stroke="#0a1b2a" stroke-width="1.8"/>
-      <path d="M6 19c3-6 5-6 8 0s5 6 10-8" fill="none" stroke="#0a1b2a" stroke-width="2.2" stroke-linecap="round"/>
-      <text x="42" y="12" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#5a6875">SIGNALFEED / WORKBENCH</text>
-      <text x="42" y="27" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6" fill="#5a6875">SELECTED WORK</text>
-      <rect x="300" y="-2" width="68" height="26" rx="13" fill="#d9ff3f"/>
-      <text x="334" y="15" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#0a1b2a">3 LANES</text>
-    </g>
-    <text x="30" y="112" font-family="Iowan Old Style, Georgia, serif" font-size="25" font-weight="700" fill="#0a1b2a">Three lanes, one standard</text>
-    <text x="30" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#5a6875">Documents · Data · Tools</text>
-    <rect x="30" y="156" width="368" height="1" fill="#0a1b2a" opacity=".14"/>
-
-    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
-      <g transform="translate(30 174)">
-        <text font-size="10" font-weight="700" letter-spacing="1.6" fill="#5a6875">DOCUMENTS</text>
-        <text y="24" font-size="16.5" font-weight="700" fill="#0a1b2a">Agenda rebuilt</text>
-        <text y="43" font-size="12.5" fill="#5a6875">18 pages · PDF/UA-1 report</text>
-        <circle cx="352" cy="18" r="13" fill="#d9ff3f"/>
-        <path d="M345 18l5 5 10-11" fill="none" stroke="#0a1b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      <rect x="30" y="232" width="368" height="1" fill="#0a1b2a" opacity=".08"/>
-      <g transform="translate(30 244)">
-        <text font-size="10" font-weight="700" letter-spacing="1.6" fill="#5a6875">DATA</text>
-        <text y="24" font-size="16.5" font-weight="700" fill="#0a1b2a">City index</text>
-        <text y="43" font-size="12.5" fill="#5a6875">657 targets · 303 usable</text>
-        <circle cx="352" cy="18" r="13" fill="#d9ff3f"/>
-        <path d="M345 18l5 5 10-11" fill="none" stroke="#0a1b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      <rect x="30" y="302" width="368" height="1" fill="#0a1b2a" opacity=".08"/>
-      <g transform="translate(30 314)">
-        <text font-size="10" font-weight="700" letter-spacing="1.6" fill="#5a6875">TOOLS</text>
-        <text y="24" font-size="16.5" font-weight="700" fill="#0a1b2a">PDF quick check</text>
-        <text y="43" font-size="12.5" fill="#5a6875">Runs in browser · 0 uploads</text>
-        <circle cx="352" cy="18" r="13" fill="#d9ff3f"/>
-        <path d="M345 18l5 5 10-11" fill="none" stroke="#0a1b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-    </g>
-  </g>
-
-  <!-- footer -->
-  <g transform="translate(72 588)">
-    <rect y="-20" width="1056" height="1" fill="#0a1b2a" opacity=".16"/>
-    <text y="-2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" letter-spacing=".4" fill="#5a6875">SOURCE-LINKED · FIXED QUOTES · CLEAR LIMITS</text>
-    <text x="1056" y="-2" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#0a1b2a">SIGNALFEED.DEV</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Your information, made useful."><defs>
+<radialGradient id="planet" cx="65%" cy="22%" r="86%"><stop stop-color="#fff2c5"/><stop offset=".53" stop-color="#ffba43"/><stop offset="1" stop-color="#df5128"/></radialGradient>
+<linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c081d"/><stop offset="1" stop-color="#71132b"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="630" rx="0" fill="#fff9ed" /><rect x="692" y="0" width="508" height="630" rx="0" fill="url(#field)" /><g transform="translate(946 315) scale(0.965)"><circle cx="-187" cy="-269" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="-56" cy="-226" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="75" cy="-183" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="206" cy="-140" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-223" cy="-97" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-92" cy="-54" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="39" cy="-11" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="170" cy="32" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-259" cy="75" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-128" cy="118" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="3" cy="161" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="134" cy="204" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="265" cy="247" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-164" cy="-270" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-33" cy="-227" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="98" cy="-184" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="229" cy="-141" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-200" cy="-98" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-69" cy="-55" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="62" cy="-12" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="193" cy="31" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="-236" cy="74" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-105" cy="117" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="26" cy="160" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="157" cy="203" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-272" cy="246" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="-141" cy="-271" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-10" cy="-228" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="121" cy="-185" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="252" cy="-142" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-177" cy="-99" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="-46" cy="-56" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="85" cy="-13" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="216" cy="30" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-213" cy="73" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-82" cy="116" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="49" cy="159" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="180" cy="202" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-249" cy="245" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-118" cy="-272" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="13" cy="-229" r="1.9" fill="#fcd3a2" opacity=".55"/><circle cx="144" cy="-186" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="275" cy="-143" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="-154" cy="-100" r="1" fill="#fcd3a2" opacity=".55"/><circle cx="0" cy="0" r="211" fill="none" stroke="#ae6671" stroke-width="1" /><circle cx="0" cy="0" r="236" fill="none" stroke="#9e4d5d" stroke-width="1" stroke-dasharray="2 8"/><g transform="translate(-22 10) rotate(-11)"><rect x="-148" y="-111" width="296" height="222" rx="11" fill="#cc5352" /></g><g transform="translate(11 -11) rotate(6)"><rect x="-149" y="-115" width="298" height="230" rx="10" fill="#fff9ed" /><rect x="-124" y="-88" width="244" height="26" rx="3" fill="#8b1836" /><rect x="-123" y="-45" width="69" height="22" rx="2" fill="#e6cbbf" /><rect x="-44" y="-45" width="91" height="22" rx="2" fill="#ad2c43" /><rect x="-123" y="-10" width="69" height="22" rx="2" fill="#e6cbbf" /><rect x="-44" y="-10" width="124" height="22" rx="2" fill="#ad2c43" /><rect x="-123" y="25" width="69" height="22" rx="2" fill="#e6cbbf" /><rect x="-44" y="25" width="63" height="22" rx="2" fill="#ad2c43" /><rect x="-123" y="60" width="69" height="22" rx="2" fill="#e6cbbf" /><rect x="-44" y="60" width="155" height="22" rx="2" fill="#ffb638" /></g><circle cx="109" cy="97" r="63" fill="#ffb638" /><path d="M81 98h55m-27-28v55" fill="none" stroke="#2d0b19" stroke-width="10" stroke-linecap="round"/><path transform="translate(-188 -182) scale(1.3)" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z" fill="#ffb638"/><path transform="translate(178 152) scale(0.9)" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z" fill="#ffb191"/></g>
+<g transform="translate(67 56) scale(0.12727272727272726)" aria-label="SignalFeed.dev"><g transform="translate(4 -217)" fill-rule="evenodd">
+<g fill="#270411">
+<path d="M0 420L36 383C52 398 72 407 93 407C110 407 119 401 119 390C119 379 109 373 80 365C35 353 7 338 7 298C7 257 40 230 89 230C121 230 147 240 169 259L137 298C121 285 105 279 89 279C74 279 65 285 65 295C65 305 74 311 104 318C150 330 174 347 174 385C174 428 141 456 89 456C55 456 23 443 0 420Z"/>
+<circle cx="211" cy="251" r="29.5"/><path d="M185 293H237V453H185Z"/>
+<path d="M413 293V432C413 487 378 519 324 519C295 519 270 509 250 489L282 455C294 467 307 473 324 473C350 473 362 461 362 436V430C351 442 336 449 316 449C277 449 246 417 246 370C246 322 278 290 318 290C337 290 353 297 364 310V293ZM298 370C298 390 311 404 330 404C349 404 362.5 390 362.5 370C362.5 350 349 336 330 336C311 336 298 350 298 370Z"/>
+<path d="M429 453V293H479V310C490 297 507 290 526 290C562 290 585 315 585 355V453H533V367C533 347 524 337 507 337C491 337 480 349 480 368V453Z"/>
+<path d="M603 314C621 298 644 289 670 289C718 289 745 312 745 357V453H697V437C686 450 670 456 649 456C615 456 593 436 593 407C593 373 619 354 662 354C674 354 686 355 696 358V355C696 340 684 331 665 331C651 331 638 336 629 347ZM696 388C688 386 680 386 672 386C653 386 644 392 644 403C644 412 651 418 664 418C682 418 696 407 696 392Z"/>
+<path d="M759 234H811V453H759Z"/>
+<path d="M832 453V234H981V283H886V329H965V377H886V453Z"/>
+<path d="M1134 388H1027C1031 405 1044 413 1061 413C1074 413 1085 408 1095 397L1129 424C1114 444 1091 456 1058 456C1010 456 976 422 976 374C976 326 1011 290 1057 290C1107 290 1136 327 1136 372C1136 377 1135 383 1134 388ZM1027 356H1086C1083 341 1072 332 1057 332C1042 332 1031 340 1027 356Z"/><path transform="translate(162)" d="M1134 388H1027C1031 405 1044 413 1061 413C1074 413 1085 408 1095 397L1129 424C1114 444 1091 456 1058 456C1010 456 976 422 976 374C976 326 1011 290 1057 290C1107 290 1136 327 1136 372C1136 377 1135 383 1134 388ZM1027 356H1086C1083 341 1072 332 1057 332C1042 332 1031 340 1027 356Z"/>
+<path d="M1469 234V453H1419V436C1407 449 1391 456 1373 456C1332 456 1301 421 1301 373C1301 326 1333 291 1373 291C1392 291 1407 297 1418 309V234ZM1353 373C1353 394 1367 409 1386 409C1405 409 1419 394 1419 373C1419 353 1405 337 1386 337C1367 337 1353 353 1353 373Z"/>
+</g>
+<circle fill="#ff9e00" cx="1506" cy="427" r="26.5"/>
+<g fill="#8b0625">
+<path transform="translate(1538 453) scale(.85) translate(-1301 -453)" d="M1469 234V453H1419V436C1407 449 1391 456 1373 456C1332 456 1301 421 1301 373C1301 326 1333 291 1373 291C1392 291 1407 297 1418 309V234ZM1353 373C1353 394 1367 409 1386 409C1405 409 1419 394 1419 373C1419 353 1405 337 1386 337C1367 337 1353 353 1353 373Z"/>
+<path transform="translate(1688 453) scale(.85) translate(-976 -453)" d="M1134 388H1027C1031 405 1044 413 1061 413C1074 413 1085 408 1095 397L1129 424C1114 444 1091 456 1058 456C1010 456 976 422 976 374C976 326 1011 290 1057 290C1107 290 1136 327 1136 372C1136 377 1135 383 1134 388ZM1027 356H1086C1083 341 1072 332 1057 332C1042 332 1031 340 1027 356Z"/>
+<path d="M1818 313H1865L1896 398L1925 313H1972L1917 453H1872Z"/>
+</g>
+</g></g><path d="M68 136H620" fill="none" stroke="#d8c4bc" stroke-width="2" />
+<circle cx="77" cy="185" r="7" fill="#ffb638" /><text x="97" y="192" font-family="Helvetica Neue,Arial,sans-serif" fill="#520820" font-size="19" font-weight="700" letter-spacing="2">REPORTS AND TOOLS</text>
+<text x="65" y="282" font-family="Georgia,serif" fill="#2d0b19" font-size="61" letter-spacing="-2.3">Your information,</text><text x="65" y="357" font-family="Georgia,serif" fill="#8b1836" font-size="61" letter-spacing="-2.3" font-style="italic">made useful.</text><path d="M68 464H620" fill="none" stroke="#d8c4bc" stroke-width="2" />
+<text x="68" y="519" font-family="Helvetica Neue,Arial,sans-serif" fill="#112339" font-size="26" font-weight="500">Explore interactive examples and get</text><text x="68" y="555" font-family="Helvetica Neue,Arial,sans-serif" fill="#112339" font-size="26" font-weight="500">a written quote for your project.</text>
 </svg>

@@ -31,7 +31,7 @@
 .sf-basket .sb-icon{display:flex;align-items:center;justify-content:center;border:1px solid #88a59b;border-radius:50%;width:28px;height:28px;font-size:1.15rem;line-height:1;color:#09534a;background:#fff}
 .sf-basket .sb-pick:hover{background:#ecf2ed}
 .sf-basket .sb-chosen .sb-pick{background:linear-gradient(90deg,#dff5de,#f2f9e7);box-shadow:inset 3px 0 #086451}
-.sf-basket .sb-chosen .sb-icon{color:#ddff63;background:#064d44;border-color:#064d44;font-weight:690;font-size:.95rem}
+.sf-basket .sb-chosen .sb-icon{color:#ffcb66;background:#064d44;border-color:#064d44;font-weight:690;font-size:.95rem}
 @media(prefers-reduced-motion:no-preference){
  .sf-basket .sb-pick{transition:background-color .2s}
  .sf-basket .sb-chosen .sb-icon{animation:confirm-pick .29s cubic-bezier(.2,.75,.24,1.5)}
