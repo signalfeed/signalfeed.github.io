@@ -25,6 +25,8 @@ const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
 const writtenTopics = {
+  customweb: ['Website or custom tool', /pages, features and checks/, /visitors/],
+  design: ['Report or visual design', /product catalog/, /audience/],
   deck: ['PowerPoint slide deck', /slide count/, /audience/],
   variance: ['Budget vs. actuals', /categories/, /row counts/],
   mix: ['Sales mix analysis', /returns and discounts/, /products and periods/],
@@ -72,7 +74,7 @@ function app(key, outcome, initialMessage=' Test only ') {
   Object.assign(form,{elements:controls,querySelectorAll:q=>q.endsWith(':checked')?boxes.filter(b=>b.checked):q.includes('output')?boxes:Object.values(controls),
     reportValidity:()=>!controls.message.error&&!controls.source.error&&(!controls.source.required||!!controls.source.value),
     reset(){controls.message.value=''}});
-  const context=vm.createContext({document:{getElementById:node,createElement:node},window:node('window'),location:{search:key?'?service='+key:''},
+  const context=vm.createContext({document:{getElementById:node,createElement:tag=>node(tag==='option'?Symbol(tag):tag)},window:node('window'),location:{search:key?'?service='+key:''},
     navigator: outcome==='clipboard'?{clipboard:{writeText:async text=>{node('copy-brief').copied=text}}}:{},
     URLSearchParams,URL:class extends URL {
       static createObjectURL(blob){ node('a').downloadBlob=blob; return 'blob:offline'; }
@@ -131,7 +133,8 @@ function app(key, outcome, initialMessage=' Test only ') {
 }
 for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=constructor', 'other&topic=missing']) {
   const a=app(key,true);
-  assert(a.node('service-offer').hidden);
+  assert(!a.node('service-offer').hidden);
+  assert.deepEqual(a.controls.service.children.map(x=>x.value),['scenario','deck','design','customweb','excel']);
   assert(!a.node('project-terms').hidden && !a.node('budget-field').hidden);
   assert(!a.node('brief-hint').hidden);
   assert(a.controls.message.required && !a.controls.source.required);
@@ -217,7 +220,9 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
     assert(!a.node('budget-field').hidden && !a.node('project-terms').hidden);
     assert(a.controls.message.required && !a.controls.source.required);
     assert(a.node('combinations').hidden);
-    assert.equal(a.controls.service.children.at(-1).textContent,title);
+    const matches=a.controls.service.children.filter(option=>option.value===topic);
+    assert.equal(matches.length,1);
+    assert.equal(matches[0].textContent,title);
     a.controls.budget.value='By agreement';
     a.node('save-brief').events.click();
     const draft=await a.node('a').downloadBlob.text();

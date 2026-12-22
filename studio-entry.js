@@ -88,7 +88,9 @@
     }
     if (!build && basket) {
       selected=basket.items();
-      if (carriedService && serviceItem()) window.sfQuoteMode();
+      if (carriedService && (serviceItem() || form.elements.service.value === 'other')) {
+        window.sfQuoteMode(selected.length > 0);
+      }
       summary();
     }
     el('mode-build').setAttribute('aria-pressed',String(build));

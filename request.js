@@ -23,6 +23,8 @@
     report: ['pdf','PDF/UA-1 report','Free check','Send one public PDF link. The report covers automated checks and cannot establish full accessibility.', 'Anything else we should know?'],
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
     benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
+    design: ['other','Report or visual design','Written quote','Turn a draft into a report, product catalog or graphic that fits your brand. We’ll confirm the format, length and revisions before you pay.', 'Tell us about your audience, page count, preferred file format and deadline.'],
+    customweb: ['other','Website or custom tool','Written quote','Describe one thing a visitor or colleague should be able to do. We’ll agree on the pages, features and checks before you pay.', 'What should visitors be able to do? Include any key pages and your deadline.'],
     deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
     variance: ['other','Budget vs. actuals','Written quote','Compare budgeted and actual spending by category for the same period. We’ll confirm how to match categories and flag missing entries.', 'Which differences matter most? Include the period, currency, row counts, categories to match and deadline.'],
     mix: ['other','Sales mix analysis','Written quote','See which products account for the most units and revenue. We’ll confirm how to treat returns and discounts before comparing periods.', 'Which products and periods should we compare? Include the row count, currency, available columns and deadline.'],
@@ -39,16 +41,20 @@
   const requested = params.get('service');
   const topic = params.get('topic');
   if (Object.hasOwn(options, requested)) service.value = requested;
-  if (Object.hasOwn(topics, topic) && requested === topics[topic][0]) {
-    const [, title, ...info] = topics[topic];
-    options[topic] = info;
+  const direct = Object.hasOwn(topics, topic) && requested === topics[topic][0];
+  // Keep the main project types available to people who start from a blank brief.
+  const choices = new Set(['scenario', 'deck', 'design', 'customweb', 'excel']);
+  if (direct) choices.add(topic);
+  for (const key of choices) {
+    const [, title, ...info] = topics[key];
+    options[key] = info;
     const extra = document.createElement('option');
-    extra.value = topic;
+    extra.value = key;
     extra.textContent = title;
     service.append(extra);
-    service.value = topic;
   }
-  get('service-offer').hidden = service.value === 'other';
+  if (direct) service.value = topic;
+  get('service-offer').hidden = false;
   if (requested === 'other' && !topic && !message.value) {
     const field = (name, max) => (params.get(name) || '').replace(/[\x00-\x09\x0b-\x1f<>\x7f]/g, ' ').trim().slice(0,max);
     message.value = [field('subject',180), field('body',1500)].filter(Boolean).join('\n\n');
@@ -156,9 +162,9 @@
   window.addEventListener('pageshow', showScope);
   showScope();
   form.dataset.ready = 'true';
-  window.sfQuoteMode = () => {
+  window.sfQuoteMode = (hasItems = true) => {
     service.value = 'other';
-    get('service-offer').hidden = true;
+    get('service-offer').hidden = hasItems;
     message.setCustomValidity('');
     showScope();
   };

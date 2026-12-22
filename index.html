@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignalFeed — Your information, made useful.</title>
-<meta name="description" content="Turn spreadsheets and notes into dashboards, reports, slide decks and custom tools. Get a written quote and delivery date before you pay.">
+<meta name="description" content="Get an editable financial model, a pitch deck, a website or a custom tool. Get a written quote and delivery date before you pay.">
 <meta name="theme-color" content="#f8f6f0">
 <link rel="canonical" href="https://signalfeed.dev/">
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="SignalFeed — Your information, made useful.">
-<meta property="og:description" content="Turn spreadsheets and notes into dashboards, reports, slide decks and custom tools. Get a written quote and delivery date before you pay.">
+<meta property="og:description" content="Get an editable financial model, a pitch deck, a website or a custom tool. Get a written quote and delivery date before you pay.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/">
 <meta property="og:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SignalFeed — Your information, made useful.">
-<meta name="twitter:description" content="Turn spreadsheets and notes into dashboards, reports, slide decks and custom tools. Get a written quote and delivery date before you pay.">
+<meta name="twitter:description" content="Get an editable financial model, a pitch deck, a website or a custom tool. Get a written quote and delivery date before you pay.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
 {"@context":"https://schema.org","@type":"Organization","@id":"https://signalfeed.dev/#organization","name":"SignalFeed","alternateName":"SignalFeed.dev","url":"https://signalfeed.dev/","description":"SignalFeed builds dashboards, reports, presentations and custom tools for businesses and organizations.","sameAs":["https://www.linkedin.com/company/signalfeed-dev/"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Business analysis and reporting","serviceType":"Dashboards, reports, presentations and custom tools","provider":{"@id":"https://signalfeed.dev/#organization"},"areaServed":"United States","description":"Compare prices, track sales or turn your figures into an editable presentation. Agree on the scope, price and delivery date in writing before payment."}
+{"@context":"https://schema.org","@type":"Service","name":"Analysis, design and web development","serviceType":"Financial models, dashboards, presentations, websites and custom tools","provider":{"@id":"https://signalfeed.dev/#organization"},"areaServed":"United States","description":"Model a pricing decision, design a presentation or build a website for your customers. Agree on the scope, price and delivery date in writing before payment."}
 </script>
 <script src="/analytics.js?v=84c305d7" defer></script>
 <style>
@@ -69,8 +69,16 @@
   #request a:focus-visible { outline-color: var(--signal); }
   #request .request-other { display: inline-block; padding: 12px 0; text-underline-offset: 4px; font-size: .9375rem; }
   #request .request-other:hover { color: var(--paper-light); }
-  #request .request-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 6px; }
-  #request .request-note small { font-size: .875rem; color: #d1d9df; }
+  #request p .request-other { display: inline; font-size: inherit; padding: 0; }
+  #request .request-note {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: center;
+    gap: 0 12px;
+    margin-top: 10px;
+  }
+  #request .request-note a { justify-self: start; }
+  #request .request-note small { grid-column: 1 / -1; margin-top: 6px; font-size: .875rem; color: #d1d9df; }
   @media (max-width: 60rem) {
     #request .wrap { grid-template-columns: minmax(0, 1fr); }
     #request p:not(.eyebrow) { max-width: 64ch; }
@@ -78,6 +86,7 @@
   @media (max-width: 34rem) {
     #request ul { grid-template-columns: minmax(0, 1fr); }
     #request li a { padding: 12px 14px; }
+    #request .request-note a { padding-block: 10px; }
   }
   .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,.93fr);gap:clamp(24px,4vw,64px);padding-block:clamp(24px,3vw,46px)}
   .hero-stage {padding:0;min-height:0}
@@ -163,6 +172,24 @@
   @media(max-width:365px){.hero-cta .arrow{display:none}.hero-cta .btn{font-size:.82rem;padding:9px 7px}.shop{--pad:11px}.shop table,.shop thead th{font-size:.75rem}.shop [data-chart] button{font-size:.595rem}.shop .sky h2{font-size:.65rem}}
   @media(forced-colors:active){.shop [data-chart] button[aria-pressed=true]{outline:2px solid Highlight}.shop [data-chart] button i{border:1px solid ButtonText}.shop [data-chart] button b{background:Highlight;forced-color-adjust:none}}
 
+  #services .service-example a {
+    display: inline-block;
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: .28rem 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-wrap: pretty;
+  }
+  #services .service-detail{font-size:.875rem;line-height:1.5;margin-top:5px}
+  #services .service-detail a{text-decoration:underline;text-underline-offset:3px}
+  #services .service h3{text-wrap:balance}
+  #services .service:hover{padding-left:4px}
+  #services .service p,#services .section-intro{text-wrap:pretty}
+  #services .service :is(p,h3){overflow-wrap:anywhere}
+  @media(max-width:560px){#services .service{gap:5px 10px;grid-template-columns:25px minmax(0,1fr)}#services .service-buy{margin-top:9px}}
 </style>
 <link rel="stylesheet" href="inventory-demo.css?v=5321f264">
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
@@ -226,9 +253,9 @@
 
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text"><span>Analysis · Presentations</span> <span>Custom tools</span></span></p>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text"><span>Analysis · Design</span> <span>Websites &amp; tools</span></span></p>
         <h1 id="hero-title">Your information,<br> <em>made</em> <span class="mark">useful.</span></h1>
-        <p class="lede"><strong>Bring us the messy version.</strong> Get a dashboard, report or slide deck that explains what changed and why.</p>
+        <p class="lede"><strong>Bring us the messy version.</strong> We turn notes and data into dashboards, presentations and websites.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="request.html?mode=services">Choose services</a>
@@ -276,7 +303,7 @@
       <div>
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Prices in USD</p>
         <h2 id="request-title">Project pricing</h2>
-        <p>Choose a service or describe your project. We’ll email a quote or questions within two business days.</p>
+        <p>Choose a service or <a class="request-other" href="request.html?service=other">describe your project</a>. We’ll email a quote or questions within two business days.</p>
       </div>
       <div>
         <ul>
@@ -286,9 +313,10 @@
           <li><a href="request.html?service=infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
         </ul>
         <div class="request-note">
-          <a class="request-other" href="request.html?service=other&amp;topic=deck">PowerPoint slides</a>
-          <a class="request-other" href="request.html?mode=operations">Spreadsheets and automation</a>
-          <a class="request-other" href="request.html?service=other">Other project <span aria-hidden="true">↗</span></a>
+          <a class="request-other" href="request.html?service=other&amp;topic=deck">Slide decks</a>
+          <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
+          <a class="request-other" href="request.html?mode=operations">Automation</a>
+          <a class="request-other" href="request.html?service=other&amp;topic=customweb">Websites and tools</a>
           <small>Confidential project? Start with a description. Use public links only and leave out sensitive details.</small>
         </div>
       </div>
@@ -360,7 +388,7 @@
         <div>
           <p class="sec-index">02 — What we do</p>
           <h2 id="services-title">Three ways to put your information to work.</h2>
-          <p class="section-intro">See why sales changed, show the figures in a meeting or track them month by month.</p>
+          <p class="section-intro">Test a price change, pitch an idea or help customers compare options.</p>
         </div>
         <div class="section-links">
           <a class="link-arrow" href="https://signalfeed.dev/offerings.html">All offerings <span aria-hidden="true">↗</span></a>
@@ -372,14 +400,10 @@
           <article class="service">
             <span class="service-num">01</span>
             <div class="service-body">
-              <h3>Data analysis</h3>
-              <ul class="service-lines">
-                <li><span class="line-label">You send</span> A question about sales, pricing or a market. A short description is enough.</li>
-                <li><span class="line-label">You get</span> An editable dashboard, pricing model or research brief.</li>
-                <li><span class="line-label">Checked</span> Dashboard totals are checked against your figures. Research findings link to sources.</li>
-                <li><span class="line-label">Privacy</span> We can build with sample rows so customer records stay with you.</li>
-              </ul>
-              <p class="service-tags"><a href="data-studio.html?view=examples">Explore four data services from $65</a></p>
+              <h3>Analysis and reporting</h3>
+              <p>Find your break-even point or catch errors in a stack of invoices. Get an editable financial model, a dashboard or a research brief with sources.</p>
+              <p class="service-example"><a href="invoice-comparison.html">Find two hidden $350 errors <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">We can build with sample rows so customer records stay with you.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>$75</strong> <span>Excel dashboard</span></span>
@@ -391,18 +415,14 @@
           <article class="service">
             <span class="service-num">02</span>
             <div class="service-body">
-              <h3>Reports and presentations</h3>
-              <ul class="service-lines">
-                <li><span class="line-label">You send</span> The decision your audience needs to make and the figures behind it.</li>
-                <li><span class="line-label">You get</span> One editable PowerPoint slide with matching PDF and PNG files.</li>
-                <li><span class="line-label">Checked</span> Chart values, labels and units against the source table.</li>
-                <li><span class="line-label">Limits</span> One clean table, up to 50 values in one unit. Longer reports and decks are quoted separately.</li>
-              </ul>
-              <p class="service-tags"><a href="request.html?service=other&amp;topic=deck">Get a quote for a slide deck</a></p>
+              <h3>Presentations and design</h3>
+              <p>Turn a draft into a pitch deck, an annual report or a product catalog. We match your brand and check the figures against your source material.</p>
+              <p class="service-example"><a href="request.html?service=other&amp;topic=deck&amp;example=slides">See a supplier update in one slide <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail"><a href="request.html?service=infographic">One editable data slide for $65</a> covers one table of up to 50 values in the same unit.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>$65</strong> <span>One slide</span></span>
-              <a class="btn btn-primary service-action" href="request.html?service=infographic">Request a slide <span aria-hidden="true">&#8599;</span></a>
+              <span class="service-price"><strong>By quote</strong> <span>Full deck</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=deck">Request a slide deck <span aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
         </li>
@@ -410,18 +430,14 @@
           <article class="service">
             <span class="service-num">03</span>
             <div class="service-body">
-              <h3>Tools for recurring tasks</h3>
-              <ul class="service-lines">
-                <li><span class="line-label">You send</span> A task you repeat and one example of the result you expect.</li>
-                <li><span class="line-label">You get</span> A planner, comparison sheet or calculator you can update.</li>
-                <li><span class="line-label">Checked</span> We test the tool against your example.</li>
-                <li><span class="line-label">Limits</span> No access to your accounts or live systems.</li>
-              </ul>
-              <p class="service-tags"><a href="request.html?service=other">Request a custom tool</a></p>
+              <h3>Websites and custom tools</h3>
+              <p>Give visitors a way to browse a collection, compare options or estimate a cost. We build mobile-friendly websites, interactive prototypes and calculators.</p>
+              <p class="service-example"><a href="listen/after-dark/">Explore a working podcast website <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">For recurring tasks, <a href="request.html?mode=operations">explore spreadsheet automation</a>.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>By quote</strong> <span>custom tools</span></span>
-              <a class="btn btn-primary service-action" href="request.html?mode=operations">Choose a tool <span aria-hidden="true">&#8599;</span></a>
+              <span class="service-price"><strong>By quote</strong> <span>Web project</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=customweb">Describe your project <span aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
         </li>
