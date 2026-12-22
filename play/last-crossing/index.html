@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#061b25">
+<title>Last Crossing · A short first-person mystery | SignalFeed.dev</title>
+<meta name="description" content="Walk the pier, ring the fog bell and see who answers. A short interactive story in an original 3D harbor, with optional sound.">
+<link rel="canonical" href="https://signalfeed.dev/play/last-crossing/">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="ferry.css">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<script type="module" src="ferry.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Last Crossing","description":"A short first-person mystery on a ferry pier at dusk.","url":"https://signalfeed.dev/play/last-crossing/","gamePlatform":"Web browser","inLanguage":"en","author":{"@type":"Organization","name":"SignalFeed","url":"https://signalfeed.dev/"}}
+</script>
+</head>
+<body data-scene="title">
+<main>
+<canvas id="view" aria-label="A first-person view along a wooden ferry pier at dusk. Brass bells and a striped lighthouse mark the water’s edge."></canvas>
+<div class="grain"></div>
+<header>
+  <a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark sf-inverse" src="/assets/brand/signalfeed-dark.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
+  <div class="right">
+  <button type="button" id="reset" aria-label="Return to title" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5v6h6M5 11a7.5 7.5 0 1 1 1.5 6"/></svg></button>
+  <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="mute" d="m16 10 5 5m0-5-5 5"/><path id="speaker" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound off</span></button>
+  </div>
+</header>
+<section id="title" aria-labelledby="name">
+  <div class="flag"><i></i> A coastal mystery</div>
+  <h1 id="name">Last <em>Crossing</em></h1>
+  <p>The ferry sank thirty years ago.<br>Every night, someone rings the bell.</p>
+  <button type="button" class="action" id="play" disabled><span>Loading the pier…</span><svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h22M16 1l7 7-7 7"/></svg></button>
+</section>
+<div id="note"><span>Pier 07 &nbsp; / &nbsp; Gull Sound</span><span>About 1 minute</span></div>
+<section id="walk" hidden>
+  <div id="hud"><i></i><span id="location">Pier 07</span></div>
+  <div class="task">
+    <p id="caption" aria-live="polite"></p>
+    <button type="button" class="action" id="act">Walk to the bell</button>
+    <small id="keys">Drag to look around · Arrow keys to walk</small>
+  </div>
+</section>
+<section id="finish" hidden aria-label="End of the story">
+  <div class="ticket">
+   <div class="ticketbar"><span>Gull Sound Ferry</span><span>№ 007</span></div>
+   <div class="route">Gull Sound <span>→</span> Mainland</div>
+   <div class="stub"><div>Fare class<strong>One way</strong></div><div>Passengers<strong>Two</strong></div></div>
+   <div class="stamp">Boarding complete</div>
+  </div>
+  <p>Two fares. You came alone.<br><em>Behind you, the bell rings again.</em></p>
+  <button type="button" class="action" id="again">Play again</button>
+</section>
+<div id="failure" hidden><p>This short 3D story needs a browser with graphics acceleration. You can also try our sound postcards.</p><a href="/listen/after-dark/">Listen to After Dark ↗</a></div>
+<noscript>To play this story, turn on JavaScript or <a href="/">return to SignalFeed.dev</a>.</noscript>
+</main>
+</body>
+</html>
