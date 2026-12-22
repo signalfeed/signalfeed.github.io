@@ -12,7 +12,7 @@ function word(x,y,w,inverse=false){
   const svg=fs.readFileSync('assets/brand/signalfeed'+(inverse?'-dark':'')+'.svg','utf8');
   return `<g transform="translate(${x} ${y}) scale(${w/1980})" aria-label="SignalFeed.dev">${svg.slice(svg.indexOf('<g '),svg.lastIndexOf('</svg>'))}</g>`;
 }
-const paper='#fff9ed',gold='#ffb638',blush='#ffb191',red='#8b1836',wine='#520820',plum='#2d0b19',ink='#112339';
+const paper='#f8f6f0',gold='#ffb638',blush='#ffb191',red='#900729',wine='#233e46',plum='#0b2129',ink='#142f37';
 const series=(length,fn)=>Array.from({length},(_,i)=>fn(i)).join('');
 const line=(d,c,w=1,attrs='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${attrs}/>`;
 const dot=(x,y,r,c,attrs='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${attrs}/>`;
@@ -23,8 +23,8 @@ const wrap=(group,inside)=>`<g transform="${group}">${inside}</g>`;
 const star=(x,y,n,c)=>`<path transform="translate(${x} ${y}) scale(${n/10})" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z" fill="${c}"/>`;
 function moon(){
  const ring=(r,v,color)=>stroke(0,0,r,color,12,`stroke-dasharray="${2*Math.PI*r*v} 1500" transform="rotate(-90)"`);
- return stroke(0,0,200,'#714151',12)+stroke(0,0,170,'#714151',12)+
- series(72,i=>wrap(`rotate(${i*5})`,line('M0 -222v'+(i%3?5:11),'#925969',2)))+
+ return stroke(0,0,200,'#345965',12)+stroke(0,0,170,'#345965',12)+
+ series(72,i=>wrap(`rotate(${i*5})`,line('M0 -222v'+(i%3?5:11),'#749099',2)))+
  ring(200,.521,gold)+ring(170,.248,'#ffecd2')+
  dot(0,0,122,'url(#planet)')+
  '<path d="M-69 -101A122 122 0 1 0 98 73A132 132 0 0 1 -69 -101Z" fill="#7a0926" opacity=".26"/>'+
@@ -54,16 +54,16 @@ function book(){
 }
 const defs=`<defs>
 <radialGradient id="planet" cx="65%" cy="22%" r="86%"><stop stop-color="#fff2c5"/><stop offset=".53" stop-color="#ffba43"/><stop offset="1" stop-color="#df5128"/></radialGradient>
-<linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c081d"/><stop offset="1" stop-color="#71132b"/></linearGradient>
+<linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2129"/><stop offset="1" stop-color="#164551"/></linearGradient>
 </defs>`;
 const art={moon:moon(),documents:documents(),price:price(),table:table(),book:book()};
 function plate(type,x,y,size){
  return wrap(`translate(${x} ${y}) scale(${size})`,
   series(44,i=>dot((i*131+93)%560-280,(i*43+11)%560-280,i%5===0?1.9:1,'#fcd3a2','opacity=".55"'))+
-  (type==='moon'?'':stroke(0,0,211,'#ae6671',1)+stroke(0,0,236,'#9e4d5d',1,'stroke-dasharray="2 8"'))+art[type]+star(-188,-182,13,gold)+star(178,152,9,blush));
+  (type==='moon'?'':stroke(0,0,211,'#66848c',1)+stroke(0,0,236,'#92a9ac',1,'stroke-dasharray="2 8"'))+art[type]+star(-188,-182,13,gold)+star(178,152,9,blush));
 }
 for(const type of ['moon','price','documents']){
- const artwork=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280">${defs}${rect(0,0,720,280,0,'url(#field)')}${series(18,i=>line(`M-15 ${30+i*10}Q195 ${-120+i*17} 375 ${144+i*3}T750 ${15+i*12}`,'#ffbda8',1.3,'opacity=".18"'))}${plate(type,360,140,type==='moon'?.505:.495)}${star(620,68,7,gold)}${star(123,173,9,paper)}</svg>\n`;
+ const artwork=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280">${defs}${rect(0,0,720,280,0,'url(#field)')}${series(8,i=>line(`M-15 ${245+i*7}C170 ${70+i*8} 490 ${280+i*9} 750 ${-35+i*9}`,'#d2ebeb',1.3,'opacity=".18"'))}${plate(type,360,140,type==='moon'?.505:.495)}${star(620,68,7,gold)}${star(123,173,9,paper)}</svg>\n`;
  write('assets/brand/'+type+'.svg',artwork);
 }
 function card(kicker,lines,sub,type='documents',feature=false){
@@ -72,9 +72,9 @@ function card(kicker,lines,sub,type='documents',feature=false){
  const title=lines.map((l,i)=>text(65,yt+i*(size+14),l,size,i===lines.length-1?red:plum,'letter-spacing="-2.3"'+(feature&&i?' font-style="italic"':''),'Georgia,serif')).join('');
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${xml(lines.join(' '))}">${defs}
 ${rect(0,0,1200,630,0,paper)}${rect(692,0,508,630,0,'url(#field)')}${plate(type,946,315,.965)}
-${word(67,56,252)}${line('M68 136H620','#d8c4bc',2)}
+${word(67,56,282)}${line('M68 136H620','#c8d0cd',2)}
 ${dot(77,185,7,gold)}${text(97,192,kicker,19,wine,'font-weight="700" letter-spacing="2"')}
-${title}${line('M68 464H620','#d8c4bc',2)}
+${title}${line('M68 464H620','#c8d0cd',2)}
 ${sub.map((l,i)=>text(68,519+i*36,l,26,ink,'font-weight="500"')).join('')}
 </svg>\n`;
 }

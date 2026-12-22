@@ -12,11 +12,11 @@
 .sf-stock .stock-sku b {display:block;color:white;font-size:1rem}
 .sf-stock .stock-controls label {display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;color:#f4fffc;font:500 .91rem/1.5 var(--sans,system-ui,sans-serif);margin:0;padding:0}
 .sf-stock .stock-controls label+label {margin-top:6px}
-.sf-stock .stock-controls b {margin-left:auto;color:#dcff68;font:600 .93rem/1.5 var(--sans,system-ui,sans-serif)}
-.sf-stock .stock-controls input[type=range] {display:block;clear:both;appearance:auto;cursor:pointer;accent-color:#dcff68;min-height:44px;width:100%;margin:0;padding:0;border:0;background:transparent;color-scheme:dark}
+.sf-stock .stock-controls b {margin-left:auto;color:#ffca66;font:600 .93rem/1.5 var(--sans,system-ui,sans-serif)}
+.sf-stock .stock-controls input[type=range] {display:block;clear:both;appearance:auto;cursor:pointer;accent-color:#ffca66;min-height:44px;width:100%;margin:0;padding:0;border:0;background:transparent;color-scheme:dark}
 .sf-stock .stock-controls input[type=range]:focus-visible {outline:3px solid #fff;outline-offset:1px}
 .sf-stock .stock-results {border-top:1px solid #427078;padding-top:15px}
-.sf-stock .stock-units {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;color:#dcff68;margin:2px 0 6px;font-weight:560}
+.sf-stock .stock-units {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;color:#ffca66;margin:2px 0 6px;font-weight:560}
 .sf-stock .stock-units strong {font:600 clamp(2.65rem,8cqi,4.4rem)/1 var(--sans,system-ui,sans-serif);letter-spacing:-.055em}
 .sf-stock .stock-signal {color:#e4faf8;font-size:.9rem}
 .sf-stock .stock-signal.short {color:#ffb594}
@@ -24,7 +24,7 @@
 .sf-stock .stock-chart {width:100%;height:clamp(84px,20cqi,134px);display:block;margin:3px 0 5px}
 .sf-stock .stock-key {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;color:#c1dce1;font-size:.78rem}
 .sf-stock .stock-key span::before {content:'';display:inline-block;margin-right:6px;width:8px;height:8px;border-radius:2px;background:#65e8ce}
-.sf-stock .stock-key span+span::before {background:#dcff68}
+.sf-stock .stock-key span+span::before {background:#ffca66}
 .sf-stock .stock-key [data-stock-gap]::before {background:#ffab84}
 .sf-stock .stock-balance {margin:9px 0 0;color:#e4faf8;font-size:.88rem}
 .sf-stock .stock-note {padding:14px clamp(14px,4cqi,32px);font-size:.83rem;color:#c0dbde;background:#0002;border-top:1px solid #38636d}

@@ -1,4 +1,4 @@
-:root {color-scheme:light;--ink:#0b2035;--muted:#485d70;--line:#dce2e7;--blue:#133dd6;--mint:#88e8ce;--lime:#d9ff55;--paper:#f6f6f1;--good:#00604e}
+:root {color-scheme:light;--ink:#0b2129;--muted:#485d70;--line:#dce2e7;--blue:#900729;--mint:#88e8ce;--lime:#ffbd42;--paper:#f8f6f0;--good:#00604e}
 * {box-sizing:border-box}
 body {margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.48 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap {width:min(1080px,92%);margin-inline:auto}
@@ -19,7 +19,7 @@ nav {gap:27px;font-size:.88rem}
 .project span,.detail span {font-size:1.18em;line-height:1}
 .project:hover {background:var(--blue)}
 .pdf:hover,.detail:hover,.brand:hover {text-decoration:underline}
-.lesson {overflow:hidden;background:white;border-radius:22px;border:1px solid #d8dfe0;box-shadow:0 9px 26px #0b203509}
+.lesson {overflow:hidden;background:white;border-radius:22px;border:1px solid #d8dfe0;box-shadow:0 9px 26px #0b212909}
 .intro {display:grid;grid-template-columns:56% 44%;position:relative;isolation:isolate;align-items:center;overflow:hidden;background:var(--ink);color:white}
 .intro::after {content:"";position:absolute;inset:0 0 0 52%;background-image:radial-gradient(#98b7d636 .88px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(to right,transparent,#000 38%);z-index:-1}
 .copy {padding:36px 4px 36px clamp(28px,4vw,52px)}
@@ -57,7 +57,7 @@ td strong {color:var(--good)}
 .choice,#next,.quantity button {border:1.5px solid #abbad0;min-height:51px;font-weight:620;letter-spacing:-.01em;border-radius:10px;background:white;padding:10px 12px;line-height:1.28}
 .choice {flex:1}
 .choice.wide {text-align:left;flex:1 0 100%;padding-left:17px;min-height:45px}
-.choice:not(:disabled):hover {background:#edf2ff;color:#1335a0;border-color:var(--blue)}
+.choice:not(:disabled):hover {background:#fff4dc;color:#0b2129;border-color:var(--blue)}
 .choice.off {color:var(--muted)}
 .choice.correct {background:#dcf8ed;border-color:var(--good);color:var(--good)}
 .choice.retry {border-color:#b5491c;background:#fff3e9;color:#8b3308}

@@ -1,14 +1,15 @@
 /* Shared nameplate. Size by width so the descender and the domain always fit. */
 :root {
-  --sf-wine: #660821;
-  --sf-cherry: #8b0625;
-  --sf-plum: #290915;
+  --sf-deep: #0b2129;
+  --sf-red: #900729;
   --sf-amber: #ffb637;
   --sf-sun: #ffcf72;
+  /* The rising edge echoes the gap between the two parts of the mark. */
+  --sf-sweep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath fill='%23ffbf48' d='M0 22C45 4 118 14 197 4Q228 0 240 3C211 14 207 17 170 17C105 15 43 16 0 22Z'/%3E%3C/svg%3E");
 }
 a.brand img.sf-wordmark, a.signature img.sf-wordmark, a.sf-identity img.sf-wordmark {
   display: block;
-  width: clamp(9.25rem, 16vw, 11.75rem);
+  width: clamp(10.2rem, 17vw, 13.25rem);
   height: auto;
   max-width: 100%;
   margin: 0;
@@ -16,17 +17,17 @@ a.brand img.sf-wordmark, a.signature img.sf-wordmark, a.sf-identity img.sf-wordm
 }
 a.sf-identity { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; }
 a.brand, a.signature { min-width: 0; }
-a.brand:focus-visible, a.sf-identity:focus-visible, a.signature:focus-visible { outline: 3px solid var(--sf-wine); outline-offset: 4px; }
+a.brand:focus-visible, a.sf-identity:focus-visible, a.signature:focus-visible { outline: 3px solid var(--sf-deep); outline-offset: 4px; }
 a.brand:has(.sf-inverse):focus-visible, a.signature:focus-visible { outline-color: var(--sf-sun); }
-a.brand img.sf-inverse, a.signature img.sf-inverse { width: 11.25rem; }
-.site-header a.brand img.sf-wordmark { width: 10.25rem; }
-.site-footer a.brand img.sf-wordmark { width: 10rem; }
+a.brand img.sf-inverse, a.signature img.sf-inverse { width: 12.25rem; }
+.site-header a.brand img.sf-wordmark { width: 11.375rem; }
+.site-footer a.brand img.sf-wordmark { width: 11.25rem; }
 @media (max-width: 680px) {
-  a.brand img.sf-wordmark, a.signature img.sf-wordmark, a.sf-identity img.sf-wordmark { width: min(41vw, 10rem); }
-  .site-header a.brand img.sf-wordmark { width: min(39vw, 9rem); }
-  .site-head a.brand img.sf-wordmark { width: min(43vw, 10.25rem); }
+  a.brand img.sf-wordmark, a.signature img.sf-wordmark, a.sf-identity img.sf-wordmark { width: min(43vw, 11.25rem); }
+  .site-header a.brand img.sf-wordmark { width: min(40vw, 10rem); }
+  .site-head a.brand img.sf-wordmark { width: min(47vw, 11.6rem); }
 }
 @media print {
-  a.brand img.sf-wordmark, a.signature img.sf-wordmark { width: 116pt; }
+  a.brand img.sf-wordmark, a.signature img.sf-wordmark { width: 129pt; }
   img.sf-inverse { filter: brightness(0); }
 }

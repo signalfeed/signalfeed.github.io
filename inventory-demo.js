@@ -16,7 +16,7 @@
     const y = n => 6 + (high - n) * 98 / (high - low);
     const zero = y(0), step = 360 / levels.length;
     const bars = levels.map((n,i) => {
-      const hue = n<0 ? '#ffab84' : i<=lead ? '#65e8ce' : '#dcff68';
+      const hue = n<0 ? '#ffab84' : i<=lead ? '#65e8ce' : '#ffca66';
       const height = Math.max(1, Math.abs(zero-y(n)));
       return `<rect x="${(i+.14)*step}" y="${Math.min(zero,y(n))}" width="${step*.72}" height="${height}" rx="${Math.min(2.3,height/2)}" fill="${hue}"/>`;
     });

@@ -10,26 +10,26 @@
       <path d="M42 0h26v26l-4-3-4 3-4-3-4 3-4-3-3 3-3-3Z" fill="white" opacity=".67"/>
       <path d="M0 1h115M115 1l56-32M115 1v89" fill="none" stroke="white" stroke-opacity=".38"/>
       <rect x="10" y="31" width="43" height="46" rx="2" fill="#fffef5"/>
-      <g stroke="#0b2035" opacity=".9">
+      <g stroke="#0b2129" opacity=".9">
         <path d="M69 62v14m4-14v14m9-14v14m5-14v14m10-14v14m5-14v14" stroke-width="1.6"/>
         <path d="M77 62v14m14-14v14" stroke-width="3.5"/>
         <path d="M134 49l24-14m-24 21 24-14" stroke-width="2.5" opacity=".67"/>
       </g>
-      <path d="M133 25V10l-5 7m5-7 5 2m10 4V1l-5 7m5-7 5 2m-26 29 28-16" stroke="#0b2035" stroke-width="1.9" fill="none" opacity=".62"/>
+      <path d="M133 25V10l-5 7m5-7 5 2m10 4V1l-5 7m5-7 5 2m-26 29 28-16" stroke="#0b2129" stroke-width="1.9" fill="none" opacity=".62"/>
     </g>
   </defs>
   <g fill="none" stroke="#476071" stroke-width=".85" stroke-dasharray="4 6">
     <path d="m-5 168 223-128 236 119-154 88-305-79Z"/>
     <path d="m41 208 61 36 170-97 128 75"/>
   </g>
-  <g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="31" fill="#0b2035" text-anchor="middle">
+  <g font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="31" fill="#0b2129" text-anchor="middle">
     <g transform="translate(185 49) scale(.96)" style="--front:#93c2ff;--side:#548ecd;--lid:#c4e2ff">
       <use href="#carton"/><text x="31.5" y="65">M</text>
     </g>
     <g transform="translate(55 116)" style="--front:#79dfc1;--side:#35a998;--lid:#aff6e2">
       <use href="#carton"/><text x="31.5" y="65">S</text>
     </g>
-    <g transform="translate(232 139) scale(1.06)" style="--front:#d9f653;--side:#a0c52d;--lid:#efffaa">
+    <g transform="translate(232 139) scale(1.06)" style="--front:#ffbd42;--side:#cb7e10;--lid:#ffdf99">
       <use href="#carton"/><text x="31.5" y="65">L</text>
     </g>
   </g>

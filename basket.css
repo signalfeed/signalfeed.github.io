@@ -1,5 +1,5 @@
 .sf-basket {
-  --sb-ink:var(--ink,#0a1b2a); --sb-lime:var(--signal,#d9ff3f);
+  --sb-ink:var(--ink,#0b2129); --sb-lime:var(--signal,#ffbd42);
   --sb-mid:#465962; --sb-teal:#13584e; --sb-line:#cdd6d1;
   --sb-paper:#f9f9f3; --sb-soft:#e6efe7;
   container-type:inline-size; text-align:left; color:var(--sb-ink);
@@ -60,7 +60,7 @@
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   position:sticky; bottom:0; z-index:3; margin-top:12px;
   border-top:1px solid var(--sb-line); padding:9px 0 max(9px,env(safe-area-inset-bottom));
-  background:var(--sb-paper); box-shadow:0 -7px 14px -8px #0a1b2a1a;
+  background:var(--sb-paper); box-shadow:0 -7px 14px -8px #0b21291a;
 }
 .sf-basket .sb-empty, .sf-basket .sb-count { font-size:.88rem; color:var(--sb-mid); }
 .sf-basket .sb-review { display:grid; gap:2px; text-align:left; }

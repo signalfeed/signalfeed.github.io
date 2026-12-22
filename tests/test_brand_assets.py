@@ -23,7 +23,7 @@ class SignalFeedIdentity(unittest.TestCase):
                 for img in logos:
                     self.assertIn('alt="SignalFeed.dev"', img)
                     file = 'signalfeed-dark.svg' if 'sf-inverse' in img else 'signalfeed.svg'
-                    self.assertIn(f'src="/assets/brand/{file}"', img)
+                    self.assertIn(f'src="/assets/brand/{file}?v=sf2"', img)
                     self.assertTrue((ROOT/'assets/brand'/file).is_file())
                 self.assertIn('/assets/brand/identity.css?v=', page)
                 self.assertIn('/assets/signalfeed-mark.svg', page)
@@ -42,6 +42,13 @@ class SignalFeedIdentity(unittest.TestCase):
         for file in ('moon', 'price', 'documents'):
             drawing = ElementTree.parse(ROOT/f'assets/brand/{file}.svg')
             self.assertEqual(drawing.getroot().get('viewBox'), '0 0 720 280')
+        with ZipFile(ROOT/'assets/studio/sales-example.xlsx') as book:
+            self.assertTrue(book.read('xl/media/signalfeed-dark.png').startswith(b'\x89PNG'))
+            for sheet in range(1, 5):
+                drawing = book.read(f'xl/drawings/drawing{sheet}.xml')
+                self.assertEqual(drawing.count(b'descr="SignalFeed.dev"'), 1)
+                refs = book.read(f'xl/drawings/_rels/drawing{sheet}.xml.rels')
+                self.assertIn(b'Target="../media/signalfeed-dark.png"', refs)
         for file in ('invoice-comparison', 'show-planner'):
             with ZipFile(ROOT/f'assets/studio/{file}.xlsx') as book:
                 self.assertEqual(book.read('xl/media/signalfeed.png'),

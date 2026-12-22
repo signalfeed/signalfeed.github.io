@@ -11,12 +11,12 @@ body { overflow-x:visible }
 .series, .mast, .two-books div span, .entries span, .get p { font-family:var(--mono); font-size:.78rem; font-weight:500; letter-spacing:.05em }
 .series, .mast>span { letter-spacing:.09em; text-transform:uppercase }
 .series { display:flex; align-items:center; gap:13px; line-height:1.5 }
-.series:before { content:""; width:12px; height:12px; background:var(--signal); border:1.6px solid var(--ink); transform:rotate(45deg); flex:none }
+.series:before { content:""; width:12px; height:12px; background:var(--signal); border:1.6px solid var(--ink); border-radius:50%; flex:none }
 h1 { margin:24px 0 18px; font:500 clamp(3.1rem,5.25vw,4.65rem)/1 var(--serif); letter-spacing:-.043em; text-wrap:balance }
 h1 em {
   font-weight:400;
-  background:linear-gradient(var(--signal),var(--signal)) 0 0 / 100% .94em no-repeat;
-  padding:.09em .095em 0 .065em;
+  background:var(--sf-sweep) center 96% / 100% .21em no-repeat;
+  padding:.04em .095em .09em .07em;
   margin-inline:-.065em -.04em;
 }
 .opening { font-size:clamp(1.075rem,1.55vw,1.255rem); line-height:1.53; max-width:36ch; color:var(--ink-soft) }

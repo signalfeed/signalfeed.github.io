@@ -131,7 +131,7 @@ for _s, _t in (("title-ii-pdf-backlog-counties.html", "Title II PDF Backlog Inde
                ("title-ii-pdf-backlog-special-districts.html", "Title II PDF Backlog Index: special district websites")):
     if (ROOT / "src" / _s.replace(".html", ".json")).exists():  # appear only once the edition is published
         GUIDES.insert(next(i for i, g in enumerate(GUIDES) if g[0] == "title-ii-pdf-backlog-index.html") + 1, (_s, _t, "Data"))
-LOGO = '<img class="sf-wordmark" src="/assets/brand/signalfeed.svg" width="176" height="27" alt="SignalFeed.dev">'
+LOGO = '<img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev">'
 BRAND_CSS = f'<link rel="stylesheet" href="/assets/brand/identity.css?v={ver("assets/brand/identity.css")}">'
 
 SITE_HEADER = (ROOT / "src/site-header.html").read_text().strip()
@@ -236,8 +236,8 @@ def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
 <html lang="en">
 <head>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf1">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -705,8 +705,8 @@ for _offer, _meta in _inv.items():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf1">
+<link rel="icon" href="/assets/signalfeed-mark.svg?v=sf2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
 <meta name="theme-color" content="#071e23">
 <title>{_LABEL[_offer]} — ${_price} — SignalFeed.dev</title>
 <meta name="description" content="Pay ${_price} for {_LABEL[_offer]}. Payment runs on Stripe's own page.">

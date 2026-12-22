@@ -19,7 +19,7 @@ class InvoiceExample(unittest.TestCase):
         # Exact branded download. Check the underlying Mac Excel release too,
         # excluding only the new artwork and its header-cell replacements.
         self.assertEqual(sha256(SHEET.read_bytes()).hexdigest(),
-                         '864d04d5e484e6a25cfd1649782bc212241f197c5895817bcd77333ede1ed0fe')
+                         'dd9fcc7c926cc5afcba313fd7b6093e7b669132bc358b4ba582a2a980fff68ab')
         with ZipFile(SHEET) as book:
             content = sha256()
             for name in sorted(book.namelist()):
