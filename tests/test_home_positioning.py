@@ -93,7 +93,12 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('Longer reports and decks are quoted separately.', HOME)
         self.assertIn('An editable dashboard, pricing model or research brief.', HOME)
         self.assertIn('href="request.html?service=other">Request a custom tool', HOME)
-        self.assertIn('No private files, personal details or health data.', HOME)
+        self.assertIn('We can build a model with sample figures so your data stays with you.', HOME)
+        self.assertNotIn('Work involving personal, health or confidential data', HOME)
+        self.assertIn('Handling personal or medical records', HOME)
+        request = (ROOT / 'request.html').read_text()
+        self.assertIn('Use public links only. Leave out personal, medical and confidential details.', request)
+        self.assertIn('Before you share private files, we’ll confirm in writing', request)
 
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
@@ -135,7 +140,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(STANDARD, PREFLIGHT)
 
     def test_public_intake_and_rebuild_scope(self):
-        self.assertIn("A description is enough. If you share a link, use a public one. Leave out personal, health and confidential information.", HOME)
+        self.assertIn("Confidential project? Start with a description. Use public links only and leave out sensitive details.", HOME)
         self.assertIn("Automated checks for rebuilt PDFs</strong><br>" + STANDARD, HOME)
         self.assertIn("Rebuilds are sold separately.</strong> " + STANDARD, PREFLIGHT)
 
