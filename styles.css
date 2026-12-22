@@ -903,18 +903,23 @@ mark, .mark {
   line-height: 1.25;
 }
 .service-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  max-width: 100%;
   padding-top: 8px;
   text-align: right;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
+  line-height: 1.4;
+}
+.service-price strong {
+  font: 600 1.0625rem/1.4 var(--sans);
+  letter-spacing: -0.025em;
 }
 .service-price span {
   color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 400;
+  font: 500 0.6875rem/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1380,6 +1385,26 @@ mark, .mark {
   border-bottom: 1px solid transparent;
 }
 .foot-col a:hover { color: var(--paper); border-bottom-color: var(--signal); }
+.document-services {
+  padding-block: 12px;
+  margin-top: 28px;
+  border-top: 1px solid #ffffff35;
+  color: #e2e9e8;
+  font-size: 0.9rem;
+}
+.document-services summary { width: fit-content; padding-block: 12px; cursor: pointer; }
+.document-services summary::marker { color: var(--signal); }
+.document-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+  padding-block: 1rem;
+}
+.document-options h3 { font: 600 1rem/1.4 var(--sans); color: var(--paper); margin-bottom: 0.6rem; }
+.document-options p { margin-bottom: 0.75rem; line-height: 1.6; }
+.document-options a { display: block; width: fit-content; padding-block: 0.6rem; text-underline-offset: 0.25em; }
+.document-options a:hover { color: var(--signal); }
+.document-services :focus-visible { outline-color: var(--signal); }
 .foot-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -2203,7 +2228,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
     gap: 10px;
     margin-top: 14px;
   }
-  .service-price { padding-top: 0; text-align: left; }
+  .service-price { justify-content: flex-start; padding-top: 0; text-align: left; }
   .service-lines li { grid-template-columns: 1fr; gap: 2px; }
   .line-label { padding-top: 0; }
   .partner { grid-template-columns: 1fr; gap: 22px; }

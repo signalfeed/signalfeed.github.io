@@ -12,7 +12,11 @@ assert.match(html,/<a href="https:\/\/docs.google.com\/forms\/[^"?]+viewform" ta
 const home = read('index.html');
 assert.match(html, /id="request-consent" required/);
 assert(home.includes('href="request.html?mode=services">Choose services'));
-assert(!home.includes('href="#request"'));
+// Pricing is a navigation jump only. Both project buttons must open the form.
+const [header, body] = home.split('</header>');
+assert.equal((header.match(/href="#request">Project pricing/g) || []).length, 2);
+assert(body.includes('<section id="request"'));
+assert(!body.includes('href="#request"'));
 assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
 assert(!home.split('</header>')[0].includes('Start a project'));
 assert(home.includes('href="checker.html">Free PDF accessibility check'));

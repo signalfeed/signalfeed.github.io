@@ -1,6 +1,6 @@
 """Lock the owner-approved home hero, pre-flight audience line and result standard.
 
-The homepage covers data analysis, documents and custom tools. Public-link
+The homepage leads with analysis, presentations and custom tools. Public-link
 restrictions still apply to intake and document work.
 """
 import re
@@ -19,7 +19,7 @@ STANDARD = ("Every file is checked against PDF/UA before it ships, and you get t
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
             "to nonprofits and businesses.")
 TITLE = "SignalFeed — Your information, made useful."
-DESC = ("Compare prices, track sales, rebuild a public PDF or request a custom tool. "
+DESC = ("Turn spreadsheets and notes into dashboards, reports, slide decks and custom tools. "
         "Get a written quote and delivery date before you pay.")
 
 
@@ -46,11 +46,24 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(SUBHEAD, HOME)
         self.assertLessEqual(len(plain(lede).split()), 21)
 
-    def test_pdf_paths_explain_the_check_before_the_click(self):
-        intro = HOME.split('<div class="hero-copy">', 1)[1].split('<div class="hero-stage">', 1)[0]
-        self.assertIn('Analysis · Documents PDF remediation · Custom tools', plain(intro))
+    def test_positioning_and_specialist_routes(self):
+        primary, footer = HOME.split('<footer class="foot">', 1)
+        self.assertNotRegex(plain(primary.split('<body', 1)[1]), r'(?i)\b(?:pdf remediation|pdf accessibility|pdf workbench)\b')
+        self.assertIn('Analysis · Presentations Custom tools', plain(primary))
+        self.assertIn('href="#request">Project pricing', primary)
+        self.assertIn('id="request"', primary)
+        self.assertIn('id="home-planner"', primary)
+        self.assertIn('sfInventoryDemo', HOME)
+        self.assertIn('example=slides', primary)
+        self.assertIn('href="invoice-comparison.html"', primary)
+        self.assertIn('href="request.html?service=infographic">Request a slide', primary)
+        self.assertIn('href="request.html?service=other&amp;topic=deck">Get a quote for a slide deck', primary)
+        self.assertIn('id="deadline"', footer)
+        self.assertIn('id="partner"', footer)
+        intro = footer.split('<details class="document-services">', 1)[1].split('</details>', 1)[0]
+        self.assertIn('PDF accessibility services', intro)
         self.assertIn('missing heading tags, image descriptions and table headers', intro)
-        self.assertIn('href="checker.html" aria-label="Free PDF accessibility check"', intro)
+        self.assertIn('href="checker.html">Free PDF accessibility check', intro)
         self.assertIn('href="preflight.html" data-ga-event="preflight_home">Written report · $49', intro)
         self.assertIn('PDF accessibility check', (ROOT/'checker.html').read_text())
         self.assertIn('PDF accessibility report', PREFLIGHT)
@@ -76,13 +89,27 @@ class HomePositioningTest(unittest.TestCase):
     def test_services_cover_business_and_document_work(self):
         self.assertIn('Three ways to put your information to work.', HOME)
         self.assertIn('A public link to a text-based PDF', HOME)
+        self.assertIn('One editable PowerPoint slide', HOME)
+        self.assertIn('Longer reports and decks are quoted separately.', HOME)
         self.assertIn('An editable dashboard, pricing model or research brief.', HOME)
         self.assertIn('href="request.html?service=other">Request a custom tool', HOME)
         self.assertIn('No private files, personal details or health data.', HOME)
 
+    def test_service_prices_have_independent_labels_and_word_boundaries(self):
+        labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
+        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('$65', 'One slide'), ('By quote', 'custom tools')])
+        css = (ROOT / 'styles.css').read_text()
+        rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
+        self.assertIn('display: flex;', rule)
+        self.assertIn('flex-wrap: wrap;', rule)
+        self.assertIn('gap: 0.25rem 0.75rem;', rule)
+
     def test_mars_pitch_and_direct_service_selection(self):
         hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
-        for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'href="preflight.html"', 'href="pdf-backlog-sizing.html"', 'href="remediation-partners.html"', 'role="status"', 'href="request.html?mode=services">Choose services']:
+        for link in ('preflight.html', 'pdf-backlog-sizing.html', 'remediation-partners.html'):
+            self.assertIn(f'href="{link}"', HOME)
+            self.assertNotIn(f'href="{link}"', hero)
+        for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'role="status"', 'href="request.html?mode=services">Choose services']:
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
         self.assertIn('.hero-cta .btn-ghost{background:#fff;', HOME)
