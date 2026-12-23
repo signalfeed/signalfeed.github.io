@@ -1,0 +1,52 @@
+:root { --max: 1180px; }
+body::before { display: none; }
+.mast { border-bottom: 1px solid var(--line); }
+.mast .wrap, .intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mast .wrap { min-height: 80px; flex-wrap: wrap; row-gap: 2px; padding-block: 8px; }
+.label { font: 500 .72rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .085em; color: var(--muted); }
+.mast .label { display: flex; align-items: center; gap: .7rem; text-align: right; }
+.mast .label::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; flex: none; background: var(--signal); border: 1px solid #945811; }
+.intro { padding: clamp(2.1rem,5.5vw,4.8rem) 0 clamp(1.7rem,4vw,3.5rem); }
+.intro h1 { font: 500 clamp(3.5rem,6.4vw,5.7rem)/.98 var(--serif); letter-spacing: -.056em; margin: 0; }
+.intro h1 em { position: relative; font-weight: 400; white-space: nowrap; }
+.intro h1 em::after { content: ""; position: absolute; inset: auto -.03em .018em -.03em; height: .12em; background: var(--sf-sweep) center / 100% 100% no-repeat; z-index: -1; }
+.intro p { color: var(--ink-soft); line-height: 1.55; max-width: 18rem; margin: 0; }
+.cinema { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 30%); gap: clamp(1.5rem, 4vw, 3.4rem); align-items: start; padding-bottom: 3em; }
+.cinema nav { grid-area: 1/2; border-top: 1px solid var(--line-strong); }
+.cinema nav a { display: flex; align-items: center; padding: 1.3rem 0; gap: 1rem; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; line-height: 1.4; position: relative; letter-spacing: -.02em; }
+.cinema nav img { width: 4.75rem; height: 3.75rem; object-fit: cover; box-shadow: 0 0 0 1px var(--line); border-radius: .25rem; }
+.cinema nav a:first-child img { object-position: 80% center; }
+.cinema nav small { display: block; margin-bottom: .4em; font-size: .67rem; }
+.cinema nav a[aria-current]::after { content: ""; width: .65em; height: .75em; background: var(--ink); margin-left: auto; clip-path: polygon(0 0, 100% 50%, 0 100%); flex-shrink: 0; }
+.cinema nav a[aria-current] img { outline: 3px solid var(--signal); outline-offset: 2px; }
+.cinema nav a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.cinema :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.films { grid-area: 1/1; min-width: 0; }
+.films figure { margin: 0; scroll-margin-top: 1rem; }
+.films figure+figure { margin-top: 2em; }
+.films.enhanced figure { margin-top: 0; }
+.films video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--ink); border-radius: .65rem; }
+.films figure:not(:first-child) video { height: clamp(410px, 62vh, 670px); }
+.films figcaption { margin: 1.3rem 0 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.6; max-width: 66ch; }
+.films strong { color: var(--ink); margin-right: .55em; font-weight: 650; }
+@media (max-width: 810px) {
+  .mast .wrap { min-height: 65px; }
+  .intro { display: block; }
+  .intro h1 { font-size: clamp(2.45rem,10vw,4.5rem); }
+  .intro p { max-width: 35rem; margin-top: .95rem; font-size: .96rem; }
+  .cinema { display: flex; flex-direction: column-reverse; }
+  .cinema nav, .films { width: 100%; }
+  .cinema nav a { padding: .9rem .25rem; }
+  .cinema nav img { width: 4.15rem; height: 3.1rem; }
+  .films figcaption { font-size: .93rem; margin-top: .95rem; }
+  .films figure:not(:first-child) video { height: min(62vh, 138vw); }
+}
+@media (max-width: 410px) {
+  .mast .label { font-size: .62rem; letter-spacing: .05em; gap: .4rem; }
+  .mast .label::before { width: .45rem; height: .45rem; }
+}
+@media (max-width: 375px) {
+  .mast .label { display: none; }
+  .cinema nav a { gap: 12px; overflow-wrap: anywhere; }
+  .cinema nav img { width: 62px; height: 50px; }
+}
