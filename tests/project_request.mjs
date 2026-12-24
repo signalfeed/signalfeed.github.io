@@ -26,6 +26,9 @@ const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
 const writtenTopics = {
+  analysis: ['Data analysis', /a clear explanation/i, /available columns/i],
+  strategy: ['Business strategy and planning', /pricing options/i, /decision are you making/i],
+  process: ['Business process improvement', /better handoff/i, /what should happen/i],
   motion: ['Short animation', /US\$125 for one idea animated in up to 15 seconds/, /see change/],
   customweb: ['Website or custom tool', /pages, features and checks/, /visitors/],
   design: ['Report or visual design', /product catalog/, /audience/],
@@ -47,7 +50,7 @@ const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinve
   vm.runInNewContext(read('catalog.js'),{window});
   const catalog=Array.from(window.sfCatalog);
   assert.deepEqual(catalog.map(item=>item.id),[
-    'dashboard','monthly','motion','presentation','research','infographic','consolidate','scenario','variance','pricing','mix','competitors','invoices',
+    'dashboard','monthly','motion','presentation','research','infographic','consolidate','analysis','strategy','process','scenario','variance','pricing','mix','competitors','invoices',
     'inventory','cleanup','automation','cleanrows','formulas','customweb','pdfcheck','rebuild','pdfexcel','sizing'
   ]);
   const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49, sizing:149};
@@ -136,7 +139,7 @@ function app(key, outcome, initialMessage=' Test only ') {
 for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=constructor', 'other&topic=missing']) {
   const a=app(key,true);
   assert(!a.node('service-offer').hidden);
-  assert.deepEqual(a.controls.service.children.map(x=>x.value),['scenario','deck','design','motion','customweb','excel']);
+  assert.deepEqual(a.controls.service.children.map(x=>x.value),['analysis','strategy','process','scenario','deck','design','motion','customweb','excel']);
   assert(!a.node('project-terms').hidden && !a.node('budget-field').hidden);
   assert(!a.node('brief-hint').hidden);
   assert(a.controls.message.required && !a.controls.source.required);
@@ -344,4 +347,4 @@ await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified 23 catalog entries, ' + Object.keys(writtenTopics).length + ' written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified 26 catalog entries, ' + Object.keys(writtenTopics).length + ' written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

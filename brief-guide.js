@@ -3,6 +3,9 @@
 (() => {
   'use strict';
   const lessons = [
+    ['data analysis analyse analyze trends changes insights|numbers results performance variance drivers', 'We can explain what changed and show you the underlying figures. A visual is optional.', 'What would you like to find out, and which periods or groups should we compare?'],
+    ['strategy strategic planning expansion growth decision|business plan scenarios budget forecast options', 'Comparing the options side by side can reveal which assumptions matter most.', 'Which decision are you facing, and what would make one option better than the others?'],
+    ['process workflow handoff bottleneck steps|operations improve order approvals delays manual tasks', 'A process map can show where work waits or gets done twice.', 'Where does the work start, and which step takes the longest?'],
     ['discount wholesale price margin pricing profit break even|supplier change cost costs unit prices compare rates', 'A break-even comparison can show how many extra units would cover a discount or cost increase.', 'Is this for one product or a whole range?'],
     ['dashboard excel sales reports reporting monthly tracking kpi|spreadsheets spreadsheet workbook formulas automate data csv reconciliation invoices', 'A summary can show what changed and let you trace a number back to its source.', 'How many sheets or exports need to come together?'],
     ['pitch deck slides slide presentation powerpoint investor|fundraising pitch board meeting sales deck', 'The opening slide can put the decision first and save the supporting figures for later.', 'Roughly how many slides do you have in mind?'],

@@ -24,6 +24,9 @@
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
     benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
     design: ['other','Report or visual design','Written quote','Turn a draft into a report, product catalog or graphic that fits your brand. We’ll confirm the format, length and revisions before you pay.', 'Tell us about your audience, page count, preferred file format and deadline.'],
+    analysis: ['other','Data analysis','Written quote','Get the numbers and a clear explanation of what they mean. Charts, a presentation or a dashboard are optional.', 'What do you need to know? Include the available columns, date range and deadline.'],
+    strategy: ['other','Business strategy and planning','Written quote','Compare pricing options, markets or business plans. We’ll agree on the assumptions and the comparisons you need before we quote.', 'What decision are you making? Tell us the options, goal and deadline.'],
+    process: ['other','Business process improvement','Written quote','Map a workflow, identify repeated steps and plan a better handoff. We can also quote for automation.', 'Where does work slow down, and what should happen next? Include your deadline.'],
     motion: ['other','Short animation','Written quote','US$125 for one idea animated in up to 15 seconds. Includes on-screen copy, two silent MP4s (wide and vertical), a cover still and one round of written changes. Allow about a week after payment and approval of the brief and materials. Custom illustration and interactive websites are quoted separately.', 'What should people see change? A sketch, a few figures or a short description is enough. Include your deadline and use only public links to artwork you can share.'],
     customweb: ['other','Website or custom tool','Written quote','Describe one thing a visitor or colleague should be able to do. We’ll agree on the pages, features and checks before you pay.', 'What should visitors be able to do? Include any key pages and your deadline.'],
     deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
@@ -44,7 +47,7 @@
   if (Object.hasOwn(options, requested)) service.value = requested;
   const direct = Object.hasOwn(topics, topic) && requested === topics[topic][0];
   // Keep the main project types available to people who start from a blank brief.
-  const choices = new Set(['scenario', 'deck', 'design', 'motion', 'customweb', 'excel']);
+  const choices = new Set(['analysis', 'strategy', 'process', 'scenario', 'deck', 'design', 'motion', 'customweb', 'excel']);
   if (direct) choices.add(topic);
   for (const key of choices) {
     const [, title, ...info] = topics[key];

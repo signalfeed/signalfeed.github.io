@@ -12,15 +12,14 @@ HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
-OPENING = "Bring your data and ideas to life."
-SUBHEAD = "Tell us what you want to show. We’ll make the insights stand out in a custom animation, website, presentation or dashboard."
+OPENING = "We crunch the numbers. You get the insights."
+SUBHEAD = "Our market research and data analysis guide pricing and planning. Want to share the story? We design dashboards, presentations, websites and animations."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
             "to nonprofits and businesses.")
 TITLE = "SignalFeed — Your information, made useful."
-DESC = ("Get an editable financial model, a pitch deck, a website or a custom tool. "
-        "Get a written quote and delivery date before you pay.")
+DESC = "Market research, data analysis, pricing and business planning. Get the numbers on their own or share the insights in a dashboard, deck, website or animation."
 
 
 def plain(fragment):
@@ -134,13 +133,20 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(f'<meta name="twitter:description" content="{DESC}">', HOME)
 
     def test_services_cover_business_and_document_work(self):
-        self.assertIn('What we can make for you', HOME)
+        self.assertIn('What we can do for you', HOME)
         self.assertIn('A public link to a text-based PDF', HOME)
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>',services),
-                         ['Analysis and reporting','Presentations and design','Short animation','Websites and custom tools'])
+                         ['Market research','Data analysis','Strategy, planning and pricing',
+                          'Business processes and automation','Presentations and design','Short animation','Websites and custom tools'])
         self.assertIn('one table of up to 50 values in the same unit', services)
-        self.assertIn('editable financial model, a dashboard or a research brief with sources', services)
+        self.assertIn('editable financial model', services)
+        self.assertIn('sources, dates and definitions', services)
+        for slug in ('analysis', 'strategy', 'process'):
+            self.assertIn(f'href="request.html?service=other&amp;topic={slug}"', services)
+        self.assertIn('href="request.html?service=research"', services)
+        self.assertIn('href="request.html?service=dashboard"', services)
+        self.assertIn('href="request.html?service=pricing"', services)
         self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', HOME)
         self.assertIn('href="request.html?service=other&amp;topic=customweb">Describe your project', services)
         for href in ['invoice-comparison.html','request.html?service=other&amp;topic=deck&amp;example=slides','listen/after-dark/']:
@@ -160,7 +166,11 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
-        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('By quote', 'Full deck'), ('$125', 'Both formats'), ('By quote', 'Web project')])
+        self.assertEqual(labels, [
+            ('$125', 'Research brief'), ('By quote', 'Custom analysis'),
+            ('By quote', 'Business planning'), ('By quote', 'Process improvement'),
+            ('By quote', 'Full deck'), ('$125', 'Both formats'), ('By quote', 'Web project')
+        ])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
         self.assertIn('display: flex;', rule)

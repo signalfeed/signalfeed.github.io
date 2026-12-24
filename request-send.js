@@ -20,6 +20,7 @@
     snapshot:'Free PDF backlog snapshot', partner:'Partner pilot or batch quote',
     report:'Free PDF/UA-1 report', preflight:'PDF pre-flight question',
     jobs:'Job postings spreadsheet',
+    analysis:'Data analysis', strategy:'Business strategy and planning', process:'Business process improvement',
     motion:'Short animation', design:'Report or visual design', customweb:'Website or custom tool',
     deck:'PowerPoint slide deck', variance:'Budget vs. actuals', mix:'Sales mix analysis',
     scenario:'Break-even analysis', competitors:'Competitor comparison', reporting:'Monthly Excel reporting',
