@@ -6,7 +6,7 @@
     price: 49, url: 'https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06'
   };
   const byQuote = new Set([
-    'dashboard', 'pricing', 'research', 'infographic', 'presentation', 'variance', 'mix',
+    'dashboard', 'pricing', 'research', 'infographic', 'motion', 'presentation', 'variance', 'mix',
     'scenario', 'competitors', 'inventory', 'cleanup', 'monthly', 'automation', 'customweb',
     'consolidate', 'invoices', 'cleanrows', 'formulas', 'rebuild', 'pdfexcel', 'sizing'
   ]);

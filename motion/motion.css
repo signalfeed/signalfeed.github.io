@@ -7,9 +7,7 @@ body::before { display: none; }
 .mast .label { display: flex; align-items: center; gap: .7rem; text-align: right; }
 .mast .label::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; flex: none; background: var(--signal); border: 1px solid #945811; }
 .intro { padding: clamp(2.1rem,5.5vw,4.8rem) 0 clamp(1.7rem,4vw,3.5rem); }
-.intro h1 { font: 500 clamp(3.5rem,6.4vw,5.7rem)/.98 var(--serif); letter-spacing: -.056em; margin: 0; }
-.intro h1 em { position: relative; font-weight: 400; white-space: nowrap; }
-.intro h1 em::after { content: ""; position: absolute; inset: auto -.03em .018em -.03em; height: .12em; background: var(--sf-sweep) center / 100% 100% no-repeat; z-index: -1; }
+.intro h1 { font: 500 clamp(3.5rem,6.4vw,5.7rem)/1.05 var(--serif); letter-spacing: -.04em; margin: 0; }
 .intro p { color: var(--ink-soft); line-height: 1.55; max-width: 18rem; margin: 0; }
 .cinema { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 30%); gap: clamp(1.5rem, 4vw, 3.4rem); align-items: start; padding-bottom: 3em; }
 .cinema nav { grid-area: 1/2; border-top: 1px solid var(--line-strong); }

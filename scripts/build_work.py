@@ -58,6 +58,11 @@ def start(c):
 
 def shell(path, title, desc, content, image, alt, filtering=False):
     url=DOMAIN+path
+    styles_version=hashlib.sha1((ROOT/'styles.css').read_bytes()).hexdigest()[:8]
+    # Only the After Dark artwork uses the italic face.
+    display_font='Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600'
+    if 'class="night-title"' in content:
+        display_font='Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500'
     og=DOMAIN+asset(image)
     assert len(esc(desc)) <= 160
     schema = {'@context':'https://schema.org', '@type':'CollectionPage' if filtering else 'CreativeWork',
@@ -87,8 +92,8 @@ def shell(path, title, desc, content, image, alt, filtering=False):
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap">
-<link rel="stylesheet" href="/styles.css?v=3f5055bd">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family={display_font}&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v={styles_version}">
 <link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
 <link rel="stylesheet" href="{version('/work/work.css')}">
 <script src="/analytics.js?v=84c305d7" defer></script>
@@ -139,7 +144,7 @@ def index():
     active=[c for c in items if not c.get('archive')]
     previews='\n'.join(card(c,n<2) for n,c in enumerate(active))
     intro=f'''<div class="lead">
-<h1>Selected <em>work.</em></h1>
+<h1>Selected work.</h1>
 <p>Choose a starting point or <a href="{BRIEF}">bring your own idea</a>. <br>These are independent examples with fictional briefs.</p>
 </div>
 <nav class="filters" aria-label="Filter portfolio" hidden>{bar}</nav>

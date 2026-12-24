@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=3f5055bd">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="styles.css?v=e5f4e4a8">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"SignalFeed","url":"https://signalfeed.dev/","description":"SignalFeed builds dashboards, reports, presentations and custom tools for businesses and organizations."}
@@ -122,8 +122,6 @@
   .shop{container-type:inline-size;width:100%;max-width:580px;overflow:hidden;border-radius:20px;background:#091b2c;color:#f5f8fc;box-shadow:0 25px 50px #07192938,0 4px 6px #102c3715;font-variant-numeric:tabular-nums;--pad:clamp(16px,2vw,26px);--accent:#ffcc6e}
   .shop [hidden]{display:none!important}
   .shop .sky{padding:21px var(--pad) 16px;position:relative;isolation:isolate;background:#081321}
-  .shop .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 29%;z-index:0}
-  .shop .sky:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#071528f5,#06142694 52%,#03122a19 84%),linear-gradient(0deg,#091b2c,transparent 55%)}
   .shop .sky :is(h2,strong,small){position:relative;z-index:2}
   .shop .sky h2{font:500 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;max-width:none;color:#e8f6fa;margin:0}
   .shop .sky strong{display:block;color:#fff;font:600 3rem/1 var(--sans);font-size:min(3rem,18.5cqi);letter-spacing:-.065em;margin:10px 0 6px}
@@ -194,7 +192,10 @@
 <link rel="stylesheet" href="inventory-demo.css?v=5321f264">
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
-<script defer src="shop-sheet.js?v=2"></script>
+<link rel="stylesheet" href="shop-story.css?v=1">
+<script defer src="shop-art.js?v=1"></script>
+<script defer src="shop-story.js?v=1"></script>
+<script defer src="shop-sheet.js?v=3"></script>
 <style>
 .hero-file-note {max-width:49ch; margin:12px 0 0; color:#435a60; font-size:.86rem; line-height:1.45;}
 @media(max-width:600px){.hero-file-note {font-size:.8rem; margin-top:10px;}}
@@ -239,47 +240,63 @@
 
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <svg class="hero-contours" viewBox="0 0 760 650" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-      <g stroke="currentColor">
-        <path d="M7 602C161 432 535 550 825 5"/>
-        <path d="M14 608C171 440 540 558 825 18"/>
-        <path d="M21 614C181 448 545 566 825 31"/>
-        <path d="M28 620C191 456 550 574 825 44"/>
-        <path d="M35 626C201 464 555 582 825 57"/>
-        <path d="M42 632C211 472 560 590 825 70"/>
-        <path d="M49 638C221 480 565 598 825 83"/>
-      </g>
-    </svg>
-
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span class="eyebrow-text"><span>Analysis · Design</span> <span>Websites &amp; tools</span></span></p>
-        <h1 id="hero-title">Your information,<br> <em>made</em> <span class="mark">useful.</span></h1>
-        <p class="lede"><strong>Bring us the messy version.</strong> We turn notes and data into dashboards, presentations and websites.</p>
+        <h1 id="hero-title">Your information,<br> made <span class="mark">useful.</span></h1>
+        <p class="lede"><strong>Bring us the messy version.</strong> We turn notes, sketches and data into animations, websites, presentations and dashboards.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="request.html?mode=services">Choose services</a>
         </div>
         <p class="hero-file-note">Get a written quote and delivery date before you pay.</p>
+        <a href="#animation" class="motion-rate"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></g></svg>15-second animation · $495 estimate</a>
       </div>
       <div class="hero-stage">
         <section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">
+          <div class="theatre" data-theatre hidden>
+            <div class="scenery" data-art aria-hidden="true"></div>
+            <div class="story-head">
+              <span>Planetarium shop</span>
+              <button type="button" data-play aria-label="Play sales story">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path class="icon-play" d="M5 2.5v15l12-7.5Z"/>
+                  <path class="icon-pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+                </svg>
+                <span data-action>Play</span>
+              </button>
+            </div>
+            <div class="story-copy">
+              <span data-range></span>
+              <div data-caption>
+                <h3 data-subject></h3>
+                <strong data-amount></strong>
+                <div data-detail></div>
+              </div>
+            </div>
+          </div>
+          <div data-beats role="group" aria-label="Sales story" hidden>
+            <button type="button"><span></span><b></b></button>
+            <button type="button"><span></span><b></b></button>
+            <button type="button"><span></span><b></b></button>
+          </div>
+          <span class="sr-narration" data-narration role="status"></span>
           <div class="sky">
-            <img src="assets/studio/earth-mars.webp" width="1200" height="640" fetchpriority="high" alt="">
-            <h2>Planetarium shop · <span data-period>Jun sales</span></h2>
+            <h2><span class="store-name">Planetarium shop · </span><span data-period>Jun sales</span></h2>
             <strong data-total>$925.50</strong>
             <small data-change>+$37.00 vs May</small>
           </div>
           <div class="shop-body">
             <div data-controls hidden>
-              <div class="shop-hint"><b>Choose a month</b><span>Or select a product below</span></div>
+              <div class="shop-hint"><b>Choose a month</b><span>Choose a product below</span></div>
               <div class="shop-scroll months">
                 <div data-chart role="group" aria-label="Monthly sales"></div>
               </div>
-              <div class="shop-key"><span><strong data-product>Moon globe</strong> <b data-share>74.1%</b></span><span>Other products</span></div>
+              <div class="shop-key"><span><strong data-product>Moon globe</strong><select data-select hidden aria-label="Product to feature in the story and chart"></select> <b data-share>74.1%</b></span><span>Other products</span></div>
               <span data-spoken role="status"></span>
             </div>
-            <div class="shop-scroll">
+            <details class="shop-ledger" open>
+              <summary>View sales table</summary>
+              <div class="shop-scroll">
               <table aria-label="Monthly product sales in Australian dollars">
                 <thead><tr><th scope="col">Product</th><th scope="col">Units</th><th scope="col" data-col>Jun</th><th scope="col" data-prior>vs May</th></tr></thead>
                 <tbody data-table>
@@ -289,8 +306,9 @@
                   <tr><th scope="row">Orbit print</th><td>2</td><td>$49.00</td><td data-up="-1">−$269.50</td></tr>
                 </tbody>
               </table>
-            </div>
-            <div class="shop-foot"><span>Fictional sales · Australian dollars</span><a data-brief href="request.html?service=dashboard#shop-Jun">Get an Excel dashboard ↗</a></div>
+              </div>
+            </details>
+            <div class="shop-foot"><span>Fictional sales · AUD</span><a data-brief href="request.html?service=dashboard#shop-Jun">Get an Excel dashboard ↗</a></div>
           </div>
         </section>
 
@@ -313,6 +331,7 @@
           <li><a href="request.html?service=infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
         </ul>
         <div class="request-note">
+          <a class="request-other" href="#animation">15-second animation · $495 estimate</a>
           <a class="request-other" href="request.html?service=other&amp;topic=deck">Slide decks</a>
           <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
           <a class="request-other" href="request.html?mode=operations">Automation</a>
@@ -387,7 +406,7 @@
       <header class="section-head">
         <div>
           <p class="sec-index">02 — What we do</p>
-          <h2 id="services-title">Three ways to put your information to work.</h2>
+          <h2 id="services-title">What we can make for you</h2>
           <p class="section-intro">Test a price change, pitch an idea or help customers compare options.</p>
         </div>
         <div class="section-links">
@@ -427,8 +446,23 @@
           </article>
         </li>
         <li>
-          <article class="service">
+          <article class="service" id="animation">
             <span class="service-num">03</span>
+            <div class="service-body">
+              <h3>Illustrated animation</h3>
+              <p>Show how a room changes, a product works or a number adds up. Get a silent 15-second MP4 for your website or social feed.</p>
+              <p class="service-example"><a href="work/alder-row/">Watch a table for two become dinner for six <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">One illustrated scene, one format and one written revision. Allow about a week after payment and approval of the brief and materials. Interactive websites are quoted separately.</p>
+            </div>
+            <div class="service-buy">
+              <span class="service-price"><strong>$495</strong> <span>Estimate in USD</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=motion">Request an animation <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="service">
+            <span class="service-num">04</span>
             <div class="service-body">
               <h3>Websites and custom tools</h3>
               <p>Give visitors a way to browse a collection, compare options or estimate a cost. We build mobile-friendly websites, interactive prototypes and calculators.</p>

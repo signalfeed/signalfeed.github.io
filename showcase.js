@@ -33,17 +33,20 @@
     return button;
   });
 
+  const slideDuration = 8500;
+  stage.style.setProperty('--slide-duration', slideDuration + 'ms');
   let index = 0;
   let timer;
   function pause() {
     clearInterval(timer);
     timer = undefined;
+    stage.removeAttribute('data-playing');
     play.textContent = 'Play';
     label.setAttribute('aria-live','polite');
   }
   function setMotion() {
     pause();
-    play.hidden = reduced.matches;
+    play.hidden = reduced.matches || Boolean(viewer?.open);
   }
   function show(i) {
     index = (i + examples.length) % examples.length;
@@ -79,10 +82,13 @@
   bar.querySelector('[data-back]').addEventListener('click', () => select(index - 1));
   bar.querySelector('[data-next]').addEventListener('click', () => select(index + 1));
   play.addEventListener('click', () => {
-    if (timer || reduced.matches) return pause();
+    if (timer !== undefined || reduced.matches || viewer?.open) return pause();
     label.setAttribute('aria-live','off');
     play.textContent = 'Pause';
-    timer = setInterval(() => show(index + 1), 8500);
+    stage.setAttribute('data-playing','true');
+    const advance = () => show(index + 1);
+    advance();
+    timer = setInterval(advance, slideDuration);
   });
   host.addEventListener('focusin', e => { if (e.target !== play) pause(); });
   host.addEventListener('pointerdown', e => { if (e.target !== play) pause(); });

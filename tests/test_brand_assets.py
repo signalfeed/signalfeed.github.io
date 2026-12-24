@@ -32,6 +32,22 @@ class SignalFeedIdentity(unittest.TestCase):
                 for image in re.findall(r'content="https://signalfeed.dev/(assets/og/[^"?]+)', page):
                     self.assertTrue((ROOT/image).is_file(), image)
 
+    def test_display_type_stays_upright(self):
+        # Keep ordinary prose and the lettering inside artwork independent.
+        for route in ('invoice-comparison.html', 'motion/index.html', 'data-studio.html',
+                      'work/index.html', 'work/alder-row/index.html'):
+            page = (ROOT / route).read_text()
+            with self.subTest(route=route):
+                heading = re.search(r'<h1\b[^>]*>(.*?)</h1>', page, re.S).group(1)
+                self.assertNotRegex(heading, r'<(?:em|i)\b')
+        for path in ('styles.css', 'invoice-comparison.css', 'motion/motion.css',
+                     'studio.css', 'assets/preflight.css', 'work/work.css'):
+            css = (ROOT / path).read_text()
+            for selector, rules in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+                if re.search(r'\bh1\b|\.summary\s+\.line\b', selector):
+                    with self.subTest(path=path, selector=selector.strip()):
+                        self.assertNotRegex(rules, r'font(?:-style)?\s*:[^;}]*\b(?:italic|oblique)\b')
+
     def test_examples_and_intake(self):
         home = (ROOT/'index.html').read_text()
         self.assertLess(home.index('id="evidence"'), home.index('id="services"'))

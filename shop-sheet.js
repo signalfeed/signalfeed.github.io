@@ -18,13 +18,32 @@
   const prefersStill=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const fields=[...sheet.querySelectorAll('tbody tr')];
   let activeMonth=5, activeProduct=0;
+  let tellStory;
+  const picker=get('select');
+  if (window.sfShopStory && window.sfShopArt) {
+    tellStory=window.sfShopStory(sheet,{rows,products,months});
+    products.forEach((name,k)=>{
+      const option=document.createElement('option');
+      option.value=k;
+      option.textContent=name;
+      picker.append(option);
+    });
+    picker.hidden=false;
+    get('product').hidden=true;
+    picker.addEventListener('change',()=>{
+      activeProduct=Number(picker.value);
+      choose(activeMonth,true);
+    });
+    sheet.querySelector('.shop-ledger').open=false;
+    sheet.querySelector('.shop-hint').hidden=true;
+  }
   const productButtons=fields.map((tr,k)=>{
     const cell=tr.querySelector('th');
     const button=document.createElement('button');
     button.type='button';
     button.textContent=products[k];
     button.setAttribute('aria-label','Highlight '+products[k]+' sales');
-    button.addEventListener('click',()=>{activeProduct=k;choose(activeMonth)});
+    button.addEventListener('click',()=>{activeProduct=k;choose(activeMonth,true)});
     cell.replaceChildren(button);
     return button;
   });
@@ -44,7 +63,13 @@
   });
   let timer;
   function stop(){clearTimeout(timer);sheet.classList.remove('sheet-playing')}
-  function choose(i) {stop();render(i)}
+  function choose(i,fromProduct=false) {
+    stop();
+    // A month opens its own finding. Picking a product overrides the focus
+    // for this month, keeping the legend, the chart and the story in sync.
+    if(tellStory&&!fromProduct)activeProduct=window.sfShopFocus(i);
+    render(i);
+  }
   function render(i) {
     activeMonth=i;
     const current=rows[i], previous=rows[i-1], diff=previous && current.total-previous.total;
@@ -71,7 +96,10 @@
     });
     get('brief').href='request.html?service=dashboard#shop-'+months[i];
     get('spoken').textContent=months[i]+', '+money(current.total)+', '+current.count+' units. '+products[activeProduct]+' accounted for '+get('share').textContent+' of sales.';
-    if (!prefersStill && get('table').animate) get('table').animate([{opacity:.65,transform:'translateY(2px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+    if(tellStory) {
+      picker.value=String(activeProduct);
+      tellStory(i,activeProduct);
+    }
   }
   function animateBars(){
     stop();

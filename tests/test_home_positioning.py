@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 MESSY = "Bring us the messy version."
-SUBHEAD = "We turn notes and data into dashboards, presentations and websites."
+SUBHEAD = "We turn notes, sketches and data into animations, websites, presentations and dashboards."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -34,7 +34,8 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_hero_highlight_is_useful(self):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
-        self.assertIn('<em>made</em> <span class="mark">useful.</span>', h1)
+        self.assertIn('made <span class="mark">useful.</span>', h1)
+        self.assertNotIn("<em>", h1)
         self.assertNotIn("messy", h1.lower())
 
     def test_messy_line_leads_the_lede_in_bold_without_a_highlight(self):
@@ -49,7 +50,8 @@ class HomePositioningTest(unittest.TestCase):
     def test_positioning_and_specialist_routes(self):
         primary, footer = HOME.split('<footer class="foot">', 1)
         self.assertNotRegex(plain(primary.split('<body', 1)[1]), r'(?i)\b(?:pdf remediation|pdf accessibility|pdf workbench)\b')
-        self.assertIn('Analysis · Design Websites &amp; tools', plain(primary))
+        self.assertIn('15-second animation · $495 estimate', plain(primary))
+        self.assertIn('topic=motion', primary)
         self.assertIn('href="#request">Project pricing', primary)
         self.assertIn('id="request"', primary)
         self.assertIn('id="home-planner"', primary)
@@ -87,11 +89,11 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(f'<meta name="twitter:description" content="{DESC}">', HOME)
 
     def test_services_cover_business_and_document_work(self):
-        self.assertIn('Three ways to put your information to work.', HOME)
+        self.assertIn('What we can make for you', HOME)
         self.assertIn('A public link to a text-based PDF', HOME)
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>',services),
-                         ['Analysis and reporting','Presentations and design','Websites and custom tools'])
+                         ['Analysis and reporting','Presentations and design','Illustrated animation','Websites and custom tools'])
         self.assertIn('one table of up to 50 values in the same unit', services)
         self.assertIn('editable financial model, a dashboard or a research brief with sources', services)
         self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', HOME)
@@ -113,7 +115,7 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
-        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('By quote', 'Full deck'), ('By quote', 'Web project')])
+        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('By quote', 'Full deck'), ('$495', 'Estimate in USD'), ('By quote', 'Web project')])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
         self.assertIn('display: flex;', rule)

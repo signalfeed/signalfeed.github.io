@@ -357,11 +357,8 @@ mark, .mark {
   line-height: 0.92;
   letter-spacing: -0.038em;
 }
-.hero h1 em {
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
+/* Emphasis in display headings stays upright. Body copy keeps semantic emphasis. */
+:is(h1, h2, h3, h4, h5, h6) :is(em, i) { font-style: normal; }
 .lede {
   max-width: 53ch;
   margin-bottom: 28px;
@@ -2377,7 +2374,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 
 /* Let the work sample carry the detail beside a short, readable introduction. */
 .sf-landing .hero h1 { color: var(--sf-deep); line-height: 1.01; }
-.sf-landing .hero .mark { background: var(--sf-sweep) center 94% / 100% .24em no-repeat; padding: 0 .055em .08em .04em; }
+.sf-landing .hero .mark { background: var(--sf-sweep) center bottom / 100% .16em no-repeat; padding: 0 .04em .12em; }
 .sf-landing .hero .lede { max-width: 41ch; line-height: 1.5; text-wrap: pretty; }
 .sf-landing .hero .lede strong { display: block; margin-bottom: .22rem; color: var(--sf-deep); }
 .sf-landing .hero .eyebrow-mark { background: var(--sf-amber); border-color: #a9520b; }

@@ -1,0 +1,103 @@
+/* The picture and the controls are a single shop display. */
+#top .hero-copy h1 {font-style:normal;color:#0a242d;line-height:1.02;letter-spacing:-.046em;animation:none}
+#top .hero-copy .lede {animation:none;max-width:40ch}
+#top .motion-rate {display:inline-flex;align-items:center;gap:.52rem;min-height:44px;color:#12615d;font:600 .93rem/1.35 var(--sans);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;margin-top:14px}
+#top .motion-rate svg {flex:none}
+#top .motion-rate:hover {color:#782416}
+#animation {scroll-margin-top:100px}
+#signal-demo {--deep:#071c2c;--jade:#7cebd5;--orange:#ffb390;background:var(--deep);box-shadow:0 18px 35px -14px #061d3266,0 1px 4px #071d322b}
+#signal-demo :is(button,summary,select) {touch-action:manipulation}
+.shop .theatre {isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 64% 92% at 79% 88%,#c16a3e 0%,#774454 26%,#244866 56%,transparent 97%),linear-gradient(159deg,#07172d 8%,#0c2341 60%,#184259);min-height:clamp(238px,52cqi,308px);padding:14px var(--pad) 0;display:flex;flex-direction:column}
+.shop .scenery,.shop .scenery>svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shop .scenery {z-index:-1}
+.shop .orbits {position:absolute;width:min(56cqi,317px);aspect-ratio:320 / 300;top:54%;right:0;transform:translateY(-50%);isolation:isolate}
+.shop .orb-object,.shop .orb-object svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%}
+.shop .orb-object {visibility:hidden}
+.shop .orb-object canvas {position:absolute;left:21.25%;top:13.33333%;width:57.5%;height:61.33333%;border-radius:100%;transform:translateZ(0)}
+.shop .story-head {display:flex;align-items:center;justify-content:space-between;gap:5px;color:#e6eff5;font:550 clamp(.81rem,2.95cqi,1rem)/1.25 var(--sans);letter-spacing:-.01em}
+.shop [data-play] {padding:4px 7px;min-height:36px;margin-right:-7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#091a30b0;border-radius:6px;border:1px solid #f0f9fc45;font:550 .78rem/1 var(--sans);color:#fff}
+.shop [data-play] svg path {display:none}
+.shop [data-state="play"] .icon-play,.shop [data-state="pause"] .icon-pause {display:block}
+#signal-demo [data-play]:hover {background:#17384d}
+.shop .story-copy {margin:auto 0;width:50%;padding:7px 0 clamp(28px,8cqi,47px);position:relative;pointer-events:none}
+.shop [data-range] {color:#add9e0;display:block;font:500 clamp(.73rem,2.5cqi,.87rem)/1.35 var(--sans);margin-bottom:8px}
+.shop [data-subject] {font:500 clamp(.99rem,4.05cqi,1.52rem)/1.26 var(--sans);letter-spacing:-.032em;margin:0;color:#f7f6ee}
+.shop [data-amount] {display:block;margin:8px 0 11px;font:600 clamp(2rem,12.3cqi,4.6rem)/1.04 var(--sans);letter-spacing:-.067em;color:var(--jade);font-variant-numeric:proportional-nums}
+.shop [data-amount][data-sign="negative"] {color:var(--orange)}
+.shop [data-amount]:is([data-length="7"],[data-length="8"],[data-length="9"]) {font-size:9.3cqi;line-height:1.37}
+.shop [data-beat="2"] [data-amount] {color:#ffce75}
+.shop [data-detail] {min-height:2.9em;font:450 clamp(.78rem,2.98cqi,1.02rem)/1.45 var(--sans);color:#f1f7fb;text-wrap:pretty;max-width:100%}
+.shop [data-beats] {margin:2px var(--pad) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shop [data-beats] button {font:500 clamp(.76rem,2.65cqi,.91rem)/1.22 var(--sans);letter-spacing:-.01em;position:relative;color:#beccd8;cursor:pointer;border:none;background:none;padding:12px 0 10px;text-align:left;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:5px}
+.shop [data-beats] b {color:#f2f7fe;font:600 clamp(.85rem,3.4cqi,1.13rem)/1.15 var(--sans);letter-spacing:-.024em}
+.shop [data-beats] button:before,.shop [data-beats] button:after {content:"";position:absolute;inset:0 0 auto;height:3px;pointer-events:none;background-color:#354959}
+.shop [data-beats] button:after {transform-origin:left;transform:scaleX(var(--elapsed,0));background:#f9c15a}
+.shop [data-beats] [aria-pressed="true"] {color:#ffcf7a}
+.shop [data-beats] button[aria-pressed="true"]:before {background:#916f3c}
+.shop [data-beats] button:hover span {text-decoration:underline;text-underline-offset:.25em;color:#fff}
+.shop.illustrated .sky {margin:3px var(--pad) 0;border-top:1px solid #304759;padding:13px 0 2px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 9px;background:transparent}
+.shop.illustrated .sky h2 {font:500 .84rem/1.3 var(--sans);text-transform:none;letter-spacing:normal;margin-right:auto;color:#dbe8f2}
+.shop.illustrated .sky strong {font:600 1.07rem/1.3 var(--sans);letter-spacing:-.02em;margin:0}
+.shop.illustrated .sky small {font:500 .82rem/1.3 var(--sans);color:#f9cf80}
+.shop .sr-narration {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#signal-demo.illustrated [data-chart] button {height:97px}
+#signal-demo.illustrated [data-chart] button i {bottom:26px;max-height:70%;border-radius:3px 3px 0 0}
+#signal-demo.illustrated [data-chart]:before {bottom:26px}
+#signal-demo.illustrated [data-chart] button[aria-pressed=true] {background:#ffbb4a15}
+#signal-demo .shop-body {padding-bottom:9px}
+#signal-demo .shop-key {margin:1px 0 6px;font-size:.79rem;gap:4px 11px}
+#signal-demo .shop-key span {display:inline-flex;align-items:center}
+#signal-demo .shop-key b {margin-left:.4rem}
+#signal-demo [data-select] {border-radius:4px;padding:4px 2px;min-height:34px;cursor:pointer;font:550 .85rem/1.12 var(--sans);max-width:100%;border:1px solid #42596a;color:#ecf4fb;background:#0e293e;color-scheme:dark}
+#signal-demo .shop-foot {padding:4px 0 0}
+#signal-demo .shop-foot a {font-size:.82rem}
+#signal-demo .shop-ledger {color:#d7e6f0;margin:0;border:none;padding:0;background:none}
+#signal-demo .shop-ledger summary {list-style:revert;display:list-item;cursor:pointer;width:fit-content;min-height:35px;padding:7px 0;font:550 .82rem/1.3 var(--sans);color:#d4e5ed}
+#signal-demo .shop-ledger summary:after {display:none}
+#signal-demo .shop-ledger summary:hover {text-decoration:underline}
+#signal-demo .shop-ledger[open] .shop-scroll {margin-bottom:9px}
+#signal-demo.illustrated .shop-key {float:left;max-width:100%}
+#signal-demo.illustrated .shop-ledger summary {margin-left:auto}
+#signal-demo.illustrated .shop-ledger .shop-scroll,#signal-demo .shop-foot {clear:both}
+@container(max-width:498px){
+  .shop .orbits {top:56%;right:-1%}
+  .shop [data-detail] {min-height:2.9em;max-width:21ch}
+  .shop .theatre {padding-top:8px}
+  .shop .story-copy {padding-bottom:13px}
+  #signal-demo.illustrated .sky h2 {font-size:.76rem}
+  #signal-demo.illustrated .sky strong {font-size:.94rem}
+  #signal-demo.illustrated .sky small {font-size:.73rem}
+  #signal-demo.illustrated .shop-key {float:none}
+  #signal-demo.illustrated .shop-ledger summary {margin-left:0}
+  #signal-demo .shop-key, #signal-demo .shop-foot {font-size:.735rem}
+  #signal-demo .shop-foot a {font-size:.75rem}
+  .shop [data-beats] {gap:6px}
+}
+@container(max-width:375px) {
+  .shop [data-beats] button {font-size:.71rem;letter-spacing:-.02em}
+  #signal-demo .shop-key {gap:5px 9px}
+  #signal-demo [data-select] {font-size:.75rem}
+  .shop .orbits {top:56%;width:58cqi;right:-3%}
+  .shop .story-copy {width:52%}
+  .shop [data-detail] {font-size:.74rem}
+  .shop .theatre {min-height:213px}
+  #signal-demo .shop-foot {gap:0 6px}
+}
+@media(max-width:820px){
+  #top .motion-rate {font-size:.86rem;margin-top:2px}
+}
+@media(forced-colors:active){
+  .shop [data-beats] button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
+  .shop .scenery {display:none}
+}
+@media(prefers-reduced-motion:reduce){#signal-demo *,#signal-demo *:before,#signal-demo *:after{animation:none;transition:none}}
+.shop.illustrated .store-name{display:none}
+/* A new sky for each chapter, without tinting the merchandise or type. */
+.shop .scenery>svg {transition:filter .85s ease-in-out}
+.shop :is([data-month=Jan],[data-month=Aug],[data-month=Nov]) .scenery>svg {filter:hue-rotate(22deg)}
+.shop :is([data-month=Feb],[data-month=Sep],[data-month=Dec]) .scenery>svg {filter:hue-rotate(-26deg)}
+.shop :is([data-month=Mar],[data-month=Oct]) .scenery>svg {filter:hue-rotate(42deg)}
+.shop :is([data-month=May],[data-month=Jul]) .scenery>svg {filter:hue-rotate(-46deg)}
+@media(prefers-reduced-motion:no-preference){
+  #signal-demo.illustrated [data-chart] button i b {transition:height .56s cubic-bezier(.37,0,.2,1)}
+}

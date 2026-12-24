@@ -33,7 +33,7 @@ const card='https://buy.stripe.com/dRm7sLfpx1XQ3EEcr23ks06';
 const configurations=[[],...ids.map(id=>[id])];
 for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)configurations.push([ids[i],ids[j]]);
 configurations.push(ids,ids.filter(id=>id!=='pdfcheck'),fixed,custom);
-assert.equal(configurations.length,258);
+assert.equal(configurations.length,281);
 root.one('sb-contact').querySelectorAll('textarea')[0].value='My complete basket details';
 root.one('sb-contact').querySelectorAll('input')[0].value='buyer@example.invalid';
 
@@ -85,4 +85,4 @@ checkbox().checked=true;checkbox().handlers.change();basket.toggle('pdfcheck');
 assert.equal(paymentLinks().length,0);assert(!checkbox());
 basket.toggle('pdfcheck');assert.equal(paymentLinks().length,0);assert(!checkbox().checked);
 assert.equal(root.one('sb-contact').querySelectorAll('textarea')[0].value,'My complete basket details');
-console.log('Verified 258 actual basket/checkout combinations: exact subtotals, complete quote handoff, $49-only gated payment, mixed-basket disclosure, consent reset and answer preservation. No Stripe sessions or charges created.');
+console.log('Verified 281 actual basket/checkout combinations: exact subtotals, complete quote handoff, $49-only gated payment, mixed-basket disclosure, consent reset and answer preservation. No Stripe sessions or charges created.');

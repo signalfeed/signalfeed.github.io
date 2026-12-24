@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 const html = readFileSync('data-studio.html','utf8');
 assert.doesNotMatch(html, /href="[^"]+\.(png|svg)"/);
 assert.doesNotMatch(html, /\blamps?\b|example=(tickets|routes)|studio\/(mix|pricing|dashboard|infographic)\.png/i);
@@ -11,13 +12,19 @@ for (const key of ['dashboard','pricing','mix','infographic']) {
   assert(html.includes('src="assets/studio/orbit-' + key + '.svg"'));
 }
 assert.match(html, /src="assets\/studio\/research\.png"/);
-assert.match(html, /<script defer src="showcase.js\?v=3"/);
+for (const file of ['showcase.js','studio.css']) {
+  const version = createHash('sha1').update(readFileSync(file)).digest('hex').slice(0,8);
+  assert(html.includes(file + '?v=' + version + '"'), 'Refresh ' + file + ' in data-studio.html');
+}
 assert.match(html, /id="gallery-tools"/);
 assert.match(html, /id="gallery-view"/);
 assert.match(html, /href="assets\/studio\/sales-example.xlsx\?v=3" download/);
 assert.match(html, /href="https:\/\/www.osti.gov\/biblio\/3374245"/);
-assert.match(readFileSync('studio.css','utf8'), /prefers-reduced-motion:no-preference/);
+const css = readFileSync('studio.css','utf8');
+assert.match(css, /prefers-reduced-motion:no-preference/);
+assert.match(css, /\.showcase-stage\[data-playing\] figure::before[^}]*animation:studio-progress var\(--slide-duration\)/);
 class Stub {
+  style = {setProperty(k,v) { this[k] = v; }};
   constructor() { this.children = []; this.handlers = {}; this.nodes = {}; this.dataset = {}; }
   querySelector(key) { return key==='figure' ? this.children[0] : (this.nodes[key] ??= new Stub()); }
   querySelectorAll(key) { return this.children; }
@@ -59,9 +66,9 @@ const motion = Object.assign(new Stub(),{matches:false});
 const window = Object.assign(new Stub(),{matchMedia:()=>motion});
 const location = {hash:'#pricing'};
 function update(_,__,url){location.hash=url;}
-let tick;
+let tick, interval;
 vm.runInNewContext(readFileSync('showcase.js','utf8'),{document,window,location,URLSearchParams,history:{pushState:update,replaceState:update},
-  setInterval:fn=>{ tick=fn;return 7; },clearInterval:()=>{tick=null;}});
+  setInterval:(fn,ms)=>{assert(!tick);tick=fn;interval=ms;return 7;},clearInterval:()=>{tick=null;}});
 const gallery=host.children.at(-1);
 const [bar,stage,rail] = gallery.children;
 const current = () => stage.children[0].dataset.example;
@@ -98,16 +105,82 @@ dialog.querySelector('[data-close]').handlers.click();
 assert(!dialog.open);
 check('infographic');
 const play=bar.querySelector('[data-play]');
+const label=bar.querySelector('.showcase-label');
+function paused() {
+  assert(!tick);
+  assert.equal(play.textContent,'Play');
+  assert.equal(label['aria-live'],'polite');
+  assert.equal(stage['data-playing'],undefined);
+}
+function playing() {
+  assert(tick);
+  assert.equal(play.textContent,'Pause');
+  assert.equal(label['aria-live'],'off');
+  assert.equal(stage['data-playing'],'true');
+  assert.equal(interval,8500);
+  assert.equal(stage.style['--slide-duration'],interval+'ms');
+}
+paused();
 play.handlers.click();
-assert(tick);
-tick();check('dashboard');
+check('dashboard'); // Immediate advance, including wraparound.
+playing();
+const firstFrame = stage.children[0];
+host.handlers.focusin({target:play});
+host.handlers.pointerdown({target:play});
+host.handlers.pointerenter?.({target:play});
+playing();
+tick();check('pricing');
+assert.notEqual(stage.children[0],firstFrame); // Each frame restarts its own progress animation.
+tick();assert.equal(current(),'Product mix');
+play.handlers.click();
+paused();
+host.handlers.pointerleave?.({target:play});
+assert.equal(current(),'Product mix');
+paused();
+play.handlers.click();
+check('research');
 host.handlers.focusin({target:rail.children[2]});
-assert(!tick);
+paused();
+play.handlers.click();
+bar.querySelector('[data-back]').handlers.click();
+check('research');
+paused();
+play.handlers.click();
+host.handlers.pointerdown({target:stage});
+paused();
+play.handlers.click();
+document.hidden=true;
+document.handlers.visibilitychange();
+document.hidden=false;
+document.handlers.visibilitychange();
+paused();
+play.handlers.click();
+bar.querySelector('[data-expand]').handlers.click();
+paused();
+assert(play.hidden);
+motion.matches=true;
+motion.handlers.change();
+motion.matches=false;
+motion.handlers.change();
+assert(play.hidden);
+dialog.querySelector('[data-close]').handlers.click();
+assert(!play.hidden);
+paused();
+play.handlers.click();
 motion.matches=true;
 motion.handlers.change();
 assert(play.hidden);
+paused();
+const still = current();
 play.handlers.click();
-assert(!tick);
+assert.equal(current(),still);
+paused();
+bar.querySelector('[data-next]').handlers.click();
+assert.notEqual(current(),still);
+motion.matches=false;
+motion.handlers.change();
+assert(!play.hidden);
+paused();
 for (const group of groups) {
   const link = links.find(a => a.search === '?service=' + group.id);
   assert(!link.handlers.click);

@@ -24,6 +24,7 @@
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
     benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
     design: ['other','Report or visual design','Written quote','Turn a draft into a report, product catalog or graphic that fits your brand. We’ll confirm the format, length and revisions before you pay.', 'Tell us about your audience, page count, preferred file format and deadline.'],
+    motion: ['other','Illustrated animation','Written quote','Estimate of US$495 for a silent 15-second MP4 with one illustrated scene, one format and one written revision. Allow about a week after payment and approval of the brief and materials. Interactive websites are quoted separately.', 'What should people see change? Include where the animation will play, the format, any artwork you have rights to use and your deadline.'],
     customweb: ['other','Website or custom tool','Written quote','Describe one thing a visitor or colleague should be able to do. We’ll agree on the pages, features and checks before you pay.', 'What should visitors be able to do? Include any key pages and your deadline.'],
     deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
     variance: ['other','Budget vs. actuals','Written quote','Compare budgeted and actual spending by category for the same period. We’ll confirm how to match categories and flag missing entries.', 'Which differences matter most? Include the period, currency, row counts, categories to match and deadline.'],
@@ -43,7 +44,7 @@
   if (Object.hasOwn(options, requested)) service.value = requested;
   const direct = Object.hasOwn(topics, topic) && requested === topics[topic][0];
   // Keep the main project types available to people who start from a blank brief.
-  const choices = new Set(['scenario', 'deck', 'design', 'customweb', 'excel']);
+  const choices = new Set(['scenario', 'deck', 'design', 'motion', 'customweb', 'excel']);
   if (direct) choices.add(topic);
   for (const key of choices) {
     const [, title, ...info] = topics[key];

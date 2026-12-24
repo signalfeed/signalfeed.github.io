@@ -71,7 +71,7 @@
   text-wrap: balance;
 }
 .pf-hero h1 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--sf-lime);
 }
 .pf-lede {
