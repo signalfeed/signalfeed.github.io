@@ -28,7 +28,7 @@
     const items = () => Array.from(selected);
     const price = item => item.price === null ? 'By quote' : dollars(item.price);
     const panel = add(root, 'div', 'sf-basket');
-    const guide = add(panel, 'p', 'sb-guide', 'Select a row to add it. Select again to remove it. Prices in USD.');
+    const guide = add(panel, 'p', 'sb-guide', 'Choose what fits. Tell us what you’d change in your brief. Package prices are in USD.');
     const list = add(panel, 'div', 'sb-list');
 
     for (const item of window.sfCatalog || []) {
@@ -64,7 +64,7 @@
     const message=field('selection-message','Project details and deadline','textarea');
     message.maxLength=4000;
     message.rows=2;
-    message.placeholder='For example, turn our sales files into an Excel dashboard by Friday.';
+    message.placeholder='What would you like to accomplish, and when do you need it?';
     const email=field('selection-email','Reply email','input');
     email.type='email';
     email.maxLength=254;
@@ -150,9 +150,17 @@
         if (item.price === null) custom++;
         else subtotal += item.price;
         const line = add(lines, 'li', 'sb-line');
-        const linespec=add(line,'span','sb-spec');
+        const linespec=add(line,'div','sb-spec');
         add(linespec,'strong','',item.title);
-        add(linespec,'span','',item.detail+' '+item.timing+'.');
+        add(linespec,'span','',item.detail);
+        if (item.packageScope) {
+          const packageInfo=add(linespec,'details','sb-package');
+          add(packageInfo,'summary','',dollars(item.packagePrice)+' package details');
+          add(packageInfo,'span','',item.packageScope);
+          add(packageInfo,'span','',item.packageTiming);
+        } else {
+          add(linespec,'span','',item.timing+'.');
+        }
         add(line, 'span', 'sb-price', price(item));
         const remove = button(line, 'sb-remove', 'Remove ' + item.title + ' from selection', () => {
           toggle(id);
@@ -171,7 +179,7 @@
         add(totals, 'p', '', 'This subtotal excludes ' + quantity(custom) + ' priced by quote.');
       }
       if (ids.some(id => catalog.get(id).price && !catalog.get(id).ready && id !== 'sizing')) {
-        add(totals,'p','','For fixed-price dashboards, analysis, briefs and infographics, timing starts after payment and receipt of agreed materials. One layout or label revision is included. We’ll email the delivery date for the full request.');
+        add(totals,'p','','Prices cover the packages shown. We’ll quote any changes to fit your project.');
       }
       const payCount = ids.filter(id=>catalog.get(id).ready).length;
       privacy.textContent='Public links only. Omit personal, medical and confidential details.'+

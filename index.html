@@ -153,7 +153,7 @@
 </style>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=2">
-<link rel="stylesheet" href="screening.css?v=5">
+<link rel="stylesheet" href="screening.css?v=6">
 <script defer src="lantern.js?v=2"></script>
 <script defer src="vignettes.js?v=2"></script>
 <script defer src="screening.js?v=3"></script>
@@ -287,11 +287,16 @@
           <div data-lantern aria-hidden="true"></div>
           <button type="button" class="film-switch" data-film="projector" hidden>Play projector preview</button>
         </div>
-        <h2 id="request-title">Project pricing</h2>
-        <p>Have something else in mind? <a class="request-other" href="request.html?service=other">Describe it in your own words</a>. We’ll email a quote or questions within two business days.</p>
+        <div class="pricing-heading">
+          <h2 id="request-title">Project pricing</h2>
+          <a class="pricing-portfolio" href="/work/">Portfolio
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15.5 15 5M5.5 5H15v9.5"/></svg>
+          </a>
+        </div>
+        <p>Choose a package or ask for something tailored to you. <a class="request-other" href="request.html?service=other">Describe it in your own words</a> and we’ll reply within two business days.</p>
       </div>
       <div>
-        <div class="price-key"><span>Choose a service</span><span>USD</span></div>
+        <div class="price-key"><span>Fixed packages</span><span>USD</span></div>
         <ul>
           <li><a href="request.html?service=dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
           <li><a href="request.html?service=pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
@@ -320,9 +325,8 @@
   <section id="work-in-motion" aria-labelledby="motion-heading">
     <div class="wrap">
       <header>
-        <div><h2 id="motion-heading">Work in motion</h2><p>Three fictional projects</p></div>
-        <nav class="film-destinations" aria-label="Portfolio and hiring">
-          <a class="link-arrow" href="/work/">Full portfolio <span aria-hidden="true">↗</span></a>
+        <div><h2 id="motion-heading">Work in motion</h2><p>Two fictional projects</p></div>
+        <nav class="film-destinations" aria-label="Work and hiring on Contra">
           <a class="link-arrow" data-ga-event="contra_work_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">View work and hire on Contra <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -334,14 +338,6 @@
             <p>A table for two opens up for six.</p>
           </a>
           <button type="button" class="film-switch" data-film="Alder Row" hidden>Play Alder Row preview</button>
-        </article>
-        <article class="short">
-          <a href="/work/heron-song/">
-            <video class="preview" width="720" height="540" muted loop playsinline preload="none" poster="assets/studio/loops/heron-song.webp" data-loop="assets/studio/loops/heron-song.mp4" aria-hidden="true"></video>
-            <h3>Heron Song <span aria-hidden="true">↗</span></h3>
-            <p>Follow the bird from ticket to stage.</p>
-          </a>
-          <button type="button" class="film-switch" data-film="Heron Song" hidden>Play Heron Song preview</button>
         </article>
         <article class="short">
           <a href="/work/driftleaf/">
@@ -361,7 +357,7 @@
         <header class="analysis-offer">
           <p class="sec-index">01 — Data analysis</p>
           <h2 id="evidence-title">Data doesn’t have to be boring.</h2>
-          <p>We’ll show you what’s driving sales, where costs are rising and what to check next.</p>
+          <p>Bring a question or a hunch. We’ll look for patterns in your data and show you which ones matter for your next decision.</p>
           <a class="btn btn-primary" href="request.html?service=other&amp;topic=analysis">Get a data analysis quote <span class="arrow" aria-hidden="true">→</span></a>
         </header>
         <article class="stat">
@@ -423,9 +419,9 @@
             <span class="service-num">01</span>
             <div class="service-body">
               <h3>Data analysis</h3>
-              <p>Which products drove sales? Where did spending run over budget? We’ll explain what changed and give you the figures behind it.</p>
+              <p>Find out what changed, what’s driving it and where to act. We’ll show you the figures behind each finding.</p>
               <p class="service-example"><a href="invoice-comparison.html">Find two hidden $350 errors <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Get a table of findings, an editable financial model or a <a href="request.html?service=dashboard">$75 sales dashboard</a>. We can build with sample rows so customer records stay with you.</p>
+              <p class="service-detail">Choose the format you’ll use, from a table of findings to an editable financial model or a <a href="request.html?service=dashboard">$75 sales dashboard</a>. We can build with sample rows so customer records stay with you.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>By quote</strong> <span>Custom analysis</span></span>
@@ -438,9 +434,9 @@
             <span class="service-num">02</span>
             <div class="service-body">
               <h3>Strategy, planning and pricing</h3>
-              <p>How many extra orders would cover a discount? Compare your options in an editable model and see which assumptions change the decision.</p>
+              <p>Set prices, weigh a new opportunity or plan where to invest. See how your options compare and which assumptions could change your decision.</p>
               <p class="service-example"><a href="data-studio.html#pricing">See how a discount changes the sales target <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Start with a <a href="request.html?service=pricing">$95 pricing analysis</a> or ask us to compare markets, budgets or growth plans.</p>
+              <p class="service-detail">Ask for a decision brief or an editable model. See the <a href="request.html?service=pricing">$95 pricing package</a> for a focused comparison.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>By quote</strong> <span>Business planning</span></span>
@@ -453,7 +449,7 @@
             <span class="service-num">03</span>
             <div class="service-body">
               <h3>Business processes and automation</h3>
-              <p>Which orders need attention today? We’ll map the steps, flag delays and show who needs to act next.</p>
+              <p>Find where work slows down or gets done twice. We’ll help you simplify the steps and automate repeat tasks where it makes sense.</p>
               <p class="service-example"><a href="request.html?service=other&amp;topic=inventory&amp;example=inventory">See when to reorder stock <span aria-hidden="true">↗</span></a></p>
               <p class="service-detail">Ask for a process map, a checklist or <a href="request.html?mode=operations">spreadsheet automation</a>.</p>
             </div>
@@ -468,9 +464,9 @@
             <span class="service-num">04</span>
             <div class="service-body">
               <h3>Websites and custom tools</h3>
-              <p>Give visitors a way to browse a collection, compare options or estimate a cost. We build mobile-friendly websites, interactive prototypes and calculators.</p>
+              <p>Tell us what your visitors or team should be able to do. We’ll build a website or interactive tool around that task.</p>
               <p class="service-example"><a href="listen/after-dark/">Explore a working podcast website <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Bring an existing site or start with an idea for a new one.</p>
+              <p class="service-detail">Start with a sketch, a working spreadsheet or an existing site.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>By quote</strong> <span>Web project</span></span>
@@ -483,9 +479,9 @@
             <span class="service-num">05</span>
             <div class="service-body">
               <h3>Short animation</h3>
-              <p>Bring your data and ideas to life. We’ll shape the story, write the on-screen copy and animate one idea in up to 15 seconds.</p>
+              <p>Show how something works, introduce a product or bring a finding to life. We’ll shape the story and write the on-screen copy.</p>
               <p class="service-example"><a href="work/alder-row/">See a custom illustration for Alder Row <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Two silent MP4s, one wide and one vertical, plus a cover still and one round of written changes. Allow about a week after payment and approval of the brief and materials. Custom illustration and interactive sites are quoted separately.</p>
+              <p class="service-detail">The $125 package animates one idea in up to 15 seconds. Two silent MP4s, one wide and one vertical, plus a cover still and one round of written changes. Custom illustration and interactive sites are quoted separately.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>$125</strong> <span>Both formats</span></span>
@@ -498,7 +494,7 @@
             <span class="service-num">06</span>
             <div class="service-body">
               <h3>Presentations and design</h3>
-              <p>Turn a draft into a pitch deck, an annual report or a product catalog. We match your brand and check the figures against your source material.</p>
+              <p>Give your audience a clear story to follow. We design presentations, reports and graphics around your message and your brand.</p>
               <p class="service-example"><a href="request.html?service=other&amp;topic=deck&amp;example=slides">See a supplier update in one slide <span aria-hidden="true">↗</span></a></p>
               <p class="service-detail"><a href="request.html?service=infographic">One editable data slide for $65</a> covers one table of up to 50 values in the same unit.</p>
             </div>
@@ -513,9 +509,9 @@
             <span class="service-num">07</span>
             <div class="service-body">
               <h3>Market research</h3>
-              <p>How big is the market you’re considering? Get up to five published figures for one question, with sources, dates and definitions.</p>
+              <p>Explore a market, compare competitors or test an assumption. We’ll explain what the evidence supports and where the gaps are.</p>
               <p class="service-example"><a href="data-studio.html#research">Compare five scenarios for electricity use <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">An Excel table and a two-page brief with a chart. We confirm source availability first.</p>
+              <p class="service-detail">The $125 brief covers one question and up to five published figures with sources, dates and definitions. We confirm source availability first.</p>
             </div>
             <div class="service-buy">
               <span class="service-price"><strong>$125</strong> <span>Research brief</span></span>

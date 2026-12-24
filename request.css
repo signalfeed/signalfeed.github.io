@@ -75,6 +75,10 @@ select { appearance:none; padding-right:40px; cursor:pointer; text-overflow:elli
 #request-scope,.notice,#request-status:not(:empty) { margin-top:10px; background:#e5efe9; padding:14px 16px; border-radius:10px; font-size:.92rem; line-height:1.48; }
 #request-scope strong { display:block; margin-bottom:4px; font-weight:700; }
 #request-scope p { margin-top:6px; color:#36494e; }
+#request-scope details { margin-top:10px; border-top:1px solid #b3cac0; }
+#request-scope details:not([open]) { margin-bottom:-9px; }
+#request-scope summary { min-height:44px; padding:11px 0; cursor:pointer; font-weight:650; line-height:1.45; color:#0e554e; }
+#request-scope summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 #request-status:empty {display:none}
 #request-submit { background:var(--sf-deep); color:white; flex:1 1 210px; padding:16px 22px; border-radius:10px; display:flex; align-items:center; justify-content:space-between; font-weight:620; min-height:58px; }
 #request-submit svg { color:var(--signal); }

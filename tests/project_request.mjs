@@ -26,23 +26,23 @@ const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
 const writtenTopics = {
-  analysis: ['Data analysis', /a clear explanation/i, /available columns/i],
+  analysis: ['Data analysis', /a clear explanation/i, /what would you like to understand/i],
   strategy: ['Business strategy and planning', /pricing options/i, /decision are you making/i],
-  process: ['Business process improvement', /better handoff/i, /what should happen/i],
-  motion: ['Short animation', /US\$125 for one idea animated in up to 15 seconds/, /see change/],
-  customweb: ['Website or custom tool', /pages, features and checks/, /visitors/],
-  design: ['Report or visual design', /product catalog/, /audience/],
-  deck: ['PowerPoint slide deck', /slide count/, /audience/],
-  variance: ['Budget vs. actuals', /categories/, /row counts/],
-  mix: ['Sales mix analysis', /returns and discounts/, /products and periods/],
-  scenario: ['Break-even analysis', /doesn’t predict demand/, /fixed costs, cost per unit/],
-  competitors: ['Competitor comparison', /dated public sources/, /number of items/],
-  jobs: ['Job postings spreadsheet', /links to employer listings/, /roles, locations and dates/],
-  reporting: ['Monthly Excel reporting', /no subscription/, /rows per month/],
-  inventory: ['Inventory reorder report', /No automatic purchases/, /thresholds, exceptions/],
-  excel: ['Excel automation feasibility', /tested in your required Excel version/, /platform and Excel version/],
-  invoices: ['Invoice reconciliation', /invoice number and amount/, /row count/],
-  prices: ['Price list comparison', /exact product code/, /duplicate rules/]
+  process: ['Business process improvement', /simplify handoffs/i, /what should happen/i],
+  motion: ['Short animation', /what you want people to remember/, /viewers see or feel/],
+  customweb: ['Website or custom tool', /interactive tool/, /Who will use it/],
+  design: ['Report or visual design', /in print or on screen/, /who is it for/],
+  deck: ['PowerPoint slide deck', /Help an audience/, /audience/],
+  variance: ['Budget vs. actuals', /gaps between plans and results/, /What did you plan for/],
+  mix: ['Sales mix analysis', /returns and discounts/, /sales patterns or groups/],
+  scenario: ['Break-even analysis', /doesn’t predict demand/, /What target/],
+  competitors: ['Competitor comparison', /dated public sources/, /what matters most/],
+  jobs: ['Job postings spreadsheet', /links to employer listings/, /learn from job postings/],
+  reporting: ['Monthly Excel reporting', /No subscription/, /how often/],
+  inventory: ['Inventory reorder report', /No automatic purchases/, /keep in stock/],
+  excel: ['Excel automation feasibility', /tested in your required Excel version/, /What do you repeat/],
+  invoices: ['Invoice reconciliation', /invoice number and amount/, /What should match/],
+  prices: ['Price list comparison', /exact product code/, /Which lists/]
 };
 const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinventory','sizingdetails','pdfinventorydetails'],other:['benchmark','permit',...Object.keys(writtenTopics)]};
 {
@@ -79,7 +79,7 @@ function app(key, outcome, initialMessage=' Test only ') {
   Object.assign(form,{elements:controls,querySelectorAll:q=>q.endsWith(':checked')?boxes.filter(b=>b.checked):q.includes('output')?boxes:Object.values(controls),
     reportValidity:()=>!controls.message.error&&!controls.source.error&&(!controls.source.required||!!controls.source.value),
     reset(){controls.message.value=''}});
-  const context=vm.createContext({document:{getElementById:node,createElement:tag=>node(tag==='option'?Symbol(tag):tag)},window:node('window'),location:{search:key?'?service='+key:''},
+  const context=vm.createContext({document:{getElementById:node,createElement:tag=>node(['option','details','summary','p'].includes(tag)?Symbol(tag):tag)},window:node('window'),location:{search:key?'?service='+key:''},
     navigator: outcome==='clipboard'?{clipboard:{writeText:async text=>{node('copy-brief').copied=text}}}:{},
     URLSearchParams,URL:class extends URL {
       static createObjectURL(blob){ node('a').downloadBlob=blob; return 'blob:offline'; }
@@ -116,7 +116,7 @@ function app(key, outcome, initialMessage=' Test only ') {
         return JSON.stringify([true,'true','http','rate'].includes(outcome)?{inlineMessage:'Thank you'}:{success:false});
       }};
     }});
-  for (const path of ['request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
+  for (const path of ['catalog.js','request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
 }
 {
@@ -208,6 +208,42 @@ for (const key of services) {
   assert.equal(a.node('request-recovery').hidden,true);
   assert.equal(a.form.dataset.sent,'true');assert(a.node('request-status').focused);
 }
+// A standard package is one way to answer the buyer’s question. Its limits
+// belong under the disclosure on the form and in the data studio.
+for (const [id,price,days,scope] of [
+  ['dashboard',75,5,/up to 300 rows/i],
+  ['pricing',95,5,/up to three discounts on one product/],
+  ['research',125,7,/up to five published figures/],
+  ['infographic',65,4,/up to 50 values/]
+]) {
+  const a=app(id,true,'A different type of project');
+  const [lead,packageInfo]=a.node('request-scope').children;
+  assert.equal(typeof lead,'string');
+  assert(!packageInfo.open && !a.node('request-scope').hidden);
+  const [summary,contents,timing]=packageInfo.children;
+  assert(summary.textContent.includes('US$'+price+' package'));
+  assert.match(contents.textContent,scope);
+  assert(timing.textContent.includes(days+' calendar days'));
+  assert.match(timing.textContent,/one layout or label revision/);
+  assert.doesNotMatch(lead+' '+a.controls.message.placeholder, /up to |one product|discounts|\$|clean table/i);
+  assert(a.controls.message.placeholder.includes('?'));
+  if(id==='pricing'){
+    assert.match(lead,/rates.+revenue and margins/);
+    assert.match(a.controls.message.placeholder,/What are you pricing/);
+    assert.match(contents.textContent,/doesn’t forecast demand or calculate profit/);
+  }
+  assert.equal(a.controls.message.value,'A different type of project');
+  a.node('save-brief').events.click();
+  const brief=await a.node('a').downloadBlob.text();
+  assert(brief.includes('A different type of project'));
+  assert.doesNotMatch(brief,/\$\d/);
+  assert.equal(a.calls.length,0);
+  const description=studio.split('id="'+id+'-title">')[1].split('<a class="btn btn-primary"')[0];
+  const [intro,details]=description.split('<details class="package">');
+  assert.doesNotMatch(intro,/discounts|up to |one product/i);
+  assert(details.includes('$'+price+' USD package') && details.includes(days+' calendar days'));
+  assert.match(details.split('</details>')[0],scope);
+}
 for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   const a=app(service+'&topic='+topic,true);
   assert.equal(a.controls.service.value,topic);
@@ -215,16 +251,25 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   a.controls.deadline.value='This month';
   if (Object.hasOwn(writtenTopics,topic)) {
     const [title,scopeCheck,hintCheck]=writtenTopics[topic];
-    const [terms,description]=a.node('request-scope').children;
-    assert.equal(terms.textContent,'Written quote');
-    assert.match(description,scopeCheck);
+    const [first,second]=a.node('request-scope').children;
     if (topic==='motion') {
-      assert.match(description,/two silent MP4s .wide and vertical./);
-      assert.match(description,/cover still and one round of written changes/);
-      assert.match(description,/Custom illustration and interactive websites are quoted separately/);
-    } else assert.doesNotMatch(description,/[$]|USD ?[0-9]/);
+      assert.match(first,scopeCheck);
+      const [summary,contents,timing]=second.children;
+      assert(!second.open);
+      assert.match(summary.textContent,/US\$125/);
+      assert.match(contents.textContent,/up to 15 seconds/);
+      assert.match(contents.textContent,/two silent MP4s .wide and vertical./);
+      assert.match(contents.textContent,/cover still and one round of written changes/);
+      assert.match(contents.textContent,/Custom illustration and interactive sites are quoted separately/);
+      assert.match(timing.textContent,/week after payment/);
+    } else {
+      assert.equal(first.textContent,'Written quote');
+      assert.match(second,scopeCheck);
+      assert.doesNotMatch(second,/[$]|USD ?[0-9]/);
+    }
     assert.match(a.controls.message.placeholder,hintCheck);
-    assert.match(a.controls.message.placeholder,/deadline/);
+    assert.match(a.controls.message.placeholder,/\?/);
+    assert(a.controls.message.placeholder.length < 110);
     assert.equal(a.node('send-label').textContent,'Request a quote');
     assert(!a.node('budget-field').hidden && !a.node('project-terms').hidden);
     assert(a.controls.message.required && !a.controls.source.required);
@@ -341,7 +386,7 @@ for(const [field,value] of [['source','javascript:test'],['source','https://a:b@
 const a=app('invalid',true);assert.equal(a.controls.service.value,'other');
 a.boxes[0].checked=true;a.controls.budget.value='hidden budget';
 a.controls.service.value='pricing';a.handlers.change({target:{name:'service'}});
-assert.match(a.node('request-scope').children[0].textContent,/5 calendar days/);
+assert.match(a.node('request-scope').children[1].children[2].textContent,/5 calendar days/);
 assert.equal(a.controls.message.value,' Test only ');
 await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls[0]));
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};

@@ -26,7 +26,10 @@ class Studio(unittest.TestCase):
             self.assertEqual(form.path, 'request.html')
             self.assertEqual(parse_qs(form.query), {'service': [target]})
             request = (ROOT / 'request.html').read_text()
-            self.assertIn(f'value="{target}">{name} — {price}</option>', request)
+            self.assertIn(f'value="{target}">{name}</option>', request)
+            self.assertIn(f'<summary class="terms">{price} USD package', section)
+            self.assertIn('id="request-scope"', request)
+            self.assertIn('src="catalog.js?', request)
             asset = 'research.png' if target == 'research' else f'orbit-{target}.svg'
             self.assertIn(f'assets/studio/{asset}',studio)
             self.assertTrue((ROOT / 'assets' / 'studio' / asset).is_file())

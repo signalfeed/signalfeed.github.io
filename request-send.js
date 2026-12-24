@@ -12,8 +12,8 @@
   const controls = form.elements;
   const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af';
   const services = {
-    dashboard:'Excel sales dashboard ($75)', pricing:'Pricing analysis ($95)',
-    research:'Market research brief ($125)', infographic:'Data infographic ($65)',
+    dashboard:'Excel sales dashboard', pricing:'Pricing analysis',
+    research:'Market research brief', infographic:'Data infographic',
     pdf:'PDF accessibility', other:'Custom project or question',
     sizing:'PDF backlog estimate ($149)', pdfinventory:'PDF inventory and priority plan ($1,495)',
     sizingdetails:'PDF estimate order details ($149)', pdfinventorydetails:'PDF inventory order details ($1,495)',

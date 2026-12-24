@@ -110,7 +110,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
 </main>
 <footer class="sendoff"><div class="wrap">
 <div><h2>Have something else in mind?</h2>
-<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing before you pay.</p></div>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
 <a class="project" href="{BRIEF}">Describe your project <span aria-hidden="true">→</span></a>
 </div></footer>
 </body>

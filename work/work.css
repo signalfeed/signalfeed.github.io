@@ -3,7 +3,7 @@
 .showcase::before, .showcase [hidden] { display: none; }
 .showcase :is(a,video) { text-underline-offset: .19em; }
 .showcase :is(a,video):focus-visible { outline: 3px solid #0f6961; outline-offset: 4px; }
-.showcase :is(h1,h2) { font-family: var(--serif); font-weight: 500; line-height: 1.04; text-wrap: balance; }
+.showcase :is(h1,h2) { font-family: var(--serif); font-weight: 500; line-height: 1.04; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
 .showcase .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .topline { border-bottom: 1px solid var(--line); }
 .topline .wrap,.sendoff .wrap,.lead,.next { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
@@ -22,7 +22,7 @@
 .filters [aria-current]::after { background: var(--ink); }
 .filters a:not([aria-current]):hover::after { background: var(--signal); }
 .work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(2.3rem,4.4vw,4.1rem) clamp(1.4rem,3vw,2.5rem); }
-.piece { min-width: 0; }
+.piece { min-width: 0; container: portfolio-piece / inline-size; }
 .peek,.stage a { display: block; color: inherit; text-decoration: none; }
 .peek:hover h2 span,.project:hover span { transform: translateX(.12em); }
 .peek:hover h2,.crumb a:hover,.proof:hover,.next a:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
@@ -87,6 +87,7 @@
   .topline .wrap { min-height: 68px; gap: .55rem; }
   .topline .project { padding: .67rem .8rem; gap: .4em; font-size: .85rem; }
   .lead { padding-block: 2.6rem 1.35rem; gap: .88rem; }
+  .lead h1 { font-size: min(3.25rem, 21vw); }
   .lead p { font-size: .96rem; }
   .filters { gap: .2rem 1.2rem; padding-bottom: .5rem; }
   .filters a { font-size: .91rem; padding: .4rem 0; }
@@ -100,8 +101,13 @@
 }
 @media (max-width: 360px) {
   .topline .project span { display: none; }
-  .lead h1 { font-size: 2.65rem; }
+  .lead h1 { font-size: min(2.65rem, 21vw); }
   .topline a.sf-identity img.sf-wordmark { width: 40vw; }
+}
+/* Give long titles and the link arrow room when text is enlarged. */
+@container portfolio-piece (max-width: 12.5rem) {
+  .peek h2 { font-size: clamp(1.4rem, 14cqi, 1.75rem); gap: .3em; }
+  .peek h2 span { font-size: .78em; }
 }
 @media (forced-colors: active) {
   .filters a[aria-current] { border-bottom: 3px solid LinkText; }

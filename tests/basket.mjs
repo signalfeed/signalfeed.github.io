@@ -92,7 +92,19 @@ function verify(...ids) {
   assert.equal(root.dataset.count, String(ids.length));
   assert.equal(root.querySelectorAll('.sb-line').length, ids.length);
   assert.equal(root.querySelectorAll('.sb-chosen').length, ids.length);
-  for(const id of ids) assert(root.one('sb-lines').textContent.includes(all.find(i=>i.id===id).detail));
+  for (const id of ids) {
+    const item=all.find(i=>i.id===id);
+    const copy=root.one('sb-lines').textContent;
+    assert(copy.includes(item.detail));
+    if (item.packageScope) {
+      assert(copy.includes('$'+item.packagePrice+' package details'));
+      assert(copy.indexOf(item.detail)<copy.indexOf(item.packageScope));
+      assert(copy.includes(item.packageTiming));
+    }
+  }
+  const packages=root.querySelectorAll('.sb-package');
+  assert.equal(packages.length,ids.filter(id=>all.find(i=>i.id===id).packageScope).length);
+  assert(packages.every(el=>!el.open));
   for (const [id,row] of rowById) {
     const selected = ids.includes(id);
     assert.equal(row.one('sb-pick').attrs['aria-pressed'], String(selected), id);

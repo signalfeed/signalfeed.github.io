@@ -55,8 +55,8 @@ class HomePositioningTest(unittest.TestCase):
         self.assertLessEqual(len(plain(lede).split()), 31)
 
     def test_living_home_has_pauses_and_real_static_fallbacks(self):
-        # A poster and ordinary links keep all three cases usable without JS.
-        for slug in ['alder-row', 'heron-song', 'driftleaf']:
+        # A poster and ordinary links keep both cases usable without JS.
+        for slug in ['alder-row', 'driftleaf']:
             self.assertIn('href="/work/' + slug + '/"', HOME)
             for attr, ext in [('poster', 'webp'), ('data-loop', 'mp4')]:
                 relative = 'assets/studio/loops/' + slug + '.' + ext
@@ -65,8 +65,11 @@ class HomePositioningTest(unittest.TestCase):
         self.assertLess(HOME.index('<section id="request"'), HOME.index('<section id="work-in-motion"'))
         self.assertLess(HOME.index('<div class="projection"'), HOME.index('<h2 id="request-title">'))
         self.assertIn('Data doesn’t have to be boring.', HOME)
-        self.assertEqual(HOME.count('class="film-switch"'), 4)
-        self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
+        self.assertEqual(HOME.count('class="film-switch"'), 3)
+        self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 2)
+        self.assertIn('Two fictional projects', HOME)
+        self.assertNotIn('heron-song', HOME)
+        self.assertNotIn('Heron Song', HOME)
         self.assertIn('Describe it in your own words', HOME)
 
     def test_invoice_workbook_and_reorder_tool_in_context(self):
@@ -131,7 +134,23 @@ class HomePositioningTest(unittest.TestCase):
         contra = 'href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"'
         films = HOME.split('id="work-in-motion"', 1)[1].split('</header>', 1)[0]
         contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('href="/work/">Full portfolio', films)
+        pricing = HOME.split('class="pricing-heading"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('id="request-title">Project pricing', pricing)
+        self.assertIn('class="pricing-portfolio" href="/work/">Portfolio', pricing)
+        portfolio = (ROOT / 'work/index.html').read_text()
+        heron = (ROOT / 'work/heron-song/index.html').read_text()
+        self.assertIn('href="/work/heron-song/"', portfolio)
+        self.assertIn('href="/request.html?service=other">Start a project', portfolio)
+        self.assertIn('href="/request.html?service=other&amp;topic=design&amp;work=heron-song"', heron)
+        self.assertIn('/assets/studio/loops/heron-song.mp4', heron)
+        for page in (ROOT / 'work').rglob('index.html'):
+            content = page.read_text()
+            self.assertNotIn('before you pay', content, page)
+            self.assertIn('href="/request.html?service=other">Start a project', content, page)
+        for page in [HOME, (ROOT / 'request.html').read_text()]:
+            self.assertNotIn('before you pay', page)
+        for ext in ('mp4', 'webp'):
+            self.assertGreater((ROOT / ('assets/studio/loops/heron-song.' + ext)).stat().st_size, 1000)
         self.assertIn(contra + '>View work and hire on Contra', films)
         self.assertIn('href="request.html">Start a project', contact)
         self.assertIn(contra + '>Hire us on Contra', contact)

@@ -43,7 +43,7 @@
     selected.forEach(id => {
       const item = byId(id);
       const li = document.createElement('li');
-      li.textContent = item.title + (item.price ? ' · $'+item.price : ' · custom quote');
+      li.textContent = item.title + (item.price ? ' · $'+item.price+(item.packageScope?' package':'') : ' · custom quote');
       list.append(li);
     });
   }
@@ -64,7 +64,7 @@
     if (initial==='reporting' && params.get('from')==='monthly-guide') result.entry='Monthly Excel guide';
     if (selected.length) result.basket = selected.map(id => {
       const item=byId(id);
-      return item.title + (item.price ? ' ($'+item.price+' USD)' : ' (custom quote)');
+      return item.title + (item.price ? ' ($'+item.price+' USD'+(item.packageScope?' package':'')+')' : ' (custom quote)');
     }).join('\n');
     return result;
   };

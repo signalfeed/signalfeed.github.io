@@ -4,43 +4,48 @@
   const { service, message, source } = form.elements;
   const params = new URLSearchParams(location.search);
   const scope = get('request-scope');
+  const catalog = new Map((window.sfCatalog || []).map(item => [item.id, item]));
+  // If the catalog fails to load, still let the buyer start a quote.
+  const offer = (id, hint) => ['Written quote', catalog.get(id)?.detail ||
+    'Tell us the result you want. We’ll confirm scope, price and timing by email.', hint];
   const options = {
-    other: ['', '', 'For example, turn our weekly reports into a searchable website that flags what changed.'],
-    dashboard: ['5 calendar days', 'An editable Excel dashboard and update guide for one clean table. Up to 300 rows, one year, four products, four regions and one currency. No cleanup, macros or live connections.', 'What should the dashboard answer? Include row, product and region counts.'],
-    pricing: ['5 calendar days', 'An Excel model and a two-page PDF comparing revenue at up to three discounts on one product. This doesn’t predict demand or profit.', 'Which price, sales volume, period and discounts should we compare?'],
-    research: ['7 calendar days', 'Up to five published figures in Excel and a two-page PDF with one chart. We’ll confirm source availability. No interviews, paid databases or original forecasts.', 'What question should we answer? Include the market, region and time period.'],
-    infographic: ['4 calendar days', 'One editable PowerPoint page, a high-resolution PNG and a PDF. One clean table with up to 50 values in one unit. No research, cleanup or custom illustration.', 'Who will see the graphic and what should they remember?'],
-    pdf: ['Written quote', 'A $49 report lists automated accessibility failures and whether a rebuild would help. Text-based rebuilds are quoted separately. Scans and forms are eligible for checks only.', 'Which pages need work and by when? Include the paper size and who handles final testing and approval.']
+    other: ['', '', 'Tell us what you have in mind, even if you’re still working out the details.'],
+    dashboard: offer('dashboard', 'Which numbers do you want to track, and what decisions will they help you make?'),
+    pricing: offer('pricing', 'What are you pricing, and what would you like to find out?'),
+    research: offer('research', 'What do you want to learn, and how will you use the answer?'),
+    infographic: offer('infographic', 'Who will see this, and what do you want them to understand?'),
+    pdf: ['Written quote', 'Find out what’s making a PDF hard to use and which fixes are possible. A $49 automated report is available. We quote text-based rebuilds separately. Scans and forms are eligible for checks only.', 'What should people be able to do with the document?']
   };
   // Special requests stay distinct from paid order intake.
+  const project = (id, title, hint) => ['other', title, ...offer(id, hint)];
   const topics = {
-    sizing: ['pdf','PDF backlog estimate','$149 · 3 business days after payment','Get a workbook with PDF link counts, estimated pages and accessibility flags for one public website. We’ll confirm we can measure at least 20 PDFs before payment.', 'Which pages or folders matter most? Add any deadline or public brief.'],
-    pdfinventory: ['pdf','PDF inventory and priority plan','$1,495 · 10 business days after payment','For one eligible city website. We’ll confirm coverage and credit any $149 sizing fee for the same site. Other websites can request a custom quote.', 'What should be prioritized? Include any deadline or relevant requirements.'],
+    sizing: ['pdf','PDF backlog estimate','$149 · 3 business days after payment','Plan for the work on your site with PDF counts, page estimates and accessibility flags. We’ll confirm at least 20 PDFs can be measured on one public site.', 'Which parts of the site matter most?'],
+    pdfinventory: ['pdf','PDF inventory and priority plan','$1,495 · 10 business days after payment','See which documents to address first on one eligible city website. We’ll credit any $149 sizing fee for the same site. Other websites can request a custom quote.', 'What should we prioritize, and why?'],
     sizingdetails: ['pdf','PDF estimate · order details','After checkout · $149 estimate','Use your checkout email and the agreed public website. We’ll match these details to your payment. Delivery is within 3 business days of payment.', 'Include any public project link or deadline.'],
     pdfinventorydetails: ['pdf','PDF inventory · order details','After checkout · Inventory and priority plan','Use your checkout email and the agreed city website. We’ll match these details to your payment. Delivery is within 10 business days of payment.', 'Include any public project link or deadline.'],
-    snapshot: ['pdf','PDF backlog snapshot','Free · Reply within two business days','We can send the results only to an email address on the site’s own domain. We’ll let you know if we can’t measure it.', 'Any specific section of the site?'],
-    partner: ['pdf','Partner pilot or batch','Written quote','Share a representative public PDF and deadline. If known, include the page range or batch size, paper size, subcontract terms, who handles final accessibility testing and who approves the work.', 'What do you need and when?'],
+    snapshot: ['pdf','PDF backlog snapshot','Free · Reply within two business days','Get an initial sense of the PDF work on your site. We can send results only to an address on the site’s own domain. We’ll let you know if we can’t measure it.', 'Any particular part of the site to focus on?'],
+    partner: ['pdf','Partner pilot or batch','Written quote','See how we could support your team on a first document or a larger batch. A public example helps us confirm fit.', 'What would you like us to handle for your team?'],
     report: ['pdf','PDF/UA-1 report','Free check','Send one public PDF link. The report covers automated checks and cannot establish full accessibility.', 'Anything else we should know?'],
     preflight: ['pdf','PDF pre-flight question','Free written answer','Ask about fit before ordering the $49 check. This request does not start a paid order.', 'What would you like to confirm about your document?'],
-    benchmark: ['other','Benchmarking brief','US$149 for one brief','We’ll confirm a usable public comparison before payment. A larger scope needs a separate quote.', 'What number do you need to compare? Include the unit, location and deadline.'],
-    design: ['other','Report or visual design','Written quote','Turn a draft into a report, product catalog or graphic that fits your brand. We’ll confirm the format, length and revisions before you pay.', 'Tell us about your audience, page count, preferred file format and deadline.'],
-    analysis: ['other','Data analysis','Written quote','Get the numbers and a clear explanation of what they mean. Charts, a presentation or a dashboard are optional.', 'What do you need to know? Include the available columns, date range and deadline.'],
-    strategy: ['other','Business strategy and planning','Written quote','Compare pricing options, markets or business plans. We’ll agree on the assumptions and the comparisons you need before we quote.', 'What decision are you making? Tell us the options, goal and deadline.'],
-    process: ['other','Business process improvement','Written quote','Map a workflow, identify repeated steps and plan a better handoff. We can also quote for automation.', 'Where does work slow down, and what should happen next? Include your deadline.'],
-    motion: ['other','Short animation','Written quote','US$125 for one idea animated in up to 15 seconds. Includes on-screen copy, two silent MP4s (wide and vertical), a cover still and one round of written changes. Allow about a week after payment and approval of the brief and materials. Custom illustration and interactive websites are quoted separately.', 'What should people see change? A sketch, a few figures or a short description is enough. Include your deadline and use only public links to artwork you can share.'],
-    customweb: ['other','Website or custom tool','Written quote','Describe one thing a visitor or colleague should be able to do. We’ll agree on the pages, features and checks before you pay.', 'What should visitors be able to do? Include any key pages and your deadline.'],
-    deck: ['other','PowerPoint slide deck','Written quote','Turn your notes and figures into editable PowerPoint slides. We’ll confirm the outline, slide count and delivery date before payment.', 'What decision should the slides support? Include the audience, slide count, starting materials, template requirements and deadline.'],
-    variance: ['other','Budget vs. actuals','Written quote','Compare budgeted and actual spending by category for the same period. We’ll confirm how to match categories and flag missing entries.', 'Which differences matter most? Include the period, currency, row counts, categories to match and deadline.'],
-    mix: ['other','Sales mix analysis','Written quote','See which products account for the most units and revenue. We’ll confirm how to treat returns and discounts before comparing periods.', 'Which products and periods should we compare? Include the row count, currency, available columns and deadline.'],
-    scenario: ['other','Break-even analysis','Written quote','Get an editable Excel model showing how many sales cover costs at different prices. This model doesn’t predict demand.', 'Which scenarios should we compare? Describe the price, fixed costs, cost per unit, period, currency and deadline. Fictional figures are fine.'],
-    competitors: ['other','Competitor comparison','Written quote','Compare rival stores using dated public sources. We’ll confirm which products, prices or policies can be compared before payment.', 'Which stores and products should we compare? Include the market, number of items, public links if available and deadline.'],
-    jobs: ['other','Job postings spreadsheet','Written quote','Compare hiring by role or location in a spreadsheet with links to employer listings. We’ll confirm which sources we can use, coverage and timing before you pay.', 'Which roles, locations and dates matter? Include how you’ll use the spreadsheet and any deadline. Leave out personal details.'],
-    reporting: ['other','Monthly Excel reporting','Written quote','Get a reusable Excel report showing what changed between two periods. Order one report at a time, with no subscription.', 'What should the report track? Include the periods, files, rows per month, Excel version, update frequency and first deadline.'],
-    inventory: ['other','Inventory reorder report','Written quote','See which products meet your reorder thresholds and which rows need attention. You decide what to order. No automatic purchases.', 'What triggers a reorder? Describe your stock columns, product count, thresholds, exceptions, update frequency and deadline.'],
-    excel: ['other','Excel automation feasibility','Written quote','Ask whether a repeated task can be simplified in Excel. This request covers feasibility only. A VBA macro would need to be tested in your required Excel version before we could offer it.', 'Which steps do you repeat? Include your platform and Excel version, macro restrictions, file and row counts, desired output and deadline.'],
-    invoices: ['other','Invoice reconciliation','Written quote','Compare two lists by invoice number and amount. Get a workbook with the differences, duplicate IDs and missing entries. No payments or changes to your records.', 'What should match? Include the row count for each file, any rules for split entries and your deadline.'],
-    prices: ['other','Price list comparison','Written quote','Compare two similarly structured price lists by exact product code. See price changes, missing codes and rows that need attention. We’ll confirm the format and timing before payment.', 'How many rows are in each list? Include the product code column, currency, duplicate rules and deadline.'],
-    permit: ['other','Permit-fee comparison','US$79 for up to 10 places','A comparison with sources and effective dates. We’ll confirm the scope before payment.', 'List the places, project types and any deadline.']
+    benchmark: ['other','Benchmarking brief','US$149 for one brief','See how your results compare with relevant public benchmarks. We’ll check that the comparison is fair and quote wider research separately.', 'What would you like to compare, and against whom or what?'],
+    design: ['other','Report or visual design','Written quote','Make an idea easy to follow in print or on screen. We can develop a design from scratch or work within your brand.', 'What are you making, and who is it for?'],
+    analysis: project('analysis', 'Data analysis', 'What would you like to understand? Describe any data you already have.'),
+    strategy: project('strategy', 'Business strategy and planning', 'What decision are you making, and what would a good outcome look like?'),
+    process: project('process', 'Business process improvement', 'Where does the work get difficult, and what should happen instead?'),
+    motion: project('motion', 'Short animation', 'What should viewers see or feel? Tell us where you’ll share it.'),
+    customweb: project('customweb', 'Website or custom tool', 'Who will use it, and what should they be able to do?'),
+    deck: project('presentation', 'PowerPoint slide deck', 'Who’s the audience, and what should they take away?'),
+    variance: project('variance', 'Budget vs. actuals', 'What did you plan for, and which results do you want to understand?'),
+    mix: project('mix', 'Sales mix analysis', 'Which sales patterns or groups would you like to explore?'),
+    scenario: project('scenario', 'Break-even analysis', 'What target do you want to reach, and which assumptions could change?'),
+    competitors: project('competitors', 'Competitor comparison', 'Who do you want to compare, and what matters most to you?'),
+    jobs: ['other','Job postings spreadsheet','Written quote','Explore hiring patterns, skills or pay ranges using a spreadsheet with links to employer listings. We’ll confirm which sources have the information you need.', 'What would you like to learn from job postings?'],
+    reporting: project('monthly', 'Monthly Excel reporting', 'What should your report tell you, and how often do you need it?'),
+    inventory: project('inventory', 'Inventory reorder report', 'What do you need to keep in stock, and what affects your orders?'),
+    excel: ['other','Excel automation feasibility','Written quote','Find out which parts of your spreadsheet work could run automatically. We’ll assess fit first. A macro would need to be tested in your required Excel version.', 'What do you repeat, and what would you like to happen automatically?'],
+    invoices: project('invoices', 'Invoice reconciliation', 'What should match across your records, and which exceptions matter?'),
+    prices: project('cleanup', 'Price list comparison', 'Which lists are you comparing, and what would you like us to flag?'),
+    permit: ['other','Permit-fee comparison','US$79 for up to 10 places','Compare permit costs across locations or project types, with sources and effective dates. Ask for a quote for larger comparisons.', 'Which places or projects are you considering?']
   };
   const requested = params.get('service');
   const topic = params.get('topic');
@@ -69,9 +74,8 @@
   // Only the month of the fictional dashboard is carried across. The buyer can edit or clear it.
   const month=/^#shop-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.exec(location.hash || '');
   if (service.value==='dashboard' && month && !message.value) {
-    message.value='I’d like an Excel dashboard like the planetarium example ('+month[1]+'), with monthly sales by product and changes from the previous month. ';
+    message.value='I’m interested in a dashboard like the planetarium example ('+month[1]+'). ';
   }
-  const fixed = ['dashboard','pricing','research','infographic'];
   const outputs = [...form.querySelectorAll('[name="output"]')];
   const combo = get('combinations');
   const note = get('combination-note');
@@ -110,20 +114,21 @@
     192:'Turn conflicting public sources into a briefing that explains where they disagree.',
     3: 'Trace a spike in your dashboard back to the rows that explain it.',
     5: 'Pair a price model with a source table so you can check every assumption before changing a price.',
-    6: 'See the extra sales a discount would require alongside the volume you actually sell.',
+    6: 'Use a dashboard to compare actual performance with the assumptions behind a pricing plan.',
     9: 'Give readers a one-page finding and the source table they need to verify it.',
     10: 'Keep the full dashboard for exploring trends and a one-page visual for the decision meeting.',
     12: 'Show where two choices break even on a single page, then adjust the assumptions in the model.',
     7: 'Use the source table to check today’s results in the dashboard and test a different scenario in the model.',
     11: 'Follow one figure from its source row through a dashboard to the chart you share.',
     13: 'Document each assumption, compare scenarios and give decision makers a one-page summary.',
-    14: 'Compare actual sales with the volume a price change would require, then share the gap in a single chart.',
+    14: 'Use a chart to show how a change in the assumptions affects your target.',
     15: 'Connect the source figures to current performance, test a change and share the decision in one visual.'
   };
   const websiteTopics = new Set(['snapshot','sizing','pdfinventory','sizingdetails','pdfinventorydetails']);
   const messageRequired = key => key !== 'report' && !websiteTopics.has(key);
   function showScope() {
     const key = service.value;
+    const item = catalog.get(key);
     const [terms, description, hint] = options[key] || options.other;
     combo.hidden = key !== 'other';
     if (combo.hidden) combo.open = false;
@@ -131,9 +136,10 @@
     const chosen = outputs.filter(box => box.checked);
     const pair = outputs.reduce((result, box, i) => box.checked && chosen.indexOf(box) < 2 ? result | (1 << i) : result, 0);
     const idea = combinations[mask] || combinations[pair];
-    note.textContent = idea ? idea + ' We’ll confirm fit and quote your full request by email.' : intro;
+    note.textContent = idea ? 'One possibility · ' + idea + ' We’ll quote your idea by email.' : intro;
     get('project-terms').hidden = !messageRequired(key);
-    get('budget-field').hidden = !['other', 'partner', 'pdf'].includes(key) && terms !== 'Written quote';
+    get('budget-field').hidden = Boolean(item?.packageScope && item.price !== null) ||
+      (!['other', 'partner', 'pdf'].includes(key) && terms !== 'Written quote');
     get('brief-hint').hidden = key !== 'other';
     combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;
@@ -147,13 +153,21 @@
     scope.replaceChildren();
     scope.hidden = !terms;
     if (!terms) return;
-    const title = document.createElement('strong');
-    title.textContent = fixed.includes(key) ? terms + ' · Prices in USD' : terms;
-    scope.append(title,description);
-    if (fixed.includes(key)) {
+    if (item?.packageScope) {
+      // Keep the quote open to the buyer’s own brief. The named package is optional.
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'What the US$' + item.packagePrice + ' package includes';
+      const contents = document.createElement('p');
+      contents.textContent = item.packageScope;
       const timing = document.createElement('p');
-      timing.textContent = 'Timing starts after payment and receipt of agreed inputs. Includes one layout or label revision.';
-      scope.append(timing);
+      timing.textContent = item.packageTiming;
+      details.append(summary, contents, timing);
+      scope.append(description, details);
+    } else {
+      const title = document.createElement('strong');
+      title.textContent = terms;
+      scope.append(title,description);
     }
   }
   form.addEventListener('change', e => {
