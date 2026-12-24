@@ -1,6 +1,21 @@
 /* The picture and the controls are a single shop display. */
 #top .hero-copy h1 {font-style:normal;color:#0a242d;line-height:1.02;letter-spacing:-.046em;animation:none}
-#top .hero-copy .lede {animation:none;max-width:40ch}
+#top .hero-copy .lede {animation:none;max-width:28.8em}
+/* Use the compact cut only in narrow columns. Keep wrapping available at larger text sizes. */
+@font-face {
+  font-family:"Barlow Condensed";
+  src:url("/assets/fonts/barlow-condensed-bold.woff2") format("woff2");
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+}
+@media (max-width:492px), (min-width:821px) and (max-width:999px) {
+  #top .hero-copy .lede strong {
+    font-family:"Barlow Condensed","Arial Narrow",var(--sans);
+    font-size:clamp(.875rem,calc(5vw - .125rem),1.125rem);
+    letter-spacing:-.015em;
+  }
+}
 #top .motion-rate {display:inline-flex;align-items:center;gap:.52rem;min-height:44px;color:#12615d;font:600 .93rem/1.35 var(--sans);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;margin-top:14px}
 #top .motion-rate svg {flex:none}
 #top .motion-rate:hover {color:#782416}
