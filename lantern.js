@@ -128,12 +128,17 @@
     const move=(el,value)=>el.setAttribute('transform',value);
     const {sin,cos}=Math;
     let target=0,theta=0;
+    const shelf=root.closest('#request');
+    const rows=Array.from(shelf.querySelectorAll('li a'));
+    const highlight=selected=>rows.forEach((el,i)=>el.classList.toggle('now-showing',selected===i));
+    highlight(target);
     let mix=scenes.map((_,i)=>i?0:1), lastMix=mix.slice(),since=0,marker=0;
     return (time,focus)=>{
       const index=focus??[4,0,1,2,3][Math.floor(time/3.6)%5];
       if(index!==target){
         since=time;
         target=index;
+        highlight(index);
         lastMix=mix.slice();
         marker=theta;
       }

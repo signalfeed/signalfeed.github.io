@@ -25,12 +25,12 @@
 .film-switch:focus-visible {outline:2px solid white;outline-offset:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
 /* A film projector illuminates the selected service. Text and prices stay still. */
 #request {background:#0a212a;color:#faf6e9;position:relative;isolation:isolate}
-#request>.wrap {display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(38px,6vw,98px);align-items:center;padding-block:clamp(38px,4.6vw,70px)}
+#request>.wrap {display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(38px,6vw,98px);align-items:center;padding-block:clamp(26px,3vw,48px)}
 #request h2 {color:#fff8ec;margin-bottom:12px}
 #request p {color:#cedee2;font:400 1rem/1.55 var(--sans);max-width:48ch}
 #request p a {color:white;display:inline;text-decoration-thickness:1px;text-decoration-color:#82dcc8;text-underline-offset:.26em}
 #request p a:hover {text-decoration-thickness:2px}
-#request .projection {position:relative;margin:16px -1.4% -4px;isolation:isolate}
+#request .projection {position:relative;margin:0 -1.4% clamp(18px,2.3vw,33px);isolation:isolate}
 #request .projection svg {display:block;width:100%;overflow:visible;height:auto}
 .projection .film-switch {top:auto;bottom:-15px;right:-2px}
 .projection .film-switch::before {background:#0a212a}
@@ -58,7 +58,7 @@
 @media(min-width:761px) and (max-width:990px) {#request>.wrap{gap:32px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}#request li a small{display:block;margin:2px 0 0}}
 @media(max-width:760px){
   #request>.wrap {grid-template-columns:1fr;gap:32px}
-  #request .projection {max-width:510px;margin:12px auto 0}
+  #request .projection {max-width:510px;margin:0 auto 24px}
   #request li a {min-height:53px}
   #request .request-note a {font-size:.9rem}
 }
@@ -222,3 +222,20 @@
  .sf-landing [data-reveal]{opacity:1!important;transform:none!important}
  .evidence-scene svg *, .sf-landing [data-reveal] * {animation:none!important}
 }
+
+#request li a.now-showing svg{color:#ffd080}
+#request li a.now-showing:not(:hover,:focus-visible)::before {transform:scaleX(1);opacity:.44;height:1px}
+#request li a:is(:hover,:focus-visible) svg {color:#aff6db}
+#request .projection {max-width:615px}
+#request .projection .film-switch {bottom:-11px}
+@media(min-width:761px){
+ #request>.wrap{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:clamp(32px,5.4vw,78px)}
+ #request>.wrap>div:first-child {align-self:center}
+ #request h2 {font-size:clamp(2.15rem,3.6vw,3.3rem)}
+}
+@media(max-width:760px){
+ #request>.wrap{gap:23px;padding-top:20px}
+ #request .projection{max-width:485px}
+ #request .projection .film-switch {right:-5px;bottom:-15px}
+}
+#work-in-motion .preview {pointer-events:none}

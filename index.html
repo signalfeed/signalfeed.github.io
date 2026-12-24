@@ -142,8 +142,8 @@
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=1">
-<link rel="stylesheet" href="screening.css?v=1">
-<script defer src="lantern.js?v=1"></script>
+<link rel="stylesheet" href="screening.css?v=2">
+<script defer src="lantern.js?v=2"></script>
 <script defer src="vignettes.js?v=1"></script>
 <script defer src="screening.js?v=1"></script>
 <script defer src="shop-art.js?v=1"></script>
@@ -269,6 +269,36 @@
     </div>
   </section>
 
+  <section id="request" aria-labelledby="request-title" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <div class="projection" hidden>
+          <div data-lantern aria-hidden="true"></div>
+          <button type="button" class="film-switch" data-film="projector" hidden>Play projector preview</button>
+        </div>
+        <h2 id="request-title">Project pricing</h2>
+        <p>Have something else in mind? <a class="request-other" href="request.html?service=other">Describe it in your own words</a>. We’ll email a quote or questions within two business days.</p>
+      </div>
+      <div>
+        <div class="price-key"><span>Choose a service</span><span>USD</span></div>
+        <ul>
+          <li><a href="request.html?service=dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
+          <li><a href="request.html?service=pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
+          <li><a href="request.html?service=research"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Market research brief</span><strong>$125</strong></a></li>
+          <li><a href="request.html?service=infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
+          <li><a href="#animation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></svg><span>Short animation <small>Wide + vertical</small></span><strong>$125</strong></a></li>
+        </ul>
+        <div class="request-note">
+          <a class="request-other" href="request.html?service=other&amp;topic=deck">Slide decks</a>
+          <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
+          <a class="request-other" href="request.html?mode=operations">Automation</a>
+          <a class="request-other" href="request.html?service=other&amp;topic=customweb">Websites and tools</a>
+          <small>Confidential project? Start with a description. Use public links only and leave out sensitive details.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="work-in-motion" aria-labelledby="motion-heading">
     <div class="wrap">
       <header>
@@ -300,36 +330,6 @@
           </a>
           <button type="button" class="film-switch" data-film="Driftleaf" hidden>Play Driftleaf preview</button>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="request" aria-labelledby="request-title" tabindex="-1">
-    <div class="wrap">
-      <div>
-        <h2 id="request-title">Project pricing</h2>
-        <p>Have something else in mind? <a class="request-other" href="request.html?service=other">Describe it in your own words</a>. We’ll email a quote or questions within two business days.</p>
-        <div class="projection" hidden>
-          <div data-lantern aria-hidden="true"></div>
-          <button type="button" class="film-switch" data-film="projector" hidden>Play projector preview</button>
-        </div>
-      </div>
-      <div>
-        <div class="price-key"><span>Choose a service</span><span>USD</span></div>
-        <ul>
-          <li><a href="request.html?service=dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
-          <li><a href="request.html?service=pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
-          <li><a href="request.html?service=research"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Market research brief</span><strong>$125</strong></a></li>
-          <li><a href="request.html?service=infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
-          <li><a href="#animation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></svg><span>Short animation <small>Wide + vertical</small></span><strong>$125</strong></a></li>
-        </ul>
-        <div class="request-note">
-          <a class="request-other" href="request.html?service=other&amp;topic=deck">Slide decks</a>
-          <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
-          <a class="request-other" href="request.html?mode=operations">Automation</a>
-          <a class="request-other" href="request.html?service=other&amp;topic=customweb">Websites and tools</a>
-          <small>Confidential project? Start with a description. Use public links only and leave out sensitive details.</small>
-        </div>
       </div>
     </div>
   </section>

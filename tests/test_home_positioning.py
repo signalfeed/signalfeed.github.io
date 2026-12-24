@@ -55,6 +55,9 @@ class HomePositioningTest(unittest.TestCase):
                 relative = 'assets/studio/loops/' + slug + '.' + ext
                 self.assertIn(attr + '="' + relative + '"', HOME)
                 self.assertGreater((ROOT / relative).stat().st_size, 1000)
+        self.assertLess(HOME.index('<section id="request"'), HOME.index('<section id="work-in-motion"'))
+        self.assertLess(HOME.index('<div class="projection"'), HOME.index('<h2 id="request-title">'))
+        self.assertIn('Data doesn’t have to be boring.', HOME)
         self.assertEqual(HOME.count('class="film-switch"'), 4)
         self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
         self.assertEqual(HOME.count('class="evidence-art"'), 3)
@@ -144,7 +147,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('gap: 0.25rem 0.75rem;', rule)
 
     def test_mars_pitch_and_direct_service_selection(self):
-        hero = HOME.split('<section class="hero"',1)[1].split('<section id="work-in-motion"',1)[0]
+        hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
         for link in ('preflight.html', 'pdf-backlog-sizing.html', 'remediation-partners.html'):
             self.assertIn(f'href="{link}"', HOME)
             self.assertNotIn(f'href="{link}"', hero)
