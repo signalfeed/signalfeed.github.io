@@ -9,18 +9,18 @@
   // Each chapter has an editorial focus, a counterpoint and a payoff.
   // All headline numbers and comparisons still use the same workbook rows.
   const chapters=[
-    [1, 'Eight atlases sold, one shy of the top spot.', 'Prints led with nine. Globes earned the most.', 'The first 29 items set our baseline.'],
-    [3, 'Ten extra prints made up 91% of the gain.', 'Four more maps, one fewer atlas.', 'Revenue grew 38% in a month.'],
-    [1, 'A three-way tie. Atlases, maps and globes sold 12 each.', 'Five extra globes brought in $245.', 'The first month over $1,000.'],
-    [3, 'Print sales fell from 18 to just six.', 'One extra atlas was the only gain.', 'Sales stayed just above $1,000.'],
-    [2, 'Maps led with 14 sold, yet earned just $126.', 'Six globes brought in more than twice that.', 'Two more items sold, but revenue fell.'],
-    [0, 'Eight extra globes kept June ahead.', 'Print sales fell from 13 to just two.', 'Nine fewer items sold, yet revenue rose.'],
-    [2, '20 maps sold, their best month all year.', 'Nine extra atlases couldn’t cover six fewer globes.', 'Six more items sold for less money.'],
-    [3, 'Prints jumped from two sold to 13.', 'Globes gained $196. Maps lost $63.', 'The biggest monthly gain of the year.'],
-    [1, 'Seven fewer atlases sold after a record 19.', 'Prints and maps fell. Globes held steady.', 'Sales slipped back below $1,000.'],
-    [0, 'Two fewer globes cost the shop $98 in sales.', 'Maps and atlases gained $34. Prints lost $49.', 'Sales fell for a second month.'],
-    [2, 'Map sales jumped from five to 19.', 'Six more globes brought in $294.', 'The first month above $1,300.'],
-    [3, 'Six extra prints made up 75% of the gain.', 'Globes and atlases tied at 17 each.', 'The year closed on its best month.']
+    [1, 'Eight atlases sold, one shy of the top spot.', 'Prints led with nine. Globes earned the most.', 'Track units and sales separately.'],
+    [3, 'Ten extra prints made up 91% of the gain.', 'Four more maps, one fewer atlas.', 'Prints drove nearly all the growth.'],
+    [1, 'A three-way tie. Atlases, maps and globes sold 12 each.', 'Five extra globes brought in $245.', 'Same units, different sales. Check the mix.'],
+    [3, 'Print sales fell from 18 to just six.', 'One extra atlas was the only gain.', 'Check why print sales slowed.'],
+    [2, 'Maps led with 14 sold, yet earned just $126.', 'Six globes brought in more than twice that.', 'More items, less money. Check the mix.'],
+    [0, 'Eight extra globes kept June ahead.', 'Print sales fell from 13 to just two.', 'Nine fewer items sold. Globes lifted sales.'],
+    [2, '20 maps sold, their best month all year.', 'Nine extra atlases couldn’t cover six fewer globes.', 'Six more items, less revenue per item.'],
+    [3, 'Prints jumped from two sold to 13.', 'Globes gained $196. Maps lost $63.', 'Prints led the year’s biggest rebound.'],
+    [1, 'Seven fewer atlases sold after a record 19.', 'Prints and maps fell. Globes held steady.', 'Globe sales held. Check the other lines.'],
+    [0, 'Two fewer globes cost the shop $98 in sales.', 'Maps and atlases gained $34. Prints lost $49.', 'Map gains couldn’t offset fewer globes.'],
+    [2, 'Map sales jumped from five to 19.', 'Six more globes brought in $294.', 'Globes earned more. Maps led in units.'],
+    [3, 'Print sales grew from eight to 14.', 'Globes and atlases tied at 17 each.', 'Prints drove 75% of the final gain.']
   ];
   window.sfShopFocus=month=>chapters[month][0];
   function scenes({rows,products,months},month,p) {

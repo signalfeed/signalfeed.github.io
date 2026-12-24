@@ -7,6 +7,7 @@ window.sfWork = Object.freeze({
   "rent": "The rent puzzle · Animated explainer",
   "alder-row": "Alder Row · Vertical video",
   "heron-song": "Heron Song · Event identity",
+  "driftleaf": "Driftleaf · Packaging & advertising",
   "sales": "Planetarium shop · Sales dashboard",
   "sunday-squeeze": "Sunday Squeeze · Campaign design",
   "kitewake": "Kitewake Ferries · Annual report",

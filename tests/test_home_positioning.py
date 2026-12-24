@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
-STAR = "Your information, made useful."
-MESSY = "Bring us the messy version."
-SUBHEAD = "We turn notes, sketches and data into animations, websites, presentations and dashboards."
+STAR = "Bring life to your work."
+OPENING = "Insights you can see at a glance."
+SUBHEAD = "Tell us what you want to show. We’ll turn your notes, sketches or data into a custom animation, website, presentation or dashboard."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -32,25 +32,46 @@ class HomePositioningTest(unittest.TestCase):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
         self.assertEqual(plain(h1), STAR)
 
-    def test_hero_highlight_is_useful(self):
+    def test_hero_highlight_is_work(self):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
-        self.assertIn('made <span class="mark">useful.</span>', h1)
+        self.assertIn('your <span class="mark">work.</span>', h1)
         self.assertNotIn("<em>", h1)
         self.assertNotIn("messy", h1.lower())
 
-    def test_messy_line_leads_the_lede_in_bold_without_a_highlight(self):
+    def test_opening_line_leads_the_lede_in_bold_without_a_highlight(self):
         lede = re.search(r'<p class="lede">(.*?)</p>', HOME, re.S).group(1)
-        self.assertTrue(lede.startswith(f'<strong>{MESSY}</strong>'), lede[:80])
+        self.assertTrue(lede.startswith(f'<strong>{OPENING}</strong>'), lede[:80])
         self.assertNotIn('class="mark"', lede)
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
-        self.assertTrue(plain(lede).startswith(f"{MESSY} {SUBHEAD}"))
+        self.assertTrue(plain(lede).startswith(f"{OPENING} {SUBHEAD}"))
         self.assertIn(SUBHEAD, HOME)
-        self.assertLessEqual(len(plain(lede).split()), 21)
+        self.assertLessEqual(len(plain(lede).split()), 30)
+
+    def test_living_home_has_pauses_and_real_static_fallbacks(self):
+        # A poster and ordinary links keep all three cases usable without JS.
+        for slug in ['alder-row', 'heron-song', 'driftleaf']:
+            self.assertIn('href="/work/' + slug + '/"', HOME)
+            for attr, ext in [('poster', 'webp'), ('data-loop', 'mp4')]:
+                relative = 'assets/studio/loops/' + slug + '.' + ext
+                self.assertIn(attr + '="' + relative + '"', HOME)
+                self.assertGreater((ROOT / relative).stat().st_size, 1000)
+        self.assertEqual(HOME.count('class="film-switch"'), 4)
+        self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
+        self.assertEqual(HOME.count('class="evidence-art"'), 3)
+        self.assertIn('Describe it in your own words', HOME)
+        self.assertIn('Check what sold before you restock.', HOME)
+        self.assertIn('Match invoices by ID before you pay.', HOME)
+        self.assertIn('One cent more per unit would cost $100 on an order of 10,000.', HOME)
+        self.assertIn('OR-142</span><i></i><strong>−$350', HOME)
+        self.assertIn('OR-143</span><i></i><strong>+$350', HOME)
+        self.assertIn('Net difference for these two</span><b>$0', HOME)
 
     def test_positioning_and_specialist_routes(self):
         primary, footer = HOME.split('<footer class="foot">', 1)
         self.assertNotRegex(plain(primary.split('<body', 1)[1]), r'(?i)\b(?:pdf remediation|pdf accessibility|pdf workbench)\b')
-        self.assertIn('15-second animation · $495 estimate', plain(primary))
+        self.assertIn('See the work in motion', plain(primary))
+        self.assertNotIn('$495', plain(primary))
+        self.assertIn('Two silent MP4s, one wide and one vertical', plain(primary))
         self.assertIn('topic=motion', primary)
         self.assertIn('href="#request">Project pricing', primary)
         self.assertIn('id="request"', primary)
@@ -93,7 +114,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('A public link to a text-based PDF', HOME)
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>',services),
-                         ['Analysis and reporting','Presentations and design','Illustrated animation','Websites and custom tools'])
+                         ['Analysis and reporting','Presentations and design','Short animation','Websites and custom tools'])
         self.assertIn('one table of up to 50 values in the same unit', services)
         self.assertIn('editable financial model, a dashboard or a research brief with sources', services)
         self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', HOME)
@@ -115,7 +136,7 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
-        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('By quote', 'Full deck'), ('$495', 'Estimate in USD'), ('By quote', 'Web project')])
+        self.assertEqual(labels, [('$75', 'Excel dashboard'), ('By quote', 'Full deck'), ('$125', 'Both formats'), ('By quote', 'Web project')])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
         self.assertIn('display: flex;', rule)
@@ -123,7 +144,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('gap: 0.25rem 0.75rem;', rule)
 
     def test_mars_pitch_and_direct_service_selection(self):
-        hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
+        hero = HOME.split('<section class="hero"',1)[1].split('<section id="work-in-motion"',1)[0]
         for link in ('preflight.html', 'pdf-backlog-sizing.html', 'remediation-partners.html'):
             self.assertIn(f'href="{link}"', HOME)
             self.assertNotIn(f'href="{link}"', hero)
@@ -145,7 +166,7 @@ class HomePositioningTest(unittest.TestCase):
     def test_no_share_card_carries_the_messy_headline(self):
         cards = sorted((ROOT / "assets/og").glob("*.svg"))
         self.assertTrue(cards, "no og card sources found")
-        hits = [c.name for c in cards if MESSY.lower() in c.read_text(encoding="utf-8").lower()]
+        hits = [c.name for c in cards if OPENING.lower() in c.read_text(encoding="utf-8").lower()]
         self.assertEqual(hits, [], "og card source still headlines the messy line: " + ", ".join(hits))
 
     def test_result_standard_on_home_and_preflight(self):

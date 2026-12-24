@@ -37,57 +37,6 @@
 <script src="/analytics.js?v=84c305d7" defer></script>
 <style>
   /* Project choices open the existing written intake without collecting any answers here. */
-  #request { background: var(--ink); color: var(--paper-light); }
-  #request .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 24px clamp(32px, 5vw, 72px);
-    align-items: start;
-    padding-block: clamp(32px, 4vw, 52px);
-  }
-  #request .eyebrow, #request a svg, #request .request-other { color: var(--signal); }
-  #request h2 { font-size: 36px; font-size: clamp(2rem, 3.3vw, 2.875rem); margin: 12px 0; }
-  #request p:not(.eyebrow) { color: #d1d9df; font-size: 1rem; line-height: 1.5; max-width: 46ch; }
-  #request ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  #request li a {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px;
-    height: 100%;
-    padding: 16px 12px;
-    border-radius: 4px;
-    border: 1px solid #758691;
-    text-decoration: none;
-    font: 600 1rem/1.35 var(--sans);
-    overflow-wrap: anywhere;
-  }
-  #request li strong { white-space: nowrap; color: var(--signal); }
-  #request li a:is(:hover, :focus-visible) strong { color: inherit; }
-  #request li a:is(:hover, :focus-visible) { background: var(--signal); border-color: var(--signal); color: var(--ink); }
-  #request li a:is(:hover, :focus-visible) svg { color: inherit; }
-  #request a:focus-visible { outline-color: var(--signal); }
-  #request .request-other { display: inline-block; padding: 12px 0; text-underline-offset: 4px; font-size: .9375rem; }
-  #request .request-other:hover { color: var(--paper-light); }
-  #request p .request-other { display: inline; font-size: inherit; padding: 0; }
-  #request .request-note {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    align-items: center;
-    gap: 0 12px;
-    margin-top: 10px;
-  }
-  #request .request-note a { justify-self: start; }
-  #request .request-note small { grid-column: 1 / -1; margin-top: 6px; font-size: .875rem; color: #d1d9df; }
-  @media (max-width: 60rem) {
-    #request .wrap { grid-template-columns: minmax(0, 1fr); }
-    #request p:not(.eyebrow) { max-width: 64ch; }
-  }
-  @media (max-width: 34rem) {
-    #request ul { grid-template-columns: minmax(0, 1fr); }
-    #request li a { padding: 12px 14px; }
-    #request .request-note a { padding-block: 10px; }
-  }
   .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,.93fr);gap:clamp(24px,4vw,64px);padding-block:clamp(24px,3vw,46px)}
   .hero-stage {padding:0;min-height:0}
   .hero h1{font-size:clamp(2.7rem,4.85vw,4.45rem)}
@@ -193,8 +142,12 @@
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=1">
+<link rel="stylesheet" href="screening.css?v=1">
+<script defer src="lantern.js?v=1"></script>
+<script defer src="vignettes.js?v=1"></script>
+<script defer src="screening.js?v=1"></script>
 <script defer src="shop-art.js?v=1"></script>
-<script defer src="shop-story.js?v=1"></script>
+<script defer src="shop-story.js?v=2"></script>
 <script defer src="shop-sheet.js?v=3"></script>
 <style>
 .hero-file-note {max-width:49ch; margin:12px 0 0; color:#435a60; font-size:.86rem; line-height:1.45;}
@@ -242,14 +195,14 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title">Your information,<br> made <span class="mark">useful.</span></h1>
-        <p class="lede"><strong>Bring us the messy version.</strong> We turn notes, sketches and data into animations, websites, presentations and dashboards.</p>
+        <h1 id="hero-title">Bring life to<br> your <span class="mark">work.</span></h1>
+        <p class="lede"><strong>Insights you can see at a glance.</strong> Tell us what you want to show. We’ll turn your notes, sketches or data into a custom animation, website, presentation or dashboard.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="request.html?mode=services">Choose services</a>
         </div>
         <p class="hero-file-note">Get a written quote and delivery date before you pay.</p>
-        <a href="#animation" class="motion-rate"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></g></svg>15-second animation · $495 estimate</a>
+        <a href="#work-in-motion" class="motion-rate"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21"><g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></g></svg>See the work in motion</a>
       </div>
       <div class="hero-stage">
         <section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">
@@ -316,22 +269,61 @@
     </div>
   </section>
 
+  <section id="work-in-motion" aria-labelledby="motion-heading">
+    <div class="wrap">
+      <header>
+        <div><h2 id="motion-heading">Work in motion</h2><p>Three fictional projects</p></div>
+        <a class="link-arrow" href="/work/">Full portfolio <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="filmstrip">
+        <article class="short">
+          <a href="/work/alder-row/">
+            <video class="preview" width="720" height="540" muted loop playsinline preload="none" poster="assets/studio/loops/alder-row.webp" data-loop="assets/studio/loops/alder-row.mp4" aria-hidden="true"></video>
+            <h3>Alder Row <span aria-hidden="true">↗</span></h3>
+            <p>A table for two opens up for six.</p>
+          </a>
+          <button type="button" class="film-switch" data-film="Alder Row" hidden>Play Alder Row preview</button>
+        </article>
+        <article class="short">
+          <a href="/work/heron-song/">
+            <video class="preview" width="720" height="540" muted loop playsinline preload="none" poster="assets/studio/loops/heron-song.webp" data-loop="assets/studio/loops/heron-song.mp4" aria-hidden="true"></video>
+            <h3>Heron Song <span aria-hidden="true">↗</span></h3>
+            <p>Follow the bird from ticket to stage.</p>
+          </a>
+          <button type="button" class="film-switch" data-film="Heron Song" hidden>Play Heron Song preview</button>
+        </article>
+        <article class="short">
+          <a href="/work/driftleaf/">
+            <video class="preview" width="720" height="540" muted loop playsinline preload="none" poster="assets/studio/loops/driftleaf.webp" data-loop="assets/studio/loops/driftleaf.mp4" aria-hidden="true"></video>
+            <h3>Driftleaf <span aria-hidden="true">↗</span></h3>
+            <p>Two scents share a sunset.</p>
+          </a>
+          <button type="button" class="film-switch" data-film="Driftleaf" hidden>Play Driftleaf preview</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="request" aria-labelledby="request-title" tabindex="-1">
     <div class="wrap">
       <div>
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Prices in USD</p>
         <h2 id="request-title">Project pricing</h2>
-        <p>Choose a service or <a class="request-other" href="request.html?service=other">describe your project</a>. We’ll email a quote or questions within two business days.</p>
+        <p>Have something else in mind? <a class="request-other" href="request.html?service=other">Describe it in your own words</a>. We’ll email a quote or questions within two business days.</p>
+        <div class="projection" hidden>
+          <div data-lantern aria-hidden="true"></div>
+          <button type="button" class="film-switch" data-film="projector" hidden>Play projector preview</button>
+        </div>
       </div>
       <div>
+        <div class="price-key"><span>Choose a service</span><span>USD</span></div>
         <ul>
           <li><a href="request.html?service=dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
           <li><a href="request.html?service=pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
           <li><a href="request.html?service=research"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Market research brief</span><strong>$125</strong></a></li>
           <li><a href="request.html?service=infographic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/></svg><span>Data infographic</span><strong>$65</strong></a></li>
+          <li><a href="#animation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 9 2 5l18-3 1 4zM7 4l4 3M14 3l4 3"/></svg><span>Short animation <small>Wide + vertical</small></span><strong>$125</strong></a></li>
         </ul>
         <div class="request-note">
-          <a class="request-other" href="#animation">15-second animation · $495 estimate</a>
           <a class="request-other" href="request.html?service=other&amp;topic=deck">Slide decks</a>
           <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
           <a class="request-other" href="request.html?mode=operations">Automation</a>
@@ -347,7 +339,7 @@
       <header class="section-head">
         <div>
           <p class="sec-index">01 — Examples</p>
-          <h2 id="evidence-title">What changed, and why?</h2>
+          <h2 id="evidence-title">Data doesn’t have to be boring.</h2>
         </div>
         <a class="link-arrow" href="/work/">See the portfolio <span aria-hidden="true">↗</span></a>
       </header>
@@ -356,21 +348,21 @@
           <img class="evidence-art" src="assets/brand/moon.svg" width="720" height="280" alt="" loading="lazy">
           <p class="stat-kicker">May to June · Fictional shop · AUD</p>
           <p class="stat-num">+$37</p>
-          <p class="stat-copy">Moon globe sales rose $392. Sales across the rest of the shop fell $355.</p>
+          <p class="stat-copy">Globe sales rose $392. Everything else fell $355. <strong>Check what sold before you restock.</strong></p>
           <a class="link-arrow" href="#signal-demo">Compare months ↗</a>
         </div>
         <div class="stat">
           <img class="evidence-art" src="assets/brand/price.svg" width="720" height="280" alt="" loading="lazy">
           <p class="stat-kicker">Supplier prices · Example</p>
           <p class="stat-num">+$0.01</p>
-          <p class="stat-copy">One price rose from $20.19 to $20.20. Another fell from $45 to $41.</p>
+          <p class="stat-copy">One cent more per unit would cost $100 on an order of 10,000. <strong>Compare the cost of the whole order.</strong></p>
           <a class="link-arrow" href="assets/studio/price-changes.html">Compare price lists ↗</a>
         </div>
         <div class="stat">
           <img class="evidence-art" src="assets/brand/documents.svg" width="720" height="280" alt="" loading="lazy">
           <p class="stat-kicker">Invoice review · Example</p>
           <p class="stat-num">6<span> flagged IDs</span></p>
-          <p class="stat-copy">The totals matched. The workbook still caught missing invoices, duplicates and two $350 errors.</p>
+          <p class="stat-copy">Two $350 errors canceled out. <strong>Match invoices by ID before you pay.</strong></p>
           <a class="link-arrow" href="invoice-comparison.html">Open the workbook example ↗</a>
         </div>
       </div>
@@ -420,7 +412,7 @@
             <span class="service-num">01</span>
             <div class="service-body">
               <h3>Analysis and reporting</h3>
-              <p>Find your break-even point or catch errors in a stack of invoices. Get an editable financial model, a dashboard or a research brief with sources.</p>
+              <p>See how many sales would cover a discount or which invoices need a second look. Get an editable financial model, a dashboard or a research brief with sources.</p>
               <p class="service-example"><a href="invoice-comparison.html">Find two hidden $350 errors <span aria-hidden="true">↗</span></a></p>
               <p class="service-detail">We can build with sample rows so customer records stay with you.</p>
             </div>
@@ -449,13 +441,13 @@
           <article class="service" id="animation">
             <span class="service-num">03</span>
             <div class="service-body">
-              <h3>Illustrated animation</h3>
-              <p>Show how a room changes, a product works or a number adds up. Get a silent 15-second MP4 for your website or social feed.</p>
-              <p class="service-example"><a href="work/alder-row/">Watch a table for two become dinner for six <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">One illustrated scene, one format and one written revision. Allow about a week after payment and approval of the brief and materials. Interactive websites are quoted separately.</p>
+              <h3>Short animation</h3>
+              <p>Bring a sketch, a few figures or finished artwork. We’ll shape the story, write the on-screen copy and animate one idea in up to 15 seconds.</p>
+              <p class="service-example"><a href="work/alder-row/">See a custom illustration for Alder Row <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">Two silent MP4s, one wide and one vertical, plus a cover still and one round of written changes. Allow about a week after payment and approval of the brief and materials. Custom illustration and interactive sites are quoted separately.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>$495</strong> <span>Estimate in USD</span></span>
+              <span class="service-price"><strong>$125</strong> <span>Both formats</span></span>
               <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=motion">Request an animation <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -484,10 +476,16 @@
     <div class="wrap">
       <header class="section-head">
         <div>
-          <p class="sec-index">03 — A project in detail</p>
-          <h2 id="how-title">What the totals missed.</h2>
+          <p class="sec-index">03 — Invoice comparison</p>
+          <h2 id="how-title">How a $350 error disappeared.</h2>
           <p class="section-intro">The supplier’s statement and the ledger each total $17,951.53. In this <a href="invoice-comparison.html">fictional example</a>, six invoice IDs still need a closer look.</p>
         </div>
+        <figure class="ledger-plot">
+          <figcaption>Ledger minus supplier</figcaption>
+          <div class="ledger-track"><span>OR-142</span><i></i><strong>−$350</strong></div>
+          <div class="ledger-track"><span>OR-143</span><i></i><strong>+$350</strong></div>
+          <div class="ledger-sum"><span>Net difference for these two</span><b>$0</b></div>
+        </figure>
       </header>
 
       <ol class="steps">
@@ -509,7 +507,7 @@
         <li class="step">
           <span class="step-num" aria-hidden="true">04</span>
           <h3>The workbook</h3>
-          <p>Filter the flagged entries. Replace the sample rows to run the comparison again next month.</p>
+          <p><a href="invoice-comparison.html">Try the sample workbook</a> and filter the flagged entries. Replace the rows to run it again.</p>
         </li>
       </ol>
     </div>
@@ -583,7 +581,7 @@
       <header class="section-head">
         <div>
           <p class="sec-index">06 — Guides</p>
-          <h2 id="guides-title">Plain-English guides, with sources.</h2>
+          <h2 id="guides-title">Check the numbers yourself.</h2>
           <p class="section-intro">Compare pay ranges, check a permit fee or trace a supplier’s price change.</p>
         </div>
         <a class="link-arrow" href="https://signalfeed.dev/guides.html">All guides <span aria-hidden="true">↗</span></a>
@@ -591,16 +589,19 @@
 
       <div class="guide-grid">
         <a class="guide" href="public-sector-pay-ranges-by-job-title.html">
+          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M22 18H260M22 42H260M22 66H260" stroke="#bbc9c2"/><path class="ink" pathLength="1" d="M66 18H197 M39 42H162 M103 66H222" stroke="#0d6666" stroke-width="7"/><g class="pin" fill="#f5ae43" stroke="#102938" stroke-width="2.7"><circle cx="147" cy="18" r="7"/><circle cx="82" cy="42" r="7"/><circle cx="191" cy="66" r="7"/></g></svg>
           <span class="guide-cat">Research</span>
           <h3>Public-sector pay ranges by job title</h3>
           <span class="guide-arrow" aria-hidden="true">Compare pay ranges ↗</span>
         </a>
         <a class="guide" href="building-permit-fees-by-city.html">
+          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M13 70V44L42 24L71 44V70M167 70V35L207 15L248 35V70" fill="#cfdfd8"/><path class="ink" pathLength="1" d="M4 70H275M12 70V45l30-21 29 21v25M71 45H94V14H147V70M106 25H114M127 25H135M106 37H114M127 37H135M106 49H114M127 49H135M167 70V35L207 15L248 35V70M174 35H242M182 44V64M198 44V64M216 44V64M232 44V64" fill="none" stroke="#143b4a" stroke-width="3"/><g class="pin" fill="#e78d32"><path d="M35 70V51H49V70Z"/><circle cx="207" cy="26" r="4"/></g></svg>
           <span class="guide-cat">Cost comparison</span>
           <h3>Building permit fees by city</h3>
           <span class="guide-arrow" aria-hidden="true">Look up fees ↗</span>
         </a>
         <a class="guide" href="assets/studio/price-changes.html">
+          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g stroke="#9bbcb8" stroke-dasharray="2 5"><path d="M141 6V78M27 20H255M27 42H255M27 64H255"/></g><path class="ink" pathLength="1" d="M141 20H217M141 42H156M141 64H44" stroke="#166464" stroke-width="6"/><g class="pin" stroke="#153c47" stroke-width="2.5"><circle cx="217" cy="20" r="7" fill="#fcb849"/><circle cx="156" cy="42" r="7" fill="#fcb849"/><circle cx="44" cy="64" r="7" fill="#76dcca"/></g></svg>
           <span class="guide-cat">Worked example</span>
           <h3>Which supplier prices changed?</h3>
           <span class="guide-arrow" aria-hidden="true">See the comparison ↗</span>
@@ -612,12 +613,12 @@
   <!-- CTA -->
   <section class="cta" id="contact" aria-labelledby="cta-title">
     <svg class="cta-wave" viewBox="0 0 900 300" fill="none" aria-hidden="true" focusable="false">
-      <path d="M0 278C160 93 567 300 901 5" stroke="currentColor" stroke-width="2"/>
-      <path d="M28 299C221 122 589 345 910 30" stroke="currentColor" stroke-width="2" opacity=".5"/>
+      <path pathLength="1" d="M0 278C160 93 567 300 901 5" stroke="currentColor" stroke-width="2"/>
+      <path pathLength="1" d="M28 299C221 122 589 345 910 30" stroke="currentColor" stroke-width="2" opacity=".5"/>
     </svg>
     <div class="wrap cta-grid">
       <div>
-        <p class="cta-label">Start here</p>
+        <p class="cta-label">Bring us the messy version.</p>
         <p class="cta-line" id="cta-title"><a href="request.html">What are you working on?</a></p>
       </div>
       <div class="cta-actions">

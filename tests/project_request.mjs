@@ -13,7 +13,8 @@ const home = read('index.html');
 assert.match(html, /id="request-consent" required/);
 assert(home.includes('href="request.html?mode=services">Choose services'));
 // Pricing is a navigation jump only. Both project buttons must open the form.
-const [header, body] = home.split('</header>');
+const header = home.split('</header>',1)[0];
+const body = home.slice(header.length + '</header>'.length);
 assert.equal((header.match(/href="#request">Project pricing/g) || []).length, 2);
 assert(body.includes('<section id="request"'));
 assert(!body.includes('href="#request"'));
@@ -25,7 +26,7 @@ const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
 const writtenTopics = {
-  motion: ['Illustrated animation', /US\$495 for a silent 15-second MP4/, /see change/],
+  motion: ['Short animation', /US\$125 for one idea animated in up to 15 seconds/, /see change/],
   customweb: ['Website or custom tool', /pages, features and checks/, /visitors/],
   design: ['Report or visual design', /product catalog/, /audience/],
   deck: ['PowerPoint slide deck', /slide count/, /audience/],
@@ -215,8 +216,9 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
     assert.equal(terms.textContent,'Written quote');
     assert.match(description,scopeCheck);
     if (topic==='motion') {
-      assert.match(description,/^Estimate of US[$]495/);
-      assert.match(description,/Interactive websites are quoted separately/);
+      assert.match(description,/two silent MP4s .wide and vertical./);
+      assert.match(description,/cover still and one round of written changes/);
+      assert.match(description,/Custom illustration and interactive websites are quoted separately/);
     } else assert.doesNotMatch(description,/[$]|USD ?[0-9]/);
     assert.match(a.controls.message.placeholder,hintCheck);
     assert.match(a.controls.message.placeholder,/deadline/);

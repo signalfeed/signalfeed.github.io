@@ -121,7 +121,7 @@
     "id": "heron-song",
     "name": "Heron Song",
     "kind": "Event identity",
-    "tags": "brand print",
+    "tags": "brand motion",
     "teaser": "One bird leads the way to the stage.",
     "story": "A riverside festival needs a recognizable image at every scale. The heron first appears on the announcement, then turns into a landmark on a direction sign.",
     "detail": "Look at the ticket on the last page. The perforation falls past the illustration, so the guest keeps the entire scene when the stub comes off.",
@@ -130,10 +130,42 @@
     "topic": "design",
     "action": "View the identity · PDF",
     "target": "/work/media/heron.pdf",
-    "related": "sunday-squeeze narrows",
+    "related": "driftleaf sunday-squeeze",
     "second": "heron2.webp",
     "caption": "The same heron appears on a phone and a sign pointing to the main stage.",
-    "description": "A heron guides festival guests from a phone invitation to the stage. See the illustrated identity on a sign and a ticket designed to keep."
+    "description": "A heron guides festival guests from a phone invitation to the stage. See the illustrated identity on a sign and a ticket designed to keep.",
+    "film": "/assets/studio/loops/heron-song.mp4",
+    "poster": "/assets/studio/loops/heron-song.webp",
+    "length": "6.4 seconds · Silent",
+    "frame": [
+      720,
+      540
+    ]
+  },
+  {
+    "id": "driftleaf",
+    "name": "Driftleaf",
+    "kind": "Packaging & advertising",
+    "tags": "brand motion",
+    "teaser": "What does a scent look like?",
+    "story": "Sea linen gets a tuft of beach grass. Citrus peel gets a fruiting branch. On both packs, the scent name sits below a setting sun so shoppers can tell them apart even without colour.",
+    "detail": "In the ads, the packs disappear. The same landscapes carry the scents into a wardrobe, pairing a sea breeze with shirts and a citrus grove with knits.",
+    "image": "/assets/studio/loops/driftleaf.webp",
+    "alt": "Two Driftleaf sachets. Blue waves for Sea linen and a warm citrus grove for Citrus peel.",
+    "topic": "design",
+    "action": "Compare the packs and ads · PDF",
+    "target": "/work/media/driftleaf.pdf",
+    "related": "sunnow heron-song",
+    "film": "/assets/studio/loops/driftleaf.mp4",
+    "poster": "/assets/studio/loops/driftleaf.webp",
+    "length": "6 seconds · Silent",
+    "second": "driftleaf-ads.webp",
+    "caption": "Two ads pair a sea breeze with shirts and a citrus grove with knits.",
+    "description": "An illustrated fragrance label becomes an ad. See how two Driftleaf scents stay recognizable when the packaging disappears. A fictional design study.",
+    "frame": [
+      720,
+      540
+    ]
   },
   {
     "id": "sales",

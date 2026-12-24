@@ -3,7 +3,7 @@
   const items = [
     ['dashboard','Sales dashboard',75,'Filter one clean table by month and region in Excel. Up to 300 rows, four products and four regions in one year and currency.','5 calendar days','Reports and slides'],
     ['monthly','Monthly Excel reporting',null,'See what changed since last month in a reusable Excel report. Start with one report and request the next only when needed.','One report first · no subscription','Reports and slides'],
-    ['motion','Illustrated animation',null,'Get a silent 15-second MP4. The US$495 estimate covers one illustrated scene, one format and one written revision. Interactive sites are quoted separately.','About a week after payment and approved materials','Reports and slides'],
+    ['motion','Short animation',null,'US$125 for one idea animated in up to 15 seconds. On-screen copy, two silent MP4s (wide and vertical), a cover still and one round of written changes. Custom illustration and interactive sites are quoted separately.','About a week after payment and approval of the brief and materials','Reports and slides'],
     ['presentation','PowerPoint slide deck',null,'Turn your notes and figures into editable slides for a specific audience. Tell us the decision, slide count and deadline.','Timing by scope','Reports and slides'],
     ['research','Market research brief',125,'Compare up to five published figures in a sourced Excel table and a two-page brief. We confirm the sources first.','7 calendar days','Reports and slides'],
     ['infographic','One-page infographic',65,'Turn up to 50 values in one unit into an editable presentation page, a PDF and a high-resolution image.','4 calendar days','Reports and slides'],
