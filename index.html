@@ -40,7 +40,8 @@
   /* Project choices open the existing written intake without collecting any answers here. */
   .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,.93fr);gap:clamp(24px,4vw,64px);padding-block:clamp(24px,3vw,46px)}
   .hero-stage {padding:0;min-height:0}
-  .hero h1{font-size:clamp(2.7rem,4.85vw,4.45rem)}
+  /* Keep “information” inside its column when a reader enlarges text. */
+  .hero h1{font-size:clamp(min(2.7rem,8vw),4.85vw,4.45rem);overflow-wrap:anywhere}
   .hero .lede{margin-bottom:22px;font-size:clamp(1rem,1.55vw,1.15625rem)}
   .hero .lede strong{letter-spacing:-.01em}
   .hero-cta .btn{white-space:nowrap}
@@ -65,7 +66,7 @@
   .hero .eyebrow-text span{position:relative}
   .hero .eyebrow-text span+span::before{content:"·";position:absolute;left:-1.2em}
   #evidence .stat-copy{font-size:1rem;margin:.6rem 0}
-  #evidence .stat .link-arrow{font-size:.78rem;min-height:44px;align-items:center}
+  #evidence .stat .link-arrow{font-size:.78rem;min-height:44px;align-items:center;max-width:100%;white-space:normal}
   #evidence .stat-num{font-size:clamp(2.6rem,5vw,4.4rem)}
   .site-head .head-cta{font-size:.875rem;letter-spacing:-.015em}
   @media(min-width:561px) and (max-width:660px){.site-head .head-cta{font-size:.8rem;padding-inline:10px}.site-head .head-inner{gap:10px}}
@@ -117,7 +118,7 @@
     @keyframes bar-in{from{transform:scaleY(.04);opacity:.25}to{transform:scaleY(1);opacity:1}}
   }
   @media(max-width:820px){.shop{max-width:100%}}
-  @media(max-width:560px){.hero-cta .btn{font-size:.91rem}.shop{border-radius:16px;--pad:15px}.hero-grid{gap:10px}.hero h1{font-size:clamp(2rem,10.6vw,3.2rem)}.shop table{font-size:.82rem}.shop .shop-key{font-size:.8rem}.shop [data-chart] button{font-size:.675rem}}
+  @media(max-width:560px){.hero-cta .btn{font-size:.91rem}.shop{border-radius:16px;--pad:15px}.hero-grid{gap:10px}.sf-landing .hero h1{font-size:clamp(min(2rem,16.5vw),10.6vw,3.2rem)}.shop table{font-size:.82rem}.shop .shop-key{font-size:.8rem}.shop [data-chart] button{font-size:.675rem}}
   @media(max-width:365px){.hero-cta .arrow{display:none}.hero-cta .btn{font-size:.82rem;padding:9px 7px}.shop{--pad:11px}.shop table,.shop thead th{font-size:.75rem}.shop [data-chart] button{font-size:.595rem}.shop .sky h2{font-size:.65rem}}
   @media(forced-colors:active){.shop [data-chart] button[aria-pressed=true]{outline:2px solid Highlight}.shop [data-chart] button i{border:1px solid ButtonText}.shop [data-chart] button b{background:Highlight;forced-color-adjust:none}}
 
@@ -423,21 +424,6 @@
           <article class="service">
             <span class="service-num">01</span>
             <div class="service-body">
-              <h3>Market research</h3>
-              <p>How big is the market you’re considering? Get up to five published figures for one question, with sources, dates and definitions.</p>
-              <p class="service-example"><a href="data-studio.html#research">Compare five scenarios for electricity use <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">An Excel table and a two-page brief with a chart. We confirm source availability first.</p>
-            </div>
-            <div class="service-buy">
-              <span class="service-price"><strong>$125</strong> <span>Research brief</span></span>
-              <a class="btn btn-primary service-action" href="request.html?service=research">Request a research brief <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="service">
-            <span class="service-num">02</span>
-            <div class="service-body">
               <h3>Data analysis</h3>
               <p>Which products drove sales? Where did spending run over budget? We’ll explain what changed and give you the figures behind it.</p>
               <p class="service-example"><a href="invoice-comparison.html">Find two hidden $350 errors <span aria-hidden="true">↗</span></a></p>
@@ -451,7 +437,7 @@
         </li>
         <li>
           <article class="service">
-            <span class="service-num">03</span>
+            <span class="service-num">02</span>
             <div class="service-body">
               <h3>Strategy, planning and pricing</h3>
               <p>How many extra orders would cover a discount? Compare your options in an editable model and see which assumptions change the decision.</p>
@@ -466,7 +452,7 @@
         </li>
         <li>
           <article class="service">
-            <span class="service-num">04</span>
+            <span class="service-num">03</span>
             <div class="service-body">
               <h3>Business processes and automation</h3>
               <p>Where do orders get held up? Map the steps, spot repeated work and give the next person a clear handoff.</p>
@@ -481,22 +467,22 @@
         </li>
         <li>
           <article class="service">
-            <span class="service-num">05</span>
+            <span class="service-num">04</span>
             <div class="service-body">
-              <h3>Presentations and design</h3>
-              <p>Turn a draft into a pitch deck, an annual report or a product catalog. We match your brand and check the figures against your source material.</p>
-              <p class="service-example"><a href="request.html?service=other&amp;topic=deck&amp;example=slides">See a supplier update in one slide <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail"><a href="request.html?service=infographic">One editable data slide for $65</a> covers one table of up to 50 values in the same unit.</p>
+              <h3>Websites and custom tools</h3>
+              <p>Give visitors a way to browse a collection, compare options or estimate a cost. We build mobile-friendly websites, interactive prototypes and calculators.</p>
+              <p class="service-example"><a href="listen/after-dark/">Explore a working podcast website <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">Bring an existing site or start with an idea for a new one.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>By quote</strong> <span>Full deck</span></span>
-              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=deck">Request a slide deck <span aria-hidden="true">&#8599;</span></a>
+              <span class="service-price"><strong>By quote</strong> <span>Web project</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=customweb">Describe your project <span aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
         </li>
         <li>
           <article class="service" id="animation">
-            <span class="service-num">06</span>
+            <span class="service-num">05</span>
             <div class="service-body">
               <h3>Short animation</h3>
               <p>Bring your data and ideas to life. We’ll shape the story, write the on-screen copy and animate one idea in up to 15 seconds.</p>
@@ -511,16 +497,31 @@
         </li>
         <li>
           <article class="service">
-            <span class="service-num">07</span>
+            <span class="service-num">06</span>
             <div class="service-body">
-              <h3>Websites and custom tools</h3>
-              <p>Give visitors a way to browse a collection, compare options or estimate a cost. We build mobile-friendly websites, interactive prototypes and calculators.</p>
-              <p class="service-example"><a href="listen/after-dark/">Explore a working podcast website <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Bring an existing site or start with an idea for a new one.</p>
+              <h3>Presentations and design</h3>
+              <p>Turn a draft into a pitch deck, an annual report or a product catalog. We match your brand and check the figures against your source material.</p>
+              <p class="service-example"><a href="request.html?service=other&amp;topic=deck&amp;example=slides">See a supplier update in one slide <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail"><a href="request.html?service=infographic">One editable data slide for $65</a> covers one table of up to 50 values in the same unit.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>By quote</strong> <span>Web project</span></span>
-              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=customweb">Describe your project <span aria-hidden="true">&#8599;</span></a>
+              <span class="service-price"><strong>By quote</strong> <span>Full deck</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=deck">Request a slide deck <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="service">
+            <span class="service-num">07</span>
+            <div class="service-body">
+              <h3>Market research</h3>
+              <p>How big is the market you’re considering? Get up to five published figures for one question, with sources, dates and definitions.</p>
+              <p class="service-example"><a href="data-studio.html#research">Compare five scenarios for electricity use <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">An Excel table and a two-page brief with a chart. We confirm source availability first.</p>
+            </div>
+            <div class="service-buy">
+              <span class="service-price"><strong>$125</strong> <span>Research brief</span></span>
+              <a class="btn btn-primary service-action" href="request.html?service=research">Request a research brief <span aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
         </li>

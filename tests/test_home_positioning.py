@@ -144,9 +144,12 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('What we can do for you', HOME)
         self.assertIn('A public link to a text-based PDF', HOME)
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
-        self.assertEqual(re.findall(r'<h3>(.*?)</h3>',services),
-                         ['Market research','Data analysis','Strategy, planning and pricing',
-                          'Business processes and automation','Presentations and design','Short animation','Websites and custom tools'])
+        self.assertEqual(re.findall(r'<h3>(.*?)</h3>', services), [
+            'Data analysis', 'Strategy, planning and pricing', 'Business processes and automation',
+            'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research',
+        ])
+        self.assertEqual(re.findall(r'<span class="service-num">([0-9]+)</span>', services),
+                         [f'{i:02d}' for i in range(1, 8)])
         self.assertIn('one table of up to 50 values in the same unit', services)
         self.assertIn('editable financial model', services)
         self.assertIn('sources, dates and definitions', services)
@@ -175,9 +178,9 @@ class HomePositioningTest(unittest.TestCase):
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
         self.assertEqual(labels, [
-            ('$125', 'Research brief'), ('By quote', 'Custom analysis'),
-            ('By quote', 'Business planning'), ('By quote', 'Process improvement'),
-            ('By quote', 'Full deck'), ('$125', 'Both formats'), ('By quote', 'Web project')
+            ('By quote', 'Custom analysis'), ('By quote', 'Business planning'),
+            ('By quote', 'Process improvement'), ('By quote', 'Web project'),
+            ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief')
         ])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
