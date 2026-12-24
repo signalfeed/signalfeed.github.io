@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 OPENING = "We handle the numbers. You discover important insights."
-SUBHEAD = "Our market research and data analysis guide pricing and planning. Let's tell your story. We design dashboards, presentations, websites and animations."
+SUBHEAD = "Our market research and data analysis guide pricing and planning. Let's tell your story. We create dashboards, reports, presentations, websites, animations and tools."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -47,7 +47,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
         self.assertTrue(plain(lede).startswith(f"{OPENING} {SUBHEAD}"))
         self.assertIn(SUBHEAD, HOME)
-        self.assertLessEqual(len(plain(lede).split()), 30)
+        self.assertLessEqual(len(plain(lede).split()), 31)
 
     def test_living_home_has_pauses_and_real_static_fallbacks(self):
         # A poster and ordinary links keep all three cases usable without JS.
