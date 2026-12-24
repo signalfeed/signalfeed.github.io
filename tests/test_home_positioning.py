@@ -12,7 +12,7 @@ HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
-OPENING = "We handle the numbers. You Discover important insights."
+OPENING = "We handle the numbers. You discover important insights."
 SUBHEAD = "Our market research and data analysis guide pricing and planning. Let's tell your story. We design dashboards, presentations, websites and animations."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
@@ -42,7 +42,7 @@ class HomePositioningTest(unittest.TestCase):
         opening = re.match(r"<strong>(.*?)</strong>", lede)
         self.assertIsNotNone(opening)
         self.assertEqual(plain(opening.group(1)), OPENING)
-        self.assertIn("numbers. <br>You Discover", opening.group(1))
+        self.assertIn("numbers. <br>You discover", opening.group(1))
         self.assertNotIn('class="mark"', lede)
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
         self.assertTrue(plain(lede).startswith(f"{OPENING} {SUBHEAD}"))
