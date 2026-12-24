@@ -24,8 +24,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
-<link rel="stylesheet" href="styles.css?v=e5f4e4a8">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css?v=27f43642">
+<script>
+  document.documentElement.classList.add('js');
+  // Honor bookmarks to the former homepage sections.
+  function openMovedSection() {
+    if (location.hash === '#how') location.replace('invoice-comparison.html');
+    if (location.hash === '#guides') location.replace('guides.html');
+    if (location.hash === '#tools') location.replace('offerings.html#tools');
+    if (location.hash === '#home-planner') location.replace('request.html?service=other&topic=inventory&example=inventory');
+  }
+  openMovedSection();
+  window.addEventListener('hashchange', openMovedSection);
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"SignalFeed","url":"https://signalfeed.dev/","description":"SignalFeed offers market research, data analysis, business strategy, planning, pricing and process improvement, as well as design, animation and web development."}
 </script>
@@ -140,14 +151,12 @@
   #services .service :is(p,h3){overflow-wrap:anywhere}
   @media(max-width:560px){#services .service{gap:5px 10px;grid-template-columns:25px minmax(0,1fr)}#services .service-buy{margin-top:9px}}
 </style>
-<link rel="stylesheet" href="inventory-demo.css?v=5321f264">
-<script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=2">
-<link rel="stylesheet" href="screening.css?v=4">
+<link rel="stylesheet" href="screening.css?v=5">
 <script defer src="lantern.js?v=2"></script>
 <script defer src="vignettes.js?v=2"></script>
-<script defer src="screening.js?v=2"></script>
+<script defer src="screening.js?v=3"></script>
 <script defer src="shop-art.js?v=1"></script>
 <script defer src="shop-story.js?v=2"></script>
 <script defer src="shop-sheet.js?v=4"></script>
@@ -172,8 +181,8 @@
       <a href="/work/">Portfolio</a>
       <a href="#services">What we do</a>
       <a href="#scope">Project terms</a>
-      <a href="#tools">Tools</a>
-      <a href="#guides">Guides</a>
+      <a href="offerings.html#tools">Tools</a>
+      <a href="guides.html">Guides</a>
     </nav>
     <a class="btn btn-primary head-cta" href="#request">Project pricing <span class="arrow" aria-hidden="true">↓</span></a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
@@ -184,8 +193,8 @@
     <a href="/work/">Portfolio</a>
     <a href="#services">What we do</a>
     <a href="#scope">Project terms</a>
-    <a href="#tools">Tools</a>
-    <a href="#guides">Guides</a>
+    <a href="offerings.html#tools">Tools</a>
+    <a href="guides.html">Guides</a>
     <a href="#request">Project pricing</a>
     <a href="request.html?mode=operations">Spreadsheets and automation</a>
   </nav>
@@ -444,8 +453,8 @@
             <span class="service-num">03</span>
             <div class="service-body">
               <h3>Business processes and automation</h3>
-              <p>Where do orders get held up? Map the steps, spot repeated work and give the next person a clear handoff.</p>
-              <p class="service-example"><a href="#home-planner">Try the inventory reorder planner <span aria-hidden="true">↗</span></a></p>
+              <p>Which orders need attention today? We’ll map the steps, flag delays and show who needs to act next.</p>
+              <p class="service-example"><a href="request.html?service=other&amp;topic=inventory&amp;example=inventory">See when to reorder stock <span aria-hidden="true">↗</span></a></p>
               <p class="service-detail">Ask for a process map, a checklist or <a href="request.html?mode=operations">spreadsheet automation</a>.</p>
             </div>
             <div class="service-buy">
@@ -518,137 +527,12 @@
     </div>
   </section>
 
-  <!-- Worked example -->
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="sec-index">03 — Invoice comparison</p>
-          <h2 id="how-title">How a $350 error disappeared.</h2>
-          <p class="section-intro">The supplier’s statement and the ledger each total $17,951.53. In this <a href="invoice-comparison.html">fictional example</a>, six invoice IDs still need a closer look.</p>
-        </div>
-        <figure class="ledger-plot">
-          <figcaption>Ledger minus supplier</figcaption>
-          <button type="button" class="film-switch" data-film="invoice balance" hidden>Play invoice balance preview</button>
-          <svg class="book-scale" viewBox="0 0 540 266" aria-hidden="true" focusable="false" fill="none">
-            <defs>
-              <linearGradient id="brass-h"><stop stop-color="#955122"/><stop offset=".1" stop-color="#e89b42"/><stop offset=".25" stop-color="#fff1ae"/><stop offset=".48" stop-color="#cc8137"/><stop offset=".71" stop-color="#fff0ab"/><stop offset=".91" stop-color="#f3af54"/><stop offset="1" stop-color="#9b5329"/></linearGradient>
-              <linearGradient id="brass-v" x2="0" y2="1"><stop stop-color="#fff4b5"/><stop offset=".4" stop-color="#e4a956"/><stop offset=".84" stop-color="#ad612a"/><stop offset="1" stop-color="#713416"/></linearGradient>
-              <linearGradient id="jade-v" x2="0" y2="1"><stop stop-color="#39777a"/><stop offset=".65" stop-color="#163e47"/><stop offset="1" stop-color="#0d2632"/></linearGradient>
-              <linearGradient id="parchment" x2=".35" y2="1"><stop stop-color="#fffbed"/><stop offset="1" stop-color="#eedcbb"/></linearGradient>
-              <path id="bal-star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9Z"/>
-              <g id="brass-hanger">
-                <path d="M-73 140L0 5 73 140" stroke="#ffe5a2" stroke-width="2"/>
-                <path d="M-70 140L0 5 70 140" stroke="#ecad59" stroke-opacity=".42"/>
-                <circle r="7.5" fill="#12313b" stroke="url(#brass-h)" stroke-width="4"/>
-                <circle r="2.2" fill="#ffdd87"/>
-              </g>
-              <g id="brass-pan">
-                <path d="M-79 138C-70 177 70 177 79 138Z" fill="url(#jade-v)" stroke="#f0b464" stroke-width="2"/>
-                <path d="M-74 145Q0 178 74 145M-58 153Q0 172 58 153" stroke="#e8cf88" stroke-opacity=".6"/>
-                <rect x="-82" y="135" width="164" height="8" rx="4" fill="url(#brass-v)"/>
-                <rect x="-21" y="163" width="42" height="6" rx="3" fill="url(#brass-h)"/>
-                <path d="M-5 169Q-6 174 0 180Q6 174 5 169" fill="url(#brass-h)"/>
-              </g>
-              <g id="bill-paper">
-                <path d="M-47 0H28L47 19V94L40 88 33 94 26 88 19 94 12 88 5 94-2 88-9 94-16 88-23 94-30 88-37 94-47 88Z" fill="url(#parchment)"/>
-                <path d="M28 0L47 19 28 20Z" fill="#dbb889"/>
-                <path d="M-32 18H3M-32 28H17M-32 38H-8" stroke="#557376" stroke-width="4" stroke-linecap="round"/>
-                <path d="M-32 49H32" stroke="#7b937f" stroke-width="2" stroke-dasharray="3 3"/>
-              </g>
-            </defs>
-            <g stroke="#95cfc6" opacity=".34">
-              <path d="M14 198 Q269 -122 526 198" stroke-dasharray="2 7"/>
-              <path d="M47 215Q270 -79 493 215M199 238H341"/>
-              <circle cx="270" cy="121" r="103" stroke-dasharray="1.2 7"/>
-            </g>
-            <ellipse cx="270" cy="251" rx="127" ry="9" fill="#001923" opacity=".69"/>
-            <path d="M270 42C255 50 267 141 257 192Q253 219 218 232H322Q287 219 283 192C273 141 285 50 270 42Z" fill="url(#brass-h)" stroke="#b27032" stroke-width="2"/>
-            <rect x="254" y="98" width="32" height="10" rx="5" fill="url(#brass-v)"/>
-            <path d="M253 187H287L292 198H248Z" fill="url(#jade-v)" stroke="#ffce79" stroke-width="2"/>
-            <path d="M196 244 211 227H329L344 244Z" fill="url(#jade-v)" stroke="#ffce79" stroke-width="2"/>
-            <rect x="189" y="243" width="162" height="8" rx="4" fill="url(#brass-h)"/>
-            <g transform="translate(270 59)">
-              <g class="scale-arm">
-                <path d="M-168 0C-121-23-59 8 0-12C59 8 121-23 168 0C137-3 79 3 0 7C-79 3-137-3-168 0Z" fill="url(#brass-v)" stroke="#ffcf75" stroke-width="2"/>
-                <path d="M-154 4Q-84 24 0 7Q84 24 154 4" stroke="#d6a058" stroke-width="2.3"/>
-                <path d="M0-45 6-5H-6Z" fill="#ffb85b" stroke="#feecaa"/>
-                <g transform="translate(-166 0)">
-                  <g class="scale-cradle">
-                    <use href="#brass-hanger"/>
-                    <g transform="translate(0 47)">
-                      <g class="book-slip shortage">
-                        <use href="#bill-paper"/>
-                        <circle cx="28" cy="34" r="10.5" fill="#ad4027"/>
-                        <path d="M23 34h10" stroke="#fffdf1" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M-32 64H32M-32 71H14" stroke="#b2492b" stroke-width="5"/>
-                      </g>
-                    </g>
-                    <use href="#brass-pan"/>
-                  </g>
-                </g>
-                <g transform="translate(166 0)">
-                  <g class="scale-cradle">
-                    <use href="#brass-hanger"/>
-                    <g transform="translate(0 47)">
-                      <g class="book-slip credit">
-                        <use href="#bill-paper"/>
-                        <circle cx="28" cy="34" r="10.5" fill="#007969"/>
-                        <path d="M23 34h10M28 29V39" stroke="#fffdf1" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M-32 64H32M-32 71H14" stroke="#0b8069" stroke-width="5"/>
-                      </g>
-                    </g>
-                    <use href="#brass-pan"/>
-                  </g>
-                </g>
-              </g>
-              <circle r="23" fill="url(#brass-h)" stroke="#ffce70" stroke-width="2"/>
-              <circle r="17" fill="#163946" stroke="#563724" stroke-width="2"/>
-              <path d="M-7-3H7M-7 4H7" stroke="#f8d689" stroke-width="3.5" stroke-linecap="round"/>
-              <circle class="scale-settled" r="26" stroke="#8be7d2" stroke-width="2" opacity="0"/>
-            </g>
-            <g fill="#ffdb90">
-              <use transform="translate(45 85)" href="#bal-star"/><use transform="translate(194 130) scale(.74)" href="#bal-star"/>
-              <use transform="translate(492 62) scale(1.2)" href="#bal-star"/><use transform="translate(342 152) scale(.72)" href="#bal-star"/>
-            </g>
-          </svg>
-          <div class="ledger-track"><span>OR-142</span><i></i><strong>−$350</strong></div>
-          <div class="ledger-track"><span>OR-143</span><i></i><strong>+$350</strong></div>
-          <div class="ledger-sum"><span>Net difference for these two</span><b>$0</b></div>
-        </figure>
-      </header>
-
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num" aria-hidden="true">01</span>
-          <h3>The question</h3>
-          <p>Do the invoices on the supplier’s statement match the ones in the ledger?</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">02</span>
-          <h3>The comparison</h3>
-          <p>The workbook matches invoice IDs and flags missing entries, duplicates and differences in amount.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">03</span>
-          <h3>The finding</h3>
-          <p>The ledger is $350 short on one invoice and $350 over on another. The errors cancel out.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">04</span>
-          <h3>The workbook</h3>
-          <p><a href="invoice-comparison.html">Try the sample workbook</a> and filter the flagged entries. Replace the rows to run it again.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
   <!-- Standard -->
-  <section class="section section-tint" id="scope" aria-labelledby="scope-title">
+  <section class="section" id="scope" aria-labelledby="scope-title">
     <div class="wrap">
       <header class="section-head">
         <div>
-          <p class="sec-index">04 — Project terms</p>
+          <p class="sec-index">03 — Project terms</p>
           <h2 id="scope-title">What to expect.</h2>
           <p class="section-intro">Your written quote covers what you’ll receive, the fixed price, the delivery date and how we’ll check the result.</p>
         </div>
@@ -675,98 +559,6 @@
             <li><span class="dash" aria-hidden="true"></span>Medical and student records, government IDs and banking credentials</li>
           </ul>
         </div>
-      </div>
-
-      <div class="promise">
-        <svg class="promise-seal" viewBox="0 0 190 132" aria-hidden="true" focusable="false" fill="none">
-          <defs>
-            <linearGradient id="seal-wood" x2="1" y2=".15"><stop stop-color="#102e38"/><stop offset=".34" stop-color="#428581"/><stop offset=".48" stop-color="#226261"/><stop offset="1" stop-color="#08222e"/></linearGradient>
-            <linearGradient id="seal-base" x2="0" y2="1"><stop stop-color="#ffdb83"/><stop offset=".55" stop-color="#cf8840"/><stop offset="1" stop-color="#8c4816"/></linearGradient>
-          </defs>
-          <ellipse cx="91" cy="116" rx="79" ry="6.5" fill="#09242e" opacity=".1"/>
-          <g transform="rotate(-8 72 83)">
-            <rect x="23" y="35" width="87" height="81" rx="4" stroke="#0a3842" stroke-width="1.7" fill="#ffc45f"/>
-            <path d="M25 22H94L109 37V107H25Z" fill="#fffbee" stroke="#102e37" stroke-width="2"/>
-            <path d="M94 22V37H109" fill="#d9c59d" stroke="#102e37" stroke-width="1.8"/>
-            <path d="M37 39H73" stroke="#102e37" stroke-width="5"/>
-            <path d="M37 51H85M37 59H91M37 67H65" stroke="#658789" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M37 92H66" stroke="#b28053" stroke-width="2"/>
-            <g class="promise-print">
-              <circle cx="91" cy="85" r="17" fill="#d6f2de" stroke="#0d625e" stroke-width="2.3"/>
-              <circle cx="91" cy="85" r="13.5" stroke="#0d625e" stroke-dasharray="1 2.5"/>
-              <path d="m83 85 6 5 10-11" stroke="#0d625e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-          </g>
-          <g class="seal-handle">
-            <path d="M135 71C138 61 136 51 127 37C115 17 162 17 153 37Q143 54 147 71Z" fill="url(#seal-wood)" stroke="#102e37" stroke-width="2"/>
-            <ellipse cx="140" cy="27" rx="14" ry="5.8" fill="#21484b" stroke="#0c2630" stroke-width="2"/>
-            <path d="M127 36Q140 42 153 36M134 56H147" stroke="#f8bb56" stroke-width="2"/>
-            <path d="M120 76C126 58 157 57 162 76Z" fill="url(#seal-wood)" stroke="#102e37" stroke-width="2"/>
-            <rect x="116" y="72" width="50" height="14" rx="3" fill="url(#seal-base)" stroke="#102e37" stroke-width="1.8"/>
-            <path d="M119 86h44v4h-44z" fill="#102e37"/><path d="M121 76H160" stroke="#fff3be" stroke-width="2"/>
-          </g>
-          <g class="seal-sparks" stroke="#ae4d24" stroke-width="2.5" stroke-linecap="round"><path d="m110 95 6 2m-10 4 5 5m-12-1 2 5"/><path d="m19 37-8-5m10-1-3-9"/></g>
-        </svg>
-        <div>
-          <h3 class="promise-line">If a promised check fails</h3>
-          <p class="promise-note">We’ll correct the work or issue a full refund minus processing fees.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tools -->
-  <section class="section tool-band" id="tools" aria-labelledby="tools-title">
-    <div class="wrap tool-grid">
-      <div>
-        <p class="sec-index">05 — Interactive tool</p>
-        <h2 id="tools-title">When will stock run out?</h2>
-        <p class="section-intro">A shop has 84 bottles and sells 10 a day. Will they last if delivery takes nine days instead of six?</p>
-        <p class="section-intro">Move either slider to see the shortfall and how many cases to order.</p>
-        <a class="btn btn-primary" href="request.html?service=other&amp;topic=inventory">Request a reorder report <span class="arrow" aria-hidden="true">↗</span></a>
-        <div class="tool-more">
-          <a href="request.html?service=other&amp;topic=inventory&amp;example=inventory"><span class="tool-name">Reorder planner</span><span class="tool-desc">Open the full example</span></a>
-          <a href="request.html?example=sales"><span class="tool-name">Sales dashboard</span><span class="tool-desc">Filter by month and region</span></a>
-          <a href="benchmarking.html"><span class="tool-name">Quote comparison</span><span class="tool-desc">Compare a quote · $149</span></a>
-        </div>
-      </div>
-      <div id="home-planner">
-        <p class="section-intro">At 10 bottles a day, the shop has 24 left after six days. By day nine, demand exceeds stock by six bottles.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Guides -->
-  <section class="section" id="guides" aria-labelledby="guides-title">
-    <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="sec-index">06 — Guides</p>
-          <h2 id="guides-title">Check the numbers yourself.</h2>
-          <p class="section-intro">Compare pay ranges, check a permit fee or trace a supplier’s price change.</p>
-        </div>
-        <a class="link-arrow" href="https://signalfeed.dev/guides.html">All guides <span aria-hidden="true">↗</span></a>
-      </header>
-
-      <div class="guide-grid">
-        <a class="guide" href="public-sector-pay-ranges-by-job-title.html">
-          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M22 18H260M22 42H260M22 66H260" stroke="#bbc9c2"/><path class="ink" pathLength="1" d="M66 18H197 M39 42H162 M103 66H222" stroke="#0d6666" stroke-width="7"/><g class="pin" fill="#f5ae43" stroke="#102938" stroke-width="2.7"><circle cx="147" cy="18" r="7"/><circle cx="82" cy="42" r="7"/><circle cx="191" cy="66" r="7"/></g></svg>
-          <span class="guide-cat">Research</span>
-          <h3>Public-sector pay ranges by job title</h3>
-          <span class="guide-arrow" aria-hidden="true">Compare pay ranges ↗</span>
-        </a>
-        <a class="guide" href="building-permit-fees-by-city.html">
-          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M13 70V44L42 24L71 44V70M167 70V35L207 15L248 35V70" fill="#cfdfd8"/><path class="ink" pathLength="1" d="M4 70H275M12 70V45l30-21 29 21v25M71 45H94V14H147V70M106 25H114M127 25H135M106 37H114M127 37H135M106 49H114M127 49H135M167 70V35L207 15L248 35V70M174 35H242M182 44V64M198 44V64M216 44V64M232 44V64" fill="none" stroke="#143b4a" stroke-width="3"/><g class="pin" fill="#e78d32"><path d="M35 70V51H49V70Z"/><circle cx="207" cy="26" r="4"/></g></svg>
-          <span class="guide-cat">Cost comparison</span>
-          <h3>Building permit fees by city</h3>
-          <span class="guide-arrow" aria-hidden="true">Look up fees ↗</span>
-        </a>
-        <a class="guide" href="assets/studio/price-changes.html">
-          <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g stroke="#9bbcb8" stroke-dasharray="2 5"><path d="M141 6V78M27 20H255M27 42H255M27 64H255"/></g><path class="ink" pathLength="1" d="M141 20H217M141 42H156M141 64H44" stroke="#166464" stroke-width="6"/><g class="pin" stroke="#153c47" stroke-width="2.5"><circle cx="217" cy="20" r="7" fill="#fcb849"/><circle cx="156" cy="42" r="7" fill="#fcb849"/><circle cx="44" cy="64" r="7" fill="#76dcca"/></g></svg>
-          <span class="guide-cat">Worked example</span>
-          <h3>Which supplier prices changed?</h3>
-          <span class="guide-arrow" aria-hidden="true">See the comparison ↗</span>
-        </a>
       </div>
     </div>
   </section>
@@ -812,14 +604,14 @@
         <h2>What we do</h2>
         <a href="#services">Services</a>
         <a href="data-studio.html?view=examples">Research and data analysis</a>
-        <a href="#tools">Tools</a>
+        <a href="offerings.html#tools">Tools</a>
         <a href="request.html?service=other&amp;topic=deck">Presentations</a>
       </nav>
       <nav class="foot-col" aria-label="Explore">
         <h2>Explore</h2>
         <a href="https://signalfeed.dev/offerings.html">All offerings</a>
         <a href="/work/">Portfolio</a>
-        <a href="#guides">Guides</a>
+        <a href="guides.html">Guides</a>
         <a href="https://signalfeed.dev/data/">City data</a>
       </nav>
       <nav class="foot-col" aria-label="Contact">
@@ -869,11 +661,6 @@
 <p class="footer-note">Site analytics: Cloudflare Web Analytics (no cookies) and Google Analytics 4 (cookies). <a href="/privacy.html">Privacy and opt-out</a>.</p>
 </footer>
 
-<script src="app.js?v=4"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.sfInventoryDemo) window.sfInventoryDemo(document.getElementById('home-planner'));
-  });
-</script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

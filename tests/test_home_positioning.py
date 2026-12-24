@@ -65,12 +65,26 @@ class HomePositioningTest(unittest.TestCase):
         self.assertLess(HOME.index('<section id="request"'), HOME.index('<section id="work-in-motion"'))
         self.assertLess(HOME.index('<div class="projection"'), HOME.index('<h2 id="request-title">'))
         self.assertIn('Data doesn’t have to be boring.', HOME)
-        self.assertEqual(HOME.count('class="film-switch"'), 5)
+        self.assertEqual(HOME.count('class="film-switch"'), 4)
         self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
         self.assertIn('Describe it in your own words', HOME)
-        self.assertIn('OR-142</span><i></i><strong>−$350', HOME)
-        self.assertIn('OR-143</span><i></i><strong>+$350', HOME)
-        self.assertIn('Net difference for these two</span><b>$0', HOME)
+
+    def test_invoice_workbook_and_reorder_tool_in_context(self):
+        self.assertNotIn('id="how"', HOME)
+        self.assertNotIn('<ol class="steps">', HOME)
+        self.assertIn("if (location.hash === '#how') location.replace('invoice-comparison.html');", HOME)
+        self.assertIn('03 — Project terms', HOME)
+        analysis = HOME.split('<h3>Data analysis</h3>', 1)[1].split('</article>', 1)[0]
+        self.assertIn('href="invoice-comparison.html"', analysis)
+        invoice = (ROOT / 'invoice-comparison.html').read_text()
+        self.assertIn('id="compare"', invoice)
+        self.assertIn('id="insight"', invoice)
+        self.assertIn('$350 short on OR-142 and $350 over on OR-143', invoice)
+        workbook = 'assets/studio/invoice-comparison.xlsx'
+        self.assertIn(f'download href="{workbook}"', invoice)
+        self.assertGreater((ROOT / workbook).stat().st_size, 1000)
+        process = HOME.split('<h3>Business processes and automation</h3>', 1)[1].split('</article>', 1)[0]
+        self.assertIn('href="request.html?service=other&amp;topic=inventory&amp;example=inventory">See when to reorder stock', process)
 
     def test_analysis_offer_and_two_focused_examples(self):
         row = HOME.split('id="evidence"', 1)[1].split('<nav class="work-links"', 1)[0]
@@ -83,14 +97,35 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn('invoice', row.lower())
 
     def test_final_offer_and_examples(self):
-        self.assertIn('data-film="invoice balance"', HOME)
-        self.assertIn('class="book-scale"', HOME)
-        self.assertIn('<h3 class="promise-line">If a promised check fails</h3>', HOME)
-        self.assertIn('We’ll correct the work or issue a full refund minus processing fees.', HOME)
+        self.assertNotIn('data-film="invoice balance"', HOME)
+        self.assertNotIn('class="book-scale"', HOME)
+        self.assertNotIn('If a promised check fails', HOME)
+        self.assertNotIn('class="promise"', HOME)
+        self.assertIn('id="scope"', HOME)
         contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
         self.assertIn('Bring us the messy version.', plain(contact.split('</h2>', 1)[0]))
         self.assertIn('aria-labelledby="cta-title"', contact)
         self.assertIn('two business days.', contact)
+
+    def test_guides_and_tools_open_separate_pages(self):
+        self.assertNotIn('id="guides"', HOME)
+        self.assertNotIn('id="tools"', HOME)
+        self.assertNotIn('class="guide-sketch"', HOME)
+        for label in ('Main', 'Mobile', 'Explore'):
+            nav = HOME.split(f'aria-label="{label}"', 1)[1].split('</nav>', 1)[0]
+            self.assertIn('href="guides.html">Guides</a>', nav)
+        for label in ('Main', 'Mobile', 'Services'):
+            nav = HOME.split(f'aria-label="{label}"', 1)[1].split('</nav>', 1)[0]
+            self.assertIn('href="offerings.html#tools">Tools</a>', nav)
+        guides = (ROOT / 'guides.html').read_text()
+        links = guides.split('aria-label="Featured guides"', 1)[1].split('</nav>', 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', links), [
+            'public-sector-pay-ranges-by-job-title.html',
+            'building-permit-fees-by-city.html',
+            'assets/studio/price-changes.html',
+        ])
+        self.assertIn('class="guide-directory"', guides)
+        self.assertIn('id="tools"', (ROOT / 'offerings.html').read_text())
 
     def test_work_and_hiring_routes(self):
         contra = 'href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"'
@@ -112,8 +147,10 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('topic=motion', primary)
         self.assertIn('href="#request">Project pricing', primary)
         self.assertIn('id="request"', primary)
-        self.assertIn('id="home-planner"', primary)
-        self.assertIn('sfInventoryDemo', HOME)
+        self.assertNotIn('id="home-planner"', primary)
+        self.assertNotIn('inventory-demo.', HOME)
+        self.assertNotIn('sfInventoryDemo', HOME)
+        self.assertIn('href="request.html?service=other&amp;topic=inventory&amp;example=inventory"', primary)
         self.assertIn('example=slides', primary)
         self.assertIn('href="invoice-comparison.html"', primary)
         self.assertIn('href="request.html?service=infographic">One editable data slide for $65', primary)
@@ -166,7 +203,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('href="request.html?service=pricing"', services)
         self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', HOME)
         self.assertIn('href="request.html?service=other&amp;topic=customweb">Describe your project', services)
-        for href in ['invoice-comparison.html','request.html?service=other&amp;topic=deck&amp;example=slides','listen/after-dark/']:
+        for href in ['request.html?service=other&amp;topic=deck&amp;example=slides','listen/after-dark/']:
             self.assertIn('href="'+href+'"',services)
         self.assertIn('We can build with sample rows so customer records stay with you.', HOME)
         self.assertNotIn('Work involving personal, health or confidential data', HOME)

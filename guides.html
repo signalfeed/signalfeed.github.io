@@ -22,13 +22,31 @@
 <meta name="theme-color" content="#071e23">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=19e3ca08">
+<link rel="stylesheet" href="/assets/site.css?v=d5fbac1b">
 <script src="/analytics.js?v=84c305d7" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Guides and templates | SignalFeed", "description": "Find SignalFeed guides on public data, territory research, accessibility, and practical templates.", "url": "https://signalfeed.dev/guides.html", "isPartOf": {"@type": "WebSite", "name": "SignalFeed.dev", "url": "https://signalfeed.dev/"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/signalfeed-mark.svg?v=sf2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
 <link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<style>
+  .featured-guides {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-bottom:clamp(24px,3vw,42px)}
+  .featured-guides a {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 9px;align-items:center;padding:clamp(14px,1.7vw,22px);border:1px solid var(--line-strong);border-radius:8px;background:var(--bg-card);color:var(--ink);text-decoration:none;font:600 1rem/1.35 var(--font);letter-spacing:-.018em;overflow-wrap:anywhere}
+  .featured-guides .guide-sketch {display:block;grid-column:1/-1;width:100%;height:auto;max-width:280px;justify-self:center}
+  .featured-guides a:is(:hover,:focus-visible) {border-color:#155958;color:#155958}
+  .featured-guides a:focus-visible {outline:3px solid #155958;outline-offset:3px}
+  @media(max-width:800px) {
+    .featured-guides {grid-template-columns:minmax(0,1fr);gap:10px}
+    .featured-guides a {grid-template-columns:clamp(74px,24vw,150px) minmax(0,1fr) auto;column-gap:clamp(10px,3vw,19px)}
+    .featured-guides .guide-sketch {grid-column:auto}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .featured-guides .ink {stroke-dasharray:1;animation:guide-trace 1.55s cubic-bezier(.43,.02,.22,1) both}
+    .featured-guides .pin {transition:transform .6s cubic-bezier(.22,.74,.14,1)}
+    .featured-guides a:is(:hover,:focus-visible) .pin {transform:translateY(-4px)}
+    @keyframes guide-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  }
+</style>
 </head>
 <body class="guides-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,10 +63,24 @@
 <header class="guides-intro"><div class="wrap">
 <p class="eyebrow">Source-linked resources</p>
 <h1 id="g-title">Guides and templates</h1>
-<p class="lede">Research a territory, plan accessible document work, or find a spreadsheet for the job.</p>
+<p class="lede">Compare costs and pay, plan accessible documents or find a spreadsheet for the job.</p>
 </div></header>
 <section class="block alt" id="guides" aria-labelledby="g-title">
 <div class="wrap">
+<nav class="featured-guides" aria-label="Featured guides">
+  <a href="public-sector-pay-ranges-by-job-title.html">
+    <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M22 18H260M22 42H260M22 66H260" stroke="#bbc9c2"/><path class="ink" pathLength="1" d="M66 18H197 M39 42H162 M103 66H222" stroke="#0d6666" stroke-width="7"/><g class="pin" fill="#f5ae43" stroke="#102938" stroke-width="2.7"><circle cx="147" cy="18" r="7"/><circle cx="82" cy="42" r="7"/><circle cx="191" cy="66" r="7"/></g></svg>
+    <span>Public-sector pay ranges by job title</span><span aria-hidden="true">↗</span>
+  </a>
+  <a href="building-permit-fees-by-city.html">
+    <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M13 70V44L42 24L71 44V70M167 70V35L207 15L248 35V70" fill="#cfdfd8"/><path class="ink" pathLength="1" d="M4 70H275M12 70V45l30-21 29 21v25M71 45H94V14H147V70M106 25H114M127 25H135M106 37H114M127 37H135M106 49H114M127 49H135M167 70V35L207 15L248 35V70M174 35H242M182 44V64M198 44V64M216 44V64M232 44V64" fill="none" stroke="#143b4a" stroke-width="3"/><g class="pin" fill="#e78d32"><path d="M35 70V51H49V70Z"/><circle cx="207" cy="26" r="4"/></g></svg>
+    <span>Building permit fees by city</span><span aria-hidden="true">↗</span>
+  </a>
+  <a href="assets/studio/price-changes.html">
+    <svg class="guide-sketch" viewBox="0 0 280 84" width="280" height="84" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g stroke="#9bbcb8" stroke-dasharray="2 5"><path d="M141 6V78M27 20H255M27 42H255M27 64H255"/></g><path class="ink" pathLength="1" d="M141 20H217M141 42H156M141 64H44" stroke="#166464" stroke-width="6"/><g class="pin" stroke="#153c47" stroke-width="2.5"><circle cx="217" cy="20" r="7" fill="#fcb849"/><circle cx="156" cy="42" r="7" fill="#fcb849"/><circle cx="44" cy="64" r="7" fill="#76dcca"/></g></svg>
+    <span>Which supplier prices changed?</span><span aria-hidden="true">↗</span>
+  </a>
+</nav>
 <div class="guide-directory">
 <details class="guide-topic" id="guide-territories">
 <summary><span class="guide-topic-title">Territory research</span><span class="guide-topic-description">Compare public-sector document signals and research a potential territory.</span><span class="guide-topic-icon" aria-hidden="true"></span></summary>

@@ -107,9 +107,7 @@
   /* Reveal on scroll ----------------------------------------------------- */
   var groups = [
     document.querySelectorAll(".stat"),
-    document.querySelectorAll(".service"),
-    document.querySelectorAll(".step"),
-    document.querySelectorAll(".guide")
+    document.querySelectorAll(".service")
   ];
 
   groups.forEach(function (group) {
@@ -119,8 +117,8 @@
   });
 
   var targets = document.querySelectorAll(
-    ".section-head, .stat, .dot-panel, .service, .partner, .step, " +
-    ".scope-card, .promise, .tool-grid > div, .guide, .cta-grid > div"
+    ".section-head, .stat, .dot-panel, .service, .partner, " +
+    ".scope-card, .cta-grid > div"
   );
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

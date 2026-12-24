@@ -121,6 +121,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-soft); bo
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 40px 0; font-size: 14px; color: var(--muted); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+.site-footer .wrap > div, .site-footer a.brand { min-width: 0; max-width: 100%; }
 .site-footer a { color: var(--ink-2); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .footer-note { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #3a4f49; }
@@ -1213,7 +1214,7 @@ tbody tr:nth-child(even) { background: #f0f3e9; }
 .offerings-page .catalog-hero h1 span { color: var(--sf-copper); }
 .article-head :is(.crumbs, .crumbs a, .article-meta),
 .offerings-page .catalog-hero :is(.lede, .catalog-nav a),
-.guides-intro .lede,
+.guides-intro :is(.lede, .eyebrow),
 .portal-page :is(.hero, .access-intro) :is(.lede, .eyebrow, .sample-link) { color: var(--sf-night-copy); }
 .article-head .crumbs { font-size: 14px; }
 .article-head .article-meta { margin: 0; line-height: 1.6; }

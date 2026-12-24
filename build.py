@@ -269,7 +269,7 @@ def head(title, desc, slug, extra="", og=None, og_alt=None, paper=False):
 FOOT = f'''<footer class="site-footer"><div class="wrap">
 <div><a class="brand" href="/" aria-label="SignalFeed.dev home">{LOGO}</a><p>Document accessibility and clean data. Automated checks, limits stated plainly.</p></div>
 <nav aria-label="Footer">
-<a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="./#guides">Guides</a><a href="jobs/">Job data</a>
+<a href="./#services">Services</a><a href="checker.html">Free PDF checker</a><a href="guides.html">Guides</a><a href="jobs/">Job data</a>
 <a href="{PROJECT}">Start a project</a><a href="https://signalfeeddev.substack.com/subscribe">Free weekly newsletter</a><a href="accessibility.html">Accessibility</a><a href="{CONTACT}">Contact</a><a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a><a href="privacy.html">Privacy</a><span>Hero footage: Everett Bumstead via Pexels</span>
 </nav>
 <p style="flex-basis:100%;margin:0">General information, not legal advice. We don&#39;t issue compliance certificates; we report exactly what was checked.</p>
