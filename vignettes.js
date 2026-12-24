@@ -1,9 +1,8 @@
-/* Three related miniatures. The ink stays still, the light passes from left
-   to right. All labels are duplicated in the adjacent text or source work. */
+/* Each illustration is keyed to its static fallback, independent of position. */
 (()=>{
   'use strict';
   const slots = document.querySelectorAll('#evidence .evidence-art');
-  if (slots.length !== 3) return;
+  if (!slots.length) return;
   const star='M0-12 C1-3 3-1 11 0 C3 1 1 3 0 12 C-1 3-3 1-11 0 C-3-1-1-3 0-12Z';
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
   const moon=`
@@ -56,31 +55,14 @@
         <circle cx="4" cy="-45" r="4" fill="#fff0b0"/>
       </g>
     </g>`;
-  const sheets=`
-    <g transform="translate(360 138)">
-      <circle r="115" stroke="#427480" fill="none"/>
-      <circle r="124" stroke="#8eb6ae" stroke-dasharray="1 8" stroke-width="2" fill="none"/>
-      <g class="sheet-left"><path d="M-70-88H35L70-52V88H-70Z" fill="#d3544a"/><path d="M-54-48H30M-54-29H25" stroke="#fee3be" stroke-width="4"/></g>
-      <g class="sheet-right"><path d="M-70-88H35L70-52V88H-70Z" fill="#ffb74b"/><path d="M-50-46H55M-50-28H52" stroke="#fff0cd" stroke-width="4"/></g>
-      <path d="M-67-84H38L73-48V92H-67Z" fill="#001521" opacity=".27"/>
-      <path d="M-70-88H35L70-52V88H-70Z" fill="#fff8eb"/>
-      <path d="M35-88V-52H70Z" fill="#e4b9a1"/>
-      <path d="M-47-55H7" fill="none" stroke="#133746" stroke-width="8"/>
-      <g stroke="#957065" stroke-width="4">${repeat(5,i=>`<path d="M-47 ${-26+i*18}h${[94,78,95,82,55][i]}"/>`)}</g>
-      <g class="invoice-match"><rect x="-55" y="-17" width="111" height="17" rx="3" fill="#ce5f3b" opacity=".28"/><rect x="-55" y="1" width="111" height="17" rx="3" fill="#28bda2" opacity=".4"/></g>
-      <g transform="translate(57 67)">
-        <g class="check-disc"><circle cy="3" r="34" fill="#32171b" opacity=".19"/><circle r="34" fill="#ffc252"/><circle r="29" stroke="#ffdc85" fill="none"/>
-          <path class="tick-line" d="M-15 0l11 11L16-13" stroke="#0b2834" stroke-width="6" pathLength="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </g>
-      </g>
-    </g>`;
-  const scenes=[
-    [moon,'May','6 sold','June','14 sold','globe sales'],
-    [tag,'Old price','$20.19','New price','$20.20','price comparison'],
-    [sheets,'OR-142','−$350','OR-143','+$350','invoice comparison']
-  ];
+  const scenes=new Map([
+    ['sales',[moon,'May','6 sold','June','14 sold','globe sales']],
+    ['price',[tag,'Old price','$20.19','New price','$20.20','price comparison']]
+  ]);
   slots.forEach((poster,i)=>{
-    const [illustration,before,a,after,b,title]=scenes[i];
+    const scene=scenes.get(poster.dataset.scene);
+    if(!scene)return;
+    const [illustration,before,a,after,b,title]=scene;
     const stage=document.createElement('div');
     stage.className='evidence-scene';
     const label=(x,t,v,c)=>`<g transform="translate(${x} 122)" text-anchor="middle"><text font-family="var(--mono)" font-size="23" letter-spacing="1.4" fill="#bcd4da">${t.toUpperCase()}</text><text font-family="var(--sans)" font-weight="600" y="46" font-size="38" letter-spacing="-1" fill="${c}">${v}</text></g>`;
@@ -97,7 +79,7 @@
       </g>
       ${[[68,49],[610,221],[524,61],[202,214]].map(([x,y],j)=>`<g transform="translate(${x} ${y}) scale(${[.62,.46,.97,.64][j]})"><path class="study-star" style="--phase:-${j*1.25+i*.86}s" fill="${j%2?'#fff1cc':'#ffc557'}" d="${star}"/></g>`).join('')}
       ${illustration}
-      ${label(110,before,a,i===2?'#ffb299':'#fff5de')}${label(609,after,b,'#8ae7d0')}
+      ${label(110,before,a,'#fff5de')}${label(609,after,b,'#8ae7d0')}
     </svg><button type="button" class="film-switch" data-film="${title}" hidden>Play ${title} preview</button>`;
     poster.replaceWith(stage);
   });

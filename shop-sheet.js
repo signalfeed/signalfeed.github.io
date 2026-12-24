@@ -17,7 +17,8 @@
   const max=Math.max(...rows.map(x=>x.total));
   const prefersStill=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const fields=[...sheet.querySelectorAll('tbody tr')];
-  let activeMonth=5, activeProduct=0;
+  const june=5, moonGlobe=0;
+  let activeMonth=june, activeProduct=moonGlobe;
   let tellStory;
   const picker=get('select');
   if (window.sfShopStory && window.sfShopArt) {
@@ -107,6 +108,11 @@
     sheet.classList.add('sheet-playing');
     timer=setTimeout(()=>sheet.classList.remove('sheet-playing'),650);
   }
+  // Open the comparison shown in the restocking example, even after exploring other months.
+  document.getElementById('june-sales')?.addEventListener('click',()=>{
+    activeProduct=moonGlobe;
+    choose(june,true);
+  });
   sheet.addEventListener('pointerdown',stop);
   sheet.addEventListener('focusin',stop);
   render(activeMonth);

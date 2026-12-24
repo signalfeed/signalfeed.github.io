@@ -67,7 +67,6 @@
   .hero .eyebrow-text span+span::before{content:"·";position:absolute;left:-1.2em}
   #evidence .stat-copy{font-size:1rem;margin:.6rem 0}
   #evidence .stat .link-arrow{font-size:.78rem;min-height:44px;align-items:center;max-width:100%;white-space:normal}
-  #evidence .stat-num{font-size:clamp(2.6rem,5vw,4.4rem)}
   .site-head .head-cta{font-size:.875rem;letter-spacing:-.015em}
   @media(min-width:561px) and (max-width:660px){.site-head .head-cta{font-size:.8rem;padding-inline:10px}.site-head .head-inner{gap:10px}}
 
@@ -145,13 +144,13 @@
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=2">
-<link rel="stylesheet" href="screening.css?v=3">
+<link rel="stylesheet" href="screening.css?v=4">
 <script defer src="lantern.js?v=2"></script>
-<script defer src="vignettes.js?v=1"></script>
+<script defer src="vignettes.js?v=2"></script>
 <script defer src="screening.js?v=2"></script>
 <script defer src="shop-art.js?v=1"></script>
 <script defer src="shop-story.js?v=2"></script>
-<script defer src="shop-sheet.js?v=3"></script>
+<script defer src="shop-sheet.js?v=4"></script>
 <style>
 .hero-file-note {max-width:49ch; margin:12px 0 0; color:#435a60; font-size:.86rem; line-height:1.45;}
 @media(max-width:600px){.hero-file-note {font-size:.8rem; margin-top:10px;}}
@@ -349,35 +348,25 @@
 
   <section class="section" id="evidence" aria-labelledby="evidence-title">
     <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="sec-index">01 — Examples</p>
-          <h2 id="evidence-title">Data doesn’t have to be boring.</h2>
-        </div>
-        <a class="link-arrow" href="/work/">See the portfolio <span aria-hidden="true">↗</span></a>
-      </header>
       <div class="stats">
-        <div class="stat">
-          <img class="evidence-art" src="assets/brand/moon.svg" width="720" height="280" alt="" loading="lazy">
-          <p class="stat-kicker">May to June · Fictional shop · AUD</p>
-          <p class="stat-num">+$37</p>
-          <p class="stat-copy">Globe sales rose $392. Everything else fell $355. <strong>Check what sold before you restock.</strong></p>
-          <a class="link-arrow" href="#signal-demo">Compare months ↗</a>
-        </div>
-        <div class="stat">
-          <img class="evidence-art" src="assets/brand/price.svg" width="720" height="280" alt="" loading="lazy">
-          <p class="stat-kicker">Supplier prices · Example</p>
-          <p class="stat-num">+$0.01</p>
-          <p class="stat-copy">One cent more per unit would cost $100 on an order of 10,000. <strong>Compare the cost of the whole order.</strong></p>
-          <a class="link-arrow" href="assets/studio/price-changes.html">Compare price lists ↗</a>
-        </div>
-        <div class="stat">
-          <img class="evidence-art" src="assets/brand/documents.svg" width="720" height="280" alt="" loading="lazy">
-          <p class="stat-kicker">Invoice review · Example</p>
-          <p class="stat-num">6<span> flagged IDs</span></p>
-          <p class="stat-copy">Two $350 errors canceled out. <strong>Match invoices by ID before you pay.</strong></p>
-          <a class="link-arrow" href="invoice-comparison.html">Open the workbook example ↗</a>
-        </div>
+        <header class="analysis-offer">
+          <p class="sec-index">01 — Data analysis</p>
+          <h2 id="evidence-title">Data doesn’t have to be boring.</h2>
+          <p>We’ll show you what’s driving sales, where costs are rising and what to check next.</p>
+          <a class="btn btn-primary" href="request.html?service=other&amp;topic=analysis">Get a data analysis quote <span class="arrow" aria-hidden="true">→</span></a>
+        </header>
+        <article class="stat">
+          <img class="evidence-art" data-scene="sales" src="assets/brand/moon.svg" width="720" height="280" alt="" loading="lazy">
+          <h3>What should you restock?</h3>
+          <p class="stat-copy"><span>Shop sales rose just A$37 in June.</span> <strong>Moon globe sales more than doubled.</strong></p>
+          <a class="link-arrow" id="june-sales" href="#signal-demo">Explore the sample shop <span aria-hidden="true">↑</span></a>
+        </article>
+        <article class="stat">
+          <img class="evidence-art" data-scene="price" src="assets/brand/price.svg" width="720" height="280" alt="" loading="lazy">
+          <h3>What does a penny cost?</h3>
+          <p class="stat-copy"><span>A supplier adds a cent per unit.</span> <strong>That’s $100 more on 10,000 units.</strong></p>
+          <a class="link-arrow" href="assets/studio/price-changes.html">Compare sample price lists <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
       <nav class="work-links" aria-label="More interactive examples">
         <a href="request.html?service=other&amp;topic=deck&amp;example=slides">

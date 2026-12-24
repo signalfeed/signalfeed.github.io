@@ -13,7 +13,8 @@ const host={classList:{add(){},remove(){}},contains(){return false},addEventList
   assert(html.includes(s.slice(1,-1)),s);
   return nodes[s]??=node();
 }};
-const document={getElementById:id=>id==='signal-demo'?host:null,createElement:node};
+const restock=node();
+const document={getElementById:id=>({'signal-demo':host,'june-sales':restock})[id]??null,createElement:node};
 // Exercise the entrance animation. Reduced motion alone hides month changes on scroll.
 let enter,finish;
 class IntersectionObserver {
@@ -38,6 +39,11 @@ checkOpening();
 finish();
 checkOpening();
 assert.equal(fields[0].cells[2].textContent,'+$392.00');
+chart[9].click();
+products[2].click();
+restock.click();
+checkOpening();
+assert.equal(products[0]['aria-pressed'],'true');
 const data=window.sfShopData;
 const cents=s=>Math.round(parseFloat(s.replace(/[$,+]/g,'').replace('−','-'))*100);
 let annual=0;

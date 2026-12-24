@@ -118,11 +118,6 @@
 .orbiter {animation:orbit-light 7.8s linear -1.6s infinite}
 .price-swing {animation:pendulum 6.6s var(--oscillate) -1.2s infinite}
 .price-scan {animation:scanner 6.6s var(--settle) -1.2s infinite}
-.sheet-left,.sheet-right {transform-origin:0 78px;animation:fan-left 7.5s var(--settle) -1.3s infinite}
-.sheet-right {animation-name:fan-right}
-.invoice-match {animation:verify-rows 7.5s var(--settle) -1.3s infinite}
-.check-disc {animation:press-seal 7.5s var(--settle) -1.3s infinite}
-.tick-line {stroke-dasharray:1;animation:sign-off 7.5s var(--settle) -1.3s infinite}
 .evidence-scene:not(.in-frame) svg * {animation-play-state:paused}
 @keyframes star-dip {0%,100% {opacity:.42;transform:scale(.62)}48%{opacity:1;transform:scale(1.1)}}
 @keyframes night-flight {0%{stroke-dashoffset:9}33.3333%,100%{stroke-dashoffset:-101}}
@@ -143,18 +138,11 @@
 }
 @keyframes pendulum {0%,100%{transform:rotate(-16deg)}28%{transform:rotate(5deg)}54%{transform:rotate(-12deg)}76%{transform:rotate(-1deg)}}
 @keyframes scanner {0%,18%,50%,71%,94%,100%{opacity:0;transform:translateY(-4px)}23%,75%{opacity:1;transform:translateY(0)}40%,87%{opacity:1;transform:translateY(24px)}44%,90%{opacity:0;transform:translateY(29px)}}
-@keyframes fan-left {0%,100%{transform:rotate(-6deg)}32%,62%{transform:rotate(-23deg)}81%{transform:rotate(-13deg)}}
-@keyframes fan-right {0%,100%{transform:rotate(7deg)}36%,62%{transform:rotate(20deg)}85%{transform:rotate(12deg)}}
-@keyframes verify-rows {0%,20%{transform:translateY(-30px);opacity:0}38%,70%{transform:translateY(0);opacity:1}87%,100%{transform:translateY(30px);opacity:0}}
-@keyframes press-seal {0%,22%,100%{transform:scale(.87) rotate(-7deg)}45%,79%{transform:scale(1) rotate(0)}}
-@keyframes sign-off {0%,28%,100% {stroke-dashoffset:1}48%,81%{stroke-dashoffset:0}}
 /* The vignette is deliberately a complete key frame with animation off. */
 @media (prefers-reduced-motion:reduce) {
   .evidence-scene:not(.in-frame) svg * {animation:none}
   .study-ribbon,.price-scan,.orbiter{opacity:0}
   .price-swing{transform:rotate(-9deg)}
-  .sheet-left{transform:rotate(-20deg)}
-  .sheet-right{transform:rotate(14deg)}
   .lunar-maria{transform:translateX(-76px)}
 }
 #how .section-head{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(340px,.86fr);align-items:center;gap:clamp(25px,5vw,80px)}
@@ -209,11 +197,12 @@
 @keyframes bottle-tilt {0%{transform:rotate(-16deg)}52%{transform:rotate(5deg)}100%{transform:rotate(0)}}
 
 /* A quiet underline finds the takeaway after the picture comes into view. */
+#evidence .stat-copy span {display:block}
+#evidence .stat-copy {text-wrap:balance}
 #evidence .stat-copy strong {font-weight:600;color:#113f42;background:linear-gradient(#a0dfcd88,#a0dfcd88) no-repeat 0 95%/100% .34em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(prefers-reduced-motion:no-preference) {
   #evidence .stat-copy.sf-entered strong {animation:finding-ink 1.25s .32s cubic-bezier(.4,0,.15,1) both}
-  #evidence .stat:nth-child(2) .stat-copy.sf-entered strong {animation-delay:.57s}
-  #evidence .stat:nth-child(3) .stat-copy.sf-entered strong {animation-delay:.82s}
+  #evidence .stat + .stat .stat-copy.sf-entered strong {animation-delay:.57s}
   @keyframes finding-ink{from{background-size:0 .34em}to{background-size:100% .34em}}
 }
 
@@ -222,9 +211,22 @@
   .short{container-type:inline-size}
   .short .film-switch{top:calc(75cqi - 47px)}
 }
-#evidence-title{text-wrap:balance;max-width:22ch}
-#evidence .section-head{align-items:end}
-#evidence .section-head .link-arrow{white-space:nowrap}
+/* Match the adjacent three-column rows, with the offer first in reading order. */
+.sf-landing #evidence .stats{grid-template-columns:repeat(3,minmax(0,1fr));overflow-wrap:anywhere}
+#evidence .analysis-offer{min-width:0;align-self:center}
+#evidence-title{font:500 clamp(2.05rem,3.4vw,3.25rem)/1.04 var(--serif);letter-spacing:-.04em;margin:.85rem 0;text-wrap:balance}
+#evidence .analysis-offer p:not(.sec-index){margin:0 0 1.25rem;color:var(--ink-soft);max-width:38ch;line-height:1.55}
+#evidence .analysis-offer .btn{max-width:100%;white-space:normal;min-height:46px}
+#evidence .stat h3{font:600 clamp(1.15rem,1.65vw,1.45rem)/1.2 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
+@media(max-width:900px){
+  .sf-landing #evidence .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #evidence .analysis-offer{grid-column:1/-1}
+  #evidence .analysis-offer p:not(.sec-index){max-width:54ch}
+}
+@media(max-width:620px){
+  .sf-landing #evidence .stats{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  #evidence .stat h3{font-size:1.25rem}
+}
 .sf-landing [data-reveal]:focus-within {visibility:visible;opacity:1;transform:none;transition-delay:0s!important}
 @media print{
  .film-switch{display:none}

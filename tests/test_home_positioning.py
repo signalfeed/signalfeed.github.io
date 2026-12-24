@@ -67,14 +67,20 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('Data doesn’t have to be boring.', HOME)
         self.assertEqual(HOME.count('class="film-switch"'), 5)
         self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
-        self.assertEqual(HOME.count('class="evidence-art"'), 3)
         self.assertIn('Describe it in your own words', HOME)
-        self.assertIn('Check what sold before you restock.', HOME)
-        self.assertIn('Match invoices by ID before you pay.', HOME)
-        self.assertIn('One cent more per unit would cost $100 on an order of 10,000.', HOME)
         self.assertIn('OR-142</span><i></i><strong>−$350', HOME)
         self.assertIn('OR-143</span><i></i><strong>+$350', HOME)
         self.assertIn('Net difference for these two</span><b>$0', HOME)
+
+    def test_analysis_offer_and_two_focused_examples(self):
+        row = HOME.split('id="evidence"', 1)[1].split('<nav class="work-links"', 1)[0]
+        self.assertIn('href="request.html?service=other&amp;topic=analysis"', row)
+        self.assertEqual(re.findall(r'class="evidence-art" data-scene="([^"]+)"', row), ['sales', 'price'])
+        self.assertIn('id="june-sales" href="#signal-demo"', row)
+        self.assertIn('Moon globe sales more than doubled.', row)
+        self.assertIn('That’s $100 more on 10,000 units.', row)
+        self.assertIn('href="assets/studio/price-changes.html"', row)
+        self.assertNotIn('invoice', row.lower())
 
     def test_final_offer_and_examples(self):
         self.assertIn('data-film="invoice balance"', HOME)
