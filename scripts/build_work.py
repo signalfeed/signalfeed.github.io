@@ -45,6 +45,8 @@ def validate():
             p=ROOT/u.path.lstrip('/')
             assert p.is_file() or (p/'index.html').is_file(), (k,p)
         assert (not c.get('film')) or (c.get('poster') and c.get('length'))
+        if c.get('film'):
+            assert len(c['frame'])==2 and all(type(n) is int and n>0 for n in c['frame'])
         assert (not c.get('second')) or c['caption']
 
 def start(c):
@@ -154,9 +156,10 @@ def case(c):
     related='\n'.join(card(cases[key]) for key in c['related'].split())
     preview=shot(c,True,True)
     if c.get('film'):
-        tall=k=='pricefold'
+        width,height=c['frame']
+        tall=height>width
         preview=f'''<div class="player{' tall' if tall else ''}">
-<video controls playsinline preload="none" width="{720 if tall else 1280}" height="{900 if tall else 720}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
+<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
 </div>'''
     proof=''
     if c.get('target'):

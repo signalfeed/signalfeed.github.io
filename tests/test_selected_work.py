@@ -33,6 +33,19 @@ class SelectedWork(unittest.TestCase):
         groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
         self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
 
+    def test_motion_dimensions(self):
+        films = [case for case in CASES if case.get("film")]
+        self.assertEqual(len(films), len({case["film"] for case in films}))
+        for case in films:
+            page = (WORK / case["id"] / "index.html").read_text()
+            width, height = case["frame"]
+            self.assertEqual(page.count("<video "), 1)
+            self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', page)
+            self.assertEqual('class="player tall"' in page, height > width)
+            self.assertIn('controls playsinline preload="none"', page)
+            self.assertIn('aria-describedby="story detail"', page)
+            self.assertIn(case["length"], page)
+
     def test_brief_routing(self):
         refs = (WORK / "references.js").read_text()
         values = json.loads(refs.split("Object.freeze(", 1)[1].split(");", 1)[0])

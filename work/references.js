@@ -5,6 +5,7 @@ window.sfWork = Object.freeze({
   "narrows": "The Narrows · Editorial design",
   "after-dark": "After Dark · Podcast website",
   "rent": "The rent puzzle · Animated explainer",
+  "alder-row": "Alder Row · Vertical video",
   "heron-song": "Heron Song · Event identity",
   "sales": "Planetarium shop · Sales dashboard",
   "sunday-squeeze": "Sunday Squeeze · Campaign design",

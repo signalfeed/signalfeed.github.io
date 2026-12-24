@@ -18,7 +18,11 @@
     "length": "10 seconds · Silent",
     "second": "sunnow2.webp",
     "caption": "Wrappers and shelf strips use the same fruit illustrations.",
-    "description": "Three fruit teas share one family of illustrated packs. See how a mango and lime tin becomes a single serving in a ten-second product film."
+    "description": "Three fruit teas share one family of illustrated packs. See how a mango and lime tin becomes a single serving in a ten-second product film.",
+    "frame": [
+      1280,
+      720
+    ]
   },
   {
     "id": "volume",
@@ -86,7 +90,32 @@
     "film": "/work/media/rent.mp4",
     "poster": "rent.webp",
     "length": "20 seconds · Silent",
-    "description": "Why did a 5% rent increase bring in $300 less a month? Watch the occupied windows change in this 20-second animated example."
+    "description": "Why did a 5% rent increase bring in $300 less a month? Watch the occupied windows change in this 20-second animated example.",
+    "frame": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "id": "alder-row",
+    "name": "Alder Row",
+    "kind": "Vertical video",
+    "tags": "motion",
+    "teaser": "Can we fit six around the table?",
+    "story": "A floor plan shows a dining table for two. A couple who love hosting want to see what happens when four friends come over.",
+    "detail": "Watch the table open and four chairs slide in. The rug stays put as daylight gives way to candlelight. It’s an illustrated idea for a property listing, drawn without measured dimensions.",
+    "image": "alder-row.webp",
+    "alt": "One dining room with two places set for breakfast and six for dinner.",
+    "topic": "design",
+    "related": "pricefold sunnow",
+    "film": "/work/media/alder-row.mp4",
+    "poster": "alder-row-poster.webp",
+    "length": "15 seconds · Silent",
+    "frame": [
+      720,
+      1280
+    ],
+    "description": "See a fictional dining room go from breakfast for two to dinner for six in a silent 15-second vertical film for a property listing."
   },
   {
     "id": "heron-song",
@@ -191,11 +220,15 @@
     "topic": "design",
     "action": "See both ad formats · PDF",
     "target": "/work/media/pricefold.pdf",
-    "related": "sunnow rent",
+    "related": "sunnow alder-row",
     "film": "/motion/pricefold.mp4",
     "poster": "pricefold.webp",
     "length": "8 seconds · Silent",
-    "description": "Compare an $80 delivered price with a $76 offer that ships free. See how the same idea works in a silent video and two display ads."
+    "description": "Compare an $80 delivered price with a $76 offer that ships free. See how the same idea works in a silent video and two display ads.",
+    "frame": [
+      720,
+      900
+    ]
   },
   {
     "id": "invoices",
