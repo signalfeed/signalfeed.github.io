@@ -47,10 +47,18 @@
       list.append(li);
     });
   }
+  // Accept only a published catalogue key. Arbitrary links never supply a buyer's text.
+  const workKey = params.get('work');
+  const fromWork = workKey && window.sfWork && Object.hasOwn(window.sfWork,workKey);
+  if (fromWork && !params.has('mode')) {
+    reference = window.sfWork[workKey];
+    summary();
+  }
   window.sfDeliverySummary = summary;
   window.sfBriefExtras = () => {
     const result = {};
     if (reference) result.reference = reference;
+    if (fromWork && reference === window.sfWork[workKey]) result.entry = 'Portfolio / ' + workKey;
     if (initial==='jobs' && params.get('from')==='jobs-guide') result.entry='Job data guide';
     if (initial==='invoices' && params.get('from')==='invoice-example') result.entry='Invoice comparison example';
     if (initial==='reporting' && params.get('from')==='monthly-guide') result.entry='Monthly Excel guide';

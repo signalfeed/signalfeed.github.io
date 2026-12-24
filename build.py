@@ -764,6 +764,10 @@ print("QA guard: order.html checkout inventory, prices and alternate links are v
 
 
 
+# Rebuild the portfolio and its safe intake references from one reviewed catalogue.
+from scripts.build_work import build as build_work
+build_work()
+
 # Sitemap lastmod: each page's last commit date (git log -1 --format=%cs -- <file>), or today for
 # a file with uncommitted changes or none at all, such as a page this build just changed. The URL
 # list stays hand-kept and checked by the guard above; only the dates are written here, after

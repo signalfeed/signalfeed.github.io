@@ -1,0 +1,218 @@
+"""Build the portfolio from the curated catalogue. Keep past URLs if a piece leaves the grid."""
+from pathlib import Path
+from html import escape as esc
+from urllib.parse import urlencode, urlsplit
+import hashlib
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'work'
+SLUG = re.compile(r'[a-z][a-z0-9-]*')
+TAGS = {'all':'All work','analysis':'Analysis','brand':'Brand design','print':'Print','motion':'Motion','web':'Web & tools'}
+ARROW = '<span aria-hidden="true">↗</span>'
+MARK = '<img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev">'
+DOMAIN = 'https://signalfeed.dev'
+BRIEF = '/request.html?service=other'
+items = json.loads((ROOT/'scripts/selected_work.json').read_text(encoding='utf-8'))
+cases = {x['id']:x for x in items}
+
+def save(path, data):
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if not path.exists() or path.read_text(encoding='utf-8') != data:
+        path.write_text(data, encoding='utf-8')
+
+def asset(name):
+    return name if name.startswith('/') else '/work/media/'+name
+
+def version(path):
+    return path+'?v='+hashlib.sha256((ROOT/path.lstrip('/')).read_bytes()).hexdigest()[:10]
+
+def validate():
+    assert len(cases)==len(items)
+    for k,c in cases.items():
+        assert SLUG.fullmatch(k) and set(c['tags'].split()) <= set(TAGS)-{'all'}
+        for field in ('image','alt','story','detail','kind','teaser','name'):
+            assert c[field].strip()
+        assert c.get('action') or c.get('film')
+        related=c['related'].split()
+        assert len(set(related))==len(related)==2 and k not in related
+        assert all(r in cases and not cases[r].get('archive') for r in related)
+        for key in ('image','second','poster','target','other','film'):
+            if key not in c: continue
+            u=urlsplit(asset(c[key]))
+            assert not u.scheme and not u.netloc and '..' not in u.path
+            p=ROOT/u.path.lstrip('/')
+            assert p.is_file() or (p/'index.html').is_file(), (k,p)
+        assert (not c.get('film')) or (c.get('poster') and c.get('length'))
+        assert (not c.get('second')) or c['caption']
+
+def start(c):
+    params={'service':'other'}
+    if c.get('topic')=='dashboard':params['service']='dashboard'
+    elif c.get('topic'):params['topic']=c['topic']
+    params['work']=c['id']
+    return '/request.html?'+esc(urlencode(params))
+
+def shell(path, title, desc, content, image, alt, filtering=False):
+    url=DOMAIN+path
+    og=DOMAIN+asset(image)
+    assert len(esc(desc)) <= 160
+    schema = {'@context':'https://schema.org', '@type':'CollectionPage' if filtering else 'CreativeWork',
+              'name':title, 'url':url, 'description':desc, 'image':og,
+              'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
+    structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
+    script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} | SignalFeed.dev</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="canonical" href="{url}">
+<script type="application/ld+json">{structured}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(title)} | SignalFeed.dev">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{esc(og)}">
+<meta property="og:image:alt" content="{esc(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=3f5055bd">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="{version('/work/work.css')}">
+<script src="/analytics.js?v=84c305d7" defer></script>
+{script}
+</head>
+<body class="showcase">
+<a class="skip" href="#main">Skip to work</a>
+<header class="topline"><div class="wrap">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home">{MARK}</a>
+<a class="project" href="{BRIEF}">Start a project <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" tabindex="-1" id="main">
+{content}
+</main>
+<footer class="sendoff"><div class="wrap">
+<div><h2>Have something else in mind?</h2>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing before you pay.</p></div>
+<a class="project" href="{BRIEF}">Describe your project <span aria-hidden="true">→</span></a>
+</div></footer>
+</body>
+</html>
+'''
+
+def shot(c, eager=False, detail=False):
+    k=c['id']
+    mode='eager' if eager else 'lazy'
+    alt=esc(c['alt']) if detail else ''
+    main=f'<img src="{asset(c["image"])}" alt="{alt}" loading="{mode}" decoding="async">'
+    if k in ('narrows','kitewake'):
+        main+=f'<img src="{asset(c["second"])}" alt="{esc(c["caption"]) if detail else ""}" loading="{mode}" decoding="async">'
+    if k=='after-dark':
+        main+='<span class="night-title" aria-hidden="true">After <i>Dark</i></span>'
+    if k=='packing':
+        main+='<span class="lesson-title" aria-hidden="true">Ready to ship?</span>'
+    return f'<div class="art art-{k}">{main}</div>'
+
+def card(c, first=False):
+    return f'''<article class="piece" data-groups="{c['tags']}">
+<a class="peek" href="/work/{c['id']}/">
+{shot(c,first)}
+<div class="tag">{esc(c['kind'])}</div>
+<h2>{esc(c['name'])} {ARROW}</h2>
+<p>{esc(c['teaser'])}</p>
+</a></article>'''
+
+def index():
+    bar=''.join(f'<a href="#{k}" data-group="{k}">{esc(name)}</a>' for k,name in TAGS.items())
+    active=[c for c in items if not c.get('archive')]
+    previews='\n'.join(card(c,n<2) for n,c in enumerate(active))
+    intro=f'''<div class="lead">
+<h1>Selected <em>work.</em></h1>
+<p>Choose a starting point or <a href="{BRIEF}">bring your own idea</a>. <br>These are independent examples with fictional briefs.</p>
+</div>
+<nav class="filters" aria-label="Filter portfolio" hidden>{bar}</nav>
+<p class="sr-only" id="status" role="status" aria-atomic="true"></p>
+<section class="work-grid" aria-label="Selected projects">
+{previews}
+</section>'''
+    first=active[0]
+    return shell('/work/','Selected work','See the numbers behind a pricing decision, browse a print journal or try an interactive tool. Choose a starting point for your project.',intro,first['image'],first['alt'],True)
+
+def case(c):
+    k=c['id']
+    n=c['name']
+    related='\n'.join(card(cases[key]) for key in c['related'].split())
+    preview=shot(c,True,True)
+    if c.get('film'):
+        tall=k=='pricefold'
+        preview=f'''<div class="player{' tall' if tall else ''}">
+<video controls playsinline preload="none" width="{720 if tall else 1280}" height="{900 if tall else 720}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
+</div>'''
+    proof=''
+    if c.get('target'):
+        preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
+        proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
+    if c.get('extra'):
+        proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
+    if c.get('length'):
+        preview+=f'<p class="duration">{esc(c["length"])}</p>'
+    companion=''
+    if c.get('second') and k not in ('kitewake','narrows'):
+        companion=f'<img class="detail-view" loading="lazy" src="{asset(c["second"])}" alt="{esc(c["caption"])}">'
+    elif k=='pricefold':
+        companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
+    intro=f'''<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{c['tags'].split()[0]}">{esc(TAGS[c['tags'].split()[0]])}</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">{esc(c['kind'])} · Fictional example</p>
+<h1>{esc(n)}</h1>
+<p class="line">{esc(c['teaser'])}</p></div>
+<div class="stage">{preview}</div>
+<div class="response">
+<p id="story">{esc(c['story'])}</p>
+<p id="detail">{esc(c['detail'])}</p>
+<div class="actions">{proof}</div>
+<a class="project" href="{start(c)}">Start with this example <span aria-hidden="true">→</span></a>
+</div>
+{companion}
+</article>
+<section class="related" aria-labelledby="more"><div class="next"><h2 id="more">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<div class="work-grid">{related}</div></section>'''
+    img,alt=c['image'],c['alt']
+    if img.endswith('.svg'):
+        img,alt=('/assets/og/after-dark.jpg','After Dark podcast website') if k=='after-dark' else ('/assets/og/packing-example.jpg','Ready to ship? Interactive lesson')
+    return shell('/work/'+k+'/',n+' · '+c['kind'],c['description'],intro,img,alt)
+
+def build():
+    validate()
+    save(OUT/'index.html',index())
+    for k,c in cases.items():save(OUT/k/'index.html',case(c))
+    refs={k:c['name']+' · '+c['kind'] for k,c in cases.items()}
+    save(OUT/'references.js','// Generated by scripts/build_work.py\nwindow.sfWork = Object.freeze('+json.dumps(refs,indent=2,ensure_ascii=False)+');\n')
+    # Curate in one place. Keep existing dates and older shared links intact.
+    sitemap = ROOT/'sitemap.xml'
+    xml = sitemap.read_text()
+    assert xml.count('</urlset>') == 1
+    for suffix in [''] + [k+'/' for k in cases]:
+        loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
+        if loc not in xml:
+            xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')
+    save(sitemap, xml)
+    path=ROOT/'request.html'
+    tag='<script defer src="'+version('/work/references.js')+'"></script>'
+    original=path.read_text()
+    original=re.sub(r'<script defer src="/work/references\.js[^"]*"></script>\n?', '',original)
+    assert original.count('<script defer src="studio-entry.js')==1
+    save(path,original.replace('<script defer src="studio-entry.js',tag+'\n<script defer src="studio-entry.js'))
+    print('Portfolio:',len(cases),'stable case pages,',len(TAGS)-1,'collections.')
+if __name__=='__main__':build()

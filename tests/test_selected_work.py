@@ -1,0 +1,58 @@
+"""Verify the public gallery, downloads and written request routes offline."""
+from html import unescape
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+import json
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = ROOT / "work"
+CASES = json.loads((ROOT / "scripts/selected_work.json").read_text())
+GALLERY = (WORK / "index.html").read_text()
+
+
+class SelectedWork(unittest.TestCase):
+    def test_index_and_permanent_links(self):
+        names = [c["id"] for c in CASES]
+        self.assertEqual(len(names), len(set(names)))
+        visible = [c["id"] for c in CASES if not c.get("archive")]
+        self.assertEqual(re.findall(r'class="peek" href="/work/([\w-]+)/"', GALLERY), visible)
+        sitemap = (ROOT / "sitemap.xml").read_text()
+        for key in [""] + [i + "/" for i in names]:
+            url = "https://signalfeed.dev/work/" + key
+            self.assertEqual(sitemap.count("<loc>" + url + "</loc>"), 1)
+            page = (WORK / key / "index.html").read_text()
+            self.assertIn('rel="canonical" href="' + url + '"', page)
+            self.assertIn("fictional", page.lower())
+            self.assertNotRegex(page, r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
+            self.assertEqual(page.count("<h1>"), 1)
+            for path in re.findall(r'(?:href|src|poster)="(/[^"]*)"', page):
+                f = ROOT / urlsplit(unescape(path)).path.lstrip("/")
+                self.assertTrue(f.is_file() or (f / "index.html").is_file(), path)
+        groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
+        self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
+
+    def test_brief_routing(self):
+        refs = (WORK / "references.js").read_text()
+        values = json.loads(refs.split("Object.freeze(", 1)[1].split(");", 1)[0])
+        for case in CASES:
+            k = case["id"]
+            self.assertEqual(values[k], case["name"] + " · " + case["kind"])
+            page = (WORK / k / "index.html").read_text()
+            location = re.findall(r'href="([^"]+)">Start with this example', page)
+            self.assertEqual(len(location), 1)
+            q = urlsplit(unescape(location[0]))
+            self.assertEqual((q.netloc, q.path), ("", "/request.html"))
+            self.assertEqual(parse_qs(q.query)["work"], [k])
+            self.assertEqual(len(set(re.findall(r'class="peek" href="(/work/[\w-]+/)"', page))), 2)
+        request = (ROOT / "request.html").read_text()
+        self.assertLess(request.index("work/references.js"), request.index("studio-entry.js"))
+        self.assertIn('id="remove-reference"', request)
+        self.assertIn('href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"', request)
+        self.assertNotIn("contra.com", (ROOT / "request-send.js").read_text())
+
+    def test_every_gallery_asset_is_used(self):
+        pages = "\n".join(p.read_text() for p in WORK.rglob("*.html"))
+        for asset in (WORK / "media").iterdir():
+            self.assertIn("/work/media/" + asset.name, pages, asset.name)
