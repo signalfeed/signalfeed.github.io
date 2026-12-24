@@ -14,7 +14,7 @@ body::before, [hidden] { display:none !important; }
   .cover { position:sticky; top:0; }
 }
 .cover > :not(.city-scene), .cover-foot { width:78%; max-width:570px; margin-inline:auto; }
-.signature { display:flex; align-items:center; text-decoration:none; font-size:1.3rem; font-weight:720; letter-spacing:-.045em; }
+.signature { display:flex; align-items:center; min-height:44px; text-decoration:none; font-size:1.3rem; font-weight:720; letter-spacing:-.045em; }
 .signature svg { color:var(--signal); margin-right:10px; }
 .signature span { color:#a9c6d0; font-weight:450; }
 .cover-copy { padding-top:clamp(32px,5.5vh,86px); }

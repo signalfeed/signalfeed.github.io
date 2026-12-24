@@ -6,7 +6,9 @@
 #work-in-motion header {margin-bottom:clamp(18px,2vw,30px)}
 #work-in-motion h2,#request h2 {font:500 clamp(2.2rem,4vw,3.65rem)/1.04 var(--serif);letter-spacing:-.042em;margin:0}
 #work-in-motion header p {font-size:.91rem;color:#455b62}
-#work-in-motion .link-arrow {text-transform:none;letter-spacing:0;font:600 .94rem/1.5 var(--sans)}
+#work-in-motion .film-destinations {display:flex;align-items:center;gap:0 clamp(16px,2.25vw,32px);flex-wrap:wrap}
+#work-in-motion .link-arrow {min-height:44px;white-space:normal;letter-spacing:0;text-transform:none;font:600 .94rem/1.35 var(--sans);padding:5px 0;color:#155958;border-color:#3278745c}
+#work-in-motion .link-arrow:is(:hover,:focus-visible) {color:#870c27;border-color:currentColor}
 .filmstrip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,34px)}
 .short {position:relative;min-width:0}
 .short a {color:var(--ink);display:block;text-decoration:none}
@@ -49,7 +51,20 @@
 #request .request-note a {display:flex;align-items:center;justify-content:space-between;color:#e2edf1;text-decoration:none;gap:8px;min-height:44px;font-size:.95rem;font-weight:520}
 #request .request-note a::after {content:'↗';font-size:1.1rem;color:#92cfc7}
 #request .request-note a:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:.3em}
-#request .request-note small {margin-top:14px;grid-column:1/-1;color:#b4c9cf;font-size:.84rem}
+#request .quote-invite {display:flex;align-items:center;flex-wrap:wrap;gap:15px 22px;margin-top:16px;padding-top:21px;border-top:1px solid #47616a}
+#request .quote-invite small {flex:1 1 32ch;min-width:0;color:#c2d5d9;font:400 .875rem/1.55 var(--sans)}
+#request .quote-start {flex:1 0 auto;max-width:100%;min-width:0;min-height:54px;padding:12px 19px;gap:16px;border:1px solid transparent;justify-content:space-between;background:#9cf1d9;color:#08252d;font:650 1rem/1.35 var(--sans);letter-spacing:-.014em}
+#request .quote-start svg {flex:none}
+#request .quote-start:is(:hover,:focus-visible) {background:#d1fff0}
+#request .quote-start:focus-visible {outline-color:#ffcd7b}
+@media (prefers-reduced-motion:no-preference){
+  #request .quote-start svg {transition:transform .36s cubic-bezier(.18,.8,.27,1)}
+  #request .quote-start:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+}
+@media(max-width:760px){
+  #request .quote-invite {flex-direction:column;align-items:stretch}
+  #request .quote-invite small,#request .quote-start {flex:auto}
+}
 #signal-demo .shop-foot a {color:#baf4e6;text-decoration:none;font-weight:570}
 #signal-demo .shop-foot a:is(:hover,:focus-visible){color:white;text-decoration:underline}
 #top .motion-rate {text-decoration:none;color:#155f60}
@@ -169,11 +184,6 @@
   .evidence-scene{margin-bottom:1.1rem}
 }
 @media(prefers-reduced-motion:no-preference){
-  .sf-entered .ledger-track i::before {animation:reveal-line 1.18s cubic-bezier(.26,.68,.2,1) both}
-  .sf-entered .ledger-track i::after {animation:ink-arrive .5s .65s ease-out both}
-  .sf-entered .ledger-track+.ledger-track i::before {animation-delay:.36s}
-  .sf-entered .ledger-track+.ledger-track i::after {animation-delay:.98s}
-  .sf-entered .ledger-sum b {animation:ink-arrive .65s 1.2s both}
   .scope-list li:nth-child(2),.step:nth-child(2) {--tick:.12s}
   .scope-list li:nth-child(3),.step:nth-child(3) {--tick:.24s}
   .scope-list li:nth-child(4),.step:nth-child(4) {--tick:.36s}
@@ -182,11 +192,10 @@
   .service-num::after{content:"";display:block;background:#26756a;width:1.45em;height:2px;margin-top:.35em;transform-origin:left}
   .service.sf-entered .service-num::after {animation:reveal-line 1s cubic-bezier(.18,.64,.2,1)}
   .service:is(:hover,:focus-within) .service-num{color:#095f5a}
-  .guide.sf-entered .guide-sketch .ink,.cta.sf-entered .cta-wave path {stroke-dasharray:1;animation:ink-trace 1.85s cubic-bezier(.43,.02,.22,1) both}
+  .guide.sf-entered .guide-sketch .ink {stroke-dasharray:1;animation:ink-trace 1.85s cubic-bezier(.43,.02,.22,1) both}
   .guide .guide-sketch .pin{transition:transform .75s cubic-bezier(.22,.74,.14,1)}
   .guide.sf-entered .guide-sketch .pin{animation:ink-arrive .85s .38s backwards}
   .guide:is(:hover,:focus-visible) .pin {transform:translateY(-4px)}
-  .cta.sf-entered .cta-wave path+path{animation-delay:.2s}
   #home-planner.sf-entered .stock-sku svg {animation:bottle-tilt 1.55s cubic-bezier(.35,0,.21,1) both}
   #home-planner.sf-entered .stock-chart {animation:chart-sweep 1.2s cubic-bezier(.3,.69,.2,1) backwards}
   .work-links a .tile-art,.sf-landing .section-head .link-arrow span {transition:transform .58s cubic-bezier(.22,.7,.2,1)}
@@ -239,3 +248,109 @@
  #request .projection .film-switch {right:-5px;bottom:-15px}
 }
 #work-in-motion .preview {pointer-events:none}
+
+/* Equal and opposite discrepancies. The underlying comparison stays visible. */
+#how .ledger-plot {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 73% 63% at 50% 27%,#23555c 0,#12323e 55%,#0a222d 100%);padding:clamp(15px,2vw,28px);box-shadow:inset 0 0 0 1px #184150}
+#how .ledger-plot figcaption {margin:0;padding-right:30px;font-size:clamp(.6875rem,1vw,.8125rem)}
+#how .ledger-plot .film-switch {right:5px;top:6px}
+.book-scale {display:block;max-width:520px;width:100%;height:auto;margin:6px auto 10px}
+.ledger-plot .ledger-track i {height:2.45em}
+.ledger-plot .ledger-sum {margin-top:.7em;padding-top:.7em}
+.book-scale .scale-arm,.book-scale .scale-cradle,.book-scale .scale-settled {transform-origin:0 0;transform-box:view-box}
+.book-slip {transform-origin:center;transform-box:fill-box}
+.ledger-plot.has-reel .book-scale :is(.scale-arm,.scale-cradle,.book-slip,.scale-settled),
+.ledger-plot.has-reel .ledger-track i::after {
+  animation-duration:9.6s;animation-iteration-count:infinite;animation-play-state:paused;
+  animation-delay:-.92s;animation-timing-function:cubic-bezier(.46,0,.28,1)
+}
+.ledger-plot.has-reel.in-frame .book-scale :is(.scale-arm,.scale-cradle,.book-slip,.scale-settled),
+.ledger-plot.has-reel.in-frame .ledger-track i::after {animation-play-state:running}
+.has-reel .scale-arm {animation-name:beam-left}
+.has-reel .scale-cradle {animation-name:stay-upright}
+.has-reel .shortage {animation-name:slip-left}
+.has-reel .credit {animation-name:slip-right}
+.has-reel .scale-settled {animation-name:pivot-light}
+.has-reel .ledger-track i::after {animation-name:deficit-halo}
+.has-reel .ledger-track+.ledger-track i::after {animation-name:surplus-halo}
+@keyframes beam-left {
+  0%,12%,66%,100%{transform:rotate(0)}
+  26%{transform:rotate(-6.4deg)}
+  35%,42%{transform:rotate(-5.65deg)}
+  55%{transform:rotate(1.25deg)}
+  60%{transform:rotate(-.42deg)}
+}
+@keyframes stay-upright {
+  0%,12%,66%,100%{transform:rotate(0)}
+  26%{transform:rotate(6.4deg)}
+  35%,42%{transform:rotate(5.65deg)}
+  55%{transform:rotate(-1.25deg)}
+  60%{transform:rotate(.42deg)}
+}
+@keyframes slip-left {
+  0%,2%,100%{opacity:0;transform:translate(-24px,-58px) rotate(-14deg)}
+  10%{opacity:1}
+  16%,85%{opacity:1;transform:translateY(0)}
+  97%{opacity:0;transform:translate(-24px,-58px) rotate(-14deg)}
+}
+@keyframes slip-right {
+  0%,32%,100%{opacity:0;transform:translate(24px,-58px) rotate(14deg)}
+  40%{opacity:1}
+  46%,85%{opacity:1;transform:translateY(0)}
+  97%{opacity:0;transform:translate(24px,-58px) rotate(14deg)}
+}
+@keyframes pivot-light {0%,58%,100%{opacity:0;transform:scale(.9)}62%{opacity:.93}79%{opacity:0;transform:scale(2)}80%{opacity:0}}
+@keyframes deficit-halo {0%,15%,36%,100%{box-shadow:0 0 0 0 #ffa98000}22%{box-shadow:0 0 0 6px #ffa98059}}
+@keyframes surplus-halo {0%,44%,65%,100%{box-shadow:0 0 0 0 #81e7ce00}51%{box-shadow:0 0 0 6px #81e7ce59}}
+@media(max-width:430px) {
+  #how .ledger-plot figcaption {letter-spacing:.02em}
+  .ledger-plot .ledger-track {gap:.6em}
+  .ledger-plot .ledger-sum {font-size:.98em}
+}
+/* The stamp belongs to the promise. Text and controls stay still. */
+#scope .promise {display:flex;align-items:center;gap:clamp(17px,2.5vw,39px);text-align:left;justify-content:flex-start;padding-top:clamp(20px,2.6vw,36px)}
+#scope .promise-line {margin:0;color:#0a242d;font:500 clamp(1.6rem,2.8vw,2.35rem)/1.12 var(--serif);letter-spacing:-.029em;text-align:left}
+#scope .promise-note {border:0;padding:0;margin:9px 0 0;max-width:58ch;font:400 clamp(1rem,1.28vw,1.115rem)/1.53 var(--sans);text-align:left;text-wrap:pretty;color:#293f49}
+#scope .promise-seal {width:clamp(105px,13vw,166px);flex:none;display:block}
+.seal-handle,.promise-print,.seal-sparks,.flight-mark,.flight-glint {transform-box:fill-box;transform-origin:center}
+#contact {background:linear-gradient(108deg,#ffd477 0%,#ffc252 52%,#ffb734 100%);color:#08232c;scroll-margin-top:80px}
+#contact .cta-grid {grid-template-columns:minmax(0,1.46fr) minmax(330px,1fr);padding-block:clamp(43px,6vw,88px);gap:clamp(30px,5vw,73px);align-items:center}
+#contact h2 {font:500 clamp(3rem,6.25vw,5.83rem)/.996 var(--serif);letter-spacing:-.051em;max-width:none;color:#071f28;margin:0;text-wrap:unset}
+#contact .cta-line {font:480 clamp(1rem,1.4vw,1.17rem)/1.55 var(--sans);margin-top:clamp(17px,1.8vw,24px);max-width:43ch;color:#102a31;text-wrap:pretty}
+#contact .cta-actions {width:100%;max-width:425px;justify-self:end;gap:9px}
+#contact .flight {max-width:100%;width:100%;height:auto;display:block;margin:0 auto 8px;color:#0a2833;overflow:visible}
+#contact .btn-dark {width:100%;min-height:62px;line-height:1.25;padding:16px 23px;font-size:1.13rem;background:#08232d;border-color:#08232d;color:#fffbf0;box-shadow:0 5px 0 #93481844;border-radius:6px}
+#contact .btn-dark:is(:hover,:focus-visible){background:#124954;border-color:#124954;box-shadow:0 6px 0 #9348184f}
+#contact .btn-dark .arrow {font-size:1.32em}
+#contact .cta-platforms {display:flex;align-items:center;justify-content:space-between;width:100%;gap:0 15px;flex-wrap:wrap}
+#contact .cta-platforms a {display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#08232c;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#09222d85;text-underline-offset:.32em;font:620 .94rem/1.4 var(--sans);letter-spacing:-.018em}
+#contact .cta-platforms a:is(:hover,:focus-visible){text-decoration-thickness:2px;text-decoration-color:currentColor}
+#contact a:focus-visible {outline:3px solid #08232d;outline-offset:4px}
+@media(max-width:780px){
+  #contact .cta-grid {grid-template-columns:minmax(0,1fr);gap:19px}
+  #contact h2 {font-size:clamp(2.55rem,10.7vw,4.4rem)}
+  #contact .cta-actions {justify-self:start;max-width:500px}
+  #contact .cta-line {max-width:44ch}
+  #contact .flight {max-width:355px;margin:0 0 4px}
+}
+@media(max-width:515px){
+  #scope .promise {flex-direction:column;align-items:flex-start;gap:11px}
+  #scope .promise-seal {width:125px;margin-left:-8px}
+  #contact .btn-dark {min-height:56px}
+  #contact .cta-platforms {gap:0 9px}
+  #contact .cta-platforms a {font-size:clamp(.79rem,3.75vw,.95rem);gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .promise.sf-entered .seal-handle {animation:seal-page 2.65s cubic-bezier(.47,0,.23,1) both}
+  .promise.sf-entered .promise-print {animation:seal-print .42s 1.1s cubic-bezier(.35,.02,.23,1) backwards}
+  .promise.sf-entered .seal-sparks {animation:seal-glint .97s 1.13s ease-out both}
+  #contact.sf-entered .flight-line{stroke-dasharray:1;animation:ink-trace 2.15s cubic-bezier(.42,.15,.3,1) both}
+  #contact.sf-entered .flight-mark{animation:take-flight 1.2s 1.43s cubic-bezier(.2,.85,.28,1) backwards}
+  #contact.sf-entered .flight-glint{animation:seal-print .65s 2.1s ease-out backwards}
+  #contact .cta-platforms span {transition:transform .38s cubic-bezier(.2,.75,.23,1)}
+  #contact .cta-platforms a:is(:hover,:focus-visible) span{transform:translate(2px,-2px)}
+  #contact .btn-dark:is(:hover,:focus-visible) .arrow{transform:translateX(4px)}
+}
+@keyframes seal-page {0%,100%{transform:translate(0,0)}28%{transform:translate(-48px,-22px) rotate(-6deg)}43%,49%{transform:translate(-49px,-7px) rotate(-8deg)}70%{transform:translate(-23px,-19px) rotate(7deg)}}
+@keyframes seal-print {from{transform:scale(.68);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes seal-glint {from{transform:scale(.87);opacity:0}35%{opacity:1}to{transform:scale(1.12);opacity:0}}
+@keyframes take-flight {from{transform:translate(-73px,18px) scale(.28) rotate(16deg);opacity:0}to{transform:translate(0,0) scale(1) rotate(0);opacity:1}}

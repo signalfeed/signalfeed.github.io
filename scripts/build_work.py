@@ -145,7 +145,7 @@ def index():
     previews='\n'.join(card(c,n<2) for n,c in enumerate(active))
     intro=f'''<div class="lead">
 <h1>Selected work.</h1>
-<p>Choose a starting point or <a href="{BRIEF}">bring your own idea</a>. <br>These are independent examples with fictional briefs.</p>
+<p>These are independent examples with fictional briefs. <br><a href="{BRIEF}">Bring your own idea</a> or <a data-ga-event="contra_portfolio_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">hire us on Contra</a>.</p>
 </div>
 <nav class="filters" aria-label="Filter portfolio" hidden>{bar}</nav>
 <p class="sr-only" id="status" role="status" aria-atomic="true"></p>

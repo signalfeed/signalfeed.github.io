@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
-STAR = "Bring life to your work."
-OPENING = "Insights you can see at a glance."
-SUBHEAD = "Tell us what you want to show. We’ll turn your notes, sketches or data into a custom animation, website, presentation or dashboard."
+STAR = "Your information, made useful."
+OPENING = "Bring your data and ideas to life."
+SUBHEAD = "Tell us what you want to show. We’ll make the insights stand out in a custom animation, website, presentation or dashboard."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -32,9 +32,9 @@ class HomePositioningTest(unittest.TestCase):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
         self.assertEqual(plain(h1), STAR)
 
-    def test_hero_highlight_is_work(self):
+    def test_hero_highlight_is_useful(self):
         h1 = re.search(r'<h1 id="hero-title">(.*?)</h1>', HOME, re.S).group(1)
-        self.assertIn('your <span class="mark">work.</span>', h1)
+        self.assertIn('made <span class="mark">useful.</span>', h1)
         self.assertNotIn("<em>", h1)
         self.assertNotIn("messy", h1.lower())
 
@@ -58,7 +58,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertLess(HOME.index('<section id="request"'), HOME.index('<section id="work-in-motion"'))
         self.assertLess(HOME.index('<div class="projection"'), HOME.index('<h2 id="request-title">'))
         self.assertIn('Data doesn’t have to be boring.', HOME)
-        self.assertEqual(HOME.count('class="film-switch"'), 4)
+        self.assertEqual(HOME.count('class="film-switch"'), 5)
         self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 3)
         self.assertEqual(HOME.count('class="evidence-art"'), 3)
         self.assertIn('Describe it in your own words', HOME)
@@ -68,6 +68,27 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('OR-142</span><i></i><strong>−$350', HOME)
         self.assertIn('OR-143</span><i></i><strong>+$350', HOME)
         self.assertIn('Net difference for these two</span><b>$0', HOME)
+
+    def test_final_offer_and_examples(self):
+        self.assertIn('data-film="invoice balance"', HOME)
+        self.assertIn('class="book-scale"', HOME)
+        self.assertIn('<h3 class="promise-line">If a promised check fails</h3>', HOME)
+        self.assertIn('We’ll correct the work or issue a full refund minus processing fees.', HOME)
+        contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Bring us the messy version.', plain(contact.split('</h2>', 1)[0]))
+        self.assertIn('aria-labelledby="cta-title"', contact)
+        self.assertIn('two business days.', contact)
+
+    def test_work_and_hiring_routes(self):
+        contra = 'href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"'
+        films = HOME.split('id="work-in-motion"', 1)[1].split('</header>', 1)[0]
+        contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="/work/">Full portfolio', films)
+        self.assertIn(contra + '>View work and hire on Contra', films)
+        self.assertIn('href="request.html">Start a project', contact)
+        self.assertIn(contra + '>Hire us on Contra', contact)
+        self.assertIn('https://www.upwork.com/freelancers/', contact)
+        self.assertIn(contra + '>hire us on Contra', (ROOT / 'work/index.html').read_text())
 
     def test_positioning_and_specialist_routes(self):
         primary, footer = HOME.split('<footer class="foot">', 1)
@@ -177,7 +198,9 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(STANDARD, PREFLIGHT)
 
     def test_public_intake_and_rebuild_scope(self):
-        self.assertIn("Confidential project? Start with a description. Use public links only and leave out sensitive details.", HOME)
+        pricing = HOME.split('id="request"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('id="brief-privacy">Confidential project? Start with a description. Use public links only and leave out sensitive details.', pricing)
+        self.assertIn('href="request.html" aria-describedby="brief-privacy">Get a project quote', pricing)
         self.assertIn("Automated checks for rebuilt PDFs</strong><br>" + STANDARD, HOME)
         self.assertIn("Rebuilds are sold separately.</strong> " + STANDARD, PREFLIGHT)
 

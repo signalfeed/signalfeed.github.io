@@ -142,10 +142,10 @@
 <script defer src="inventory-demo.js?v=7e47a6eb"></script>
 <script defer src="sales-demo.js?v=3"></script>
 <link rel="stylesheet" href="shop-story.css?v=1">
-<link rel="stylesheet" href="screening.css?v=2">
+<link rel="stylesheet" href="screening.css?v=3">
 <script defer src="lantern.js?v=2"></script>
 <script defer src="vignettes.js?v=1"></script>
-<script defer src="screening.js?v=1"></script>
+<script defer src="screening.js?v=2"></script>
 <script defer src="shop-art.js?v=1"></script>
 <script defer src="shop-story.js?v=2"></script>
 <script defer src="shop-sheet.js?v=3"></script>
@@ -195,8 +195,8 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title">Bring life to<br> your <span class="mark">work.</span></h1>
-        <p class="lede"><strong>Insights you can see at a glance.</strong> Tell us what you want to show. We’ll turn your notes, sketches or data into a custom animation, website, presentation or dashboard.</p>
+        <h1 id="hero-title">Your information,<br> made <span class="mark">useful.</span></h1>
+        <p class="lede"><strong>Bring your data and ideas to life.</strong> Tell us what you want to show. We’ll make the insights stand out in a custom animation, website, presentation or dashboard.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="request.html?mode=services">Choose services</a>
@@ -293,7 +293,12 @@
           <a class="request-other" href="request.html?service=other&amp;topic=design">Reports and design</a>
           <a class="request-other" href="request.html?mode=operations">Automation</a>
           <a class="request-other" href="request.html?service=other&amp;topic=customweb">Websites and tools</a>
-          <small>Confidential project? Start with a description. Use public links only and leave out sensitive details.</small>
+        </div>
+        <div class="quote-invite">
+          <small id="brief-privacy">Confidential project? Start with a description. Use public links only and leave out sensitive details.</small>
+          <a class="btn quote-start" href="request.html" aria-describedby="brief-privacy">Get a project quote
+            <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -303,7 +308,10 @@
     <div class="wrap">
       <header>
         <div><h2 id="motion-heading">Work in motion</h2><p>Three fictional projects</p></div>
-        <a class="link-arrow" href="/work/">Full portfolio <span aria-hidden="true">↗</span></a>
+        <nav class="film-destinations" aria-label="Portfolio and hiring">
+          <a class="link-arrow" href="/work/">Full portfolio <span aria-hidden="true">↗</span></a>
+          <a class="link-arrow" data-ga-event="contra_work_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">View work and hire on Contra <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
       <div class="filmstrip">
         <article class="short">
@@ -482,6 +490,89 @@
         </div>
         <figure class="ledger-plot">
           <figcaption>Ledger minus supplier</figcaption>
+          <button type="button" class="film-switch" data-film="invoice balance" hidden>Play invoice balance preview</button>
+          <svg class="book-scale" viewBox="0 0 540 266" aria-hidden="true" focusable="false" fill="none">
+            <defs>
+              <linearGradient id="brass-h"><stop stop-color="#955122"/><stop offset=".1" stop-color="#e89b42"/><stop offset=".25" stop-color="#fff1ae"/><stop offset=".48" stop-color="#cc8137"/><stop offset=".71" stop-color="#fff0ab"/><stop offset=".91" stop-color="#f3af54"/><stop offset="1" stop-color="#9b5329"/></linearGradient>
+              <linearGradient id="brass-v" x2="0" y2="1"><stop stop-color="#fff4b5"/><stop offset=".4" stop-color="#e4a956"/><stop offset=".84" stop-color="#ad612a"/><stop offset="1" stop-color="#713416"/></linearGradient>
+              <linearGradient id="jade-v" x2="0" y2="1"><stop stop-color="#39777a"/><stop offset=".65" stop-color="#163e47"/><stop offset="1" stop-color="#0d2632"/></linearGradient>
+              <linearGradient id="parchment" x2=".35" y2="1"><stop stop-color="#fffbed"/><stop offset="1" stop-color="#eedcbb"/></linearGradient>
+              <path id="bal-star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9Z"/>
+              <g id="brass-hanger">
+                <path d="M-73 140L0 5 73 140" stroke="#ffe5a2" stroke-width="2"/>
+                <path d="M-70 140L0 5 70 140" stroke="#ecad59" stroke-opacity=".42"/>
+                <circle r="7.5" fill="#12313b" stroke="url(#brass-h)" stroke-width="4"/>
+                <circle r="2.2" fill="#ffdd87"/>
+              </g>
+              <g id="brass-pan">
+                <path d="M-79 138C-70 177 70 177 79 138Z" fill="url(#jade-v)" stroke="#f0b464" stroke-width="2"/>
+                <path d="M-74 145Q0 178 74 145M-58 153Q0 172 58 153" stroke="#e8cf88" stroke-opacity=".6"/>
+                <rect x="-82" y="135" width="164" height="8" rx="4" fill="url(#brass-v)"/>
+                <rect x="-21" y="163" width="42" height="6" rx="3" fill="url(#brass-h)"/>
+                <path d="M-5 169Q-6 174 0 180Q6 174 5 169" fill="url(#brass-h)"/>
+              </g>
+              <g id="bill-paper">
+                <path d="M-47 0H28L47 19V94L40 88 33 94 26 88 19 94 12 88 5 94-2 88-9 94-16 88-23 94-30 88-37 94-47 88Z" fill="url(#parchment)"/>
+                <path d="M28 0L47 19 28 20Z" fill="#dbb889"/>
+                <path d="M-32 18H3M-32 28H17M-32 38H-8" stroke="#557376" stroke-width="4" stroke-linecap="round"/>
+                <path d="M-32 49H32" stroke="#7b937f" stroke-width="2" stroke-dasharray="3 3"/>
+              </g>
+            </defs>
+            <g stroke="#95cfc6" opacity=".34">
+              <path d="M14 198 Q269 -122 526 198" stroke-dasharray="2 7"/>
+              <path d="M47 215Q270 -79 493 215M199 238H341"/>
+              <circle cx="270" cy="121" r="103" stroke-dasharray="1.2 7"/>
+            </g>
+            <ellipse cx="270" cy="251" rx="127" ry="9" fill="#001923" opacity=".69"/>
+            <path d="M270 42C255 50 267 141 257 192Q253 219 218 232H322Q287 219 283 192C273 141 285 50 270 42Z" fill="url(#brass-h)" stroke="#b27032" stroke-width="2"/>
+            <rect x="254" y="98" width="32" height="10" rx="5" fill="url(#brass-v)"/>
+            <path d="M253 187H287L292 198H248Z" fill="url(#jade-v)" stroke="#ffce79" stroke-width="2"/>
+            <path d="M196 244 211 227H329L344 244Z" fill="url(#jade-v)" stroke="#ffce79" stroke-width="2"/>
+            <rect x="189" y="243" width="162" height="8" rx="4" fill="url(#brass-h)"/>
+            <g transform="translate(270 59)">
+              <g class="scale-arm">
+                <path d="M-168 0C-121-23-59 8 0-12C59 8 121-23 168 0C137-3 79 3 0 7C-79 3-137-3-168 0Z" fill="url(#brass-v)" stroke="#ffcf75" stroke-width="2"/>
+                <path d="M-154 4Q-84 24 0 7Q84 24 154 4" stroke="#d6a058" stroke-width="2.3"/>
+                <path d="M0-45 6-5H-6Z" fill="#ffb85b" stroke="#feecaa"/>
+                <g transform="translate(-166 0)">
+                  <g class="scale-cradle">
+                    <use href="#brass-hanger"/>
+                    <g transform="translate(0 47)">
+                      <g class="book-slip shortage">
+                        <use href="#bill-paper"/>
+                        <circle cx="28" cy="34" r="10.5" fill="#ad4027"/>
+                        <path d="M23 34h10" stroke="#fffdf1" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M-32 64H32M-32 71H14" stroke="#b2492b" stroke-width="5"/>
+                      </g>
+                    </g>
+                    <use href="#brass-pan"/>
+                  </g>
+                </g>
+                <g transform="translate(166 0)">
+                  <g class="scale-cradle">
+                    <use href="#brass-hanger"/>
+                    <g transform="translate(0 47)">
+                      <g class="book-slip credit">
+                        <use href="#bill-paper"/>
+                        <circle cx="28" cy="34" r="10.5" fill="#007969"/>
+                        <path d="M23 34h10M28 29V39" stroke="#fffdf1" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M-32 64H32M-32 71H14" stroke="#0b8069" stroke-width="5"/>
+                      </g>
+                    </g>
+                    <use href="#brass-pan"/>
+                  </g>
+                </g>
+              </g>
+              <circle r="23" fill="url(#brass-h)" stroke="#ffce70" stroke-width="2"/>
+              <circle r="17" fill="#163946" stroke="#563724" stroke-width="2"/>
+              <path d="M-7-3H7M-7 4H7" stroke="#f8d689" stroke-width="3.5" stroke-linecap="round"/>
+              <circle class="scale-settled" r="26" stroke="#8be7d2" stroke-width="2" opacity="0"/>
+            </g>
+            <g fill="#ffdb90">
+              <use transform="translate(45 85)" href="#bal-star"/><use transform="translate(194 130) scale(.74)" href="#bal-star"/>
+              <use transform="translate(492 62) scale(1.2)" href="#bal-star"/><use transform="translate(342 152) scale(.72)" href="#bal-star"/>
+            </g>
+          </svg>
           <div class="ledger-track"><span>OR-142</span><i></i><strong>−$350</strong></div>
           <div class="ledger-track"><span>OR-143</span><i></i><strong>+$350</strong></div>
           <div class="ledger-sum"><span>Net difference for these two</span><b>$0</b></div>
@@ -548,8 +639,39 @@
       </div>
 
       <div class="promise">
-        <p class="promise-line">If a promised check fails</p>
-        <p class="promise-note">We’ll correct the work or issue a full refund minus processing fees.</p>
+        <svg class="promise-seal" viewBox="0 0 190 132" aria-hidden="true" focusable="false" fill="none">
+          <defs>
+            <linearGradient id="seal-wood" x2="1" y2=".15"><stop stop-color="#102e38"/><stop offset=".34" stop-color="#428581"/><stop offset=".48" stop-color="#226261"/><stop offset="1" stop-color="#08222e"/></linearGradient>
+            <linearGradient id="seal-base" x2="0" y2="1"><stop stop-color="#ffdb83"/><stop offset=".55" stop-color="#cf8840"/><stop offset="1" stop-color="#8c4816"/></linearGradient>
+          </defs>
+          <ellipse cx="91" cy="116" rx="79" ry="6.5" fill="#09242e" opacity=".1"/>
+          <g transform="rotate(-8 72 83)">
+            <rect x="23" y="35" width="87" height="81" rx="4" stroke="#0a3842" stroke-width="1.7" fill="#ffc45f"/>
+            <path d="M25 22H94L109 37V107H25Z" fill="#fffbee" stroke="#102e37" stroke-width="2"/>
+            <path d="M94 22V37H109" fill="#d9c59d" stroke="#102e37" stroke-width="1.8"/>
+            <path d="M37 39H73" stroke="#102e37" stroke-width="5"/>
+            <path d="M37 51H85M37 59H91M37 67H65" stroke="#658789" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M37 92H66" stroke="#b28053" stroke-width="2"/>
+            <g class="promise-print">
+              <circle cx="91" cy="85" r="17" fill="#d6f2de" stroke="#0d625e" stroke-width="2.3"/>
+              <circle cx="91" cy="85" r="13.5" stroke="#0d625e" stroke-dasharray="1 2.5"/>
+              <path d="m83 85 6 5 10-11" stroke="#0d625e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g class="seal-handle">
+            <path d="M135 71C138 61 136 51 127 37C115 17 162 17 153 37Q143 54 147 71Z" fill="url(#seal-wood)" stroke="#102e37" stroke-width="2"/>
+            <ellipse cx="140" cy="27" rx="14" ry="5.8" fill="#21484b" stroke="#0c2630" stroke-width="2"/>
+            <path d="M127 36Q140 42 153 36M134 56H147" stroke="#f8bb56" stroke-width="2"/>
+            <path d="M120 76C126 58 157 57 162 76Z" fill="url(#seal-wood)" stroke="#102e37" stroke-width="2"/>
+            <rect x="116" y="72" width="50" height="14" rx="3" fill="url(#seal-base)" stroke="#102e37" stroke-width="1.8"/>
+            <path d="M119 86h44v4h-44z" fill="#102e37"/><path d="M121 76H160" stroke="#fff3be" stroke-width="2"/>
+          </g>
+          <g class="seal-sparks" stroke="#ae4d24" stroke-width="2.5" stroke-linecap="round"><path d="m110 95 6 2m-10 4 5 5m-12-1 2 5"/><path d="m19 37-8-5m10-1-3-9"/></g>
+        </svg>
+        <div>
+          <h3 class="promise-line">If a promised check fails</h3>
+          <p class="promise-note">We’ll correct the work or issue a full refund minus processing fees.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -612,18 +734,27 @@
 
   <!-- CTA -->
   <section class="cta" id="contact" aria-labelledby="cta-title">
-    <svg class="cta-wave" viewBox="0 0 900 300" fill="none" aria-hidden="true" focusable="false">
-      <path pathLength="1" d="M0 278C160 93 567 300 901 5" stroke="currentColor" stroke-width="2"/>
-      <path pathLength="1" d="M28 299C221 122 589 345 910 30" stroke="currentColor" stroke-width="2" opacity=".5"/>
-    </svg>
     <div class="wrap cta-grid">
-      <div>
-        <p class="cta-label">Bring us the messy version.</p>
-        <p class="cta-line" id="cta-title"><a href="request.html">What are you working on?</a></p>
+      <div class="cta-message">
+        <h2 id="cta-title">Bring us the<br> messy version.</h2>
+        <p class="cta-line">A sentence is enough to start. We’ll email a quote or questions within two business days.</p>
       </div>
       <div class="cta-actions">
+        <svg class="flight" viewBox="0 0 415 108" fill="none" aria-hidden="true" focusable="false">
+          <path class="flight-line" d="M3 77C44 58 46 8 74 30S46 104 35 71S116 18 102 61S38 55 62 25S128 62 101 82S47 64 84 43S154 39 158 69S95 103 115 61C133 23 217 29 227 57S188 94 190 61C193 9 311 97 355 44" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/>
+          <g class="flight-mark">
+            <g transform="translate(334 3) scale(.28)" fill="currentColor">
+              <path d="M34.36 229.8C74.25 196.41 95.65 149.97 103.77 105.53 145.16 102.72 206.53 76.75 256.67 41.3 204.73 163.1 145.5 203.3 34.36 229.8Z"/>
+              <path d="M5.47 266.24C37.94 233 96 231 161 194.1 208.14 171.09 234.13 141.68 270.95 167.04 230.88 166.8 226.12 245.42 160.7 246.2 131.2 245.78 68.62 229.8 5.47 266.24Z"/>
+            </g>
+          </g>
+          <path class="flight-glint" d="M339 11Q339 21 348 21Q339 21 339 31Q339 21 330 21Q339 21 339 11ZM390 80Q390 89 398 89Q390 89 390 98Q390 89 382 89Q390 89 390 80Z" fill="#fff9e7"/>
+        </svg>
         <a class="btn btn-dark" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Prefer Upwork? Hire us there</a>
+        <div class="cta-platforms">
+          <a data-ga-event="contra_hire_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">Hire us on Contra <span aria-hidden="true">↗</span></a>
+          <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Hire us on Upwork <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -658,6 +789,7 @@
         <a href="bug-report.html?item=Other%20SignalFeed%20page&amp;from=/">Report a problem</a>
         <a href="feedback.html">Feedback survey</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW9i_A6U1wCdDEtv9paZdCrC5SlrTCVPSvzuYtyeowbaynSw/viewform?usp=pp_url&amp;entry.1343052519=Feedback%3A%20">Send feedback</a>
+        <a data-ga-event="contra_footer_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">Contra</a>
         <a href="https://www.upwork.com/freelancers/~019a97d6c06c1b0e74">Upwork</a>
         <a data-ga-event="linkedin_company" rel="me" href="https://www.linkedin.com/company/signalfeed-dev/">LinkedIn</a>
         <a href="https://signalfeeddev.substack.com/subscribe">Newsletter</a>
