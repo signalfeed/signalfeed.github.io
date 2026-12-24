@@ -68,8 +68,10 @@
     }).join('\n');
     return result;
   };
+  let guide;
   function changeMode(build, focus=false) {
     if (freeze() || (build && !basket)) return;
+    guide?.leave();
     // Mirror only when crossing modes. Never send an inquiry on selection.
     if (basket && build !== pane.hidden) {
       for (const name of ['message','email']) {
@@ -129,7 +131,7 @@
     basket=window.sfBasket(basketRoot,()=>{if(!freeze())changeMode(false,true)});
     mode.hidden=false;
     el('mode-build').addEventListener('click',()=>{if(!freeze())changeMode(true)});
-    el('mode-quote').addEventListener('click',()=>{if(!freeze() && pane.hidden)changeMode(false)});
+    el('mode-quote').addEventListener('click',()=>{if(!freeze() && (pane.hidden || guide?.active()))changeMode(false)});
     const counter=el('basket-count');
     const sync=()=>{
       const ids=basket.items();
@@ -161,6 +163,12 @@
     if (['services','basket','buy','operations','analysis'].includes(params.get('mode'))) {
       changeMode(true);
     }
+  }
+  if (!mode.hidden && window.sfBriefGuide) {
+    guide=window.sfBriefGuide(el,form,()=>changeMode(false),freeze);
+    const emptyStart = initial==='other' && !reference && !params.has('work') &&
+      !params.has('topic') && !form.elements.message.value && !location.hash;
+    if (params.get('mode')==='guide' || (!params.has('mode') && emptyStart)) guide.open();
   }
   const scene=({deck:'slides',inventory:'inventory',prices:'prices',research:'research',infographic:'infographic'})[initial] || 'sales';
   let current=0;

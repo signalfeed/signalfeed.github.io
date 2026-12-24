@@ -42,3 +42,8 @@ assert(read('studio-entry.js').includes('prefers-reduced-motion'));
 assert(page.includes('data-private-request'));
 assert(fs.existsSync(new URL('../assets/studio/show-planner.xlsx',import.meta.url)));
 console.log('Revenue, capacity, ticket thresholds, 2400 plotted seats, four device comparisons and isolated demos checked.');
+const guide=read('brief-guide.js');
+assert(page.includes('id="mode-guide"') && page.includes('id="guide-pane"'));
+assert(page.indexOf('src="brief-guide.js?') < page.indexOf('src="studio-entry.js?'));
+assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|innerHTML|requestSubmit|submit)\b/.test(guide));
+assert(!page.slice(page.indexOf('id="guide-pane"'),page.indexOf('id="basket"')).includes('type="submit"'));

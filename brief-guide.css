@@ -1,0 +1,18 @@
+.entry-mode button {min-width:0;line-height:1.2;overflow-wrap:anywhere}
+#request-area.guiding #quote-pane {display:none}
+#guide-pane {color:var(--sf-deep,#0b2129);padding:clamp(17px,3vw,28px);background:#fffdf7;border:1px solid #c2ccc8;border-radius:16px}
+#guide-pane .guide-tag {display:flex;align-items:center;gap:9px;color:#40575a;font:600 .76rem/1.4 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.guide-tag::before {content:"";width:10px;height:10px;background:#ffbf42;border:1px solid #704a14;border-radius:50%}
+#guide-title {margin:12px 0 8px;font:400 clamp(1.8rem,3vw,2.35rem)/1.07 var(--serif);letter-spacing:-.035em}
+#guide-hint,#guide-idea {margin:8px 0 14px;color:#354b55;line-height:1.5}
+#guide-question {display:block;font-weight:650;margin-bottom:9px}
+#guide-pane textarea {min-height:90px;font-size:1rem}
+#guide-pane button {min-height:44px;font:600 .95rem/1.3 var(--sans);padding:10px 0}
+#guide-pane :focus-visible,.entry-mode button:focus-visible {outline:3px solid #106496;outline-offset:3px}
+#guide-privacy,.guide-other {font-size:.875rem;color:#43565b;margin:10px 0 0}
+.guide-actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px}
+#guide-pane #guide-next {background:var(--sf-deep,#0b2129);color:white;border-radius:9px;padding:13px 18px}
+#guide-next span{margin-left:6px;color:#ffd17e}
+#guide-edit,#guide-skip,.guide-other a {color:#155552;text-decoration:underline;text-underline-offset:.2em}
+.guide-other {border-top:1px solid #d4d9d4;padding-top:14px;margin-top:18px}
+@media(max-width:420px){.entry-mode button{font-size:.83rem}.guide-actions{gap:4px 12px}#guide-pane #guide-next{padding-inline:12px}}

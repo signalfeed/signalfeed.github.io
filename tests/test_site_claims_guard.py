@@ -45,6 +45,10 @@ def wording_problems(name, text):
     for pattern, label in BANNED:
         if pattern.search(text):
             found.append(f"{name}: {label}")
+    # The owner selected an explicitly labelled, local intake guide. Only its
+    # actual button label is excepted. Production and service claims still fail.
+    if name == "request.html":
+        text = text.replace('aria-controls="guide-pane" hidden>AI guide</button>', 'aria-controls="guide-pane" hidden>Guide</button>', 1)
     for pattern in AI_PATTERNS:
         m = pattern.search(text)
         if m:
@@ -72,6 +76,12 @@ def authored_pages():
 
 
 class SiteClaimsGuardTest(unittest.TestCase):
+    def test_guide_label_does_not_allow_workflow_claims(self):
+        button = '<button aria-controls="guide-pane" hidden>AI guide</button>'
+        self.assertFalse(wording_problems("request.html", button))
+        self.assertTrue(wording_problems("request.html", button + " AI tools"))
+        self.assertTrue(wording_problems("index.html", button))
+
     def test_authored_pages_have_no_forbidden_wording(self):
         problems = []
         for page in authored_pages():
