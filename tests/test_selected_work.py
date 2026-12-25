@@ -61,6 +61,13 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/request.html?service=other&topic=excel&work=missing-hour"', station)
         self.assertIn('href="/work/media/station-07.xlsx"', station)
 
+    def test_cash_timing(self):
+        subprocess.run(["node", "tests/cash-timing.mjs"], cwd=ROOT, check=True, timeout=20)
+        page = unescape((WORK / "cash-timing/index.html").read_text())
+        self.assertIn('href="/request.html?service=other&topic=strategy&work=cash-timing"', page)
+        for extension in ["xlsx", "pdf"]:
+            self.assertIn(f'href="/work/media/cash-timing.{extension}"', page)
+
     def test_game_companion(self):
         quay = (WORK / 'lantern-quay/index.html').read_text()
         self.assertIn('href="/work/harbour-spark/">Watch the lantern crab', quay)

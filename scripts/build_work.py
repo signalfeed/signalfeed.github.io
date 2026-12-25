@@ -81,7 +81,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
               'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
-    if path=='/work/cart-margin/':
+    if path in ('/work/cart-margin/', '/work/cash-timing/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     return f'''<!doctype html>
 <html lang="en">
@@ -197,8 +197,8 @@ def case(c):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
-    if k=='cart-margin':
-        preview=(ROOT/'scripts/cart-margin.inc').read_text(encoding='utf-8').strip()
+    if k in ('cart-margin', 'cash-timing'):
+        preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):

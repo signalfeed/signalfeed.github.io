@@ -185,6 +185,24 @@
     "formats": "motion"
   },
   {
+    "id": "cash-timing",
+    "name": "The $15,600 cash gap",
+    "kind": "Cash flow forecast",
+    "tags": "planning analysis web",
+    "teaser": "Same invoices. How much cash is in the bank?",
+    "story": "A subscription business bills $43,200 this quarter. If everyone pays at billing, it finishes with $23,200 in the bank. If everyone pays a month later, it finishes with $7,600.",
+    "detail": "Before you commit to new spending, compare invoice dates with deposits. In the workbook you can change the price, customer count, monthly costs and payment timing to see what you can cover.",
+    "image": "cash-timing.webp",
+    "alt": "Two stacks of coins compare $23,200 in cash when customers pay at billing with $7,600 when they pay a month later.",
+    "topic": "strategy",
+    "action": "Download the forecast · Excel",
+    "target": "/work/media/cash-timing.xlsx",
+    "extra": "Read the one-page brief · PDF",
+    "other": "/work/media/cash-timing.pdf",
+    "related": "volume cart-margin",
+    "description": "Move the payment date and see how much cash is left at quarter-end. Try the interactive forecast or change six assumptions in the Excel example."
+  },
+  {
     "id": "after-dark",
     "name": "After Dark",
     "kind": "Podcast website",

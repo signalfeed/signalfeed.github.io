@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $15,600 cash gap · Cash flow forecast | SignalFeed.dev</title>
+<meta name="description" content="Move the payment date and see how much cash is left at quarter-end. Try the interactive forecast or change six assumptions in the Excel example.">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="canonical" href="https://signalfeed.dev/work/cash-timing/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "The $15,600 cash gap · Cash flow forecast", "url": "https://signalfeed.dev/work/cash-timing/", "description": "Move the payment date and see how much cash is left at quarter-end. Try the interactive forecast or change six assumptions in the Excel example.", "image": "https://signalfeed.dev/work/media/cash-timing.webp", "creator": {"@type": "Organization", "name": "SignalFeed", "url": "https://signalfeed.dev/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/work/cash-timing/">
+<meta property="og:title" content="The $15,600 cash gap · Cash flow forecast | SignalFeed.dev">
+<meta property="og:description" content="Move the payment date and see how much cash is left at quarter-end. Try the interactive forecast or change six assumptions in the Excel example.">
+<meta property="og:image" content="https://signalfeed.dev/work/media/cash-timing.webp">
+<meta property="og:image:alt" content="Two stacks of coins compare $23,200 in cash when customers pay at billing with $7,600 when they pay a month later.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=27f43642">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="/work/work.css?v=7b75585f0c">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="stylesheet" href="/work/cash-timing/model.css?v=b4adc75c09">
+<script defer src="/work/cash-timing/model.js?v=701c14dc10"></script>
+</head>
+<body class="showcase">
+<a class="skip" href="#main">Skip to work</a>
+<header class="topline"><div class="wrap">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
+<a class="project" href="/request.html?service=other">Start a project <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" tabindex="-1" id="main">
+<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#planning">Strategy &amp; planning</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">Cash flow forecast · Fictional example</p>
+<h1>The $15,600 cash gap</h1>
+<p class="line">Same invoices. How much cash is in the bank?</p></div>
+<div class="stage"><section class="cash-model" aria-labelledby="cash-title">
+  <h2 id="cash-title">Cash at quarter-end</h2>
+  <div class="cash-readout">
+    <p><strong id="in-bank">$7,600</strong>In the bank</p>
+    <p><strong id="still-due">$15,600</strong>Still to collect</p>
+  </div>
+  <div class="mix-control" id="mix-control" hidden>
+    <label for="later">Share paid a month later <b id="later-value">100%</b></label>
+    <input id="later" type="range" min="0" max="100" step="1" value="100" aria-describedby="cash-help">
+    <p id="cash-help">The rest comes in at billing.</p>
+  </div>
+  <div class="cash-bars" aria-hidden="true">
+    <div class="cash-key"><span>In the bank</span><span>Still to collect</span></div>
+    <div><span>Start</span><div class="cash-bar"><i></i></div></div>
+    <div><span>Month 1</span><div class="cash-bar" style="--portion:.83"><i id="paid-1" style="width:60.241%"></i></div></div>
+    <div><span>Month 2</span><div class="cash-bar" style="--portion:.69"><i id="paid-2" style="width:47.826%"></i></div></div>
+    <div><span>Month 3</span><div class="cash-bar" style="--portion:.58"><i id="paid-3" style="width:32.759%"></i></div></div>
+  </div>
+  <p id="mix-result" role="status" aria-atomic="true">All $15,600 billed in month three comes in next quarter. That leaves $7,600 in the bank.</p>
+  <details>
+    <summary>See the monthly figures and assumptions</summary>
+    <table>
+      <caption>End of month · USD</caption>
+      <thead><tr><th scope="col">Month</th><th scope="col">Invoiced</th><th scope="col">In the bank</th><th scope="col">Still due</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Start</th><td>–</td><td>$40,000</td><td>$0</td></tr>
+        <tr><th scope="row">1</th><td>$13,200</td><td id="cash-1">$20,000</td><td id="due-1">$13,200</td></tr>
+        <tr><th scope="row">2</th><td>$14,400</td><td id="cash-2">$13,200</td><td id="due-2">$14,400</td></tr>
+        <tr><th scope="row">3</th><td>$15,600</td><td id="cash-3">$7,600</td><td id="due-3">$15,600</td></tr>
+      </tbody>
+    </table>
+    <p>The business starts with 100 customers and no unpaid invoices. It adds 10 net customers before each monthly billing, charges $120 per customer and pays out $20,000 a month. All invoices are paid in full within one month.</p>
+  </details>
+</section></div>
+<div class="response">
+<p id="story">A subscription business bills $43,200 this quarter. If everyone pays at billing, it finishes with $23,200 in the bank. If everyone pays a month later, it finishes with $7,600.</p>
+<p id="detail">Before you commit to new spending, compare invoice dates with deposits. In the workbook you can change the price, customer count, monthly costs and payment timing to see what you can cover.</p>
+<div class="actions"><a class="proof" href="/work/media/cash-timing.xlsx">Download the forecast · Excel <span aria-hidden="true">↗</span></a><a class="proof" href="/work/media/cash-timing.pdf">Read the one-page brief · PDF <span aria-hidden="true">↗</span></a></div>
+<a class="project" href="/request.html?service=other&amp;topic=strategy&amp;work=cash-timing">Start with this example <span aria-hidden="true">→</span></a>
+</div>
+
+</article>
+<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<div class="work-grid"><article class="piece" data-groups="planning analysis">
+<a class="peek" href="/work/volume/">
+<div class="art art-volume"><img src="/work/media/volume1.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Pricing &amp; presentation</div>
+<h2>The price of volume <span aria-hidden="true">↗</span></h2>
+<p>When does a bigger order pay off?</p>
+</a></article>
+<article class="piece" data-groups="planning analysis web">
+<a class="peek" href="/work/cart-margin/">
+<div class="art art-cart-margin"><img src="/work/media/cart-margin.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">E-commerce pricing</div>
+<h2>The $20 add-on <span aria-hidden="true">↗</span></h2>
+<p>The customer spends $5 more. Why does the shop keep $4 less?</p>
+</a></article></div></section>
+</main>
+<footer class="sendoff"><div class="wrap">
+<div><h2>Have something else in mind?</h2>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
+<a class="project" href="/request.html?service=other">Describe your project <span aria-hidden="true">→</span></a>
+</div></footer>
+</body>
+</html>
