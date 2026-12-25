@@ -43,7 +43,7 @@
     function step(second) {
       el('guide-step').textContent=second?'02 / One detail':'01 / Your idea';
       follow.hidden=!second;
-      for(const item of [goal,el('guide-title'),el('guide-hint')]) item.hidden=second;
+      for(const item of [goal,el('guide-prompt'),el('guide-hint')]) item.hidden=second;
       next.firstChild.nodeValue=second?'Review brief ':'Next question ';
       el('guide-skip').hidden=second;
     }

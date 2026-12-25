@@ -17,13 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 AI_PATTERNS = [
-    re.compile(r"\bAI tools\b", re.I),
-    re.compile(r"\bAI is\b", re.I),
-    re.compile(r"\bAI-assisted\b", re.I),
-    re.compile(r"\bAI use\b", re.I),
+    re.compile(r"\bAI\b", re.I),
     re.compile(r"artificial intelligence", re.I),
-    # A bare "AI" is a risk unless it names the market's own term, "AI campus".
-    re.compile(r"\bAI\b(?! campus)"),
 ]
 BANNED = [
     (re.compile(r"veraPDF|verapdf"), "validator name"),
@@ -45,10 +40,6 @@ def wording_problems(name, text):
     for pattern, label in BANNED:
         if pattern.search(text):
             found.append(f"{name}: {label}")
-    # The owner selected an explicitly labelled, local intake guide. Only its
-    # actual button label is excepted. Production and service claims still fail.
-    if name == "request.html":
-        text = text.replace('aria-controls="guide-pane" hidden>AI guide</button>', 'aria-controls="guide-pane" hidden>Guide</button>', 1)
     for pattern in AI_PATTERNS:
         m = pattern.search(text)
         if m:
@@ -76,11 +67,13 @@ def authored_pages():
 
 
 class SiteClaimsGuardTest(unittest.TestCase):
-    def test_guide_label_does_not_allow_workflow_claims(self):
+    def test_guide_and_agenda_wording_no_longer_exempt(self):
         button = '<button aria-controls="guide-pane" hidden>AI guide</button>'
-        self.assertFalse(wording_problems("request.html", button))
-        self.assertTrue(wording_problems("request.html", button + " AI tools"))
+        self.assertTrue(wording_problems("request.html", button))
         self.assertTrue(wording_problems("index.html", button))
+        self.assertTrue(wording_problems("data-center-agenda-watch.html", "AI campus"))
+        self.assertTrue(wording_problems("request.html", '<button aria-label="Ai guide">Guide</button>'))
+        self.assertFalse(wording_problems("request.html", "Project guide"))
 
     def test_authored_pages_have_no_forbidden_wording(self):
         problems = []
@@ -90,7 +83,10 @@ class SiteClaimsGuardTest(unittest.TestCase):
 
     def test_sources_and_templates_have_no_forbidden_wording(self):
         sources = list((ROOT / "src").glob("*.json")) + list((ROOT / "src").glob("*.html"))
-        sources += [ROOT / "build.py", ROOT / "readiness.py"]
+        sources += [ROOT / name for name in (
+            "build.py", "readiness.py", "scripts/build_work.py", "scripts/selected_work.json",
+            "brief-guide.js", "studio-entry.js", "request.js", "catalog.js",
+        )]
         problems = []
         for path in sources:
             text = path.read_text(errors="replace")

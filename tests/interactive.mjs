@@ -47,3 +47,50 @@ assert(page.includes('id="mode-guide"') && page.includes('id="guide-pane"'));
 assert(page.indexOf('src="brief-guide.js?') < page.indexOf('src="studio-entry.js?'));
 assert(!/\b(fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|innerHTML|requestSubmit|submit)\b/.test(guide));
 assert(!page.slice(page.indexOf('id="guide-pane"'),page.indexOf('id="basket"')).includes('type="submit"'));
+assert.match(page, /id="mode-guide"[^>]*aria-controls="guide-pane"[^>]*>Project guide<\/button>/);
+assert(page.includes('<h2 id="guide-title">Guided project scoping</h2>'));
+assert(page.includes('id="guide-prompt" for="guide-goal"'));
+assert(page.includes('aria-describedby="guide-hint guide-privacy"'));
+// Run the guide in isolation to confirm the two steps, edit and skip flows never send the brief.
+vm.runInNewContext(guide, {window});
+const guideNodes = new Map();
+let focused;
+function get(id) {
+  if (!guideNodes.has(id)) {
+    assert(page.includes('id="'+id+'"'), 'Missing guide control ' + id);
+    guideNodes.set(id, {
+      hidden: id==='guide-pane', value:'', dataset:{}, firstChild:{}, events:{},
+      classList: {contains:()=>false, add(){}, remove(){}},
+      addEventListener(name,fn) {this.events[name]=fn;},
+      setAttribute(k,v) {this[k]=v;},
+      setCustomValidity(text) {this.error=text;},
+      focus() {focused=id;}
+    });
+  }
+  return guideNodes.get(id);
+}
+const message=get('message');
+const scopeGuide=window.sfBriefGuide(get, {elements:{message}}, ()=>scopeGuide.leave(), ()=>false);
+get('mode-guide').events.click();
+assert(scopeGuide.active());
+assert.equal(get('mode-guide')['aria-pressed'],'true');
+const idea='Compare a volume discount against our current price.';
+get('guide-goal').value=idea;
+get('guide-next').events.click();
+assert(get('guide-prompt').hidden && get('guide-goal').hidden && !get('guide-title').hidden);
+assert.equal(focused,'guide-answer');
+assert.match(get('guide-question').textContent,/pricing/);
+get('guide-edit').events.click();
+assert(!get('guide-prompt').hidden && !get('guide-goal').hidden);
+assert.equal(focused,'guide-goal');
+get('guide-next').events.click();
+get('guide-answer').value='Protect our margin.';
+get('guide-next').events.click();
+assert(!scopeGuide.active());
+assert.equal(focused,'message');
+assert.equal(message.value,idea+'\n\n'+get('guide-question').textContent+'\nProtect our margin.');
+get('mode-guide').events.click();
+get('guide-goal').value='A short trailer.';
+get('guide-skip').events.click();
+assert.equal(message.value,'A short trailer.');
+assert.equal(focused,'message');
