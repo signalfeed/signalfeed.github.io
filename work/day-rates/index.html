@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What counts as a day? · Consulting rates | SignalFeed.dev</title>
+<meta name="description" content="Which consulting rate costs less? Change the hours and billing terms to compare two published UK day rates on equal terms.">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="canonical" href="https://signalfeed.dev/work/day-rates/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "What counts as a day? · Consulting rates", "url": "https://signalfeed.dev/work/day-rates/", "description": "Which consulting rate costs less? Change the hours and billing terms to compare two published UK day rates on equal terms.", "image": "https://signalfeed.dev/work/media/day-rates.webp", "creator": {"@type": "Organization", "name": "SignalFeed", "url": "https://signalfeed.dev/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/work/day-rates/">
+<meta property="og:title" content="What counts as a day? · Consulting rates | SignalFeed.dev">
+<meta property="og:description" content="Which consulting rate costs less? Change the hours and billing terms to compare two published UK day rates on equal terms.">
+<meta property="og:image" content="https://signalfeed.dev/work/media/day-rates.webp">
+<meta property="og:image:alt" content="Two stopwatches compare £1,080 for a 7.5-hour day with £1,150 for an eight-hour day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=27f43642">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="/work/work.css?v=7b75585f0c">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="stylesheet" href="/work/day-rates/model.css?v=1018d42114">
+<script defer src="/work/day-rates/model.js?v=91a8dfb14d"></script>
+</head>
+<body class="showcase">
+<a class="skip" href="#main">Skip to work</a>
+<header class="topline"><div class="wrap">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
+<a class="project" href="/request.html?service=other">Start a project <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" tabindex="-1" id="main">
+<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#planning">Strategy &amp; planning</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">Consulting rates · Public rates, fictional purchase</p>
+<h1>What counts as a day?</h1>
+<p class="line">An extra hour changes which supplier costs less.</p></div>
+<div class="stage"><section class="day-model" aria-labelledby="days-title">
+  <h2 id="days-title">What would you pay?</h2>
+  <div id="day-control" hidden>
+    <div class="day-hours">
+      <label for="hours">Hours of work</label>
+      <div class="day-step">
+        <button type="button" id="hour-less" aria-label="Subtract one hour">−</button>
+        <b id="hour-number">120</b>
+        <button type="button" id="hour-more" aria-label="Add one hour">+</button>
+      </div>
+    </div>
+    <input id="hours" type="range" min="1" max="240" step="1" value="120">
+    <fieldset class="day-choice">
+      <legend>How do they bill?</legend>
+      <label><input id="full" type="radio" name="rule" checked>Whole days</label>
+      <label><input id="partial" type="radio" name="rule">By the hour</label>
+    </fieldset>
+  </div>
+  <div class="day-rows">
+    <div class="day-row">
+      <div><strong>£1,080 <small>/ 7.5 hours</small></strong><b id="cost-a">£17,280</b></div>
+      <p id="units-a">16 days × £1,080</p>
+    </div>
+    <div class="day-row">
+      <div><strong>£1,150 <small>/ 8 hours</small></strong><b id="cost-b">£17,250</b></div>
+      <p id="units-b">15 days × £1,150</p>
+    </div>
+  </div>
+  <p id="day-result" role="status" aria-atomic="true">For 120 hours billed in whole days, the £1,150 rate saves £30.</p>
+  <details>
+    <summary>How the comparison works</summary>
+    <p>For whole days, divide the hours of work by the length of a day and round up once for each supplier. Multiply by the daily rate. For hourly billing, use £144 per hour for the shorter day and £143.75 for the longer one.</p>
+    <p>Both rate cards cover strategy and architecture at SFIA level 5. This example assumes the same hours of work and excludes expenses and tax. Check actual terms and what each supplier will deliver before choosing.</p>
+  </details>
+</section></div>
+<div class="response">
+<p id="story">One supplier charges £1,080 for 7½ hours. Another charges £1,150 for eight. For 120 hours of work the higher day rate saves £30. Add one hour and the lower rate saves £40 if both suppliers bill in whole days.</p>
+<p id="detail">Ask each supplier how many working hours a day includes and how they bill part of a day. These rates come from two UK G-Cloud 14 documents published in May 2024. The hours purchased and the billing rules are illustrative.</p>
+<div class="actions"><a class="proof" href="/work/media/day-rates.pdf">Check the rates and sources · PDF <span aria-hidden="true">↗</span></a></div>
+<a class="project" href="/request.html?service=pricing&amp;work=day-rates">Start with this example <span aria-hidden="true">→</span></a>
+</div>
+
+</article>
+<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<div class="work-grid"><article class="piece" data-groups="planning analysis">
+<a class="peek" href="/work/volume/">
+<div class="art art-volume"><img src="/work/media/volume1.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Pricing &amp; presentation</div>
+<h2>The price of volume <span aria-hidden="true">↗</span></h2>
+<p>When does a bigger order pay off?</p>
+</a></article>
+<article class="piece" data-groups="planning analysis web">
+<a class="peek" href="/work/cash-timing/">
+<div class="art art-cash-timing"><img src="/work/media/cash-timing.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Cash flow forecast</div>
+<h2>The $15,600 cash gap <span aria-hidden="true">↗</span></h2>
+<p>Same invoices. How much cash is in the bank?</p>
+</a></article></div></section>
+</main>
+<footer class="sendoff"><div class="wrap">
+<div><h2>Have something else in mind?</h2>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
+<a class="project" href="/request.html?service=other">Describe your project <span aria-hidden="true">→</span></a>
+</div></footer>
+</body>
+</html>

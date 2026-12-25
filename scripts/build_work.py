@@ -81,7 +81,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
               'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
-    if path in ('/work/cart-margin/', '/work/cash-timing/'):
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     return f'''<!doctype html>
 <html lang="en">
@@ -183,7 +183,7 @@ def case(c):
 <video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
 </div>'''
     proof=''
-    label='Fictional example'
+    label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if c.get('source'):
         label='Independent study of published estimates'
         rows=''.join(f'<tr><th scope="row">{esc(title)}</th><td>{value}</td></tr>' for title,value in c['values'])
@@ -197,7 +197,7 @@ def case(c):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
-    if k in ('cart-margin', 'cash-timing'):
+    if k in ('cart-margin', 'cash-timing', 'day-rates'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'

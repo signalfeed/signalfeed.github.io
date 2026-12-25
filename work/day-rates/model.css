@@ -1,0 +1,47 @@
+.day-model {
+  --mint: #80e7c7;
+  --gold: #ffcc73;
+  --light: #c4e0e0;
+  --line: #ffffff42;
+  background: radial-gradient(ellipse at 95% 0, #17534e 0,transparent 66%),#092733;
+  border-radius: .85rem;
+  padding: clamp(1rem,5%,2.15rem);
+  color-scheme: dark;
+  color: #fffbee;
+  font: 400 1rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.day-model h2 { font-size: clamp(1.6rem,7.1cqi,2.45rem); letter-spacing: -.028em; margin-bottom: 1rem; }
+.day-model :is(input,button,summary,.day-choice label) { cursor: pointer; }
+.day-model :is(input,button,summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.day-model input { margin: 0; accent-color: var(--gold); }
+.day-hours,.day-step,.day-row > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; }
+.day-hours label,.day-choice legend { font-size: 1rem; font-weight: 600; }
+.day-step button {
+  color: var(--gold); background: #092732; border: 1px solid #85a7ab; font: 600 1.4rem/1 var(--sans);
+  height: 44px; width: 44px; border-radius: .5rem;
+}
+.day-step button:hover:enabled { color: #052631; background-color: var(--gold); }
+.day-step button:disabled { opacity: .45; cursor: default; }
+.day-step b { color: var(--gold); font-size: 1.38rem; text-align: center; min-width: 3ch; }
+#hours { height: 44px; width: 100%; display: block; margin: .15rem 0; }
+.day-choice { border: none; padding: 0; margin: 0 0 .65rem; min-inline-size: 0; }
+.day-choice legend { padding: 0; }
+.day-choice label { display: inline-flex; align-items: center; min-height: 44px; gap: .57rem; margin-right: .8rem; }
+.day-choice input { width: 1.2rem; height: 1.2rem; }
+.day-row { padding: .9rem 0; border-block-start: 1px solid var(--line); }
+.day-row strong { font-size: 1.1rem; }
+.day-row small, .day-row p,.day-model details p { color: var(--light); font-size: .95rem; font-weight: 400; }
+.day-row b { color: var(--mint); font-size: clamp(1.5rem,6.8cqi,2.45rem); letter-spacing: -.03em; line-height: 1.16; }
+#day-result {
+  color: #fffaf1; font-weight: 600; border-left: 3px solid var(--gold);
+  text-wrap: pretty; margin: .45rem 0 1.1rem; padding-left: .85rem;
+}
+.day-model details { border-top: 1px solid var(--line); padding-top: .5rem; }
+.day-model summary { padding: .69rem 0; min-height: 44px; font-weight: 600; }
+.day-model details p + p { margin-top:.75rem; }
+@container (max-width: 22rem) {
+  .day-row > div { flex-direction: column; align-items: flex-start; }
+  .day-row b { font-size: 1.68rem; }
+}

@@ -15,7 +15,9 @@
     "related": "rent sales",
     "second": "volume2.webp",
     "caption": "The extra cases earn back $32,000 of an $80,000 price cut.",
-    "description": "The larger order adds $12,000 in sales but costs $48,000 in contribution. Read a three-slide example of how to test a discount before you agree."
+    "description": "The larger order adds $12,000 in sales but costs $48,000 in contribution. Read a three-slide example of how to test a discount before you agree.",
+    "extra": "Find the price floor · PDF",
+    "other": "/work/media/volume-threshold.pdf"
   },
   {
     "id": "sunnow",
@@ -217,6 +219,22 @@
     "target": "/listen/after-dark/",
     "related": "packing sunnow",
     "description": "Try a one-page podcast player that changes scenes as you listen. A diner, a harbour and a station each have a soundscape and short description."
+  },
+  {
+    "id": "day-rates",
+    "name": "What counts as a day?",
+    "kind": "Consulting rates",
+    "tags": "planning analysis web",
+    "teaser": "An extra hour changes which supplier costs less.",
+    "story": "One supplier charges £1,080 for 7½ hours. Another charges £1,150 for eight. For 120 hours of work the higher day rate saves £30. Add one hour and the lower rate saves £40 if both suppliers bill in whole days.",
+    "detail": "Ask each supplier how many working hours a day includes and how they bill part of a day. These rates come from two UK G-Cloud 14 documents published in May 2024. The hours purchased and the billing rules are illustrative.",
+    "image": "day-rates.webp",
+    "alt": "Two stopwatches compare £1,080 for a 7.5-hour day with £1,150 for an eight-hour day.",
+    "topic": "pricing",
+    "action": "Check the rates and sources · PDF",
+    "target": "/work/media/day-rates.pdf",
+    "related": "volume cash-timing",
+    "description": "Which consulting rate costs less? Change the hours and billing terms to compare two published UK day rates on equal terms."
   },
   {
     "id": "missing-hour",

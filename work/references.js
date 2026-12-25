@@ -10,6 +10,7 @@ window.sfWork = Object.freeze({
   "rent": "The rent puzzle · Animated explainer",
   "cash-timing": "The $15,600 cash gap · Cash flow forecast",
   "after-dark": "After Dark · Podcast website",
+  "day-rates": "What counts as a day? · Consulting rates",
   "missing-hour": "The missing hour · Reporting automation",
   "sales": "Planetarium shop · Sales dashboard",
   "driftleaf": "Driftleaf · Packaging & advertising",
