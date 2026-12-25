@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $20 add-on · E-commerce pricing | SignalFeed.dev</title>
+<meta name="description" content="Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps.">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="canonical" href="https://signalfeed.dev/work/cart-margin/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "The $20 add-on · E-commerce pricing", "url": "https://signalfeed.dev/work/cart-margin/", "description": "Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps.", "image": "https://signalfeed.dev/work/media/cart-margin.webp", "creator": {"@type": "Organization", "name": "SignalFeed", "url": "https://signalfeed.dev/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/work/cart-margin/">
+<meta property="og:title" content="The $20 add-on · E-commerce pricing | SignalFeed.dev">
+<meta property="og:description" content="Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps.">
+<meta property="og:image" content="https://signalfeed.dev/work/media/cart-margin.webp">
+<meta property="og:image:alt" content="A shipping box marked $20. The shopper pays $5 more and the shop keeps $4 less after the item cost.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=27f43642">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="/work/work.css?v=7b75585f0c">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="stylesheet" href="/work/cart-margin/model.css?v=2486278263">
+<script defer src="/work/cart-margin/model.js?v=89dc6074b4"></script>
+</head>
+<body class="showcase">
+<a class="skip" href="#main">Skip to work</a>
+<header class="topline"><div class="wrap">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
+<a class="project" href="/request.html?service=other">Start a project <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" tabindex="-1" id="main">
+<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#planning">Strategy &amp; planning</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">E-commerce pricing · Fictional example</p>
+<h1>The $20 add-on</h1>
+<p class="line">The customer spends $5 more. Why does the shop keep $4 less?</p></div>
+<div class="stage"><section id="cart" aria-labelledby="cart-title" data-free="true" data-effect="loss">
+  <div class="shipping">
+    <div>
+      <h2 id="cart-title">Free shipping at $150</h2>
+      <p>Start with $140 in goods and $15 shipping.</p>
+      <p class="receipt"><span>$155</span> <span aria-hidden="true">→</span> <b id="paid">$160</b> <span>at checkout</span></p>
+    </div>
+    <img src="/work/cart-margin/parcel.webp" width="124" height="117" alt="">
+  </div>
+  <div class="outcomes">
+    <p>Customer pays <strong id="spend">+$5</strong></p>
+    <p>Shop keeps <strong id="kept">−$4</strong></p>
+  </div>
+  <p class="sr-only" role="status" aria-atomic="true" id="cart-status"></p>
+  <div class="controls" id="cart-controls" hidden>
+    <div class="adjust">
+      <label for="price">Add-on price <b id="price-label">$20</b></label>
+      <input type="range" min="1" max="45" step="1" id="price" value="20">
+    </div>
+    <div class="adjust">
+      <label for="cost">Cost to shop <b id="cost-label">$9</b></label>
+      <input type="range" min="0" max="20" step="1" id="cost" value="9">
+    </div>
+    <label class="upgrade"><input type="checkbox" id="oversize"> A larger parcel costs the shop $4 extra</label>
+  </div>
+  <div class="takeaway">
+    <p id="why">The $15 shipping fee disappears. The extra $5 falls $4 short of covering the item.</p>
+    <p id="target">With free shipping, the break-even price is $24.</p>
+    <div id="cart-buttons" hidden>
+      <button type="button" id="balance">Try $24</button>
+      <button type="button" id="restore">Reset</button>
+    </div>
+  </div>
+  <details>
+    <summary>Show the calculation</summary>
+    <dl>
+      <div><dt>Add-on price</dt><dd id="item">+$20</dd></div>
+      <div><dt>Shipping fee lost</dt><dd id="lost">−$15</dd></div>
+      <div><dt>Change in checkout total</dt><dd id="extra">+$5</dd></div>
+      <div><dt>Item cost</dt><dd id="expense">−$9</dd></div>
+      <div><dt>Extra postage</dt><dd id="postage">$0</dd></div>
+      <div><dt>Change in contribution</dt><dd id="delta">−$4</dd></div>
+    </dl>
+    <p>All figures are in USD. The original items and their shipping cost stay the same in both orders. Only the add-on and any extra postage change.</p>
+  </details>
+</section></div>
+<div class="response">
+<p id="story">A shopper has $140 in the cart. Shipping costs $15, but it’s free on orders of $150 or more. A $20 add-on takes the order over the line. The shop collects just $5 more for an item that costs $9.</p>
+<p id="detail">Which item would you suggest at checkout? Change its price and cost to find one that earns its place in the box. The comparison assumes both orders go through and leaves out taxes, payment fees and returns.</p>
+<div class="actions"><a class="proof" href="/work/volume/">See how a volume discount changes the math <span aria-hidden="true">↗</span></a></div>
+<a class="project" href="/request.html?service=pricing&amp;work=cart-margin">Start with this example <span aria-hidden="true">→</span></a>
+</div>
+
+</article>
+<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<div class="work-grid"><article class="piece" data-groups="planning web analysis">
+<a class="peek" href="/work/inventory-plan/">
+<div class="art art-inventory-plan"><img src="/work/media/inventory-plan.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Inventory planning</div>
+<h2>Three days late <span aria-hidden="true">↗</span></h2>
+<p>What does a delivery delay cost in extra stock?</p>
+</a></article>
+<article class="piece" data-groups="analysis web">
+<a class="peek" href="/work/missing-hour/">
+<div class="art art-missing-hour"><img src="/work/media/missing-hour.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Reporting automation</div>
+<h2>The missing hour <span aria-hidden="true">↗</span></h2>
+<p>A quiet hour and a missing reading can look the same on a chart.</p>
+</a></article></div></section>
+</main>
+<footer class="sendoff"><div class="wrap">
+<div><h2>Have something else in mind?</h2>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
+<a class="project" href="/request.html?service=other">Describe your project <span aria-hidden="true">→</span></a>
+</div></footer>
+</body>
+</html>

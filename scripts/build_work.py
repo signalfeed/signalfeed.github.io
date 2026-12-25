@@ -62,7 +62,7 @@ def validate():
 
 def start(c):
     params={'service':'other'}
-    if c.get('topic')=='dashboard':params['service']='dashboard'
+    if c.get('topic') in ('dashboard','pricing'):params['service']=c['topic']
     elif c.get('topic'):params['topic']=c['topic']
     params['work']=c['id']
     return '/request.html?'+esc(urlencode(params))
@@ -81,6 +81,8 @@ def shell(path, title, desc, content, image, alt, filtering=False):
               'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
+    if path=='/work/cart-margin/':
+        script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -195,6 +197,8 @@ def case(c):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
+    if k=='cart-margin':
+        preview=(ROOT/'scripts/cart-margin.inc').read_text(encoding='utf-8').strip()
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):
@@ -219,7 +223,7 @@ def case(c):
 </div>
 {companion}
 </article>
-<section class="related" aria-labelledby="more"><div class="next"><h2 id="more">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
 <div class="work-grid">{related}</div></section>'''
     img,alt=c['image'],c['alt']
     if img.endswith('.svg'):

@@ -34,6 +34,8 @@ class SelectedWork(unittest.TestCase):
             else:
                 self.assertIn("fictional", page.lower())
             self.assertNotRegex(page, r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
+            if key:
+                self.assertIn('<h2 id="related-work">Related work</h2>', page)
             self.assertEqual(page.count("<h1>"), 1)
             for path in re.findall(r'(?:href|src|poster)="(/[^"]*)"', page):
                 f = ROOT / urlsplit(unescape(path)).path.lstrip("/")
@@ -50,6 +52,14 @@ class SelectedWork(unittest.TestCase):
         self.assertIn(">hire us on Contra for creative work</a>", GALLERY)
         planner = unescape((WORK / "inventory-plan/index.html").read_text())
         self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
+
+    def test_cart_margin(self):
+        subprocess.run(["node", "tests/cart-margin.mjs"], cwd=ROOT, check=True, timeout=20)
+        cart = unescape((WORK / "cart-margin/index.html").read_text())
+        self.assertIn('href="/request.html?service=pricing&work=cart-margin"', cart)
+        station = unescape((WORK / "missing-hour/index.html").read_text())
+        self.assertIn('href="/request.html?service=other&topic=excel&work=missing-hour"', station)
+        self.assertIn('href="/work/media/station-07.xlsx"', station)
 
     def test_game_companion(self):
         quay = (WORK / 'lantern-quay/index.html').read_text()
@@ -93,8 +103,8 @@ class SelectedWork(unittest.TestCase):
             q = urlsplit(unescape(location[0]))
             self.assertEqual((q.netloc, q.path), ("", "/request.html"))
             self.assertEqual(parse_qs(q.query)["work"], [k])
-            if case.get("topic") == "dashboard":
-                self.assertEqual(parse_qs(q.query)["service"], ["dashboard"])
+            if case.get("topic") in ("dashboard", "pricing"):
+                self.assertEqual(parse_qs(q.query)["service"], [case["topic"]])
             elif case.get("topic"):
                 self.assertEqual(parse_qs(q.query)["service"], ["other"])
                 self.assertEqual(parse_qs(q.query)["topic"], [case["topic"]])

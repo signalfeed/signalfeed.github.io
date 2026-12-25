@@ -44,6 +44,22 @@
     "formats": "brand motion"
   },
   {
+    "id": "cart-margin",
+    "name": "The $20 add-on",
+    "kind": "E-commerce pricing",
+    "tags": "planning analysis web",
+    "teaser": "The customer spends $5 more. Why does the shop keep $4 less?",
+    "story": "A shopper has $140 in the cart. Shipping costs $15, but it’s free on orders of $150 or more. A $20 add-on takes the order over the line. The shop collects just $5 more for an item that costs $9.",
+    "detail": "Which item would you suggest at checkout? Change its price and cost to find one that earns its place in the box. The comparison assumes both orders go through and leaves out taxes, payment fees and returns.",
+    "image": "cart-margin.webp",
+    "alt": "A shipping box marked $20. The shopper pays $5 more and the shop keeps $4 less after the item cost.",
+    "topic": "pricing",
+    "action": "See how a volume discount changes the math",
+    "target": "/work/volume/",
+    "related": "inventory-plan missing-hour",
+    "description": "Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps."
+  },
+  {
     "id": "alder-row",
     "name": "Alder Row",
     "kind": "Vertical video",
@@ -183,6 +199,24 @@
     "target": "/listen/after-dark/",
     "related": "packing sunnow",
     "description": "Try a one-page podcast player that changes scenes as you listen. A diner, a harbour and a station each have a soundscape and short description."
+  },
+  {
+    "id": "missing-hour",
+    "name": "The missing hour",
+    "kind": "Reporting automation",
+    "tags": "analysis web",
+    "teaser": "A quiet hour and a missing reading can look the same on a chart.",
+    "story": "At 2 a.m. a parcel station recorded zero scans. At 1 p.m. the reading never arrived. The first belongs in the report. The second stopped the export until the 20 missing scans came in.",
+    "detail": "Two simulated feeds supplied one master workbook. All 14 station files matched their daily totals. Try clearing the 2 a.m. count in the sample file. See what happens when you put the zero back.",
+    "image": "missing-hour.webp",
+    "alt": "Station 07’s parcel counts. At 02:00 the reading was zero. At 13:00 the reading was missing.",
+    "topic": "excel",
+    "action": "Read the one-page test · PDF",
+    "target": "/work/media/missing-hour.pdf",
+    "extra": "Try the station file · Excel",
+    "other": "/work/media/station-07.xlsx",
+    "related": "invoices sales",
+    "description": "See how a missing hour affects 14 parcel reports. Read the one-page example and try the sample workbook with fictional scan counts."
   },
   {
     "id": "sales",
