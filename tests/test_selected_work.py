@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 import json
 import re
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +25,14 @@ class SelectedWork(unittest.TestCase):
             self.assertEqual(sitemap.count("<loc>" + url + "</loc>"), 1)
             page = (WORK / key / "index.html").read_text()
             self.assertIn('rel="canonical" href="' + url + '"', page)
-            self.assertIn("fictional", page.lower())
+            if key == "energy-scenarios/":
+                self.assertIn("Independent study of published estimates", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn("<summary>Compare all five estimates</summary>", page)
+                self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
+                self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            else:
+                self.assertIn("fictional", page.lower())
             self.assertNotRegex(page, r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
             self.assertEqual(page.count("<h1>"), 1)
             for path in re.findall(r'(?:href|src|poster)="(/[^"]*)"', page):
@@ -32,6 +40,24 @@ class SelectedWork(unittest.TestCase):
                 self.assertTrue(f.is_file() or (f / "index.html").is_file(), path)
         groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
         self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
+
+    def test_filters_and_existing_buyer_links(self):
+        subprocess.run(["node", "tests/work-filters.mjs"], cwd=ROOT, check=True, timeout=20)
+        first = [c["id"] for c in CASES if not c.get("archive")][:8]
+        self.assertEqual(first[:2], ["volume", "sunnow"])
+        self.assertTrue({"energy-scenarios", "inventory-plan", "alder-row", "lantern-quay"} <= set(first))
+        self.assertIn('href="/request.html?service=other">Bring your own idea</a>', GALLERY)
+        self.assertIn(">hire us on Contra for creative work</a>", GALLERY)
+        planner = unescape((WORK / "inventory-plan/index.html").read_text())
+        self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
+
+    def test_game_companion(self):
+        quay = (WORK / 'lantern-quay/index.html').read_text()
+        self.assertIn('href="/work/harbour-spark/">Watch the lantern crab', quay)
+        self.assertNotIn('href="/work/harbour-spark/"', GALLERY)
+        crab = (WORK / 'harbour-spark/index.html').read_text()
+        self.assertIn('href="/work/media/harbour-spark-poses.png"', crab)
+        self.assertIn('href="/work/lantern-quay/"', crab)
 
     def test_motion_dimensions(self):
         films = [case for case in CASES if case.get("film")]
@@ -58,6 +84,11 @@ class SelectedWork(unittest.TestCase):
             q = urlsplit(unescape(location[0]))
             self.assertEqual((q.netloc, q.path), ("", "/request.html"))
             self.assertEqual(parse_qs(q.query)["work"], [k])
+            if case.get("topic") == "dashboard":
+                self.assertEqual(parse_qs(q.query)["service"], ["dashboard"])
+            elif case.get("topic"):
+                self.assertEqual(parse_qs(q.query)["service"], ["other"])
+                self.assertEqual(parse_qs(q.query)["topic"], [case["topic"]])
             self.assertEqual(len(set(re.findall(r'class="peek" href="(/work/[\w-]+/)"', page))), 2)
         request = (ROOT / "request.html").read_text()
         self.assertLess(request.index("work/references.js"), request.index("studio-entry.js"))

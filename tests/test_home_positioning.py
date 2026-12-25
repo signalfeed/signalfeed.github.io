@@ -151,11 +151,11 @@ class HomePositioningTest(unittest.TestCase):
             self.assertNotIn('before you pay', page)
         for ext in ('mp4', 'webp'):
             self.assertGreater((ROOT / ('assets/studio/loops/heron-song.' + ext)).stat().st_size, 1000)
-        self.assertIn(contra + '>View work and hire on Contra', films)
+        self.assertIn(contra + '>View creative work on Contra', films)
         self.assertIn('href="request.html">Start a project', contact)
-        self.assertIn(contra + '>Hire us on Contra', contact)
+        self.assertIn(contra + '>Hire us on Contra for creative work', contact)
         self.assertIn('https://www.upwork.com/freelancers/', contact)
-        self.assertIn(contra + '>hire us on Contra', (ROOT / 'work/index.html').read_text())
+        self.assertIn(contra + '>hire us on Contra for creative work', (ROOT / 'work/index.html').read_text())
 
     def test_positioning_and_specialist_routes(self):
         primary, footer = HOME.split('<footer class="foot">', 1)

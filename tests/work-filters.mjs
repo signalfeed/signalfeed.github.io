@@ -1,0 +1,75 @@
+// Exercise real gallery links, earlier proposal URLs and browser history offline.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const html = readFileSync('work/index.html', 'utf8');
+const links = [...html.matchAll(/<a href="(#[\w-]+)" data-group="(\w+)">([^<]+)<\/a>/g)]
+  .map(([,hash,group,title]) => ({
+    hash, dataset: {group}, textContent: title.replaceAll('&amp;', '&'),
+    setAttribute(k,v) { this[k] = v; },
+    removeAttribute(k) { delete this[k]; },
+    focus() { document.activeElement = this; }
+  }));
+assert.deepEqual(links.map(a => a.textContent),
+  ['All work', 'Analysis', 'Strategy & planning', 'Design & motion', 'Web & tools']);
+
+const pieces = [...html.matchAll(/data-groups="([^"]+)"(?: data-formats="([^"]+)")?>\s*<a class="peek" href="\/work\/([\w-]+)\/"/g)]
+  .map(([,groups,formats,id]) => ({id,dataset:{groups,formats}}));
+const labels = [...html.matchAll(/data-format="(\w+)" hidden>([^<]+)<\/span>/g)]
+  .map(([,format,textContent]) => ({dataset:{format},textContent}));
+assert.match(html, /id="format-note" hidden>.*href="#design">Show all design &amp; motion/);
+const broaden = {};
+const nav = {hidden:true,querySelectorAll:()=>links};
+const note = {querySelectorAll:()=>labels,contains:node=>node===broaden};
+const status = {};
+const document = {
+  querySelector:()=>nav, querySelectorAll:()=>pieces,
+  getElementById:id=>({'format-note':note,status})[id]
+};
+const handlers = {};
+const window = {addEventListener:(name,fn)=>handlers[name]=fn};
+const location = {hash:'#motion'};
+vm.runInNewContext(readFileSync('work/browse.js','utf8'), {document,window,location});
+
+const motion = 'sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold';
+const brand = 'sunnow heron-song driftleaf sunday-squeeze pricefold';
+const print = 'narrows kitewake';
+const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
+const analysis = 'volume energy-scenarios inventory-plan rent sales kitewake invoices';
+const web = 'after-dark sales inventory-plan packing invoices';
+const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
+
+function expect(group, ids, format) {
+  assert.equal(nav.hidden,false);
+  assert.deepEqual(links.filter(a=>a['aria-current']==='true').map(a=>a.dataset.group),[group]);
+  assert.equal(note.hidden,!format);
+  assert.deepEqual(labels.filter(label=>!label.hidden).map(label=>label.textContent),format ? [format] : []);
+  const shown = pieces.filter(p=>!p.hidden).map(p=>p.id);
+  assert.deepEqual(shown.sort(),ids.split(' ').sort());
+  const name = format || links.find(a=>a.dataset.group===group).textContent;
+  assert.equal(status.textContent, name + ', ' + shown.length + ' examples');
+}
+function go(hash, event='hashchange') {
+  location.hash = hash;
+  handlers[event]();
+}
+expect('design',motion,'Motion');
+document.activeElement = broaden;
+go('#design');
+expect('design',design);
+assert.equal(document.activeElement.hash,'#design');
+go('#brand','pageshow');
+expect('design',brand,'Brand design');
+go('#print');
+expect('design',print,'Print');
+go('#analysis');
+expect('analysis',analysis);
+go('#planning');
+expect('planning','volume rent inventory-plan');
+go('#web');
+expect('web',web);
+for (const hash of ['#all','','#unknown','#constructor']) {
+  go(hash);
+  expect('all',all);
+}

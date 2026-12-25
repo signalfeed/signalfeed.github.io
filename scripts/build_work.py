@@ -9,7 +9,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'work'
 SLUG = re.compile(r'[a-z][a-z0-9-]*')
-TAGS = {'all':'All work','analysis':'Analysis','brand':'Brand design','print':'Print','motion':'Motion','web':'Web & tools'}
+TAGS = {'all':'All work','analysis':'Analysis','planning':'Strategy & planning','design':'Design & motion','web':'Web & tools'}
+# Keep the narrower collections available to people following earlier proposals.
+FORMATS = {'brand':'Brand design','print':'Print','motion':'Motion'}
 ARROW = '<span aria-hidden="true">↗</span>'
 MARK = '<img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev">'
 DOMAIN = 'https://signalfeed.dev'
@@ -31,7 +33,13 @@ def version(path):
 def validate():
     assert len(cases)==len(items)
     for k,c in cases.items():
-        assert SLUG.fullmatch(k) and set(c['tags'].split()) <= set(TAGS)-{'all'}
+        tags=set(c['tags'].split())
+        formats=set(c.get('formats','').split())
+        assert SLUG.fullmatch(k) and tags and tags <= set(TAGS)-{'all'}
+        assert formats <= set(FORMATS) and bool(formats)==('design' in tags)
+        if 'source' in c:
+            assert not c.get('target') and c.get('action')
+            assert re.fullmatch(r'https://eta-publications\.lbl\.gov/publications/[a-z0-9-]+',c['source'])
         for field in ('image','alt','story','detail','kind','teaser','name'):
             assert c[field].strip()
         assert c.get('action') or c.get('film')
@@ -42,6 +50,9 @@ def validate():
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
+            if key=='other' and re.fullmatch(r'/work/[a-z][a-z0-9-]*/',u.path):
+                assert u.path.split('/')[2] in cases
+                continue
             p=ROOT/u.path.lstrip('/')
             assert p.is_file() or (p/'index.html').is_file(), (k,p)
         assert (not c.get('film')) or (c.get('poster') and c.get('length'))
@@ -131,7 +142,8 @@ def shot(c, eager=False, detail=False):
     return f'<div class="art art-{k}">{main}</div>'
 
 def card(c, first=False):
-    return f'''<article class="piece" data-groups="{c['tags']}">
+    formats=f' data-formats="{c["formats"]}"' if c.get('formats') else ''
+    return f'''<article class="piece" data-groups="{c['tags']}"{formats}>
 <a class="peek" href="/work/{c['id']}/">
 {shot(c,first)}
 <div class="tag">{esc(c['kind'])}</div>
@@ -141,19 +153,21 @@ def card(c, first=False):
 
 def index():
     bar=''.join(f'<a href="#{k}" data-group="{k}">{esc(name)}</a>' for k,name in TAGS.items())
+    legacy=''.join(f'<span data-format="{k}" hidden>{esc(name)}</span>' for k,name in FORMATS.items())
     active=[c for c in items if not c.get('archive')]
     previews='\n'.join(card(c,n<2) for n,c in enumerate(active))
     intro=f'''<div class="lead">
 <h1>Selected work.</h1>
-<p>These are independent examples with fictional briefs. <br><a href="{BRIEF}">Bring your own idea</a> or <a data-ga-event="contra_portfolio_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">hire us on Contra</a>.</p>
+<p>Independent projects using fictional briefs and public data. <br><a href="{BRIEF}">Bring your own idea</a> or <a data-ga-event="contra_portfolio_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">hire us on Contra for creative work</a>.</p>
 </div>
 <nav class="filters" aria-label="Filter portfolio" hidden>{bar}</nav>
+<p class="format-note" id="format-note" hidden>{legacy}<a href="#design">Show all design &amp; motion <span aria-hidden="true">→</span></a></p>
 <p class="sr-only" id="status" role="status" aria-atomic="true"></p>
 <section class="work-grid" aria-label="Selected projects">
 {previews}
 </section>'''
     first=active[0]
-    return shell('/work/','Selected work','See the numbers behind a pricing decision, browse a print journal or try an interactive tool. Choose a starting point for your project.',intro,first['image'],first['alt'],True)
+    return shell('/work/','Selected work','Explore SignalFeed’s analysis, planning, design and motion work. Test a pricing decision, compare energy scenarios or try a stock planner.',intro,first['image'],first['alt'],True)
 
 def case(c):
     k=c['id']
@@ -167,6 +181,17 @@ def case(c):
 <video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
 </div>'''
     proof=''
+    label='Fictional example'
+    if c.get('source'):
+        label='Independent study of published estimates'
+        rows=''.join(f'<tr><th scope="row">{esc(title)}</th><td>{value}</td></tr>' for title,value in c['values'])
+        preview+=f'''<details class="figures">
+<summary>Compare all five estimates</summary>
+<table><caption>U.S. data center electricity use in 2030</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">TWh</th></tr></thead>
+<tbody>{rows}</tbody></table>
+</details>'''
+        proof=f'<a class="proof" href="{esc(c["source"])}" target="_blank" rel="noopener noreferrer">{esc(c["action"])} {ARROW}</a>'
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
@@ -182,7 +207,7 @@ def case(c):
     intro=f'''<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{c['tags'].split()[0]}">{esc(TAGS[c['tags'].split()[0]])}</a></nav>
 <article class="study">
 <div class="summary">
-<p class="tag">{esc(c['kind'])} · Fictional example</p>
+<p class="tag">{esc(c['kind'])} · {label}</p>
 <h1>{esc(n)}</h1>
 <p class="line">{esc(c['teaser'])}</p></div>
 <div class="stage">{preview}</div>
