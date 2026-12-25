@@ -25,6 +25,31 @@
     ]
   },
   {
+    "id": "lantern-quay",
+    "name": "Lantern Quay",
+    "kind": "Pixel art & 3D animation",
+    "tags": "motion",
+    "teaser": "Can you spot the same lighthouse in 3D?",
+    "story": "A keeper jumps a gap in the pier, catches a lantern and lights the tower. Follow the beam to see the other side.",
+    "detail": "The keeper runs and jumps in a 2D game prototype. Two red bands, round windows and a blue door make the tower easy to spot when the view swings around the 3D island.",
+    "image": "lantern-quay.webp",
+    "alt": "A keeper in a yellow raincoat brings a lantern to a striped lighthouse on a rocky island.",
+    "topic": "motion",
+    "action": "See the keeper’s sprites",
+    "target": "/work/media/lantern-quay-sprites.webp",
+    "related": "two-wheels alder-row",
+    "film": "/work/media/lantern-quay.mp4",
+    "poster": "lantern-quay-poster.webp",
+    "length": "15 seconds · Silent",
+    "second": "lantern-quay-model.webp",
+    "caption": "The pixel art and 3D versions share two red bands, round windows and a blue door.",
+    "description": "A keeper jumps a broken pier and lights a lighthouse. Watch the pixel art turn into a 3D island and compare the two designs.",
+    "frame": [
+      1440,
+      960
+    ]
+  },
+  {
     "id": "volume",
     "name": "The price of volume",
     "kind": "Pricing & presentation",
@@ -75,6 +100,27 @@
     "target": "/listen/after-dark/",
     "related": "packing sunnow",
     "description": "Try a one-page podcast player that changes scenes as you listen. A diner, a harbour and a station each have a soundscape and short description."
+  },
+  {
+    "id": "two-wheels",
+    "name": "Two wheels together",
+    "kind": "Booking animation",
+    "tags": "motion",
+    "teaser": "Two places left. Can we sit together?",
+    "story": "Two pottery classes have the same number of openings. At six, the empty stools are across the table from each other. At eight, they’re side by side.",
+    "detail": "The camera stays above the same six wheels so you can compare the seats. A pair of aprons lands on the answer.",
+    "image": "two-wheels.webp",
+    "alt": "Overhead views of six pottery wheels. The two open stools move from opposite corners at 6 pm to neighbouring seats at 8 pm.",
+    "topic": "motion",
+    "related": "alder-row sunnow",
+    "film": "/work/media/two-wheels.mp4",
+    "poster": "two-wheels-poster.webp",
+    "length": "12 seconds · Silent",
+    "description": "Two openings at six. Two at eight. Which pottery class lets you sit together? A silent animation makes the booking choice easy to see.",
+    "frame": [
+      1080,
+      1350
+    ]
   },
   {
     "id": "rent",
