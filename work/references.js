@@ -15,8 +15,10 @@ window.sfWork = Object.freeze({
   "kitewake": "Kitewake Ferries · Annual report",
   "narrows": "The Narrows · Editorial design",
   "invoices": "The missing $350 · Invoice reconciliation",
+  "loop-juniors": "Loop Juniors · Social ads & video",
   "pricefold": "Pricefold · Short-form advertising",
   "heron-song": "Heron Song · Event identity",
   "sunday-squeeze": "Sunday Squeeze · Campaign design",
-  "harbour-spark": "Harbour Spark · Creature animation"
+  "harbour-spark": "Harbour Spark · Creature animation",
+  "stillmere": "Stillmere · Packaging design"
 });

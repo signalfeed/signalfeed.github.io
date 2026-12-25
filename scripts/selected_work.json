@@ -226,7 +226,9 @@
       720,
       540
     ],
-    "formats": "brand motion"
+    "formats": "brand motion",
+    "extra": "See Stillmere bottles and cartons",
+    "other": "/work/stillmere/"
   },
   {
     "id": "packing",
@@ -325,6 +327,32 @@
     "description": "Both lists add up to $17,951.53, yet six invoice IDs need attention. Compare the fictional records and download the reconciliation workbook."
   },
   {
+    "id": "loop-juniors",
+    "name": "Loop Juniors",
+    "kind": "Social ads & video",
+    "tags": "design",
+    "formats": "motion brand",
+    "teaser": "One more go. Where do we sign up?",
+    "story": "A child wants another turn. A parent wants to know where and when. One ad shows the fun of playing. The other tells parents how to book.",
+    "detail": "The ball circles a training cone, fills the screen, then balances on its tip. The time, place and sign-up word stay in view for the last four seconds.",
+    "image": "loop-juniors.webp",
+    "alt": "One more go! A football spins past an orange cone in a blue and yellow ad for Loop Juniors.",
+    "topic": "motion",
+    "action": "See the two ads and Story · PDF",
+    "target": "/work/media/loop-juniors.pdf",
+    "film": "/work/media/loop-juniors.mp4",
+    "poster": "loop-juniors-poster.webp",
+    "length": "9 seconds · Sound effects",
+    "frame": [
+      1080,
+      1920
+    ],
+    "related": "alder-row sunnow",
+    "second": "loop-juniors-pair.webp",
+    "caption": "Two ads for football training for ages 3 to 6. The first asks for one more go. The second invites parents to message PLAY for Saturday at 9 am, River Park, Pitch 2.",
+    "description": "A nine-second football ad, two feed designs and a Story for a fictional junior club. Watch the ball bounce from the pitch to the sign-up details."
+  },
+  {
     "id": "pricefold",
     "name": "Pricefold",
     "kind": "Short-form advertising",
@@ -417,5 +445,25 @@
       1080
     ],
     "description": "A lantern crab winds up, strikes and settles back into the tide. See the eight key poses and how a small pause signals an attack."
+  },
+  {
+    "id": "stillmere",
+    "name": "Stillmere",
+    "kind": "Packaging design",
+    "tags": "design",
+    "formats": "brand print",
+    "archive": true,
+    "teaser": "Which bottle comes first?",
+    "story": "The wave on a Stillmere carton shrinks to a small mark on the bottle. It’s a way to recognise the range once the box is gone.",
+    "detail": "The labels give the face wash and oil different numbers as well as colours. The shapes of the pump and dropper help distinguish them, too.",
+    "image": "stillmere.webp",
+    "alt": "Amber bottles with a pump and dropper. A green wave on the carton appears again on the labels.",
+    "topic": "design",
+    "action": "Compare the two designs · PDF",
+    "target": "/work/media/stillmere.pdf",
+    "related": "driftleaf sunnow",
+    "second": "stillmere-labels.webp",
+    "caption": "Concept artwork for two cartons and matching bottle labels. The green label reads 01 Face wash and the peach one reads 02 Face oil.",
+    "description": "Two amber bottles and their cartons show how a small wave connects a fictional skincare range. See the label designs side by side."
   }
 ]

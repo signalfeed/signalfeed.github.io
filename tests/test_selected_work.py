@@ -59,6 +59,15 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/work/media/harbour-spark-poses.png"', crab)
         self.assertIn('href="/work/lantern-quay/"', crab)
 
+    def test_ad_and_packaging_samples(self):
+        loop = (WORK / 'loop-juniors/index.html').read_text()
+        self.assertIn('href="/work/loop-juniors/"', GALLERY)
+        self.assertIn('href="/work/media/loop-juniors.pdf"', loop)
+        self.assertIn('src="/work/media/loop-juniors.mp4"', loop)
+        self.assertIn('href="/work/stillmere/"', (WORK / 'driftleaf/index.html').read_text())
+        self.assertIn('href="/work/media/stillmere.pdf"', (WORK / 'stillmere/index.html').read_text())
+        self.assertNotIn('href="/work/stillmere/"', GALLERY)
+
     def test_motion_dimensions(self):
         films = [case for case in CASES if case.get("film")]
         self.assertEqual(len(films), len({case["film"] for case in films}))
