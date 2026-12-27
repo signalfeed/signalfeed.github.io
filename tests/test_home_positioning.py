@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 OPENING = "We handle the numbers. You discover important insights."
-SUBHEAD = "Our market research and data analysis guide pricing and planning. Let's tell your story. We create dashboards, reports, presentations, websites, animations and tools."
+SUBHEAD = "Let's tell your story. Our research and data analysis guide pricing and planning. We create dashboards, reports, animations, presentations, websites and tools."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
