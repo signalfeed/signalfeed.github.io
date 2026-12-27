@@ -333,7 +333,7 @@
       540
     ],
     "formats": "brand motion",
-    "extra": "See Stillmere bottles and cartons",
+    "extra": "Compare two skincare ad openings",
     "other": "/work/stillmere/"
   },
   {
@@ -555,21 +555,30 @@
   {
     "id": "stillmere",
     "name": "Stillmere",
-    "kind": "Packaging design",
+    "kind": "Packaging & motion",
     "tags": "design",
-    "formats": "brand print",
+    "formats": "brand print motion",
     "archive": true,
     "teaser": "Which bottle comes first?",
-    "story": "The wave on a Stillmere carton shrinks to a small mark on the bottle. It’s a way to recognise the range once the box is gone.",
-    "detail": "The labels give the face wash and oil different numbers as well as colours. The shapes of the pump and dropper help distinguish them, too.",
+    "story": "One ad opens on two bottles and a question. The other gives the answer as a drop of oil falls back into the bottle. Only the opening changes.",
+    "detail": "Watch the numbers on the labels. The pump dispenses face wash first, then the dropper releases the oil. The green wave on the carton sweeps between shots.",
     "image": "stillmere.webp",
     "alt": "Amber bottles with a pump and dropper. A green wave on the carton appears again on the labels.",
     "topic": "design",
-    "action": "Compare the two designs · PDF",
+    "action": "See the bottles and cartons · PDF",
     "target": "/work/media/stillmere.pdf",
     "related": "driftleaf sunnow",
     "second": "stillmere-labels.webp",
     "caption": "Concept artwork for two cartons and matching bottle labels. The green label reads 01 Face wash and the peach one reads 02 Face oil.",
-    "description": "Two amber bottles and their cartons show how a small wave connects a fictional skincare range. See the label designs side by side."
+    "description": "Which bottle comes first? Compare two openings for the same ten-second ad and see the labels and cartons behind this fictional skincare brand.",
+    "film": "/work/media/stillmere-question.mp4",
+    "poster": "stillmere-question.webp",
+    "length": "Two cuts · 10 seconds each · Silent",
+    "frame": [
+      720,
+      1280
+    ],
+    "alternate": "/work/media/stillmere-answer.mp4",
+    "alternate_poster": "stillmere-answer.webp"
   }
 ]

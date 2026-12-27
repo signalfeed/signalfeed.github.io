@@ -46,7 +46,7 @@ def validate():
         related=c['related'].split()
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
-        for key in ('image','second','poster','target','other','film'):
+        for key in ('image','second','poster','target','other','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -85,6 +85,8 @@ def shell(path, title, desc, content, image, alt, filtering=False):
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
+    if path=='/work/stillmere/':
+        script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
     if path=='/work/lantern-quay/':
         script+=f'<link rel="stylesheet" href="{version(path+"pier.css")}">\n<script defer src="{version(path+"pier.js")}"></script>'
     return f'''<!doctype html>
@@ -188,6 +190,14 @@ def case(c):
         preview=f'''<div class="player{' tall' if tall else ''}">
 <video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
 </div>'''
+    if c.get('alternate'):
+        # Keep the original design study available through the film and PDF.
+        buttons=[]
+        for title,source,poster,current in (
+            ('Question first',c['film'],c['poster'],' aria-current="true"'),
+            ('Answer first',c['alternate'],c['alternate_poster'],'')):
+            buttons.append(f'<a href="{asset(source)}" data-poster="{asset(poster)}" data-label="{esc(n)}. {title}. 10 seconds, silent."{current}>{title}</a>')
+        preview='<div class="openings" role="group" aria-label="Play an opening">'+''.join(buttons)+'</div>'+preview
     proof=''
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if c.get('source'):

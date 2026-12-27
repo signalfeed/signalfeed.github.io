@@ -92,6 +92,17 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/work/media/stillmere.pdf"', (WORK / 'stillmere/index.html').read_text())
         self.assertNotIn('href="/work/stillmere/"', GALLERY)
 
+    def test_stillmere_openings(self):
+        page = (WORK / 'stillmere/index.html').read_text()
+        for cut in ('question','answer'):
+            self.assertIn(f'href="/work/media/stillmere-{cut}.mp4"', page)
+            self.assertIn(f'data-poster="/work/media/stillmere-{cut}.webp"', page)
+        self.assertIn('aria-current="true">Question first', page)
+        self.assertIn('>Answer first</a>', page)
+        self.assertIn('/work/stillmere/cuts.js?v=', page)
+        self.assertNotIn('autoplay', page)
+        self.assertIn('topic=design&work=stillmere', unescape(page))
+
     def test_motion_dimensions(self):
         films = [case for case in CASES if case.get("film")]
         self.assertEqual(len(films), len({case["film"] for case in films}))
