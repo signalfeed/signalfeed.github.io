@@ -46,7 +46,8 @@ def validate():
         related=c['related'].split()
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
-        for key in ('image','second','poster','target','other','film','alternate','alternate_poster'):
+        assert bool(c.get('share_image')) == bool(c.get('share_alt','').strip())
+        for key in ('image','share_image','second','poster','target','other','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -249,7 +250,7 @@ def case(c):
 </article>
 {play}<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
 <div class="work-grid">{related}</div></section>'''
-    img,alt=c['image'],c['alt']
+    img,alt=c.get('share_image',c['image']),c.get('share_alt',c['alt'])
     if img.endswith('.svg'):
         img,alt=('/assets/og/after-dark.jpg','After Dark podcast website') if k=='after-dark' else ('/assets/og/packing-example.jpg','Ready to ship? Interactive lesson')
     return shell('/work/'+k+'/',n+' · '+c['kind'],c['description'],intro,img,alt)

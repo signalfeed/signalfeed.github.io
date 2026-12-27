@@ -221,7 +221,9 @@
     "related": "volume invoices",
     "extra": "Read the operations slides · PDF",
     "other": "/work/media/missing-400-operations.pdf",
-    "description": "Fifty missing shipping charges change which offer earns more. See how one analysis becomes two short presentations for sales and operations."
+    "description": "Fifty missing shipping charges change which offer earns more. See how one analysis becomes two short presentations for sales and operations.",
+    "share_image": "missing-400-card.webp",
+    "share_alt": "The missing $400. Five rows of ten parcels show how fifty shipping charges changed the winning offer."
   },
   {
     "id": "rent",
@@ -242,7 +244,9 @@
       1920,
       1080
     ],
-    "formats": "motion"
+    "formats": "motion",
+    "share_image": "rent-card.webp",
+    "share_alt": "The rent puzzle. Thirty-eight of forty apartments are lit. Rent rose 5%. Why did income fall?"
   },
   {
     "id": "window-7",
