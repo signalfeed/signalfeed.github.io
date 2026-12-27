@@ -81,7 +81,9 @@ def shell(path, title, desc, content, image, alt, filtering=False):
               'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
-    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/'):
+    if 'class="art art-woodway"' in content:
+        script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/lantern-quay/':
         script+=f'<link rel="stylesheet" href="{version(path+"pier.css")}">\n<script defer src="{version(path+"pier.js")}"></script>'
@@ -137,6 +139,8 @@ def shot(c, eager=False, detail=False):
     mode='eager' if eager else 'lazy'
     alt=esc(c['alt']) if detail else ''
     main=f'<img src="{asset(c["image"])}" alt="{alt}" loading="{mode}" decoding="async">'
+    if detail and k=='woodway':
+        main=f'<img src="{esc(c["target"])}" alt="{esc(c["caption"])}" loading="eager" decoding="async">'
     if k in ('narrows','kitewake'):
         main+=f'<img src="{asset(c["second"])}" alt="{esc(c["caption"]) if detail else ""}" loading="{mode}" decoding="async">'
     if k=='after-dark':
@@ -199,14 +203,17 @@ def case(c):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
-    if k in ('cart-margin', 'cash-timing', 'day-rates'):
+    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
     companion=''
-    if c.get('second') and k not in ('kitewake','narrows'):
+    if k=='woodway':
+        companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
+        label='Fictional brief'
+    elif c.get('second') and k not in ('kitewake','narrows'):
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["second"])}" alt="{esc(c["caption"])}">'
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'

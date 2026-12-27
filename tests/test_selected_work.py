@@ -129,6 +129,21 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"', request)
         self.assertNotIn("contra.com", (ROOT / "request-send.js").read_text())
 
+    def test_hospitality_examples(self):
+        stay = unescape((WORK / "open-night/index.html").read_text())
+        self.assertIn('/request.html?service=pricing&work=open-night', stay)
+        self.assertIn('/work/media/open-night.xlsx', stay)
+        self.assertIn('/work/media/open-night.pdf', stay)
+        self.assertIn('/work/woodway/', stay)
+        self.assertIn('€20 more', stay)
+        subprocess.run(["node", "tests/open-night.mjs"], cwd=ROOT, check=True, timeout=10)
+        poster = unescape((WORK / "woodway/index.html").read_text())
+        self.assertIn('/request.html?service=other&topic=design&work=woodway', poster)
+        self.assertIn('independent poster', poster)
+        self.assertIn('/work/media/woodway-poster.webp', poster)
+        self.assertIn('/work/media/woodway-frame.webp', poster)
+        self.assertIn('/work/open-night/', poster)
+
     def test_every_gallery_asset_is_used(self):
         pages = "\n".join(p.read_text() for p in WORK.rglob("*.html"))
         for asset in (WORK / "media").iterdir():

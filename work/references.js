@@ -8,6 +8,8 @@ window.sfWork = Object.freeze({
   "inventory-plan": "Three days late · Inventory planning",
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "rent": "The rent puzzle · Animated explainer",
+  "open-night": "The empty Wednesday · Vacation rental pricing",
+  "woodway": "Your 9 AM has moved · Travel poster & copy",
   "cash-timing": "The $15,600 cash gap · Cash flow forecast",
   "after-dark": "After Dark · Podcast website",
   "day-rates": "What counts as a day? · Consulting rates",

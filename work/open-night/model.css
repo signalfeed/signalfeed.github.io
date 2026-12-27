@@ -1,0 +1,29 @@
+.night-model { --gold: #ffcc67; --sea: #87e4ce; background: #0a2531; color: #fff8ea; border-radius: 13px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.night-model img { display: block; width: 100%; height: auto; }
+.night-body { padding: clamp(.95rem,3.2vw,2.1rem); }
+.night-body h2 { font-size: clamp(1.65rem,3.2vw,2.3rem); color: inherit; }
+.night-body :is(label,.stay-option p) { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .65rem; justify-content: space-between; line-height: 1.35; }
+.night-body :is(label,.stay-option,.night-result) { margin: 1.1rem 0 0; }
+.night-body :is(b,strong) { font-size: 1.2em; }
+.night-body strong, #new-stay { color: var(--gold); }
+.night-body b { color: var(--sea); }
+#cleaning { display: block; width: 100%; margin: 0; cursor: pointer; height: 44px; accent-color: var(--gold); }
+.night-presets { display: flex; flex-wrap: wrap; gap: .45rem; }
+.night-presets button { font: inherit; font-size: .88rem; padding: .5rem .65rem; min-height: 44px; color: #fff8ea; border: 1px solid #8da5ab; background: #143544; border-radius: 6px; cursor: pointer; }
+.night-presets button:hover { color: #0a2531; background: #fff8ea; }
+.night-body :is(button,input,summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.night-track { margin-top: .38rem; height: .62rem; border-radius: 1em; background: #355362; }
+.night-track div { height: 100%; border-radius: inherit; }
+#new-bar { background: var(--gold); width: 36.095%; }
+.stay-bar { background: var(--sea); width: 59.7633%; }
+.night-result { font-weight: 600; color: #fff8ea; border-top: 1px solid #48636c; padding-top: .92rem; line-height: 1.5; }
+.night-body details { font-size: .93rem; color: #d8e5ea; line-height: 1.55; }
+.night-body details p { margin: .56rem 0 0; }
+.night-body summary { padding: .75rem 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: no-preference) {
+  #new-bar { transition: width .16s ease-out; }
+}
+@media (max-width: 470px) {
+  .night-body { font-size: .95rem; }
+  .night-presets button { flex: 1 0 auto; padding-inline: .45rem; font-size: .8rem; }
+}
