@@ -201,7 +201,9 @@
     "action": "Compare both choices in the PDF",
     "target": "/work/media/window-7.pdf",
     "related": "inventory-plan lantern-quay",
-    "description": "Should a diner buy six buns for four extra orders? Adjust demand to test the break-even point, then compare both outcomes in a fictional restaurant game."
+    "description": "Should a diner buy six buns for four extra orders? Adjust demand to test the break-even point, then compare both outcomes in a fictional restaurant game.",
+    "extra": "Open the question card · PNG",
+    "other": "/work/media/window-7-card.png"
   },
   {
     "id": "open-night",
@@ -220,6 +222,27 @@
     "other": "/work/media/open-night.pdf",
     "related": "woodway cart-margin",
     "description": "One open night, two prices. Compare the cost of a new booking with an extra night for a current guest. Try the calculator or use the Excel model."
+  },
+  {
+    "id": "first-shift",
+    "name": "The first shift",
+    "kind": "Training & process design",
+    "tags": "planning design",
+    "formats": "print",
+    "teaser": "Can a new teammate find step two on a phone?",
+    "story": "On the receiving dock, Minh has to zoom in and scroll across a photo to find one line. A searchable version makes it easy to jump straight to the quantity check.",
+    "detail": "The four-page guide shows supervisors how to try one page with a new teammate before sending the full set. Tick the boxes in a PDF reader or print the last page for the shift.",
+    "image": "first-shift.webp",
+    "alt": "An open yellow door leads to a sunlit desk on the cover of The first shift, also titled Ngày đầu đi làm.",
+    "second": "first-shift-example.webp",
+    "caption": "A photo of a table sits beside searchable instructions. Searching for “quantity” takes Minh to step two.",
+    "action": "Read in English · PDF",
+    "target": "/work/media/first-shift-en.pdf",
+    "extra": "Đọc bằng tiếng Việt · PDF",
+    "other": "/work/media/first-shift-vi.pdf",
+    "topic": "design",
+    "related": "packing woodway",
+    "description": "Try a four-page supervisor guide in English or Vietnamese, with an example from the receiving dock and a printable first-shift checklist."
   },
   {
     "id": "woodway",

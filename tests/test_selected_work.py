@@ -53,9 +53,18 @@ class SelectedWork(unittest.TestCase):
         planner = unescape((WORK / "inventory-plan/index.html").read_text())
         self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
 
+    def test_first_shift_guides(self):
+        page = unescape((WORK / 'first-shift/index.html').read_text())
+        for language in ('en', 'vi'):
+            guide = f'media/first-shift-{language}.pdf'
+            self.assertIn(f'href="/work/{guide}"', page)
+            self.assertTrue((WORK / guide).read_bytes().startswith(b'%PDF-'))
+        self.assertIn('/request.html?service=other&topic=design&work=first-shift', page)
+
     def test_window_7_restaurant(self):
         page = unescape((WORK / 'window-7/index.html').read_text())
         self.assertIn('href="/work/media/window-7.pdf"', page)
+        self.assertIn('href="/work/media/window-7-card.png"', page)
         self.assertIn('href="/request.html?service=other&work=window-7"', page)
         self.assertIn('href="/work/window-7/"', (WORK / 'inventory-plan/index.html').read_text())
         self.assertIn('href="/work/window-7/"', GALLERY)
