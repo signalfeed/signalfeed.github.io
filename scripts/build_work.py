@@ -83,7 +83,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
     if 'class="art art-woodway"' in content:
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
-    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/'):
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/stillmere/':
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
@@ -213,7 +213,7 @@ def case(c):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
-    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night'):
+    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'

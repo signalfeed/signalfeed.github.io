@@ -53,6 +53,17 @@ class SelectedWork(unittest.TestCase):
         planner = unescape((WORK / "inventory-plan/index.html").read_text())
         self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
 
+    def test_window_7_restaurant(self):
+        page = unescape((WORK / 'window-7/index.html').read_text())
+        self.assertIn('href="/work/media/window-7.pdf"', page)
+        self.assertIn('href="/request.html?service=other&work=window-7"', page)
+        self.assertIn('href="/work/window-7/"', (WORK / 'inventory-plan/index.html').read_text())
+        self.assertIn('href="/work/window-7/"', GALLERY)
+        self.assertIn('id="order-controls" hidden', page)
+        self.assertIn('role="status"', page)
+        self.assertTrue((WORK / 'window-7/bun.webp').is_file())
+        subprocess.run(["node", "tests/window-7.mjs"], cwd=ROOT, check=True, timeout=10)
+
     def test_cart_margin(self):
         subprocess.run(["node", "tests/cart-margin.mjs"], cwd=ROOT, check=True, timeout=20)
         cart = unescape((WORK / "cart-margin/index.html").read_text())

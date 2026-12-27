@@ -36,8 +36,8 @@ const motion = 'sunnow lantern-quay two-wheels rent alder-row heron-song driftle
 const brand = 'sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
-const web = 'open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
+const analysis = 'window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const web = 'window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
 function expect(group, ids, format) {
@@ -66,7 +66,7 @@ expect('design',print,'Print');
 go('#analysis');
 expect('analysis',analysis);
 go('#planning');
-expect('planning','open-night volume cart-margin cash-timing day-rates rent inventory-plan');
+expect('planning','window-7 open-night volume cart-margin cash-timing day-rates rent inventory-plan');
 go('#web');
 expect('web',web);
 for (const hash of ['#all','','#unknown','#constructor']) {

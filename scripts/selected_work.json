@@ -135,7 +135,9 @@
     "action": "Try the reorder planner",
     "target": "/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan",
     "related": "sales packing",
-    "description": "Try a fictional shop’s reorder planner. Change sales or delivery time to see how many cases to order and when to bring delivery forward."
+    "description": "Try a fictional shop’s reorder planner. Change sales or delivery time to see how many cases to order and when to bring delivery forward.",
+    "extra": "Compare the cost of one more tray",
+    "other": "/work/window-7/"
   },
   {
     "id": "lantern-quay",
@@ -185,6 +187,21 @@
       1080
     ],
     "formats": "motion"
+  },
+  {
+    "id": "window-7",
+    "name": "Window 7",
+    "kind": "Game interface & inventory planning",
+    "tags": "analysis planning web",
+    "teaser": "Four orders short. Is it worth buying six more buns?",
+    "story": "At closing time, you have 16 buns for tomorrow. The bakery only sells trays of six. Change the forecast to see when the extra sales cover the cost of a tray.",
+    "detail": "Three extra burgers pay for the tray. At 20 orders, the fourth earns another $3, even with two buns left over. This fictional diner uses one bun per burger and discards leftovers at the end of the shift.",
+    "image": "window-7.webp",
+    "alt": "A diner ticket beside a double burger shows 20 orders, 16 buns left and a $9 tray of six.",
+    "action": "Compare both choices in the PDF",
+    "target": "/work/media/window-7.pdf",
+    "related": "inventory-plan lantern-quay",
+    "description": "Should a diner buy six buns for four extra orders? Adjust demand to test the break-even point, then compare both outcomes in a fictional restaurant game."
   },
   {
     "id": "open-night",
