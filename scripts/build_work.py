@@ -83,6 +83,8 @@ def shell(path, title, desc, content, image, alt, filtering=False):
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
+    if path=='/work/lantern-quay/':
+        script+=f'<link rel="stylesheet" href="{version(path+"pier.css")}">\n<script defer src="{version(path+"pier.js")}"></script>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -208,6 +210,10 @@ def case(c):
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["second"])}" alt="{esc(c["caption"])}">'
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
+    play=''
+    if k=='lantern-quay':
+        play=(ROOT/'scripts/lantern-quay.inc').read_text(encoding='utf-8').strip()+'\n'
+        proof='<a class="proof" href="#play" id="jump-link" hidden>Play the jump <span aria-hidden="true">↓</span></a>'+proof
     intro=f'''<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{c['tags'].split()[0]}">{esc(TAGS[c['tags'].split()[0]])}</a></nav>
 <article class="study">
 <div class="summary">
@@ -223,7 +229,7 @@ def case(c):
 </div>
 {companion}
 </article>
-<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+{play}<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
 <div class="work-grid">{related}</div></section>'''
     img,alt=c['image'],c['alt']
     if img.endswith('.svg'):
