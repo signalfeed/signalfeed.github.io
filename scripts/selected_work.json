@@ -456,7 +456,9 @@
     "related": "alder-row sunnow",
     "second": "loop-juniors-pair.webp",
     "caption": "Two ads for football training for ages 3 to 6. The first asks for one more go. The second invites parents to message PLAY for Saturday at 9 am, River Park, Pitch 2.",
-    "description": "A nine-second football ad, two feed designs and a Story for a fictional junior club. Watch the ball bounce from the pitch to the sign-up details."
+    "description": "A nine-second football ad, two feed designs and a Story for a fictional junior club. Watch the ball bounce from the pitch to the sign-up details.",
+    "extra": "Watch a four-second character loop",
+    "other": "/work/night-light/"
   },
   {
     "id": "pricefold",
@@ -550,7 +552,9 @@
       1920,
       1080
     ],
-    "description": "A lantern crab winds up, strikes and settles back into the tide. See the eight key poses and how a small pause signals an attack."
+    "description": "A lantern crab winds up, strikes and settles back into the tide. See the eight key poses and how a small pause signals an attack.",
+    "extra": "See the chameleon in Night Light",
+    "other": "/work/night-light/"
   },
   {
     "id": "stillmere",
@@ -580,5 +584,30 @@
     ],
     "alternate": "/work/media/stillmere-answer.mp4",
     "alternate_poster": "stillmere-answer.webp"
+  },
+  {
+    "id": "night-light",
+    "name": "Night Light",
+    "kind": "Character animation",
+    "tags": "design",
+    "formats": "motion",
+    "archive": true,
+    "teaser": "How do you get a laugh in four seconds?",
+    "story": "A chameleon takes aim at a firefly and misses. The firefly lands on its nose. For a moment, neither one moves.",
+    "detail": "Watch the eyes. They cross just before the sneeze sends the firefly back into the air, ready for another round.",
+    "image": "night-light-card.jpg",
+    "alt": "A purple chameleon goes cross-eyed as a glowing firefly settles on its nose.",
+    "topic": "motion",
+    "action": "See the four key poses",
+    "target": "/work/media/night-light-poses.webp",
+    "related": "lantern-quay loop-juniors",
+    "film": "/work/media/night-light.mp4",
+    "poster": "night-light.webp",
+    "length": "4 seconds · Silent",
+    "frame": [
+      1080,
+      1080
+    ],
+    "description": "A firefly, a chameleon and a badly timed sneeze. Watch the four-second character loop and see the four poses that tell the story without dialogue."
   }
 ]

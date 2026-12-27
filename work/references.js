@@ -26,5 +26,6 @@ window.sfWork = Object.freeze({
   "heron-song": "Heron Song · Event identity",
   "sunday-squeeze": "Sunday Squeeze · Campaign design",
   "harbour-spark": "Harbour Spark · Creature animation",
-  "stillmere": "Stillmere · Packaging & motion"
+  "stillmere": "Stillmere · Packaging & motion",
+  "night-light": "Night Light · Character animation"
 });

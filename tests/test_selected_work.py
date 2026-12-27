@@ -103,6 +103,17 @@ class SelectedWork(unittest.TestCase):
         self.assertNotIn('autoplay', page)
         self.assertIn('topic=design&work=stillmere', unescape(page))
 
+    def test_night_light_linked_from_motion_examples(self):
+        path = '/work/night-light/'
+        for src in ('loop-juniors','harbour-spark'):
+            self.assertIn(f'href="{path}"', (WORK / src / 'index.html').read_text())
+        self.assertNotIn(f'href="{path}"', GALLERY)
+        page = (WORK / 'night-light/index.html').read_text()
+        self.assertIn('href="/work/media/night-light-poses.webp"', page)
+        self.assertIn('poster="/work/media/night-light.webp"', page)
+        self.assertIn('topic=motion&work=night-light', unescape(page))
+        self.assertNotIn('autoplay', page)
+
     def test_motion_dimensions(self):
         films = [case for case in CASES if case.get("film")]
         self.assertEqual(len(films), len({case["film"] for case in films}))
