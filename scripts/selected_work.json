@@ -206,6 +206,24 @@
     "description": "A missed date becomes a drum solo in four illustrated frames. See how the empty booth, two spoons and one raised eyebrow tell the story."
   },
   {
+    "id": "missing-400",
+    "name": "The missing $400",
+    "kind": "Sales analysis & presentation",
+    "tags": "analysis planning",
+    "teaser": "One report. Two different decisions.",
+    "story": "The bundle looks like the better offer. It brings in $280 more than the refill after variable costs. Then 50 missing shipping charges turn up. At $8 each, they put the refill $120 ahead.",
+    "detail": "Both presentations open with the same two slides. The sales team gets a way to test the offers on equal budgets. Operations gets a check to run before the next report.",
+    "image": "missing-400.webp",
+    "alt": "Fifty packages stand for fifty missing shipping charges. At $8 each, they add up to $400.",
+    "topic": "deck",
+    "action": "Read the sales slides · PDF",
+    "target": "/work/media/missing-400-sales.pdf",
+    "related": "volume invoices",
+    "extra": "Read the operations slides · PDF",
+    "other": "/work/media/missing-400-operations.pdf",
+    "description": "Fifty missing shipping charges change which offer earns more. See how one analysis becomes two short presentations for sales and operations."
+  },
+  {
     "id": "rent",
     "name": "The rent puzzle",
     "kind": "Animated explainer",
