@@ -97,6 +97,8 @@ class SelectedWork(unittest.TestCase):
 
     def test_game_companion(self):
         quay = (WORK / 'lantern-quay/index.html').read_text()
+        self.assertIn('href="/work/media/lantern-quay-map.pdf"', quay)
+        self.assertTrue((WORK / 'media/lantern-quay-map.pdf').read_bytes().startswith(b'%PDF-'))
         self.assertIn('href="/work/harbour-spark/">Watch the lantern crab', quay)
         self.assertNotIn('href="/work/harbour-spark/"', GALLERY)
         crab = (WORK / 'harbour-spark/index.html').read_text()

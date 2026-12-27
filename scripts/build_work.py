@@ -229,6 +229,7 @@ def case(c):
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
     if k=='lantern-quay':
+        proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof
         play=(ROOT/'scripts/lantern-quay.inc').read_text(encoding='utf-8').strip()+'\n'
         proof='<a class="proof" href="#play" id="jump-link" hidden>Play the jump <span aria-hidden="true">↓</span></a>'+proof
     intro=f'''<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{c['tags'].split()[0]}">{esc(TAGS[c['tags'].split()[0]])}</a></nav>
