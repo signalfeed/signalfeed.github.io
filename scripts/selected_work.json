@@ -188,6 +188,31 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "out-for-coffee",
+    "name": "Out for coffee",
+    "kind": "Travel film editing",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "It was supposed to be a quick coffee.",
+    "story": "At 8:12 in the morning, milk swirls into a cup. One bus, a walk and a boat ride later, the clock is back at 8:12. This time the lights are on at Tower Bridge.",
+    "detail": "I cut seven clips into a fictional day in London. Watch the curve of the London Eye turn into the rim of the second cup. I kept the time in the same spot and gave the last shot an extra beat for the bridge lights to come on.",
+    "alt": "A London photo diary pairs a red bus and a coffee with St Paul’s Cathedral and Tower Bridge.",
+    "topic": "editing",
+    "related": "front-row photo-finish",
+    "length": "20 seconds · Music · 9:16",
+    "description": "A quick coffee turns into twelve hours in London. A travel edit with a moving clock, eight timestamps and an original instrumental score.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "out-for-coffee.webp",
+    "share_image": "out-for-coffee-card.webp",
+    "share_alt": "Out for coffee, a London day from 8:12 AM to 8:12 PM in four snapshots.",
+    "film": "/work/media/out-for-coffee.mp4",
+    "poster": "out-for-coffee-poster.webp",
+    "captions": "out-for-coffee.vtt"
+  },
+  {
     "id": "front-row",
     "name": "Front Row",
     "kind": "Film editing",

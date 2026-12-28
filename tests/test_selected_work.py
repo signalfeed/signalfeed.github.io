@@ -33,6 +33,13 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key == "out-for-coffee/":
+                self.assertIn("Independent edit", page)
+                self.assertIn("fictional day", page)
+                self.assertEqual(page.count('href="https://mixkit.co/free-stock-video/'), 7)
+                self.assertIn('src="/work/media/out-for-coffee.mp4"', page)
+                self.assertIn('src="/work/media/out-for-coffee.vtt"', page)
+                self.assertIn('topic=editing&work=out-for-coffee', unescape(page))
             elif key == "front-row/":
                 self.assertIn('Independent edit', page)
                 self.assertNotIn('Fictional example', page)

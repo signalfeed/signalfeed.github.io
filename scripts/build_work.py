@@ -250,6 +250,12 @@ def case(c, lang='en'):
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if fr:
         label='Exemple fictif'
+    if k == 'out-for-coffee':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Footage and music credits</summary>
+<p>Licensed stock footage from Mixkit. The times are part of the story.</p>
+<p><a href="https://mixkit.co/free-stock-video/latte-art-810/" target="_blank" rel="noopener noreferrer">Latte art</a> · <a href="https://mixkit.co/free-stock-video/ride-through-the-streets-of-london-4263/" target="_blank" rel="noopener noreferrer">London bus</a> · <a href="https://mixkit.co/free-stock-video/london-millennium-bridge-view-4299/" target="_blank" rel="noopener noreferrer">Millennium Bridge</a> · <a href="https://mixkit.co/free-stock-video/london-from-a-boat-on-the-river-thames-4499/" target="_blank" rel="noopener noreferrer">View from the Thames</a> · <a href="https://mixkit.co/free-stock-video/arriving-at-the-thames-river-port-4493/" target="_blank" rel="noopener noreferrer">At the pier</a> · <a href="https://mixkit.co/free-stock-video/large-ferris-wheel-in-london-4150/" target="_blank" rel="noopener noreferrer">London Eye</a> · <a href="https://mixkit.co/free-stock-video/tower-bridge-in-london-during-sunset-4457/" target="_blank" rel="noopener noreferrer">Tower Bridge</a></p>
+<p>Editing, clock graphics and original music by SignalFeed.</p></details>'''
     if k == 'front-row':
         label = 'Independent edit'
         proof = f'''<details class="figures"><summary>Footage and sound credits</summary>
