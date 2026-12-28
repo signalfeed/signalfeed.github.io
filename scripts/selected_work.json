@@ -207,6 +207,32 @@
     "description": "A missed date becomes a drum solo in four illustrated frames. See how the empty booth, two spoons and one raised eyebrow tell the story."
   },
   {
+    "id": "time-in-space",
+    "name": "Time in space",
+    "kind": "Data visualization & animation",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "How long did each Skylab crew fly?",
+    "story": "Skylab 2 took the first crew into space for 28 full days. The next two crews flew for 59 and 84 full days. The last strip stretches three times as far as the first.",
+    "detail": "A dot marks each full day of flight. Every fold marks a week. Look at the end of the Skylab 3 strip. Three dots stick out past eight full weeks.",
+    "image": "time-in-space.webp",
+    "alt": "Three strips mark the 28, 59 and 84 full days of flight for Skylab 2, 3 and 4 beside an illustration of the space station.",
+    "topic": "motion",
+    "action": "See the flight records in NASA’s Appendix C",
+    "flight_record": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4208/app.c.htm",
+    "related": "night-count energy-scenarios",
+    "film": "/work/media/time-in-space.mp4",
+    "poster": "time-in-space.webp",
+    "length": "15 seconds · Silent",
+    "description": "Watch three paper strips unfold to compare the flight times of the Skylab crews. Each dot stands for one full day from NASA’s mission records.",
+    "frame": [
+      1600,
+      900
+    ],
+    "share_image": "time-in-space-card.webp",
+    "share_alt": "An illustrated Skylab space station floats beside a chart of three crewed flights lasting 28, 59 and 84 full days."
+  },
+  {
     "id": "kite-brook",
     "name": "Kite Brook",
     "kind": "Data analysis & report design",

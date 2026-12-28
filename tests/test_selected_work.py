@@ -31,6 +31,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key == "time-in-space/":
+                self.assertIn("Independent study of public records", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn('href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4208/app.c.htm"', page)
+                self.assertIn('src="/work/media/time-in-space.mp4"', page)
+                self.assertIn('topic=motion&work=time-in-space', unescape(page))
+                self.assertIn('28 full days', page)
+                self.assertIn('59 and 84 full days', page)
             elif key in ("entracte/", "demi-jour/"):
                 self.assertIn("Exemple fictif", page)
                 self.assertIn('lang="fr"', page)

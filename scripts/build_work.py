@@ -57,6 +57,9 @@ def validate():
         formats=set(c.get('formats','').split())
         assert SLUG.fullmatch(k) and tags and tags <= set(TAGS)-{'all'}
         assert formats <= set(FORMATS) and bool(formats)==('design' in tags)
+        if 'flight_record' in c:
+            assert k == 'time-in-space' and c['flight_record'] == 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4208/app.c.htm'
+            assert not c.get('source') and not c.get('target')
         if 'source' in c:
             assert not c.get('target') and c.get('action')
             assert re.fullmatch(r'https://eta-publications\.lbl\.gov/publications/[a-z0-9-]+',c['source'])
@@ -244,6 +247,9 @@ def case(c, lang='en'):
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if fr:
         label='Exemple fictif'
+    if c.get('flight_record'):
+        label='Independent study of public records'
+        proof=f'<a class="proof" href="{esc(c["flight_record"])}" target="_blank" rel="noopener noreferrer">{esc(c["action"])} {ARROW}</a>'
     if c.get('source'):
         label='Independent study of published estimates'
         rows=''.join(f'<tr><th scope="row">{esc(title)}</th><td>{value}</td></tr>' for title,value in c['values'])
