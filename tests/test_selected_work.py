@@ -148,7 +148,7 @@ class SelectedWork(unittest.TestCase):
             self.assertIn('controls playsinline preload="none"', page)
             self.assertIn('aria-describedby="story detail"', page)
             self.assertIn(case["length"], page)
-            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] == "pelagic")
+            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood"})
 
     def test_brief_routing(self):
         refs = (WORK / "references.js").read_text()
@@ -188,6 +188,14 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('/work/media/woodway-poster.webp', poster)
         self.assertIn('/work/media/woodway-frame.webp', poster)
         self.assertIn('/work/open-night/', poster)
+
+    def test_buttonwood_animation_and_sprite_sheet(self):
+        page = (WORK / "buttonwood/index.html").read_text()
+        self.assertIn('href="/work/media/buttonwood-turn.png"', page)
+        self.assertIn('topic=motion&work=buttonwood', unescape(page))
+        self.assertIn('src="/work/media/buttonwood.mp4"', page)
+        self.assertIn('poster="/work/media/buttonwood-poster.webp"', page)
+        self.assertNotIn('autoplay', page)
 
     def test_every_gallery_asset_is_used(self):
         pages = "\n".join(p.read_text() for p in WORK.rglob("*.html"))

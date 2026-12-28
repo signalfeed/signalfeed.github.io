@@ -412,6 +412,33 @@
     "description": "Move the payment date and see how much cash is left at quarter-end. Try the interactive forecast or change six assumptions in the Excel example."
   },
   {
+    "id": "buttonwood",
+    "name": "Buttonwood",
+    "kind": "2D game animation",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "One ladybug, four turns and a button just out of reach.",
+    "story": "How do you tell where Dot is looking when her whole world is spinning?",
+    "detail": "Watch her eyes just before the jump. They follow the gold button while the spots on her shell spin past. She squashes on landing, then rolls straight into the next lap.",
+    "image": "buttonwood.webp",
+    "alt": "A red ladybug rolls through a stitched meadow toward a gold button.",
+    "topic": "motion",
+    "action": "See one turn in 24 frames (PNG)",
+    "target": "/work/media/buttonwood-turn.png",
+    "related": "lantern-quay two-wheels",
+    "film": "/work/media/buttonwood.mp4",
+    "poster": "buttonwood-poster.webp",
+    "length": "6 seconds · Silent loop · 1280 × 720",
+    "loop": true,
+    "description": "Watch a ladybug race through a stitched meadow in a six-second animation. Open the sprite sheet to see how her face stays upright through one complete turn.",
+    "frame": [
+      1280,
+      720
+    ],
+    "share_image": "buttonwood-card.webp",
+    "share_alt": "Dot rolls along a stitched path under a gold button and a peach sky."
+  },
+  {
     "id": "after-dark",
     "name": "After Dark",
     "kind": "Podcast website",
