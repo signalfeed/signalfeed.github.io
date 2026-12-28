@@ -95,6 +95,20 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/work/media/day-rates.pdf"', page)
         self.assertIn('href="/work/media/volume-threshold.pdf"', (WORK / "volume/index.html").read_text())
 
+    def test_extra_shift(self):
+        page = unescape((WORK / 'spule/index.html').read_text())
+        for lang in ('en', 'de'):
+            pdf = f'spule-{lang}.pdf'
+            self.assertIn(f'href="/work/media/{pdf}"', page)
+            self.assertTrue((WORK / 'media' / pdf).read_bytes().startswith(b'%PDF-'))
+        self.assertIn('href="/request.html?service=pricing&work=spule"', page)
+        self.assertIn(f'€{600 + 15}', page)
+        self.assertIn(f'{600 // (23 - 15)} more reels', page)
+        for cents, difference, side in [(2409, 1, 'below'), (2410, 10, 'above')]:
+            balance = 1100 * (cents - 1500) - 1000 * (2500 - 1500)
+            self.assertEqual(balance, difference * (-100 if side == 'below' else 100))
+            self.assertIn(f'€{difference} {side}', page)
+
     def test_game_companion(self):
         quay = (WORK / 'lantern-quay/index.html').read_text()
         self.assertIn('href="/work/media/lantern-quay-map.pdf"', quay)

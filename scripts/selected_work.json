@@ -376,6 +376,28 @@
     "description": "One open night, two prices. Compare the cost of a new booking with an extra night for a current guest. Try the calculator or use the Excel model."
   },
   {
+    "id": "spule",
+    "name": "The extra shift",
+    "kind": "Pricing & capacity planning",
+    "tags": "analysis planning",
+    "teaser": "Why does the 1,201st cable reel cost €615?",
+    "story": "Spule can make 1,200 reels in a shift. The next reel costs the usual €15 to make, plus €600 to open another shift. At a selling price of €23, it takes 75 more reels just to cover that shift.",
+    "detail": "A buyer wants 1,100 reels. A one-cent difference in the price of each reel puts the order either €1 below the sales team’s target or €10 above it. See the calculation in three slides.",
+    "image": "spule.webp",
+    "share_image": "spule-card.webp",
+    "share_alt": "An orange cable wound on a blue reel. The 1,201st reel costs €15 to make and triggers a €600 shift.",
+    "alt": "The 1,201st cable reel adds €615 in costs. The cable costs €15 and opening an extra shift costs €600.",
+    "topic": "pricing",
+    "action": "Read in English · PDF",
+    "target": "/work/media/spule-en.pdf",
+    "extra": "Auf Deutsch lesen · PDF",
+    "other": "/work/media/spule-de.pdf",
+    "related": "day-rates missing-400",
+    "second": "spule-shift.webp",
+    "caption": "At €23 per reel, the extra shift raises the volume needed to match the original €10,000 contribution from 1,250 to 1,325 reels.",
+    "description": "A fictional production run shows how the cost of a second shift changes a volume discount. Compare the numbers in English or German."
+  },
+  {
     "id": "first-shift",
     "name": "The first shift",
     "kind": "Training & process design",

@@ -17,6 +17,7 @@ window.sfWork = Object.freeze({
   "window-7": "Window 7 · Game interface & inventory planning",
   "teeth": "36 teeth · Industrial animation",
   "open-night": "The empty Wednesday · Vacation rental pricing",
+  "spule": "The extra shift · Pricing & capacity planning",
   "first-shift": "The first shift · Training & process design",
   "woodway": "Your 9 AM has moved · Travel poster & copy",
   "cash-timing": "The $15,600 cash gap · Cash flow forecast",

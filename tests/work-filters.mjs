@@ -36,7 +36,7 @@ const motion = 'buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wh
 const brand = 'pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const analysis = 'spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
 const web = 'window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
@@ -66,7 +66,7 @@ expect('design',print,'Print');
 go('#analysis');
 expect('analysis',analysis);
 go('#planning');
-expect('planning','missing-400 pearfold first-shift window-7 open-night volume cart-margin cash-timing day-rates rent inventory-plan');
+expect('planning','spule missing-400 pearfold first-shift window-7 open-night volume cart-margin cash-timing day-rates rent inventory-plan');
 go('#web');
 expect('web',web);
 for (const hash of ['#all','','#unknown','#constructor']) {
