@@ -33,6 +33,16 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key == "front-row/":
+                self.assertIn('Independent edit', page)
+                self.assertNotIn('Fictional example', page)
+                self.assertIn('Footage and sound credits', page)
+                self.assertIn('nps.gov/grca/', page)
+                self.assertIn('Breviceps/sounds/573585/', page)
+                self.assertIn('src="/work/media/front-row.mp4"', page)
+                self.assertIn('<track kind="captions" srclang="en"', page)
+                self.assertIn('src="/work/media/front-row.vtt"', page)
+                self.assertIn('topic=editing&work=front-row', unescape(page))
             elif key == "time-in-space/":
                 self.assertIn("Independent study of public records", page)
                 self.assertNotIn("Fictional example", page)

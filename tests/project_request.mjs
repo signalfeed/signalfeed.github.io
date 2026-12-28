@@ -30,6 +30,7 @@ const writtenTopics = {
   strategy: ['Business strategy and planning', /pricing options/i, /decision are you making/i],
   process: ['Business process improvement', /simplify handoffs/i, /what should happen/i],
   motion: ['Short animation', /what you want people to remember/, /viewers see or feel/],
+  editing: ['Film editing', /your footage/, /How much footage/],
   customweb: ['Website or custom tool', /interactive tool/, /Who will use it/],
   design: ['Report or visual design', /in print or on screen/, /who is it for/],
   deck: ['PowerPoint slide deck', /Help an audience/, /audience/],
@@ -51,7 +52,7 @@ const topics = {pdf:['report','snapshot','partner','preflight','sizing','pdfinve
   const catalog=Array.from(window.sfCatalog);
   assert.deepEqual(catalog.map(item=>item.id),[
     'dashboard','monthly','motion','presentation','research','infographic','consolidate','analysis','strategy','process','scenario','variance','pricing','mix','competitors','invoices',
-    'inventory','cleanup','automation','cleanrows','formulas','customweb','pdfcheck','rebuild','pdfexcel','sizing'
+    'inventory','cleanup','automation','cleanrows','formulas','customweb','editing','pdfcheck','rebuild','pdfexcel','sizing'
   ]);
   const prices={dashboard:75, pricing:95, research:125, infographic:65, pdfcheck:49, sizing:149};
   assert.equal(new Set(catalog.map(item=>item.group)).size,4);
@@ -139,7 +140,7 @@ function app(key, outcome, initialMessage=' Test only ') {
 for (const key of ['', 'other', 'invalid', 'other&topic=partner', 'other&topic=constructor', 'other&topic=missing']) {
   const a=app(key,true);
   assert(!a.node('service-offer').hidden);
-  assert.deepEqual(a.controls.service.children.map(x=>x.value),['analysis','strategy','process','scenario','deck','design','motion','customweb','excel']);
+  assert.deepEqual(a.controls.service.children.map(x=>x.value),['analysis','strategy','process','scenario','deck','design','motion','editing','customweb','excel']);
   assert(!a.node('project-terms').hidden && !a.node('budget-field').hidden);
   assert(!a.node('brief-hint').hidden);
   assert(a.controls.message.required && !a.controls.source.required);
@@ -392,4 +393,4 @@ await a.submit();assert(!('outputs' in a.calls[0]));assert(!('budget' in a.calls
 const privateContext={document:{documentElement:{hasAttribute:k=>k==='data-private-request'}}};
 assert(html.includes('data-private-request'));
 vm.runInNewContext(read('analytics.js'),privateContext);assert(!privateContext.window);
-console.log('Verified 26 catalog entries, ' + Object.keys(writtenTopics).length + ' written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');
+console.log('Verified 27 catalog entries, ' + Object.keys(writtenTopics).length + ' written quote topics, direct routes, all 511 output selections, specialty prompts, draft downloads, gallery, input checks, retry and analytics isolation.');

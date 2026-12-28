@@ -7,7 +7,7 @@
   };
   const byQuote = new Set([
     'dashboard', 'pricing', 'research', 'infographic', 'motion', 'presentation', 'variance', 'mix',
-    'analysis', 'strategy', 'process', 'scenario', 'competitors', 'inventory', 'cleanup', 'monthly', 'automation', 'customweb',
+    'analysis', 'strategy', 'process', 'scenario', 'competitors', 'inventory', 'cleanup', 'monthly', 'automation', 'customweb', 'editing',
     'consolidate', 'invoices', 'cleanrows', 'formulas', 'rebuild', 'pdfexcel', 'sizing'
   ]);
 

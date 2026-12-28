@@ -70,7 +70,7 @@ def validate():
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
         assert bool(c.get('share_image')) == bool(c.get('share_alt','').strip())
-        for key in ('image','share_image','second','poster','target','other','emails','film','alternate','alternate_poster'):
+        for key in ('image','share_image','second','poster','captions','target','other','emails','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -232,8 +232,11 @@ def case(c, lang='en'):
         width,height=c['frame']
         tall=height>width
         loop=' loop' if c.get('loop') else ''
+        track = ''
+        if c.get('captions'):
+            track = f'<track kind="captions" srclang="en" label="English" src="{esc(asset(c["captions"]))}">'
         preview=f'''<div class="player{' tall' if tall else ''}">
-<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"{loop}></video>
+<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"{loop}>{track}</video>
 </div>'''
     if c.get('alternate'):
         # Keep the original design study available through the film and PDF.
@@ -247,6 +250,11 @@ def case(c, lang='en'):
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if fr:
         label='Exemple fictif'
+    if k == 'front-row':
+        label = 'Independent edit'
+        proof = f'''<details class="figures"><summary>Footage and sound credits</summary>
+<p><a href="https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd22.htm" target="_blank" rel="noopener noreferrer">Original footage {ARROW}</a> from Grand Canyon National Park, filmed by Blum, Wells and Wang for the National Park Service.</p>
+<p><a href="https://freesound.org/people/Breviceps/sounds/573585/" target="_blank" rel="noopener noreferrer">River Rapids {ARROW}</a> recorded by Breviceps. Editing, color, titles and sound design by SignalFeed.</p></details>'''
     if c.get('flight_record'):
         label='Independent study of public records'
         proof=f'<a class="proof" href="{esc(c["flight_record"])}" target="_blank" rel="noopener noreferrer">{esc(c["action"])} {ARROW}</a>'

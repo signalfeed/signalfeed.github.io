@@ -63,6 +63,7 @@
 #request a:focus-visible {outline:2px solid #94e5cf;outline-offset:4px}
 #request .request-note {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);margin:16px 0 0}
 #request .request-note a {display:flex;align-items:center;justify-content:space-between;color:#e2edf1;text-decoration:none;gap:8px;min-height:44px;font-size:.95rem;font-weight:520}
+#request .request-note a:last-child:nth-child(odd) {grid-column:1 / -1}
 #request .request-note a::after {content:'↗';font-size:1.1rem;color:#92cfc7}
 #request .request-note a:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:.3em}
 #request .quote-invite {display:flex;align-items:center;flex-wrap:wrap;gap:15px 22px;margin-top:16px;padding-top:21px;border-top:1px solid #47616a}

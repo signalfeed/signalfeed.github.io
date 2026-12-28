@@ -32,7 +32,7 @@ const window = {addEventListener:(name,fn)=>handlers[name]=fn};
 const location = {hash:'#motion'};
 vm.runInNewContext(readFileSync('work/browse.js','utf8'), {document,window,location});
 
-const motion = 'photo-finish pocket-star time-in-space night-count demi-jour entracte buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
+const motion = 'front-row photo-finish pocket-star time-in-space night-count demi-jour entracte buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
 const brand = 'wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');

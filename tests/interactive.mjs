@@ -94,3 +94,8 @@ get('guide-goal').value='A short trailer.';
 get('guide-skip').events.click();
 assert.equal(message.value,'A short trailer.');
 assert.equal(focused,'message');
+get('mode-guide').events.click();
+get('guide-goal').value='Please edit my film.';
+get('guide-next').events.click();
+assert.match(get('guide-question').textContent,/How much footage/);
+assert.equal(message.value,'A short trailer.');

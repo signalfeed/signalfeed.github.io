@@ -188,6 +188,31 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "front-row",
+    "name": "Front Row",
+    "kind": "Film editing",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "The best seat on the raft. For eleven seconds.",
+    "story": "“I picked this seat for the view.” A wall of water fills the frame. For a moment, the roar of the river drops to a muffled rumble.",
+    "detail": "I cut two wide shots of the Colorado River into a vertical short. The red rope puts you at the front of the raft. I kept the captions out of the rapids and waited until the canyon came back into view for the punchline.",
+    "alt": "The words Front Row appear beside whitewater on the Colorado River in Grand Canyon.",
+    "topic": "editing",
+    "related": "photo-finish pocket-star",
+    "length": "16 seconds · Sound effects · 9:16",
+    "description": "A short rafting comedy edited from two National Park Service clips. Watch how the cuts, captions and river sounds put you in the front seat.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "front-row.webp",
+    "share_image": "front-row-card.webp",
+    "share_alt": "Whitewater runs between the red walls of Grand Canyon beside the title Front Row.",
+    "film": "/work/media/front-row.mp4",
+    "poster": "front-row-poster.webp",
+    "captions": "front-row.vtt"
+  },
+  {
     "id": "graphic-stories",
     "name": "Photo Finish & The Last Reel",
     "kind": "Comics & cover illustration",

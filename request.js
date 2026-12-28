@@ -33,6 +33,7 @@
     strategy: project('strategy', 'Business strategy and planning', 'What decision are you making, and what would a good outcome look like?'),
     process: project('process', 'Business process improvement', 'Where does the work get difficult, and what should happen instead?'),
     motion: project('motion', 'Short animation', 'What should viewers see or feel? Tell us where you’ll share it.'),
+    editing: project('editing', 'Film editing', 'How much footage do you have, how long should the edit be and where will people watch it?'),
     customweb: project('customweb', 'Website or custom tool', 'Who will use it, and what should they be able to do?'),
     deck: project('presentation', 'PowerPoint slide deck', 'Who’s the audience, and what should they take away?'),
     variance: project('variance', 'Budget vs. actuals', 'What did you plan for, and which results do you want to understand?'),
@@ -52,7 +53,7 @@
   if (Object.hasOwn(options, requested)) service.value = requested;
   const direct = Object.hasOwn(topics, topic) && requested === topics[topic][0];
   // Keep the main project types available to people who start from a blank brief.
-  const choices = new Set(['analysis', 'strategy', 'process', 'scenario', 'deck', 'design', 'motion', 'customweb', 'excel']);
+  const choices = new Set(['analysis', 'strategy', 'process', 'scenario', 'deck', 'design', 'motion', 'editing', 'customweb', 'excel']);
   if (direct) choices.add(topic);
   for (const key of choices) {
     const [, title, ...info] = topics[key];

@@ -13,7 +13,7 @@ PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
 OPENING = "We handle the numbers. You discover important insights."
-SUBHEAD = "Let's tell your story. Our research and data analysis guide pricing and planning. We create reports, dashboards, animations, presentations, websites and tools."
+SUBHEAD = "Let's tell your story. Our research and analysis guide pricing and planning. We offer reports, dashboards, presentations, websites, tools, animation and film editing."
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -215,10 +215,10 @@ class HomePositioningTest(unittest.TestCase):
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>', services), [
             'Data analysis', 'Strategy, planning and pricing', 'Business processes and automation',
-            'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research',
+            'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research', 'Film editing',
         ])
         self.assertEqual(re.findall(r'<span class="service-num">([0-9]+)</span>', services),
-                         [f'{i:02d}' for i in range(1, 8)])
+                         [f'{i:02d}' for i in range(1, 9)])
         self.assertIn('one table of up to 50 values in the same unit', services)
         self.assertIn('editable financial model', services)
         self.assertIn('sources, dates and definitions', services)
@@ -244,12 +244,25 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('wait for written confirmation before sending any records', privacy)
         self.assertIn('within 30 days of delivery', privacy)
 
+    def test_film_editing_has_its_own_quote_and_example(self):
+        link = 'href="request.html?service=other&amp;topic=editing"'
+        self.assertIn(link + '>Film editing</a>', HOME)
+        editing = HOME.split('id="film-editing"', 1)[1].split('</article>', 1)[0]
+        self.assertIn('your footage', editing)
+        self.assertIn('href="/work/front-row/"', editing)
+        self.assertIn(link, editing)
+        self.assertNotIn('$', editing)
+        catalog = (ROOT / 'offerings.html').read_text()
+        self.assertIn(link + ' aria-labelledby="offering-editing"', catalog)
+        self.assertIn('id="offering-editing-status">WRITTEN QUOTE', catalog)
+
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
         self.assertEqual(labels, [
             ('By quote', 'Custom analysis'), ('By quote', 'Business planning'),
             ('By quote', 'Process improvement'), ('By quote', 'Web project'),
-            ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief')
+            ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief'),
+            ('By quote', 'Your footage')
         ])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
