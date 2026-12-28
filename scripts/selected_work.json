@@ -175,7 +175,7 @@
     "formats": "brand",
     "teaser": "Would it pay to sell napkins in pairs?",
     "story": "Six people are coming to dinner, but the napkins come in packs of four. Adding a two-pack cuts the bill from $104 to $80. After variable costs, the shop keeps $28 on the order instead of $36.",
-    "detail": "For every seven shoppers who switch, two new orders for six would make up the difference. See how three other shops sell napkins, then follow the numbers behind the launch.",
+    "detail": "For every seven shoppers who switch, two new orders for six would make up the difference. Compare the launch emails. New shoppers see the $80 set for six. Customers who already own four see the $28 pair.",
     "image": "pearfold.webp",
     "alt": "Two pear-patterned napkins, one pine green and one ivory. Two more for dinner? Add a pair of Orchard napkins.",
     "topic": "pricing",
@@ -183,6 +183,7 @@
     "target": "/work/media/pearfold.pdf",
     "related": "volume sunnow",
     "extra": "View the campaign artwork",
+    "emails": "/work/media/pearfold-emails.pdf",
     "other": "/work/media/pearfold-card.webp",
     "description": "Would selling napkins in pairs pay off? See an illustrated launch, three retail prices and the number of new orders a fictional shop would need."
   },

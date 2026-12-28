@@ -54,7 +54,7 @@ def validate():
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
         assert bool(c.get('share_image')) == bool(c.get('share_alt','').strip())
-        for key in ('image','share_image','second','poster','target','other','film','alternate','alternate_poster'):
+        for key in ('image','share_image','second','poster','target','other','emails','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -241,6 +241,8 @@ def case(c, lang='en'):
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
     if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
+    if c.get('emails'):
+        proof+=f'<a class="proof" href="{esc(c["emails"])}">Compare the two emails · PDF {ARROW}</a>'
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):

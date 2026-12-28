@@ -73,6 +73,16 @@ class SelectedWork(unittest.TestCase):
             self.assertEqual(len(fireflies & alerts) / len(fireflies), 1 if alerts else 0)
         self.assertIn('two fireflies it missed', page)
 
+    def test_pearfold_launch_materials(self):
+        page = unescape((WORK / 'pearfold/index.html').read_text())
+        for name in ('pearfold.pdf', 'pearfold-emails.pdf', 'pearfold-card.webp'):
+            self.assertIn(f'href="/work/media/{name}"', page)
+            if name.endswith('.pdf'):
+                self.assertTrue((WORK / 'media' / name).read_bytes().startswith(b'%PDF-'))
+        self.assertIn('the $80 set for six', page)
+        self.assertIn('the $28 pair', page)
+        self.assertIn('href="/request.html?service=pricing&work=pearfold"', page)
+
     def test_wrenfold_directions(self):
         page = unescape((WORK / 'wrenfold/index.html').read_text())
         self.assertIn('href="/work/media/wrenfold.pdf"', page)
