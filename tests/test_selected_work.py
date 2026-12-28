@@ -213,7 +213,7 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn(f'src="{case["film"]}"', en)
             else:
                 self.assertIn(case["length"], page)
-            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte"})
+            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte", "pocket-star"})
 
     def test_shared_french_portfolio(self):
         sitemap=(ROOT/'sitemap.xml').read_text()

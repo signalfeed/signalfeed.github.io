@@ -199,7 +199,7 @@
     "topic": "design",
     "action": "See both illustrations · PDF",
     "target": "/work/media/graphic-stories.pdf",
-    "related": "two-spoons lantern-quay",
+    "related": "photo-finish two-spoons",
     "description": "A three-panel race and a cinema cover tell two stories without dialogue. Explore the change of pace in Photo Finish and the color clue in The Last Reel.",
     "share_image": "graphic-stories-card.webp",
     "share_alt": "A runner cheers a snail across the track. Beside her, a smiling projectionist sits above a strip of film showing a couple dancing."
@@ -268,6 +268,32 @@
     ],
     "share_image": "time-in-space-card.webp",
     "share_alt": "An illustrated Skylab space station floats beside a chart of three crewed flights lasting 28, 59 and 84 full days."
+  },
+  {
+    "id": "photo-finish",
+    "name": "Photo Finish",
+    "kind": "Vertical trailer",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "Ready. Set. Wait.",
+    "story": "The sprinter has an early lead. Then the paper tears and you see who’s in lane two.",
+    "detail": "I cut a three-panel comic into a twelve-second trailer. Listen for the stopwatch ticking over the close-up of the snail. By the time “Go!” fills the screen, the sprinter is cheering for her opponent.",
+    "alt": "A sprinter looks down at a snail as it inches toward the finish line beneath torn paper lettering.",
+    "topic": "motion",
+    "action": "Read the original comic · PDF",
+    "target": "/work/media/graphic-stories.pdf",
+    "related": "graphic-stories which-ticket",
+    "length": "12 seconds · Sound effects · 9:16",
+    "description": "A sprinter, a snail and a ticking stopwatch. See how a three-panel comic became a twelve-second vertical trailer, then read the original.",
+    "frame": [
+      864,
+      1536
+    ],
+    "image": "photo-finish.webp",
+    "share_image": "photo-finish-card.webp",
+    "share_alt": "A sprinter looks down at a snail as it inches toward the finish line beneath torn paper lettering.",
+    "film": "/work/media/photo-finish.mp4",
+    "poster": "photo-finish-poster.webp"
   },
   {
     "id": "kite-brook",
@@ -405,6 +431,31 @@
     ],
     "share_image": "pelagic-card.webp",
     "share_alt": "A manta ray outlined in blue light swims between two ribbons of golden fish."
+  },
+  {
+    "id": "pocket-star",
+    "name": "Pocket Star",
+    "kind": "2D character animation",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "Even a shooting star needs a hug.",
+    "story": "A rabbit spots a shooting star, catches it and holds on for a moment. Then it’s time to let go.",
+    "detail": "The rabbit’s eyes move before its paws do. Watch the ears fold out as the star settles in, then spring back when it takes off. The cloud drifts back to its starting point for the next pass.",
+    "alt": "A cream rabbit on a pink cloud hugs a smiling gold star against a soft lilac sky.",
+    "topic": "motion",
+    "related": "buttonwood two-spoons",
+    "length": "10 seconds · Silent loop · 1080 × 1080",
+    "loop": true,
+    "description": "A shooting star stops for a hug in a ten-second pastel animation. See how a rabbit’s eyes, ears and paws tell the story without words.",
+    "frame": [
+      1080,
+      1080
+    ],
+    "image": "pocket-star.webp",
+    "share_image": "pocket-star-card.webp",
+    "share_alt": "A cream rabbit on a pink cloud hugs a smiling gold star against a soft lilac sky.",
+    "film": "/work/media/pocket-star.mp4",
+    "poster": "pocket-star-poster.webp"
   },
   {
     "id": "window-7",
