@@ -227,6 +227,32 @@
     "formats": "print"
   },
   {
+    "id": "night-count",
+    "name": "The Night Count",
+    "kind": "Data analysis & animation",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "90% accurate. Did it find any fireflies?",
+    "story": "A model labels all 20 insects as moths. Eighteen are moths. Thirteen seconds in, they fade away, leaving the two fireflies it missed.",
+    "detail": "Accuracy counts every correct label. Firefly recall measures the share of real fireflies the model found. In the field test, a second model scores the same 90%. Would you go outside for each of its alerts?",
+    "image": "night-count.webp",
+    "alt": "A green firefly with a glowing gold tail hovers above a forest floor.",
+    "topic": "motion",
+    "action": "Try the field test and check your answer · PDF",
+    "target": "/work/media/night-count.pdf",
+    "related": "kite-brook rent",
+    "film": "/work/media/night-count.mp4",
+    "poster": "night-count.webp",
+    "length": "22 seconds · Silent",
+    "description": "A model gets 18 out of 20 labels right but misses both fireflies. Watch the 22-second animation and try a second model in the two-page field test.",
+    "frame": [
+      1600,
+      900
+    ],
+    "share_image": "night-count-card.webp",
+    "share_alt": "A glowing firefly and two moths hover above a forest. 90% accurate. Did the model find any fireflies?"
+  },
+  {
     "id": "which-ticket",
     "name": "Which ticket costs less?",
     "kind": "Pricing in motion",

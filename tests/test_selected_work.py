@@ -59,6 +59,20 @@ class SelectedWork(unittest.TestCase):
         planner = unescape((WORK / "inventory-plan/index.html").read_text())
         self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
 
+    def test_night_count_lesson(self):
+        page = unescape((WORK / 'night-count/index.html').read_text())
+        self.assertIn('href="/work/media/night-count.pdf"', page)
+        self.assertIn('src="/work/media/night-count.mp4"', page)
+        self.assertIn('topic=motion&work=night-count', page)
+        self.assertNotIn('autoplay', page)
+        self.assertTrue((WORK / 'media/night-count.pdf').read_bytes().startswith(b'%PDF-'))
+        fireflies = {7, 14}
+        for alerts in (set(), {3, 7, 14, 19}):
+            correct = 20 - len(fireflies ^ alerts)
+            self.assertIn(f'{correct / 20:.0%}', page)
+            self.assertEqual(len(fireflies & alerts) / len(fireflies), 1 if alerts else 0)
+        self.assertIn('two fireflies it missed', page)
+
     def test_wrenfold_directions(self):
         page = unescape((WORK / 'wrenfold/index.html').read_text())
         self.assertIn('href="/work/media/wrenfold.pdf"', page)
