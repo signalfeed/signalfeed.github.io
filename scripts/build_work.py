@@ -18,6 +18,13 @@ DOMAIN = 'https://signalfeed.dev'
 BRIEF = '/request.html?service=other'
 items = json.loads((ROOT/'scripts/selected_work.json').read_text(encoding='utf-8'))
 cases = {x['id']:x for x in items}
+# The published URLs of these French-language films also appear in proposals.
+# Serve French HTML at the source URL, even without JavaScript or a locale header.
+french = json.loads((ROOT/'scripts/work_fr.json').read_text(encoding='utf-8'))
+localised = {k for k, t in french.items() if 'story' in t}
+
+def french_brief(k):
+    return '/work/projet/?work='+k
 
 def save(path, data):
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -68,7 +75,7 @@ def start(c):
     params['work']=c['id']
     return '/request.html?'+esc(urlencode(params))
 
-def shell(path, title, desc, content, image, alt, filtering=False):
+def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bilingual=""):
     url=DOMAIN+path
     styles_version=hashlib.sha1((ROOT/'styles.css').read_bytes()).hexdigest()[:8]
     # Only the After Dark artwork uses the italic face.
@@ -80,6 +87,14 @@ def shell(path, title, desc, content, image, alt, filtering=False):
     schema = {'@context':'https://schema.org', '@type':'CollectionPage' if filtering else 'CreativeWork',
               'name':title, 'url':url, 'description':desc, 'image':og,
               'creator':{'@type':'Organization','name':'SignalFeed','url':DOMAIN+'/'}}
+    fr = lang == 'fr'
+    brief = french_brief(bilingual) if fr else BRIEF
+    alternates = ''
+    if bilingual:
+        schema['inLanguage'] = lang
+        default = DOMAIN+'/work/'+bilingual+'/'
+        alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{link}">\n'
+            for code, link in [('fr', default), ('en', default+'en/'), ('x-default', default)])
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
     if 'class="art art-woodway"' in content:
@@ -91,7 +106,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
     if path=='/work/lantern-quay/':
         script+=f'<link rel="stylesheet" href="{version(path+"pier.css")}">\n<script defer src="{version(path+"pier.js")}"></script>'
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -99,7 +114,7 @@ def shell(path, title, desc, content, image, alt, filtering=False):
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#f8f6f0">
 <link rel="canonical" href="{url}">
-<script type="application/ld+json">{structured}</script>
+{alternates}<script type="application/ld+json">{structured}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)} | SignalFeed.dev">
@@ -120,18 +135,18 @@ def shell(path, title, desc, content, image, alt, filtering=False):
 {script}
 </head>
 <body class="showcase">
-<a class="skip" href="#main">Skip to work</a>
+<a class="skip" href="#main">{"Aller au contenu" if fr else "Skip to work"}</a>
 <header class="topline"><div class="wrap">
-<a class="sf-identity" href="/" aria-label="SignalFeed.dev home">{MARK}</a>
-<a class="project" href="{BRIEF}">Start a project <span aria-hidden="true">→</span></a>
+<a class="sf-identity" href="/" aria-label="{"Accueil de SignalFeed.dev (en anglais)" if fr else "SignalFeed.dev home"}">{MARK}</a>
+<a class="project" href="{brief}">{"Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>
 </div></header>
 <main class="wrap" tabindex="-1" id="main">
 {content}
 </main>
 <footer class="sendoff"><div class="wrap">
-<div><h2>Have something else in mind?</h2>
-<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
-<a class="project" href="{BRIEF}">Describe your project <span aria-hidden="true">→</span></a>
+<div><h2>{"Une autre idée en tête ?" if fr else "Have something else in mind?"}</h2>
+<p>{"Décrivez votre projet en français. Vous recevrez par écrit le détail de la prestation, son prix et la date de livraison." if fr else "Tell us what you need. We’ll confirm the scope, price and delivery date in writing."}</p></div>
+<a class="project" href="{brief}">{"Décrire mon projet" if fr else "Describe your project"} <span aria-hidden="true">→</span></a>
 </div></footer>
 </body>
 </html>
@@ -152,10 +167,10 @@ def shot(c, eager=False, detail=False):
         main+='<span class="lesson-title" aria-hidden="true">Ready to ship?</span>'
     return f'<div class="art art-{k}">{main}</div>'
 
-def card(c, first=False):
+def card(c, first=False, suffix=''):
     formats=f' data-formats="{c["formats"]}"' if c.get('formats') else ''
     return f'''<article class="piece" data-groups="{c['tags']}"{formats}>
-<a class="peek" href="/work/{c['id']}/">
+<a class="peek" href="/work/{c['id']}/{suffix}">
 {shot(c,first)}
 <div class="tag">{esc(c['kind'])}</div>
 <h2>{esc(c['name'])} {ARROW}</h2>
@@ -180,10 +195,17 @@ def index():
     first=active[0]
     return shell('/work/','Selected work','Explore SignalFeed’s analysis, planning, design and motion work. Test a pricing decision, compare energy scenarios or try a stock planner.',intro,first['image'],first['alt'],True)
 
-def case(c):
+def case(c, lang='en'):
     k=c['id']
+    fr=lang=='fr'
+    if fr:
+        c={**c, **french[k]}
+    def related_card(key):
+        if fr:
+            return card({**cases[key], **french[key]})
+        return card(cases[key], suffix='en/' if key in localised else '')
     n=c['name']
-    related='\n'.join(card(cases[key]) for key in c['related'].split())
+    related='\n'.join(related_card(key) for key in c['related'].split())
     preview=shot(c,True,True)
     if c.get('film'):
         width,height=c['frame']
@@ -202,6 +224,8 @@ def case(c):
         preview='<div class="openings" role="group" aria-label="Play an opening">'+''.join(buttons)+'</div>'+preview
     proof=''
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
+    if fr:
+        label='Exemple fictif'
     if c.get('source'):
         label='Independent study of published estimates'
         rows=''.join(f'<tr><th scope="row">{esc(title)}</th><td>{value}</td></tr>' for title,value in c['values'])
@@ -234,7 +258,15 @@ def case(c):
         proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof
         play=(ROOT/'scripts/lantern-quay.inc').read_text(encoding='utf-8').strip()+'\n'
         proof='<a class="proof" href="#play" id="jump-link" hidden>Play the jump <span aria-hidden="true">↓</span></a>'+proof
-    intro=f'''<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{c['tags'].split()[0]}">{esc(TAGS[c['tags'].split()[0]])}</a></nav>
+    path='/work/'+k+'/'
+    topic=c['tags'].split()[0]
+    crumb=f'<a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{topic}">{esc(TAGS[topic])}</a>'
+    if fr:
+        crumb=f'<a href="/work/" hreflang="en"><span aria-hidden="true">←</span> Réalisations (EN)</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{path}en/">English</a>'
+    elif k in localised:
+        crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}">Français</a>'
+        path+='en/'
+    intro=f'''<nav class="crumb" aria-label="Portfolio">{crumb}</nav>
 <article class="study">
 <div class="summary">
 <p class="tag">{esc(c['kind'])} · {label}</p>
@@ -245,28 +277,33 @@ def case(c):
 <p id="story">{esc(c['story'])}</p>
 <p id="detail">{esc(c['detail'])}</p>
 <div class="actions">{proof}</div>
-<a class="project" href="{start(c)}">Start with this example <span aria-hidden="true">→</span></a>
+<a class="project" href="{french_brief(k) if fr else start(c)}">{"Demander un devis" if fr else "Start with this example"} <span aria-hidden="true">→</span></a>
 </div>
 {companion}
 </article>
-{play}<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+{play}<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">{"À découvrir aussi" if fr else "Related work"}</h2><a href="/work/">{"Toutes les réalisations (EN)" if fr else "View all work"} <span aria-hidden="true">→</span></a></div>
 <div class="work-grid">{related}</div></section>'''
     img,alt=c.get('share_image',c['image']),c.get('share_alt',c['alt'])
     if img.endswith('.svg'):
         img,alt=('/assets/og/after-dark.jpg','After Dark podcast website') if k=='after-dark' else ('/assets/og/packing-example.jpg','Ready to ship? Interactive lesson')
-    return shell('/work/'+k+'/',n+' · '+c['kind'],c['description'],intro,img,alt)
+    return shell(path,n+' · '+c['kind'],c['description'],intro,img,alt,lang=lang,bilingual=k if k in localised else '')
 
 def build():
     validate()
     save(OUT/'index.html',index())
-    for k,c in cases.items():save(OUT/k/'index.html',case(c))
+    for k,c in cases.items():
+        if k in localised:
+            save(OUT/k/'en/index.html',case(c))
+            save(OUT/k/'index.html',case(c, 'fr'))
+        else:
+            save(OUT/k/'index.html',case(c))
     refs={k:c['name']+' · '+c['kind'] for k,c in cases.items()}
     save(OUT/'references.js','// Generated by scripts/build_work.py\nwindow.sfWork = Object.freeze('+json.dumps(refs,indent=2,ensure_ascii=False)+');\n')
     # Curate in one place. Keep existing dates and older shared links intact.
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [''] + [k+'/' for k in cases]:
+    for suffix in [''] + [k+'/' for k in cases] + [k+'/en/' for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

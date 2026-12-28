@@ -31,6 +31,12 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key in ("entracte/", "demi-jour/"):
+                self.assertIn("Exemple fictif", page)
+                self.assertIn('lang="fr"', page)
+                page = (WORK / key / "en/index.html").read_text()
+                self.assertIn("Fictional example", page)
+                self.assertIn('rel="canonical" href="' + url + 'en/"', page)
             else:
                 self.assertIn("fictional", page.lower())
             self.assertNotRegex(page, r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
@@ -168,8 +174,47 @@ class SelectedWork(unittest.TestCase):
             self.assertEqual('class="player tall"' in page, height > width)
             self.assertIn('controls playsinline preload="none"', page)
             self.assertIn('aria-describedby="story detail"', page)
-            self.assertIn(case["length"], page)
+            if case['id'] in ('entracte','demi-jour'):
+                self.assertIn("8 s · Boucle sans son · 1920 × 1080", page)
+                en = (WORK / case['id'] / "en/index.html").read_text()
+                self.assertIn(case["length"], en)
+                self.assertIn(f'src="{case["film"]}"', en)
+            else:
+                self.assertIn(case["length"], page)
             self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte"})
+
+    def test_french_menu_journey(self):
+        for slug in ("entracte","demi-jour"):
+            root = WORK / slug
+            fr = (root / 'index.html').read_text()
+            en = (root / 'en/index.html').read_text()
+            for lang, page in [('en',en),('fr',fr)]:
+                self.assertIn(f'<html lang="{lang}">', page)
+                self.assertIn(f'"inLanguage": "{lang}"', page)
+                self.assertIn(f'hreflang="fr" href="https://signalfeed.dev/work/{slug}/"', page)
+                self.assertIn(f'hreflang="en" href="https://signalfeed.dev/work/{slug}/en/"', page)
+                self.assertIn(f'href="/work/{slug}/' + ('en/' if lang=='fr' else '') + '"',page)
+                self.assertNotRegex(page,r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
+                self.assertEqual(len(set(re.findall(r'class="peek" href="([^"]+)"',page))), 2)
+                for path in re.findall(r'(?:href|src|poster)="(/[^"]*)"', page):
+                    f = ROOT / urlsplit(unescape(path)).path.lstrip("/")
+                    self.assertTrue(f.is_file() or (f / "index.html").is_file(), path)
+            self.assertIn('À découvrir aussi',fr)
+            self.assertNotRegex(fr, r'Fictional example|Related work|All work|Start a project|Silent loop|Start with this example')
+            self.assertIn('Exemple fictif',fr)
+            self.assertEqual(fr.count(f'href="/work/projet/?work={slug}"'),3)
+            self.assertEqual(fr.count('<h1>'),1)
+        cinema=(WORK/'entracte/index.html').read_text()
+        for v in ('6,50 €','50 g','33 cl','Le pop-corn saute. Le prix reste en place.'):
+            self.assertIn(v,cinema)
+        menu=(WORK/'demi-jour/menu/index.html').read_text()
+        self.assertNotRegex(menu,r'About this project|Start a project')
+        self.assertIn('href="/work/entracte/"',menu)
+        contact=(WORK/'projet/index.html').read_text()
+        self.assertIn('<html lang="fr" data-private-request>',contact)
+        self.assertIn('name="consent" required',contact)
+        self.assertIn('method="post" hidden',contact)
+        subprocess.run(["node","tests/french-request.mjs"], cwd=ROOT, check=True, timeout=20)
 
     def test_cafe_price_variants_and_fallback(self):
         case = (WORK / "demi-jour/index.html").read_text()
@@ -177,7 +222,7 @@ class SelectedWork(unittest.TestCase):
         sample = WORK / "demi-jour/menu"
         page = (sample / "index.html").read_text()
         self.assertIn('lang="fr"', page)
-        self.assertIn('topic=motion&amp;work=demi-jour', page)
+        self.assertIn('href="/work/projet/?work=demi-jour"', page)
         self.assertIn('poster="/work/media/demi-jour-poster.webp"', page)
         for mode in ("comptoir", "vitrine", "carte"):
             self.assertIn(f'data-mode="{mode}"', page)
@@ -194,7 +239,12 @@ class SelectedWork(unittest.TestCase):
         for case in CASES:
             k = case["id"]
             self.assertEqual(values[k], case["name"] + " · " + case["kind"])
-            page = (WORK / k / "index.html").read_text()
+            origin = WORK / k
+            if k in ("entracte","demi-jour"):
+                french = (origin / "index.html").read_text()
+                self.assertIn(f'href="/work/projet/?work={k}">Demander un devis', french)
+                origin /= 'en'
+            page = (origin / "index.html").read_text()
             location = re.findall(r'href="([^"]+)">Start with this example', page)
             self.assertEqual(len(location), 1)
             q = urlsplit(unescape(location[0]))
@@ -205,7 +255,7 @@ class SelectedWork(unittest.TestCase):
             elif case.get("topic"):
                 self.assertEqual(parse_qs(q.query)["service"], ["other"])
                 self.assertEqual(parse_qs(q.query)["topic"], [case["topic"]])
-            self.assertEqual(len(set(re.findall(r'class="peek" href="(/work/[\w-]+/)"', page))), 2)
+            self.assertEqual(len(set(re.findall(r'class="peek" href="(/work/[\w-]+/(?:en/)?)"', page))), 2)
         request = (ROOT / "request.html").read_text()
         self.assertLess(request.index("work/references.js"), request.index("studio-entry.js"))
         self.assertIn('id="remove-reference"', request)

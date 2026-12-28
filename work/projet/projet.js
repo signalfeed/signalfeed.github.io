@@ -1,0 +1,64 @@
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const f = byId('projet'), state = byId('status'), fields = f.elements;
+  const work = new URLSearchParams(location.search).get('work');
+  const ref = new Map([['entracte','Entracte'], ['demi-jour','Demi-jour']]).get(work);
+  const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af';
+  if (ref) {
+    byId('back').href = '/work/' + work + '/';
+    byId('back').textContent = '← Retour à ' + ref;
+    byId('english').href = '/request.html?service=other&topic=motion&work=' + work;
+  }
+  let locked = false;
+  function validate() {
+    fields.message.setCustomValidity(fields.message.value.trim() ? '' : 'Décrivez votre projet en quelques mots.');
+    fields.email.setCustomValidity('');
+    if (!fields.email.validity.valid) fields.email.setCustomValidity('Indiquez une adresse e-mail valide.');
+    fields.consent.setCustomValidity(fields.consent.checked ? '' : 'Merci de confirmer votre accord avant l’envoi.');
+  }
+  f.addEventListener('input',validate);
+  f.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (locked || fields.website.value) return;
+    validate();
+    if (!f.reportValidity()) return;
+    const email = fields.email.value.trim();
+    const brief = ['SignalFeed.dev — Demande en français', ref && 'Exemple\n'+ref,
+      'Message\n'+fields.message.value.trim(), 'E-mail\n'+email,
+      'Autorisation de conserver la demande et d’y répondre accordée.'].filter(Boolean).join('\n\n');
+    const body = {fields:[
+      {objectTypeId:'0-1',name:'email',value:email},
+      {objectTypeId:'0-1',name:'message',value:brief}
+    ],context:{pageUri:'https://signalfeed.dev/work/projet/',pageName:'Votre projet'}};
+    locked = true;
+    for (const item of fields) item.disabled = true;
+    state.textContent = 'Envoi en cours…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 18000);
+    try {
+      const res = await fetch(endpoint, {
+        method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:controller.signal
+      });
+      if (res.status !== 200) throw new Error();
+      const data = (await res.text()).trim();
+      const reply = data ? JSON.parse(data) : {};
+      if (reply?.status === 'error' || reply?.errors?.length || reply?.success === false) throw new Error();
+    } catch {
+      locked = false;
+      for (const item of fields) item.disabled = false;
+      state.textContent = 'L’envoi n’a pas pu être confirmé. Votre message est toujours dans le formulaire. Gardez-en une copie. Si vous avez reçu un e-mail de notre part, vous pouvez y répondre directement.';
+      state.focus();
+      return;
+    } finally { clearTimeout(timer); }
+    f.reset();
+    f.hidden = true;
+    byId('intro').hidden = true;
+    state.textContent = 'Merci, votre demande a bien été reçue. Nous vous répondrons en français par e-mail sous deux jours ouvrés.';
+    state.focus();
+  });
+  f.noValidate = true;
+  state.textContent = '';
+  f.hidden = false;
+})();

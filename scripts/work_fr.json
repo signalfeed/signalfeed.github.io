@@ -1,0 +1,30 @@
+{
+  "entracte": {
+    "kind": "Menu animé pour un cinéma",
+    "teaser": "Le pop-corn saute. Le prix reste en place.",
+    "story": "Dans la file d’attente, un coup d’œil suffit pour repérer le Duo Ciné. Pour 6,50 €, la formule réunit 50 g de pop-corn salé et une limonade de 33 cl.",
+    "detail": "Les grains bondissent et retombent dans le pot. Mettez la vidéo en pause à n’importe quel moment. Le prix reste bien en vue sur le billet de cinéma.",
+    "length": "8 s · Boucle sans son · 1920 × 1080",
+    "description": "Un menu animé pour le comptoir d’un cinéma fictif. Les grains de pop-corn sautent, mais le prix de la formule reste visible pendant les huit secondes.",
+    "share_alt": "Un pot de pop-corn rayé, une limonade et un billet de cinéma affichant le prix de la formule Entracte."
+  },
+  "demi-jour": {
+    "kind": "Menus animés pour un café",
+    "teaser": "Une formule, trois écrans. Un seul prix à modifier.",
+    "story": "Au comptoir, une orange s’ouvre quartier par quartier. En vitrine, la brioche et le café crème attirent le regard des passants. Sur la carte, on peut comparer le prix de la formule aux prix à l’unité.",
+    "detail": "Dans le menu interactif, sélectionnez « 6,90 € », puis « Carte ». Le prix de la formule change sur les trois écrans. À la carte, la brioche reste à 4,40 € et le café crème à 3,60 €.",
+    "length": "8 s · Boucle sans son · 1920 × 1080",
+    "description": "Découvrez les menus animés d’un café fictif. Modifiez le prix de la formule du matin pour le comptoir, la carte et la vitrine en une seule fois.",
+    "action": "Essayer le menu interactif",
+    "share_alt": "La formule du matin de Demi-jour sur un écran horizontal au comptoir et un écran vertical en vitrine."
+  },
+  "which-ticket": {
+    "name": "Quel billet coûte le moins cher ?",
+    "kind": "Comparaison de prix · En anglais",
+    "teaser": "Trois amis, deux tarifs pour la même journée de festival. Quel est le meilleur prix une fois les frais ajoutés ?"
+  },
+  "pelagic": {
+    "kind": "Animation de scène · En anglais",
+    "teaser": "Trois raies mantas traversent la scène avant que les lumières ne s’éteignent."
+  }
+}

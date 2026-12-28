@@ -146,7 +146,14 @@ class HomePositioningTest(unittest.TestCase):
         for page in (ROOT / 'work').rglob('index.html'):
             content = page.read_text()
             self.assertNotIn('before you pay', content, page)
-            self.assertIn('href="/request.html?service=other">Start a project', content, page)
+            if page.parent.name == 'projet':
+                self.assertIn('id="projet" method="post"', content, page)
+                self.assertIn('Envoyer ma demande', content, page)
+            elif '<html lang="fr">' in content:
+                example = 'demi-jour' if page.parent.name == 'menu' else page.parent.name
+                self.assertIn(f'href="/work/projet/?work={example}"', content, page)
+            else:
+                self.assertIn('href="/request.html?service=other">Start a project', content, page)
         for page in [HOME, (ROOT / 'request.html').read_text()]:
             self.assertNotIn('before you pay', page)
         for ext in ('mp4', 'webp'):
