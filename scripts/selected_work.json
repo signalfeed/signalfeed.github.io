@@ -398,6 +398,33 @@
     "description": "A fictional production run shows how the cost of a second shift changes a volume discount. Compare the numbers in English or German."
   },
   {
+    "id": "demi-jour",
+    "name": "Demi-jour",
+    "kind": "Animated café menus",
+    "tags": "design web",
+    "formats": "motion",
+    "teaser": "One breakfast offer. Three screens. Change the price once.",
+    "story": "At the counter, the orange turns and the price stays still. In the window, a tall poster gives passersby the offer at a glance. Above the counter, the full menu leaves room to compare prices.",
+    "detail": "Try the French menu. Switch from €7.50 to €6.90, then look at the menu board. The breakfast price changes on all three screens. The individual prices stay put.",
+    "image": "demi-jour.webp",
+    "alt": "Orange brioche and a café crème next to the breakfast offer for a fictional café.",
+    "topic": "motion",
+    "related": "which-ticket entracte",
+    "film": "/work/media/demi-jour.mp4",
+    "poster": "demi-jour-poster.webp",
+    "loop": true,
+    "length": "8 seconds · Silent loop · 1920 × 1080",
+    "description": "An animated French café menu for the counter, window and menu board. Change one price to see the same offer in all three formats.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "target": "/work/demi-jour/menu/",
+    "action": "Try the French menu",
+    "share_image": "demi-jour-card.webp",
+    "share_alt": "Demi-jour breakfast menus adapted for a landscape counter display and the tall window screen."
+  },
+  {
     "id": "first-shift",
     "name": "The first shift",
     "kind": "Training & process design",
@@ -672,6 +699,31 @@
     "extra": "Open the workbook",
     "other": "/assets/studio/invoice-comparison.xlsx",
     "description": "Both lists add up to $17,951.53, yet six invoice IDs need attention. Compare the fictional records and download the reconciliation workbook."
+  },
+  {
+    "id": "entracte",
+    "name": "Entracte",
+    "kind": "Cinema signage",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "The popcorn jumps. The price stays put.",
+    "story": "A customer in a cinema queue can glance up at any point in this eight-second loop. A striped tub, a lemonade and a single price fill the screen.",
+    "detail": "Each kernel follows its own arc back into the tub. The ticket beside the price ties the offer to the cinema. Pause on any frame and the order still reads as a single €6.50 combo.",
+    "image": "entracte.webp",
+    "alt": "A striped popcorn tub wears a smiling kernel badge beside a cup of lemonade.",
+    "topic": "motion",
+    "related": "demi-jour pelagic",
+    "film": "/work/media/entracte.mp4",
+    "poster": "entracte-poster.webp",
+    "loop": true,
+    "length": "8 seconds · Silent loop · 1920 × 1080",
+    "description": "A French cinema menu where popcorn leaps out of the tub and the price stays in view through the full eight-second loop.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "share_image": "entracte-card.webp",
+    "share_alt": "A lemonade and a striped tub of popcorn advertise the fictional Entracte cinema offer."
   },
   {
     "id": "loop-juniors",

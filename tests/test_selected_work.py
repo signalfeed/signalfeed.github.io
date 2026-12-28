@@ -162,7 +162,24 @@ class SelectedWork(unittest.TestCase):
             self.assertIn('controls playsinline preload="none"', page)
             self.assertIn('aria-describedby="story detail"', page)
             self.assertIn(case["length"], page)
-            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood"})
+            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte"})
+
+    def test_cafe_price_variants_and_fallback(self):
+        case = (WORK / "demi-jour/index.html").read_text()
+        self.assertIn('href="/work/demi-jour/menu/"', case)
+        sample = WORK / "demi-jour/menu"
+        page = (sample / "index.html").read_text()
+        self.assertIn('lang="fr"', page)
+        self.assertIn('topic=motion&amp;work=demi-jour', page)
+        self.assertIn('poster="/work/media/demi-jour-poster.webp"', page)
+        for mode in ("comptoir", "vitrine", "carte"):
+            self.assertIn(f'data-mode="{mode}"', page)
+            for price in (750, 690):
+                self.assertIn(f'data-rate="{price}"', page)
+                clip = sample / f"{mode}-{price}.mp4"
+                if mode == "comptoir" and price == 750:
+                    clip = WORK / "media/demi-jour.mp4"
+                self.assertEqual(clip.read_bytes()[4:8], b"ftyp")
 
     def test_brief_routing(self):
         refs = (WORK / "references.js").read_text()

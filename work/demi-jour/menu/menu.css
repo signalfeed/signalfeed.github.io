@@ -1,0 +1,70 @@
+@font-face{font-family:DJtext;src:url("type/text.woff2") format("woff2");font-display:swap}
+@font-face{font-family:DJdisplay;src:url("type/display.woff2") format("woff2");font-display:swap}
+@font-face{font-family:DJitalic;src:url("type/italic.woff2") format("woff2");font-display:swap}
+:root{--ink:#201b1d;--quiet:#625456;--wine:#511126;--line:#d7cdbe;--bg:#fbf8f0;--gold:#ffbf67}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font:16px/1.45 DJtext,system-ui,sans-serif;color:var(--ink)}
+p,h1{margin:0}
+h1{font:normal clamp(2rem,4.2vw,4.75rem)/1.08 DJdisplay,Georgia,serif;letter-spacing:-.048em;color:var(--wine);text-wrap:balance;margin:.15em 0 .18em}
+a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit;background:none;border:0;appearance:none}
+button,a{cursor:pointer;touch-action:manipulation}
+button{padding:0}
+button,[role="group"] a{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,video:focus-visible{outline:3px solid #ae4817;outline-offset:4px}
+.frame{width:min(93%,1460px,calc(177svh - 398px));min-width:min(93%,930px);margin-inline:auto}
+.mast,.top,.bar,.info,footer,.prices,.inline,.exports,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{padding:19px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mast img{display:block;width:clamp(126px,15vw,176px);height:auto}
+.start{text-decoration:none;border-bottom:1px solid currentColor}
+.top{align-items:end;padding:clamp(22px,4vh,48px) 0 24px;gap:20px}
+.tag{font:600 .75rem/1.4 DJtext,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--quiet)}
+#hint,#note{color:var(--quiet)}
+.edit{flex-shrink:0;align-self:center}
+.prices{padding:4px;border-radius:12px;background:#ede7de;gap:2px}
+.prices button,.inline button{padding:8px 16px;border-radius:9px}
+.prices [aria-pressed=true],.prices [aria-expanded=true],.inline button{background:var(--wine);color:#fff}
+#change{padding:14px 3px 0;font-size:.9rem}
+.inline{margin:4px 0}
+input{width:8rem;flex:auto;padding:9px;border:1px solid #86756b;background:#fff;border-radius:7px;font-size:1rem}
+#limits{font-size:.84rem}
+.bar{border-top:1px solid var(--line);padding:8px 0 10px}
+.switch{gap:clamp(14px,2.4vw,36px)}
+.switch button{position:relative;color:var(--quiet);border-bottom:3px solid transparent;padding-top:3px}
+.switch [aria-pressed=true]{color:var(--wine);border-color:var(--wine)}
+#play{color:var(--wine);padding:0 2px}
+#play span{margin-right:5px}
+#screens{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);align-items:center;gap:clamp(8px,1.4vw,20px)}
+canvas,video{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 2px 6px #44201016,0 10px 22px -18px #44112045}
+.wide,.narrow{min-width:0}
+.wide{aspect-ratio:16/9}
+.narrow{aspect-ratio:9/16}
+#screens.portrait{grid-template-columns:minmax(0,81fr) minmax(0,256fr)}
+.portrait .narrow{order:-1}
+.info{padding:21px 0 28px;align-items:flex-start;flex-wrap:wrap}
+#status{font-size:1.08rem;color:var(--wine)}
+#note{margin-top:.26em;font-size:.94rem;max-width:43em}
+.exports{gap:22px;font-size:.93rem}
+.exports a,.exports button{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.exports span,.start span{font-size:1.17em}
+footer{padding:21px 0 30px;border-top:1px solid var(--line);font-size:.86rem;color:var(--quiet)}
+@media(hover:hover){a:hover,button:hover{color:#a13b14}.prices [aria-pressed=true]:hover,.prices [aria-expanded=true]:hover,.inline button:hover{color:var(--gold)}}
+@media(max-width:850px){
+  .frame{width:92%;min-width:0}.top{flex-direction:column;align-items:start;gap:15px;padding:22px 0 18px}.edit{align-self:start}
+  h1{font-size:clamp(2rem,6.6vw,3.2rem)}.mast{padding:16px 0}
+}
+@media(max-width:680px){
+  .mast{font-size:.8rem}.mast img{width:128px}
+  .bar{gap:6px;font-size:clamp(.82rem,3.7vw,1rem)}
+  .switch{gap:clamp(12px,4vw,22px)}
+  .edit{width:100%}.prices button{padding:7px;flex:auto}
+  .tag{font-size:.675rem}#hint{font-size:.91rem}
+  #screens,#screens.portrait{display:block}
+  #screens:not(.portrait) .narrow,.portrait .wide{display:none}
+  .portrait .narrow{width:min(100%,36svh);margin:auto}
+  .info{padding:18px 0;gap:9px}#status{font-size:1rem}#note{font-size:.9rem}
+  footer{align-items:start;gap:14px;flex-direction:column}
+}
+@media(max-width:365px){.switch{gap:10px}.frame{width:93%}.mast img{width:112px}.bar{font-size:.8rem}#play span{margin:0}.top{gap:12px}}
+@media(forced-colors:active){[aria-pressed=true]{outline:2px solid Highlight}}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demi-jour · Une formule, trois écrans | SignalFeed.dev</title>
+<meta name="description" content="Un café fictif, trois écrans animés. Modifiez le prix du duo une fois, du comptoir à la vitrine.">
+<link rel="canonical" href="https://signalfeed.dev/work/demi-jour/menu/">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<meta property="og:title" content="Demi-jour · Une formule, trois écrans">
+<meta property="og:description" content="Changez le prix du duo une seule fois. Comparez le comptoir, la carte et la vitrine.">
+<meta property="og:image" content="https://signalfeed.dev/work/media/demi-jour-card.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/work/demi-jour/menu/">
+<meta property="og:image:alt" content="La formule du matin, au comptoir et en vitrine.">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="menu.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Demi-jour · Une formule, trois écrans","inLanguage":"fr","url":"https://signalfeed.dev/work/demi-jour/menu/","image":"https://signalfeed.dev/work/media/demi-jour-card.webp","creator":{"@type":"Organization","name":"SignalFeed","url":"https://signalfeed.dev/"}}</script>
+<script src="/analytics.js?v=84c305d7" defer></script>
+<script type="module" src="menu.js"></script>
+</head>
+<body>
+<header class="frame mast"><a href="/" aria-label="Accueil de SignalFeed"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="160" height="27" alt="SignalFeed.dev"></a>
+<a class="start" href="/request.html?service=other&amp;topic=motion&amp;work=demi-jour" lang="fr">Parler d’un projet <span aria-hidden="true">↗</span></a></header>
+<main class="frame">
+<section class="top">
+<div><p class="tag">Demi-jour &nbsp; / &nbsp; Café fictif</p>
+<h1>Une formule, trois écrans.</h1>
+<p id="hint">Changez le prix du duo. Il se met à jour partout.</p></div>
+<div class="edit" hidden>
+<div class="prices" role="group" aria-label="Changer le prix du duo">
+<button type="button" data-rate="750" aria-pressed="true">7,50 €</button>
+<button type="button" data-rate="690" aria-pressed="false">6,90 €</button>
+<button type="button" id="edit" aria-expanded="false" aria-controls="change">Autre prix</button>
+</div>
+<form id="change" hidden>
+<label for="price">Prix du duo en euros</label>
+<div class="inline"><input required type="text" inputmode="decimal" id="price" aria-describedby="limits" maxlength="5" value="7,50" autocomplete="off"><button type="submit">Appliquer</button></div>
+<p id="limits">De 0,01 € à 8,00 €, le total à la carte.</p>
+</form>
+</div>
+</section>
+<section id="preview" aria-label="Aperçu des menus">
+<div class="bar" hidden>
+<div class="switch" role="group" aria-label="Choisir un écran">
+<button type="button" data-mode="comptoir" aria-pressed="true">Comptoir</button>
+<button type="button" data-mode="carte" aria-pressed="false">Carte</button>
+<button type="button" data-mode="vitrine" aria-pressed="false">Vitrine</button>
+</div>
+<button type="button" id="play" aria-label="Mettre les animations en pause"><span aria-hidden="true">Ⅱ</span> Pause</button>
+</div>
+<div id="fallback"><video controls muted loop playsinline width="1920" height="1080" preload="none" src="/work/media/demi-jour.mp4" poster="/work/media/demi-jour-poster.webp" aria-label="Au comptoir, une brioche à l’orange et un café crème à 7,50 €."></video></div>
+<div id="screens" hidden>
+<div class="wide"><canvas id="wide" width="1920" height="1080" role="img" aria-label="Au comptoir"></canvas></div>
+<div class="narrow"><canvas id="narrow" width="1080" height="1920" role="img" aria-label="En vitrine"></canvas></div>
+</div>
+<div class="info" hidden>
+<div><p id="status" role="status"></p><p id="note"></p></div>
+<div class="exports">
+<a id="mp4" href="/work/media/demi-jour.mp4" download="Demi-jour-comptoir-750.mp4">Vidéo MP4 <span aria-hidden="true">↓</span></a>
+<button type="button" id="still">Image fixe <span aria-hidden="true">↓</span></button></div>
+</div>
+</section>
+</main>
+<footer class="frame"><span>Création originale de SignalFeed</span><nav lang="en" aria-label="English"><a href="/work/demi-jour/">About this project <span aria-hidden="true">↗</span></a> &nbsp; · &nbsp; <a href="/request.html?service=other">Start a project <span aria-hidden="true">↗</span></a></nav></footer>
+</body>
+</html>
