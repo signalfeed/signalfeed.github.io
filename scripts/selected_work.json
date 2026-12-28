@@ -188,6 +188,30 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "milwaukee-sunset",
+    "name": "Milwaukee at five",
+    "kind": "Local data & animation",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "When will the sun set at 5 PM?",
+    "story": "On January 2 and 8, 2027, the sun rises at 7:23 AM in downtown Milwaukee, to the nearest minute. But by the 8th, the sun sets six minutes later.",
+    "detail": "I kept the morning time still and moved the hands on the City Hall clock to each evening’s sunset. On Friday, January 29, the minute hand points straight up. It’s the first 5 PM sunset of the year.",
+    "alt": "The sun hangs above Milwaukee’s skyline and the golden arches of the Hoan Bridge.",
+    "topic": "motion",
+    "related": "time-in-space kite-brook",
+    "length": "18 seconds · Silent · 1920 × 1080",
+    "description": "When does Milwaukee get its first 5 PM sunset of 2027? Watch the clock tower in this illustrated 18-second guide, then check the sunrise and sunset table.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "image": "milwaukee-sunset.webp",
+    "share_image": "milwaukee-sunset-card.webp",
+    "share_alt": "When will the sun set at 5 PM? The Milwaukee skyline and a gold bridge at dusk.",
+    "film": "/work/media/milwaukee-sunset.mp4",
+    "poster": "milwaukee-sunset-poster.webp"
+  },
+  {
     "id": "out-for-coffee",
     "name": "Out for coffee",
     "kind": "Travel film editing",

@@ -33,6 +33,15 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key == "milwaukee-sunset/":
+                self.assertIn("Independent study of public data", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn('src="/work/media/milwaukee-sunset.mp4"', page)
+                self.assertIn('topic=motion&work=milwaukee-sunset', unescape(page))
+                self.assertIn('Jan 29</th><td>7:10 AM</td><td>5:00 PM',page)
+                self.assertIn('Jan 28</th><td>7:11 AM</td><td>4:59 PM',page)
+                self.assertIn('href="https://aa.usno.navy.mil/calculated/rstt/year?', page)
+                self.assertIn('href="/work/media/milwaukee-january.csv"', page)
             elif key == "out-for-coffee/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional day", page)

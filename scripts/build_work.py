@@ -250,6 +250,22 @@ def case(c, lang='en'):
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if fr:
         label='Exemple fictif'
+    if k == 'milwaukee-sunset':
+        label = 'Independent study of public data'
+        proof = '''<details class="figures"><summary>Sunrise and sunset times</summary>
+<table><caption>Downtown Milwaukee · January 2027 · CST</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Sunrise</th><th scope="col">Sunset</th></tr></thead>
+<tbody><tr><th scope="row">Jan 2</th><td>7:23 AM</td><td>4:28 PM</td></tr>
+<tr><th scope="row">Jan 8</th><td>7:23 AM</td><td>4:34 PM</td></tr>
+<tr><th scope="row">Jan 15</th><td>7:20 AM</td><td>4:42 PM</td></tr>
+<tr><th scope="row">Jan 22</th><td>7:16 AM</td><td>4:51 PM</td></tr>
+<tr><th scope="row">Jan 27</th><td>7:12 AM</td><td>4:57 PM</td></tr>
+<tr><th scope="row">Jan 28</th><td>7:11 AM</td><td>4:59 PM</td></tr>
+<tr><th scope="row">Jan 29</th><td>7:10 AM</td><td>5:00 PM</td></tr>
+<tr><th scope="row">Jan 30</th><td>7:09 AM</td><td>5:01 PM</td></tr>
+<tr><th scope="row">Jan 31</th><td>7:08 AM</td><td>5:03 PM</td></tr></tbody></table>
+<p>Times shown to the nearest minute for 43.04° N, 87.91° W in Central Standard Time. The skyline is an illustration. Buildings and weather can change what you see.</p>
+<p><a href="https://aa.usno.navy.mil/calculated/rstt/year?ID=AA&amp;year=2027&amp;task=0&amp;lat=43.04&amp;lon=-87.91&amp;label=Milwaukee&amp;tz=6.00&amp;tz_sign=-1&amp;submit=Get+Data" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory annual table</a> · <a href="/work/media/milwaukee-january.csv" download>Download the nine dates with sources (CSV)</a></p></details>'''
     if k == 'out-for-coffee':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>
