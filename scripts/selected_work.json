@@ -313,6 +313,30 @@
     "other": "/work/media/window-7-card.png"
   },
   {
+    "id": "teeth",
+    "name": "36 teeth",
+    "kind": "Industrial animation",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "A rough steel ring becomes a gear in ten seconds.",
+    "story": "How do you show the difference between two machining steps when the camera angle changes, too?",
+    "detail": "Watch the inner rim. It stays centered as the workbench fades and a wireframe turns into polished steel. On the last turn, 36 teeth appear around the edge, spaced 10° apart.",
+    "image": "teeth.webp",
+    "alt": "A silver gear on a teal workbench with a brass pin at its center.",
+    "related": "lantern-quay pelagic",
+    "topic": "motion",
+    "film": "/work/media/teeth.mp4",
+    "poster": "teeth-poster.webp",
+    "length": "10 seconds · Silent · 1920 × 1080",
+    "description": "Follow a steel ring from rough forging to finished gear in a ten-second 3D animation. Each turn reveals a different stage of machining.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "share_image": "teeth-card.webp",
+    "share_alt": "A silver gear splits into wireframe and polished metal, with a mark for each of its 36 teeth."
+  },
+  {
     "id": "open-night",
     "name": "The empty Wednesday",
     "kind": "Vacation rental pricing",

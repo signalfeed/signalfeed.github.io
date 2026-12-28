@@ -14,6 +14,7 @@ window.sfWork = Object.freeze({
   "rent": "The rent puzzle · Animated explainer",
   "pelagic": "Pelagic · Stage visuals",
   "window-7": "Window 7 · Game interface & inventory planning",
+  "teeth": "36 teeth · Industrial animation",
   "open-night": "The empty Wednesday · Vacation rental pricing",
   "first-shift": "The first shift · Training & process design",
   "woodway": "Your 9 AM has moved · Travel poster & copy",
