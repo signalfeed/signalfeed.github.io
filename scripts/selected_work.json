@@ -62,6 +62,24 @@
     "description": "Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps."
   },
   {
+    "id": "four-rows",
+    "name": "Four rows, three sessions",
+    "kind": "Data quality & reporting",
+    "tags": "analysis",
+    "teaser": "Eighteen visits or nineteen? Both sheets say Cedar Hall.",
+    "story": "Add up the four rows and you get 56 visits. Two names in the partner register point to the same organization, and two rows carry the same session ID. That session counts once.",
+    "detail": "The other two sessions account for 19 visits. Keep both source rows and ask Cedar Hall which count is final. Its answer brings the total to 37 or 38 visits. The report shows why matching on the venue alone would drop a different program.",
+    "image": "four-rows.webp",
+    "alt": "Two trackers for session S104 at Cedar Hall show conflicting counts of 18 and 19.",
+    "topic": "analysis",
+    "action": "Trace the four rows · PDF",
+    "target": "/work/media/four-rows.pdf",
+    "related": "kite-brook invoices",
+    "description": "The records add up to 56 visits. Trace a duplicate session, see which counts stand and find the one question that settles the report.",
+    "share_image": "four-rows-card.webp",
+    "share_alt": "Two trackers for session S104 at Cedar Hall show conflicting counts of 18 and 19."
+  },
+  {
     "id": "alder-row",
     "name": "Alder Row",
     "kind": "Vertical video",
@@ -166,6 +184,25 @@
     "formats": "motion",
     "extra": "Watch the lantern crab",
     "other": "/work/harbour-spark/"
+  },
+  {
+    "id": "graphic-stories",
+    "name": "Photo Finish & The Last Reel",
+    "kind": "Comics & cover illustration",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "A snail on the track. A dance in the projection booth.",
+    "story": "The sprinter in Photo Finish has her eyes on the line. In the next panel, the speed lines belong to a snail. By the last panel she’s down at track level, cheering it on.",
+    "detail": "The Last Reel tells its story in one frame. A projectionist wears a pink flower in his pocket. Follow that color down to the strip of film and you’ll find two people dancing.",
+    "image": "graphic-stories.webp",
+    "alt": "A runner cheers a snail across the track. Beside her, a smiling projectionist sits above a strip of film showing a couple dancing.",
+    "topic": "design",
+    "action": "See both illustrations · PDF",
+    "target": "/work/media/graphic-stories.pdf",
+    "related": "two-spoons lantern-quay",
+    "description": "A three-panel race and a cinema cover tell two stories without dialogue. Explore the change of pace in Photo Finish and the color clue in The Last Reel.",
+    "share_image": "graphic-stories-card.webp",
+    "share_alt": "A runner cheers a snail across the track. Beside her, a smiling projectionist sits above a strip of film showing a couple dancing."
   },
   {
     "id": "pearfold",

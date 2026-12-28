@@ -34,9 +34,9 @@ vm.runInNewContext(readFileSync('work/browse.js','utf8'), {document,window,locat
 
 const motion = 'time-in-space night-count demi-jour entracte buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
 const brand = 'wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
-const print = 'wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
+const print = 'graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'time-in-space night-count spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const analysis = 'four-rows time-in-space night-count spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
 const web = 'demi-jour window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
