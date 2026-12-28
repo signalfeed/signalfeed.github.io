@@ -27,6 +27,8 @@ class SelectedWork(unittest.TestCase):
             self.assertIn('rel="canonical" href="' + url + '"', page)
             if key == "energy-scenarios/":
                 self.assertIn("Independent study of published estimates", page)
+                self.assertIn('href="/work/media/data-center-brief.pdf"', page)
+                self.assertTrue((WORK / "media/data-center-brief.pdf").read_bytes().startswith(b"%PDF"))
                 self.assertNotIn("Fictional example", page)
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
