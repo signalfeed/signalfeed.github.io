@@ -53,6 +53,13 @@ class SelectedWork(unittest.TestCase):
         planner = unescape((WORK / "inventory-plan/index.html").read_text())
         self.assertIn('href="/request.html?service=other&topic=inventory&example=inventory&work=inventory-plan"', planner)
 
+    def test_wrenfold_directions(self):
+        page = unescape((WORK / 'wrenfold/index.html').read_text())
+        self.assertIn('href="/work/media/wrenfold.pdf"', page)
+        self.assertIn('src="/work/media/wrenfold-cards.webp"', page)
+        self.assertIn('href="/request.html?service=other&topic=design&work=wrenfold"', page)
+        self.assertTrue((WORK / 'media/wrenfold.pdf').read_bytes().startswith(b'%PDF-'))
+
     def test_first_shift_guides(self):
         page = unescape((WORK / 'first-shift/index.html').read_text())
         for language in ('en', 'vi'):

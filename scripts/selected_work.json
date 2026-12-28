@@ -376,6 +376,27 @@
     "description": "One open night, two prices. Compare the cost of a new booking with an extra night for a current guest. Try the calculator or use the Excel model."
   },
   {
+    "id": "wrenfold",
+    "name": "Wrenfold",
+    "kind": "Visual identity & wayfinding",
+    "tags": "design",
+    "teaser": "Two offices, one practice. Which door is yours?",
+    "story": "A first visit to Wrenfold starts on Linden Square. The two offices are next door to each other. The welcome sheet shows both entrances from the sidewalk, with a little wren at each one.",
+    "detail": "Open the Garden or Market card to keep just the directions you need on your phone. The bench, the striped awning and the big street numbers work on a black-and-white printout, too.",
+    "image": "wrenfold.webp",
+    "share_image": "wrenfold-card.webp",
+    "share_alt": "Two doors at Wrenfold Counseling. A yellow bench marks the Garden office at 14 Linden Square. A striped awning marks the Market office at 16.",
+    "alt": "A wren perches on a yellow bench beside the arched door at number 14. Another sits by a window beside a striped awning at number 16.",
+    "topic": "design",
+    "action": "Open the welcome sheet and cards · PDF",
+    "target": "/work/media/wrenfold.pdf",
+    "related": "first-shift kite-brook",
+    "second": "wrenfold-cards.webp",
+    "caption": "The Garden card says to use the arched door beside the bench at 14 Linden Square. The Market card points to the door under the awning at 16.",
+    "description": "Find the right door at Wrenfold, a fictional counseling practice. Open the illustrated welcome sheet and two phone cards for a first visit.",
+    "formats": "brand print"
+  },
+  {
     "id": "spule",
     "name": "The extra shift",
     "kind": "Pricing & capacity planning",
