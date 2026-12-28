@@ -3,12 +3,21 @@
   const byId = id => document.getElementById(id);
   const f = byId('projet'), state = byId('status'), fields = f.elements;
   const work = new URLSearchParams(location.search).get('work');
-  const ref = new Map([['entracte','Entracte'], ['demi-jour','Demi-jour']]).get(work);
+  const [ref,topic,subpage] = new Map([
+    ['entracte',['Entracte','motion','']],
+    ['demi-jour',['Demi-jour','motion','']],
+    ['heron-song',['Heron Song','design','fr/']],
+    ['sunnow',['Sunnow','design','fr/']],
+    ['lantern-quay',['Lantern Quay','motion','fr/']]
+  ]).get(work) || [];
   const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/248364436/b1ef5dee-e057-4fe8-836e-68f6f256f1af';
   if (ref) {
-    byId('back').href = '/work/' + work + '/';
+    byId('back').href = '/work/' + work + '/' + subpage;
     byId('back').textContent = '← Retour à ' + ref;
-    byId('english').href = '/request.html?service=other&topic=motion&work=' + work;
+    byId('english').href = '/request.html?service=other&topic=' + topic + '&work=' + work;
+    if (subpage) fields.message.placeholder = topic === 'design'
+      ? 'Par exemple, une affiche à décliner sur un billet et une invitation.'
+      : 'Par exemple, une animation pour les écrans d’une exposition.';
   }
   let locked = false;
   function validate() {

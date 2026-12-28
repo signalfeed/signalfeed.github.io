@@ -26,5 +26,48 @@
   "pelagic": {
     "kind": "Animation de scène · En anglais",
     "teaser": "Trois raies mantas traversent la scène avant que les lumières ne s’éteignent."
+  },
+  "heron-song": {
+    "kind": "Identité visuelle d’un festival",
+    "teaser": "Pour trouver la scène, suivez le héron.",
+    "story": "Sur les berges, le héron de l’affiche sert aussi de point de repère. On le reconnaît sur l’invitation reçue par téléphone, puis sur le panneau qui indique la direction de la scène.",
+    "detail": "À la dernière page, regardez où passe le pointillé du billet. Une fois le talon détaché à l’entrée, le public repart avec l’illustration entière.",
+    "length": "6,4 s · Sans son",
+    "alt": "Un héron au bord de l’eau, entre les roseaux et un soleil rouge.",
+    "action": "Voir le billet et la signalétique · PDF",
+    "caption": "Le héron de l’invitation réapparaît sur le panneau qui indique la scène principale.",
+    "description": "Une identité visuelle pour un festival fictif au bord de l’eau. Le héron guide le public de l’invitation à la scène.",
+    "related": "sunnow lantern-quay",
+    "target": "/work/media/heron-fr.pdf",
+    "second": "heron2-fr.webp"
+  },
+  "sunnow": {
+    "kind": "Emballages et animation",
+    "teaser": "Trois parfums, une même famille.",
+    "story": "Mangue et citron vert, cerise et orange, myrtille et citron. Sur chaque sachet, le nom de la marque reste au même endroit. La couleur du fond et la silhouette des fruits permettent de retrouver sa recette en rayon.",
+    "detail": "Dans le film, la mangue et le citron vert passent de la boîte au sachet individuel. Sur le bandeau de rayon, les mêmes fruits indiquent où trouver chaque infusion.",
+    "length": "10 s · Sans son · Emballages en anglais dans le film",
+    "alt": "Trois sachets illustrés, jaune mangue, rose cerise et bleu myrtille.",
+    "action": "Comparer les trois sachets en français · PDF",
+    "caption": "Les illustrations des sachets se retrouvent sur les bandeaux de rayon.",
+    "description": "Trois recettes d’infusion pour une marque fictive. Les fruits dessinés sur la boîte et le sachet guident aussi le regard en rayon.",
+    "related": "heron-song demi-jour",
+    "target": "/work/media/sunnow-fr.pdf",
+    "second": "sunnow2-fr.webp",
+    "image": "sunnow1-fr.webp"
+  },
+  "lantern-quay": {
+    "kind": "Pixel art et animation 3D",
+    "teaser": "Et si le faisceau du phare révélait toute l’île ?",
+    "story": "Le gardien saute par-dessus une brèche dans la jetée, attrape la lanterne et rallume le phare. Suivez le faisceau pour découvrir le décor en trois dimensions.",
+    "detail": "Deux bandes rouges, des fenêtres rondes et une porte bleue. On reconnaît le phare même quand la caméra fait le tour de l’île. À vous de tenter le saut du gardien.",
+    "alt": "Un gardien en ciré jaune porte une lanterne jusqu’au phare rayé de rouge sur une île rocheuse.",
+    "length": "15 s · Sans son",
+    "action": "Comparer les marées · PDF",
+    "caption": "En 2D comme en 3D, le phare conserve ses deux bandes rouges, ses fenêtres rondes et sa porte bleue.",
+    "description": "Du jeu en pixel art à l’île en 3D, suivez le faisceau du phare et tentez le saut du gardien dans cette création originale.",
+    "extra": null,
+    "related": "heron-song entracte",
+    "target": "/work/media/lantern-quay-map-fr.pdf"
   }
 }

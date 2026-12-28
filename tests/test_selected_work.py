@@ -207,6 +207,38 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn(case["length"], page)
             self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte"})
 
+    def test_shared_french_portfolio(self):
+        sitemap=(ROOT/'sitemap.xml').read_text()
+        for slug in ('heron-song','sunnow','lantern-quay'):
+            folder = WORK/slug
+            en = (folder/'index.html').read_text()
+            fr = (folder/'fr/index.html').read_text()
+            url = f'https://signalfeed.dev/work/{slug}/'
+            self.assertIn(f'<loc>{url}fr/</loc>',sitemap)
+            self.assertIn('/work/language.js?',en)
+            self.assertNotIn('/work/language.js?',fr)
+            self.assertIn(f'href="/work/{slug}/?lang=en"',fr)
+            self.assertIn(f'href="/work/{slug}/fr/">Français',en)
+            for lang,page in [('en',en),('fr',fr)]:
+                self.assertIn(f'<html lang="{lang}">', page)
+                self.assertIn(f'hreflang="fr" href="{url}fr/"', page)
+                self.assertIn(f'hreflang="en" href="{url}"', page)
+            self.assertIn('Exemple fictif',fr)
+            self.assertIn('Demander un devis',fr)
+            self.assertEqual(fr.count(f'href="/work/projet/?work={slug}"'),3)
+            self.assertNotRegex(fr, r'Fictional example|All work|Start with|Start a project|Watch a late|Silent|Related work|Compare tide')
+            pdf = {'heron-song':'heron','sunnow':'sunnow','lantern-quay':'lantern-quay-map'}[slug]+'-fr.pdf'
+            self.assertIn(f'href="/work/media/{pdf}"',fr)
+            self.assertIn(b'/Lang(fr)', re.sub(rb'\s+', b'', (WORK/'media'/pdf).read_bytes()))
+            self.assertNotIn('PDF en anglais',fr)
+            for related in re.findall('class="peek" href="([^"]+)"',fr):
+                self.assertIn('<html lang="fr">',(ROOT/related.lstrip('/')/'index.html').read_text())
+        game=(WORK/'lantern-quay/fr/index.html').read_text()
+        self.assertIn('Voir un saut tardif',game)
+        self.assertIn('/work/lantern-quay/pier.js?',game)
+        self.assertIn('Tenter le saut',game)
+        subprocess.run(['node','tests/pier-languages.mjs'],cwd=ROOT,check=True,timeout=20)
+
     def test_french_menu_journey(self):
         for slug in ("entracte","demi-jour"):
             root = WORK / slug

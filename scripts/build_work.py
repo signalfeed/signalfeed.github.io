@@ -23,6 +23,14 @@ cases = {x['id']:x for x in items}
 french = json.loads((ROOT/'scripts/work_fr.json').read_text(encoding='utf-8'))
 localised = {k for k, t in french.items() if 'story' in t}
 
+french_default = {'demi-jour', 'entracte'}
+
+def suffix_for(key, lang):
+    if key not in localised:
+        return ''
+    default = 'fr' if key in french_default else 'en'
+    return '' if default == lang else lang+'/'
+
 def french_brief(k):
     return '/work/projet/?work='+k
 
@@ -39,6 +47,11 @@ def version(path):
 
 def validate():
     assert len(cases)==len(items)
+    for k in localised:
+        for field in ('target','image','second'):
+            if field in french[k]:
+                path = ROOT/asset(french[k][field]).lstrip('/')
+                assert path.is_file() or (path/'index.html').is_file(), (k, field, path)
     for k,c in cases.items():
         tags=set(c['tags'].split())
         formats=set(c.get('formats','').split())
@@ -94,23 +107,28 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         schema['inLanguage'] = lang
         default = DOMAIN+'/work/'+bilingual+'/'
         alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{link}">\n'
-            for code, link in [('fr', default), ('en', default+'en/'), ('x-default', default)])
+            for code, link in [('fr', default+suffix_for(bilingual,'fr')),
+                               ('en', default+suffix_for(bilingual,'en')), ('x-default', default)])
     structured = json.dumps(schema, ensure_ascii=False).replace('<',r'<')
     script='<script src="'+version('/work/browse.js')+'" defer></script>' if filtering else ''
+    locale_script = ''
+    if bilingual and not fr and bilingual not in french_default:
+        locale_script = f'<script src="{version("/work/language.js")}"></script>\n'
     if 'class="art art-woodway"' in content:
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/stillmere/':
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
-    if path=='/work/lantern-quay/':
-        script+=f'<link rel="stylesheet" href="{version(path+"pier.css")}">\n<script defer src="{version(path+"pier.js")}"></script>'
+    if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
+        pier='/work/lantern-quay/'
+        script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | SignalFeed.dev</title>
+{locale_script}<title>{esc(title)} | SignalFeed.dev</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#f8f6f0">
 <link rel="canonical" href="{url}">
@@ -202,8 +220,8 @@ def case(c, lang='en'):
         c={**c, **french[k]}
     def related_card(key):
         if fr:
-            return card({**cases[key], **french[key]})
-        return card(cases[key], suffix='en/' if key in localised else '')
+            return card({**cases[key], **french[key]}, suffix=suffix_for(key, 'fr'))
+        return card(cases[key], suffix=suffix_for(key, 'en'))
     n=c['name']
     related='\n'.join(related_card(key) for key in c['related'].split())
     preview=shot(c,True,True)
@@ -257,17 +275,21 @@ def case(c, lang='en'):
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
     if k=='lantern-quay':
-        proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof
-        play=(ROOT/'scripts/lantern-quay.inc').read_text(encoding='utf-8').strip()+'\n'
-        proof='<a class="proof" href="#play" id="jump-link" hidden>Play the jump <span aria-hidden="true">↓</span></a>'+proof
+        if not fr:
+            proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof
+        fragment='lantern-quay-fr.inc' if fr else 'lantern-quay.inc'
+        play=(ROOT/'scripts'/fragment).read_text(encoding='utf-8').strip()+'\n'
+        jump='Tenter le saut' if fr else 'Play the jump'
+        proof=f'<a class="proof" href="#play" id="jump-link" hidden>{jump} <span aria-hidden="true">↓</span></a>'+proof
     path='/work/'+k+'/'
     topic=c['tags'].split()[0]
     crumb=f'<a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#{topic}">{esc(TAGS[topic])}</a>'
     if fr:
-        crumb=f'<a href="/work/" hreflang="en"><span aria-hidden="true">←</span> Réalisations (EN)</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{path}en/">English</a>'
+        english=path+suffix_for(k,'en')+('' if k in french_default else '?lang=en')
+        crumb=f'<a href="/work/" hreflang="en"><span aria-hidden="true">←</span> Réalisations (EN)</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{english}">English</a>'
     elif k in localised:
-        crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}">Français</a>'
-        path+='en/'
+        crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}{suffix_for(k,"fr")}">Français</a>'
+    path+=suffix_for(k,lang)
     intro=f'''<nav class="crumb" aria-label="Portfolio">{crumb}</nav>
 <article class="study">
 <div class="summary">
@@ -295,8 +317,8 @@ def build():
     save(OUT/'index.html',index())
     for k,c in cases.items():
         if k in localised:
-            save(OUT/k/'en/index.html',case(c))
-            save(OUT/k/'index.html',case(c, 'fr'))
+            for lang in ('en','fr'):
+                save(OUT/k/suffix_for(k,lang)/'index.html',case(c,lang))
         else:
             save(OUT/k/'index.html',case(c))
     refs={k:c['name']+' · '+c['kind'] for k,c in cases.items()}
@@ -305,7 +327,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [''] + [k+'/' for k in cases] + [k+'/en/' for k in sorted(localised)]:
+    for suffix in [''] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

@@ -150,7 +150,7 @@ class HomePositioningTest(unittest.TestCase):
                 self.assertIn('id="projet" method="post"', content, page)
                 self.assertIn('Envoyer ma demande', content, page)
             elif '<html lang="fr">' in content:
-                example = 'demi-jour' if page.parent.name == 'menu' else page.parent.name
+                example = page.parent.parent.name if page.parent.name in ('menu','fr') else page.parent.name
                 self.assertIn(f'href="/work/projet/?work={example}"', content, page)
             else:
                 self.assertIn('href="/request.html?service=other">Start a project', content, page)

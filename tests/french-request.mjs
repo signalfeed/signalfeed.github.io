@@ -25,10 +25,16 @@ function fake(search, reply) {
     }});
   return {els,form,calls,controls,send:() => listeners.submit({preventDefault(){}})};
 }
-for (const slug of ['entracte','demi-jour','__proto__']) {
+const newFrench = ['heron-song','sunnow','lantern-quay'];
+for (const slug of ['entracte','demi-jour',...newFrench,'__proto__']) {
   const f = fake('?work='+slug+'&email=never-in-url', [200,'']);
   assert.equal(f.form.hidden,false);
-  assert.equal(f.els.back.href,slug==='__proto__' ? undefined : '/work/'+slug+'/');
+  const subpage = newFrench.includes(slug) ? 'fr/' : '';
+  assert.equal(f.els.back.href,slug==='__proto__' ? undefined : '/work/'+slug+'/'+subpage);
+  if (slug !== '__proto__') {
+    const topic = ['heron-song','sunnow'].includes(slug) ? 'design' : 'motion';
+    assert.equal(f.els.english.href,'/request.html?service=other&topic='+topic+'&work='+slug);
+  }
   await f.send();
   assert.equal(f.calls.length,0);
   f.controls.email.value='test@example.org';
@@ -58,7 +64,7 @@ for (const slug of ['entracte','demi-jour','__proto__']) {
   assert.deepEqual(data.fields.map(field=>field.name),['email','message']);
   assert.equal(data.context.pageUri,'https://signalfeed.dev/work/projet/');
   assert.match(data.fields[1].value,/menu pour le cinéma/);
-  if(slug!=='__proto__') assert.ok(data.fields[1].value.toLowerCase().includes(slug));
+  if(slug!=='__proto__') assert.ok(data.fields[1].value.toLowerCase().replaceAll(' ', '-').includes(slug));
   assert.equal(f.form.wasReset,true);
   assert.equal(f.form.hidden,true);
   assert.match(f.els.status.textContent,/bien été reçue/);
@@ -75,4 +81,22 @@ for(const reply of [null,[502,''],[200,'invalid JSON'],[200,'{"success":false}']
   assert.ok(f.controls.every(c=>!c.disabled));
   assert.match(f.els.status.textContent,/pas pu être confirmé/);
 }
+const picker = fs.readFileSync('work/language.js', 'utf8');
+function pick(language, path) {
+  let dest = null;
+  const location = {href:'https://signalfeed.dev'+path, replace(u) {dest = u;}};
+  vm.runInNewContext(picker, {location, navigator:{language}, URL});
+  return dest;
+}
+for (const slug of newFrench) {
+  const path = '/work/'+slug+'/';
+  assert.equal(pick('en-US', path), null);
+  assert.equal(pick('fr-CA', path+'?lang=en'), null);
+  assert.equal(pick('fr-FR', path+'fr/'), null);
+  for(const lang of ['fr','fr-FR','fr-BE','fr-CA']) {
+    assert.equal(pick(lang, path+'index.html?utm_source=case#play'), 'https://signalfeed.dev'+path+'fr/?utm_source=case#play');
+  }
+  assert.equal(pick('en',path+'?lang=fr'),'https://signalfeed.dev'+path+'fr/');
+}
+assert.equal(pick('fr','/work/entracte/'),null);
 console.log('French project form passed offline checks. All requests mocked.');

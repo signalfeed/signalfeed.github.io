@@ -172,6 +172,7 @@ function tick(run,jump){
 }
 
 
+const choose = document.documentElement?.lang === "fr" ? (en,fr) => fr : (en) => en;
 const panel=document.getElementById("play");
 if(!panel) return;
 const canvas=panel.querySelector("canvas"), ctx=canvas.getContext("2d");
@@ -193,8 +194,8 @@ function finish(text) {
   cancelAnimationFrame(raf);
   mode="ready";
   settings.disabled=false;
-  go.textContent="Run again";
-  watch.textContent=last===null?"Watch a late jump":"Replay this jump";
+  go.textContent=choose("Run again","Recommencer");
+  watch.textContent=last===null?choose("Watch a late jump","Voir un saut tardif"):choose("Replay this jump","Revoir ce saut");
   msg.textContent=text;
   canvas.setAttribute("aria-label",text);
 }
@@ -204,18 +205,18 @@ function advance(time) {
   while(seq.frame<end && !seq.result) tick(seq,seq.frame===next);
   if(seq.result==="fall") {
     paint(newGame());
-    if(seq.pressed===null) finish("Into the water! Jump just before the gap.");
-    else if(seq.pressed<95) finish("A little early. Try jumping closer to the edge.");
-    else if(seq.pressed<=113) finish("Just past the edge. Try 50 ms of leeway and replay.");
-    else finish("A little late. Try jumping sooner.");
+    if(seq.pressed===null) finish(choose("Into the water! Jump just before the gap.","Plouf ! Sautez juste avant le bord."));
+    else if(seq.pressed<95) finish(choose("A little early. Try jumping closer to the edge.","Un peu tôt. Sautez plus près du bord."));
+    else if(seq.pressed<=113) finish(choose("Just past the edge. Try 50 ms of leeway and replay.","Le bord vient de disparaître sous vos pieds. Ajoutez 50 ms et rejouez ce saut."));
+    else finish(choose("A little late. Try jumping sooner.","Un peu tard. Essayez de sauter plus tôt."));
     return;
   }
   if(seq.frame!==before) paint(seq.g);
   if(seq.result==="lit"){
-    finish(seq.pressed>110?"The extra time saved the jump. The lighthouse is lit!":"You caught the lantern and lit the lighthouse!");
-  } else if(seq.result==="miss") finish("Across safely, but the lantern is still out there.");
-  else if(seq.frame>=470) finish("Give it another go.");
-  else if(mode==="manual" && seq.frame>=143 && !seq.used) go.textContent="Reset";
+    finish(seq.pressed>110?choose("The extra time saved the jump. The lighthouse is lit!","Les 50 ms de plus ont sauvé le saut. Le phare est allumé !"):choose("You caught the lantern and lit the lighthouse!","Vous avez attrapé la lanterne et allumé le phare !"));
+  } else if(seq.result==="miss") finish(choose("Across safely, but the lantern is still out there.","Vous avez franchi la brèche, mais la lanterne est restée en l’air."));
+  else if(seq.frame>=470) finish(choose("Give it another go.","Encore un essai ?"));
+  else if(mode==="manual" && seq.frame>=143 && !seq.used) go.textContent=choose("Reset","Repartir");
 }
 function loop(time) {
   advance(time);
@@ -227,16 +228,16 @@ function begin(replay) {
   next=replay?(last??112):null;
   last=next;
   settings.disabled=true;
-  go.textContent=replay?"Stop":"Jump";
-  watch.textContent=replay?"Restart replay":"Reset";
-  const note=replay?(next===112?"Jumping two frames past the edge.":"Replaying the same jump."):"Jump as the keeper reaches the edge.";
+  go.textContent=replay?choose("Stop","Arrêter"):choose("Jump","Sauter");
+  watch.textContent=replay?choose("Restart replay","Revoir du début"):choose("Reset","Repartir");
+  const note=replay?(next===112?choose("Jumping two frames past the edge.","Le gardien saute deux images après le bord."):choose("Replaying the same jump.","Voici le même saut.")):choose("Jump as the keeper reaches the edge.","Sautez quand le gardien arrive au bord.");
   msg.textContent=note;
   canvas.setAttribute("aria-label",note);
   paint(seq.g); start=performance.now(); raf=requestAnimationFrame(loop);
 }
 function reset(){
-  finish("Press Run, then press Jump near the edge."); paint(newGame());
-  go.textContent="Run";
+  finish(choose("Press Run, then press Jump near the edge.","Appuyez sur « Courir », puis sur « Sauter » près du bord.")); paint(newGame());
+  go.textContent=choose("Run","Courir");
 }
 go.addEventListener("click",()=>{
   if(mode==="ready"){begin(false);return;}
@@ -245,7 +246,7 @@ go.addEventListener("click",()=>{
   if(mode!=="manual") return;
   next=seq.frame;
   last=next;
-  go.textContent="Reset";
+  go.textContent=choose("Reset","Repartir");
 });
 watch.addEventListener("click",()=>{
   if(mode==="manual"){reset();return;}
@@ -255,8 +256,8 @@ watch.addEventListener("click",()=>{
 settings.addEventListener("change",()=>{
   if(mode!=="ready")return;
   paint(newGame());
-  msg.textContent=last===null?"Press Run or watch a late jump.":"Replay the same jump with the new rule.";
-  canvas.setAttribute("aria-label","The keeper is ready at the start of the pier.");
+  msg.textContent=last===null?choose("Press Run or watch a late jump.","Appuyez sur « Courir » ou regardez un saut tardif."):choose("Replay the same jump with the new rule.","Rejouez le même saut avec la nouvelle règle.");
+  canvas.setAttribute("aria-label",choose("The keeper is ready at the start of the pier.","Le gardien est prêt, au début de la jetée."));
 });
 panel.addEventListener("keydown",e=>{
   if(e.repeat && (e.key==="Enter"||e.key===" "))e.preventDefault();
