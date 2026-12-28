@@ -212,6 +212,31 @@
     "poster": "milwaukee-sunset-poster.webp"
   },
   {
+    "id": "first-light",
+    "name": "First Light",
+    "kind": "Event film editing",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "What does takeoff sound like?",
+    "story": "A crew pulls the ropes tight. A burner roars. We watch a basket rise overhead, then look down at a balloon crossing the fields.",
+    "detail": "I cut seven clips into a recap of a fictional balloon festival. The strings climb as the balloons rise. In the last shot, the curve of a balloon opens a window onto the festival poster.",
+    "alt": "Three illustrated balloons rise over the hills on a peach First Light festival poster.",
+    "topic": "editing",
+    "related": "out-for-coffee front-row",
+    "length": "34.5 seconds · Music and sound effects · 16:9",
+    "description": "A balloon festival in seven shots, from the field crew to the view from above. An independent edit with original music and illustrated titles.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "first-light.webp",
+    "share_image": "first-light-card.webp",
+    "share_alt": "First Light Balloon Festival, illustrated balloons and a peach sky over rolling hills.",
+    "film": "/work/media/first-light.mp4",
+    "poster": "first-light-poster.webp",
+    "captions": "first-light.vtt"
+  },
+  {
     "id": "out-for-coffee",
     "name": "Out for coffee",
     "kind": "Travel film editing",

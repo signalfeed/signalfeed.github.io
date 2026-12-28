@@ -42,6 +42,13 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('Jan 28</th><td>7:11 AM</td><td>4:59 PM',page)
                 self.assertIn('href="https://aa.usno.navy.mil/calculated/rstt/year?', page)
                 self.assertIn('href="/work/media/milwaukee-january.csv"', page)
+            elif key == "first-light/":
+                self.assertIn("Independent edit", page)
+                self.assertIn("fictional balloon festival", page)
+                self.assertEqual(page.count('href="https://mixkit.co/free-stock-video/'), 7)
+                self.assertIn('src="/work/media/first-light.mp4"', page)
+                self.assertIn('src="/work/media/first-light.vtt"', page)
+                self.assertIn('topic=editing&work=first-light', unescape(page))
             elif key == "out-for-coffee/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional day", page)

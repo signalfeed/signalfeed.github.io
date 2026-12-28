@@ -266,6 +266,12 @@ def case(c, lang='en'):
 <tr><th scope="row">Jan 31</th><td>7:08 AM</td><td>5:03 PM</td></tr></tbody></table>
 <p>Times shown to the nearest minute for 43.04° N, 87.91° W in Central Standard Time. The skyline is an illustration. Buildings and weather can change what you see.</p>
 <p><a href="https://aa.usno.navy.mil/calculated/rstt/year?ID=AA&amp;year=2027&amp;task=0&amp;lat=43.04&amp;lon=-87.91&amp;label=Milwaukee&amp;tz=6.00&amp;tz_sign=-1&amp;submit=Get+Data" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory annual table</a> · <a href="/work/media/milwaukee-january.csv" download>Download the nine dates with sources (CSV)</a></p></details>'''
+    if k == 'first-light':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Footage and music credits</summary>
+<p>Licensed stock footage from Mixkit. The event is fictional.</p>
+<p><a href="https://mixkit.co/free-stock-video/people-inflating-a-hot-air-balloon-4057/" target="_blank" rel="noopener noreferrer">Ground crew</a> · <a href="https://mixkit.co/free-stock-video/hot-air-balloon-and-fire-flames-4052/" target="_blank" rel="noopener noreferrer">Burner</a> · <a href="https://mixkit.co/free-stock-video/bottom-view-of-a-hot-air-balloon-4050/" target="_blank" rel="noopener noreferrer">Inside the canopy</a> · <a href="https://mixkit.co/free-stock-video/hot-air-balloon-rising-4054/" target="_blank" rel="noopener noreferrer">Liftoff</a> · <a href="https://mixkit.co/free-stock-video/orange-hot-air-balloon-flying-4056/" target="_blank" rel="noopener noreferrer">Orange balloon</a> · <a href="https://mixkit.co/free-stock-video/multicolored-hot-air-balloon-is-seen-from-below-4055/" target="_blank" rel="noopener noreferrer">Rainbow balloon</a> · <a href="https://mixkit.co/free-stock-video/hot-air-balloon-flying-over-the-fields-4051/" target="_blank" rel="noopener noreferrer">Above the fields</a></p>
+<p>Editing, illustrations, sound design and original music by SignalFeed.</p></details>'''
     if k == 'out-for-coffee':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>
