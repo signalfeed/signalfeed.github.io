@@ -148,6 +148,7 @@ class SelectedWork(unittest.TestCase):
             self.assertIn('controls playsinline preload="none"', page)
             self.assertIn('aria-describedby="story detail"', page)
             self.assertIn(case["length"], page)
+            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] == "pelagic")
 
     def test_brief_routing(self):
         refs = (WORK / "references.js").read_text()

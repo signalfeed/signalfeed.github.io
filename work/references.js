@@ -12,6 +12,7 @@ window.sfWork = Object.freeze({
   "which-ticket": "Which ticket costs less? · Pricing in motion",
   "missing-400": "The missing $400 · Sales analysis & presentation",
   "rent": "The rent puzzle · Animated explainer",
+  "pelagic": "Pelagic · Stage visuals",
   "window-7": "Window 7 · Game interface & inventory planning",
   "open-night": "The empty Wednesday · Vacation rental pricing",
   "first-shift": "The first shift · Training & process design",

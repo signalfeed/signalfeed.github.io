@@ -272,6 +272,30 @@
     "share_alt": "The rent puzzle. Thirty-eight of forty apartments are lit. Rent rose 5%. Why did income fall?"
   },
   {
+    "id": "pelagic",
+    "name": "Pelagic",
+    "kind": "Stage visuals",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "Three manta rays cross a stage before the lights go down.",
+    "story": "The doors are open and the crowd is finding its seats. What can you put on a screen that’s more than three times as wide as it is tall?",
+    "detail": "Watch the school of golden fish part around the nearest ray. As one ray disappears, another glides in from the wings. The scene loops every 15 seconds, so the show can start on its own cue.",
+    "image": "pelagic.webp",
+    "alt": "A blue manta ray glides through a school of tiny golden fish in shafts of light.",
+    "related": "heron-song which-ticket",
+    "film": "/work/media/pelagic.mp4",
+    "poster": "pelagic-poster.webp",
+    "loop": true,
+    "length": "15 seconds · Silent loop · 1920 × 576",
+    "description": "A silent stage animation for a wide screen. Three luminous manta rays glide through a school of fish in a continuous 15-second loop.",
+    "frame": [
+      1920,
+      576
+    ],
+    "share_image": "pelagic-card.webp",
+    "share_alt": "A manta ray outlined in blue light swims between two ribbons of golden fish."
+  },
+  {
     "id": "window-7",
     "name": "Window 7",
     "kind": "Game interface & inventory planning",

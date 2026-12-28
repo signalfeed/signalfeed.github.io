@@ -188,8 +188,9 @@ def case(c):
     if c.get('film'):
         width,height=c['frame']
         tall=height>width
+        loop=' loop' if c.get('loop') else ''
         preview=f'''<div class="player{' tall' if tall else ''}">
-<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"></video>
+<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"{loop}></video>
 </div>'''
     if c.get('alternate'):
         # Keep the original design study available through the film and PDF.
