@@ -9,6 +9,7 @@ window.sfWork = Object.freeze({
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "pearfold": "Pearfold · Pricing & brand strategy",
   "two-spoons": "Two Spoons · Character design & storyboarding",
+  "which-ticket": "Which ticket costs less? · Pricing in motion",
   "missing-400": "The missing $400 · Sales analysis & presentation",
   "rent": "The rent puzzle · Animated explainer",
   "window-7": "Window 7 · Game interface & inventory planning",

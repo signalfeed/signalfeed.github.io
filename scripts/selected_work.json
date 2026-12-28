@@ -206,6 +206,29 @@
     "description": "A missed date becomes a drum solo in four illustrated frames. See how the empty booth, two spoons and one raised eyebrow tell the story."
   },
   {
+    "id": "which-ticket",
+    "name": "Which ticket costs less?",
+    "kind": "Pricing in motion",
+    "tags": "analysis design",
+    "teaser": "Three friends. Two ways to buy the same day pass.",
+    "story": "Your group chat has two links for the same festival. One says $64. The other says $69. Which one do you send to your friends?",
+    "detail": "In this fictional example, a $12 fee takes the $64 ticket to $76. The $69 ticket has a $3 fee, so it comes to $72. For three friends, that’s $216 instead of $228.",
+    "image": "which-ticket.webp",
+    "alt": "A sun wearing headphones smiles above two day passes priced at $64 and $69.",
+    "related": "rent cart-margin",
+    "film": "/work/media/which-ticket.mp4",
+    "poster": "which-ticket-poster.webp",
+    "length": "12 seconds · Silent",
+    "description": "Compare two festival day passes in a 12-second animation. Watch what happens when the fees appear and three friends split the bill.",
+    "frame": [
+      720,
+      1280
+    ],
+    "formats": "motion",
+    "share_image": "which-ticket-card.webp",
+    "share_alt": "Which ticket costs less? A smiling sun in headphones leans over two day passes, one for $64 and one for $69."
+  },
+  {
     "id": "missing-400",
     "name": "The missing $400",
     "kind": "Sales analysis & presentation",
