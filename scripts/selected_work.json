@@ -206,6 +206,27 @@
     "description": "A missed date becomes a drum solo in four illustrated frames. See how the empty booth, two spoons and one raised eyebrow tell the story."
   },
   {
+    "id": "kite-brook",
+    "name": "Kite Brook",
+    "kind": "Data analysis & report design",
+    "tags": "analysis design",
+    "teaser": "Five stations. Four samples. What’s the average?",
+    "story": "The crew came back from the second visit with four water samples. The orchard reading was missing. Entering a zero there would lower the average concentration of suspended solids from 31.25 to 25 mg/L.",
+    "detail": "The table marks the gap with a dash. Match the bottle label to the highlighted cell, then follow the map to see where flow rose by 1.8 million litres a day.",
+    "image": "kite-brook.webp",
+    "share_image": "kite-brook-card.webp",
+    "share_alt": "Kite Brook field report. Five sampling stations trace a stream past the mill, across the bridge and through an orchard.",
+    "alt": "A map of five fictional sampling stations along Kite Brook. The darkest stretch runs from the mill at K02 to the bridge at K03.",
+    "topic": "analysis",
+    "action": "Read the two-page report · PDF",
+    "target": "/work/media/kite-brook.pdf",
+    "related": "energy-scenarios kitewake",
+    "second": "kite-brook-data.webp",
+    "caption": "On visit two, stations K01 to K05 recorded 18, 22, 48, no sample and 37 mg/L. A bottle label matches the 48 mg/L result at the bridge.",
+    "description": "A missing water sample can change an average by 20%. Explore a fictional field report with a station map, a river flow comparison and a table of sample results.",
+    "formats": "print"
+  },
+  {
     "id": "which-ticket",
     "name": "Which ticket costs less?",
     "kind": "Pricing in motion",

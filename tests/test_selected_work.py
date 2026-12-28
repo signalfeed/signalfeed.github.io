@@ -189,6 +189,15 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('/work/media/woodway-frame.webp', poster)
         self.assertIn('/work/open-night/', poster)
 
+    def test_kite_brook_readings_and_report(self):
+        page = unescape((WORK / "kite-brook/index.html").read_text())
+        readings = [18, 22, 48, None, 37]
+        samples = [n for n in readings if n is not None]
+        self.assertIn(f"from {sum(samples)/len(samples):g} to {sum(samples)/len(readings):g} mg/L", page)
+        self.assertIn('href="/work/media/kite-brook.pdf"', page)
+        self.assertIn('topic=analysis&work=kite-brook', page)
+        self.assertIn('src="/work/media/kite-brook-data.webp"', page)
+
     def test_buttonwood_animation_and_sprite_sheet(self):
         page = (WORK / "buttonwood/index.html").read_text()
         self.assertIn('href="/work/media/buttonwood-turn.png"', page)
