@@ -315,6 +315,26 @@ def case(c, lang='en'):
 <p>Licensed stock footage from Mixkit. The times are part of the story.</p>
 <p><a href="https://mixkit.co/free-stock-video/latte-art-810/" target="_blank" rel="noopener noreferrer">Latte art</a> · <a href="https://mixkit.co/free-stock-video/ride-through-the-streets-of-london-4263/" target="_blank" rel="noopener noreferrer">London bus</a> · <a href="https://mixkit.co/free-stock-video/london-millennium-bridge-view-4299/" target="_blank" rel="noopener noreferrer">Millennium Bridge</a> · <a href="https://mixkit.co/free-stock-video/london-from-a-boat-on-the-river-thames-4499/" target="_blank" rel="noopener noreferrer">View from the Thames</a> · <a href="https://mixkit.co/free-stock-video/arriving-at-the-thames-river-port-4493/" target="_blank" rel="noopener noreferrer">At the pier</a> · <a href="https://mixkit.co/free-stock-video/large-ferris-wheel-in-london-4150/" target="_blank" rel="noopener noreferrer">London Eye</a> · <a href="https://mixkit.co/free-stock-video/tower-bridge-in-london-during-sunset-4457/" target="_blank" rel="noopener noreferrer">Tower Bridge</a></p>
 <p>Editing, clock graphics and original music by SignalFeed.</p></details>'''
+    if k == 'the-intern':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Read the transcript</summary>
+<p><strong>Interviewer</strong><br>Tell me about the Sonnyboo internship.</p>
+<p><strong>Alex</strong><br>Well, I was, uh… I was at college and, you know… Things were going well, but it didn’t look like I was gonna get into grad school, so… Decided, you know, go for an internship and, uh… landed one up here in Ohio. Uh, very far away.</p>
+<p><strong>Interviewer, interrupting</strong><br>Let’s… See, you’re dragging way too much.</p>
+<p><strong>Alex</strong><br>Okay.</p>
+<p><strong>Interviewer</strong><br>It’s… We’ve got to get quicker, shorter, solid sound bites.</p>
+<p><strong>Alex</strong><br>Okay.</p>
+<p><strong>On screen</strong><br>Same take. Shorter cut.</p>
+<p><strong>Alex</strong><br>I was at college and things were going well, but it didn’t look like I was gonna get into grad school, so… decided, you know, go for an internship and landed one up here in Ohio.</p>
+<p><a href="/work/media/the-intern.vtt" download>Download English captions (VTT)</a></p></details>
+<details class="figures"><summary>Film credits and footage</summary>
+<p>This independent edit uses an improvised scene from <a href="https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/">Cinestudy’s mockumentary challenge</a>. I edited the interview, mixed the dialogue and made the titles, illustrations and captions.</p>
+<p>Starring Alex Newman and Peter John Ross<br>Directed by Peter John Ross<br>Written by Alex Newman &amp; Peter John Ross<br>Produced by John Fromes<br>Cinematography by Scott Spears<br>Visual Effects by Joanne Fromes<br>Edited by SignalFeed</p>
+<p>Special Thanks to SMALLRIG<br><a href="https://www.facebook.com/groups/SmallRigStudentSupportSociety">Join their student society</a></p>
+<p>Shot on Location at Production Partners Media</p>
+<p>#cinestudy #framelinestv<br><a href="https://cinestudy.org/">www.cinestudy.org</a></p>
+<p>CINESTUDY is brought to you in part by STUDENT FILMMAKER MAGAZINE (www.studentfilmmakers.com), SmallRig (www.smallrig.com) and Sonnyboo.com</p>
+<p>© Copyright Sonnyboo™ All Rights Reserved ®</p></details>'''
     if k == 'front-row':
         label = 'Independent edit'
         proof = f'''<details class="figures"><summary>Footage and sound credits</summary>

@@ -12,6 +12,7 @@ window.sfWork = Object.freeze({
   "elevation": "Élévation · Vertical film",
   "nacre-court": "Nacre Court · Hotel identity & invitations",
   "fold": "Fold · Product catalogue & 3D illustration",
+  "the-intern": "The Intern · Interview editing",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "cabina-33": "Capsule 33 · Travel film",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",

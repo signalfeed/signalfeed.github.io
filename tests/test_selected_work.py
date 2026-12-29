@@ -60,6 +60,17 @@ class SelectedWork(unittest.TestCase):
                 for asset in ('the-other-rush.webp', 'the-other-rush-poster.webp'):
                     self.assertIn(f'src="/work/media/{asset}"', page)
                     self.assertEqual((WORK / 'media' / asset).read_bytes()[8:12], b'WEBP')
+            elif key == "the-intern/":
+                self.assertIn("Independent edit", page)
+                self.assertIn('src="/work/media/the-intern.mp4"', page)
+                self.assertIn('poster="/work/media/the-intern.webp"', page)
+                self.assertIn("topic=editing&work=the-intern", unescape(page))
+                self.assertIn('<summary>Read the transcript</summary>', page)
+                self.assertIn('href="/work/media/the-intern.vtt" download', page)
+                self.assertIn('#cinestudy #framelinestv', page)
+                self.assertIn("© Copyright Sonnyboo™ All Rights Reserved ®", page)
+                self.assertIn("https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/", page)
+                self.assertNotIn("Fictional example", page)
             elif key == "elevation/":
                 fr = (WORK / key / "fr/index.html").read_text()
                 self.assertIn("Independent edit", page)

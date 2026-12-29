@@ -276,6 +276,30 @@
     "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
   },
   {
+    "id": "the-intern",
+    "name": "The Intern",
+    "kind": "Interview editing",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "How much of Alex can you cut before he stops sounding like Alex?",
+    "story": "Alex is explaining how he landed an internship when the interviewer cuts in. He wants a shorter sound bite. At 0:28, you get to hear it.",
+    "detail": "I cut four pieces from the same take. I kept the little “you know” and the pause before “Ohio.” The drawings cover two cuts so you can stay with his story.",
+    "alt": "Alex Newman in a white T-shirt against a copper backdrop beside the title The Intern.",
+    "topic": "editing",
+    "related": "front-row elevation",
+    "length": "40 seconds · English dialogue and captions · 16:9",
+    "description": "One interview, two cuts. In this independent edit of a Cinestudy mockumentary, Alex tells the same story twice. The second time takes ten seconds.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "the-intern.webp",
+    "share_image": "the-intern-card.webp",
+    "share_alt": "Two waveforms frame the title The Intern and a portrait of Alex Newman.",
+    "film": "/work/media/the-intern.mp4",
+    "poster": "the-intern.webp"
+  },
+  {
     "id": "milwaukee-sunset",
     "name": "Milwaukee at five",
     "kind": "Local data & animation",
