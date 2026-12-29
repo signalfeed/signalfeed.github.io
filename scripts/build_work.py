@@ -266,6 +266,15 @@ def case(c, lang='en'):
 <tr><th scope="row">Jan 31</th><td>7:08 AM</td><td>5:03 PM</td></tr></tbody></table>
 <p>Times shown to the nearest minute for 43.04° N, 87.91° W in Central Standard Time. The skyline is an illustration. Buildings and weather can change what you see.</p>
 <p><a href="https://aa.usno.navy.mil/calculated/rstt/year?ID=AA&amp;year=2027&amp;task=0&amp;lat=43.04&amp;lon=-87.91&amp;label=Milwaukee&amp;tz=6.00&amp;tz_sign=-1&amp;submit=Get+Data" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory annual table</a> · <a href="/work/media/milwaukee-january.csv" download>Download the nine dates with sources (CSV)</a></p></details>'''
+    if k == 'table-eleven':
+        proof = f'''<details class="figures"><summary>Compare the two quotes</summary>
+<table><caption>Eight seats per table · Fictional prices in US dollars</caption>
+<thead><tr><th scope="col">Cost</th><th scope="col">80 guests</th><th scope="col">81 guests</th></tr></thead>
+<tbody><tr><th scope="row">Dinner at $85 each</th><td>$6,800</td><td>$6,885</td></tr>
+<tr><th scope="row">Tables at $240 each</th><td>$2,400</td><td>$2,640</td></tr>
+<tr><th scope="row">Total</th><td>$9,200</td><td>$9,525</td></tr></tbody></table>
+<p>Ten tables seat 80. The 81st guest adds one dinner and one table, including flowers and linen. Moving a few place cards gives Ben company without changing the bill.</p></details>
+<a class="proof" href="/work/media/table-eleven-poster.webp">View the thumbnail {ARROW}</a>'''
     if k == 'first-light':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>

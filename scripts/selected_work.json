@@ -212,6 +212,31 @@
     "poster": "milwaukee-sunset-poster.webp"
   },
   {
+    "id": "table-eleven",
+    "name": "Table Eleven",
+    "kind": "Video editing & pricing analysis",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "Why does one extra wedding guest cost $325?",
+    "story": "The first time Ben appears, he’s a text message. A few seconds later, he’s the reason an $85 dinner adds $325 to the wedding bill.",
+    "detail": "I wrote and edited this fictional wedding story and illustrated the thumbnail. The chicken gets the first laugh. The place cards get the second, when Ben and his date switch places and she becomes the expensive guest.",
+    "alt": "A chicken in a bow tie on a floral dinner plate beside the question “$325 for chicken?”",
+    "topic": "editing",
+    "related": "which-ticket first-light",
+    "length": "69.5 seconds · Narration, music and captions · 16:9",
+    "description": "An $85 dinner adds $325 to a wedding bill. A short narrated film, illustrated thumbnail and two sample quotes show where the difference comes from.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "table-eleven.webp",
+    "share_image": "table-eleven-card.webp",
+    "share_alt": "An illustrated wedding menu asks “$325 for chicken?” beside a chicken in a bow tie.",
+    "film": "/work/media/table-eleven.mp4",
+    "poster": "table-eleven-poster.webp",
+    "captions": "table-eleven.vtt"
+  },
+  {
     "id": "first-light",
     "name": "First Light",
     "kind": "Event film editing",

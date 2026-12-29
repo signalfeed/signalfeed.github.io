@@ -42,6 +42,15 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('Jan 28</th><td>7:11 AM</td><td>4:59 PM',page)
                 self.assertIn('href="https://aa.usno.navy.mil/calculated/rstt/year?', page)
                 self.assertIn('href="/work/media/milwaukee-january.csv"', page)
+            elif key == "table-eleven/":
+                self.assertIn('Fictional example', page)
+                self.assertIn('src="/work/media/table-eleven.mp4"', page)
+                self.assertIn('src="/work/media/table-eleven.vtt"', page)
+                self.assertIn('topic=editing&work=table-eleven', unescape(page))
+                totals = [n * 85 + ((n + 7) // 8) * 240 for n in (80, 81)]
+                for total in totals:
+                    self.assertIn(f'<td>${total:,}</td>', page)
+                self.assertIn(f'${totals[1] - totals[0]}', page)
             elif key == "first-light/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional balloon festival", page)

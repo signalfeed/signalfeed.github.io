@@ -32,11 +32,11 @@ const window = {addEventListener:(name,fn)=>handlers[name]=fn};
 const location = {hash:'#motion'};
 vm.runInNewContext(readFileSync('work/browse.js','utf8'), {document,window,location});
 
-const motion = 'milwaukee-sunset first-light out-for-coffee front-row photo-finish pocket-star time-in-space night-count demi-jour entracte buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
+const motion = 'milwaukee-sunset table-eleven first-light out-for-coffee front-row photo-finish pocket-star time-in-space night-count demi-jour entracte buttonwood teeth pelagic which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
 const brand = 'wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'four-rows milwaukee-sunset time-in-space night-count spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const analysis = 'four-rows milwaukee-sunset table-eleven time-in-space night-count spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
 const web = 'demi-jour window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
