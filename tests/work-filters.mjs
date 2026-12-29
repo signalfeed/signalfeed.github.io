@@ -36,7 +36,7 @@ const motion = 'cabina-33 elevation fanfold the-intern milwaukee-sunset table-el
 const brand = 'nacre-court fanfold wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'nacre-court second-look fold fanfold bec-bain the-other-rush one-good-turn curva-do-farol graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'four-rows milwaukee-sunset table-eleven the-other-rush time-in-space night-count spule kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const analysis = 'four-rows comet-roll milwaukee-sunset table-eleven the-other-rush time-in-space night-count spule kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
 const web = 'demi-jour ten-minute-gap window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 

@@ -188,6 +188,26 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "comet-roll",
+    "name": "Comet Roll",
+    "kind": "Campaign research",
+    "tags": "analysis",
+    "teaser": "They saw the skates. Did they remember the rink?",
+    "story": "Comet Roll is a fictional roller rink. Its name appears only in the last frame of an eight-second ad. Before paying for another week, the owner wants to know how many people can name the rink.",
+    "detail": "I designed a survey that asks for the name before showing a single skate. In the sample results, 18% of the ad group named the rink, compared with 14% of the control group. That four-point gap could be down to chance. On the last slide, I put the name on the boot so the rink can test a new cut.",
+    "image": "comet-roll.webp",
+    "alt": "A white roller skate with bright orange wheels and a yellow star. The boot carries no name.",
+    "share_image": "comet-roll-card.webp",
+    "share_alt": "A roller skate beside the question “They saw the skates. Did they remember the rink?”",
+    "topic": "analysis",
+    "action": "Read the five-slide study · PDF",
+    "target": "/work/media/comet-roll.pdf",
+    "related": "volume which-ticket",
+    "second": "comet-roll-results.webp",
+    "caption": "Of 500 people in each group, 90 named the rink after seeing the ad and 70 named it after seeing a different clip. Recognition of the skates rose from 22% to 46%. All figures are fictional.",
+    "description": "A fictional roller rink tests an eight-second ad. See the survey questions, compare two groups of 500 and find out what the rink could change."
+  },
+  {
     "id": "ten-minute-gap",
     "name": "The ten-minute gap",
     "kind": "Pilot costs & return on investment",
