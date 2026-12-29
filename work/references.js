@@ -11,6 +11,7 @@ window.sfWork = Object.freeze({
   "ten-minute-gap": "The ten-minute gap · Pilot costs & return on investment",
   "elevation": "Élévation · Vertical film",
   "nacre-court": "Nacre Court · Hotel identity & invitations",
+  "second-look": "Second Look · Journal design & illustration",
   "fold": "Fold · Product catalogue & 3D illustration",
   "fanfold": "Fanfold · Poster design & animation",
   "the-intern": "The Intern · Interview editing",

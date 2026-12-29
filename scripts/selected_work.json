@@ -255,6 +255,27 @@
     "description": "A fictional hotel invites guests to its roof garden. See a shell mark become a sunset across a feed post, a story and a two-sided room card."
   },
   {
+    "id": "second-look",
+    "name": "Second Look",
+    "kind": "Journal design & illustration",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "How close will the bird get?",
+    "story": "Second Look is a fictional journal with one small assignment. Pick a place you know and visit it twice in a day. What catches your eye the second time?",
+    "detail": "I drew a cat at the window above the morning and evening prompts. As the cat falls asleep, a little red bird edges closer. Each facing page has twelve lines and a wider margin at the binding. Turn to page four to see where the bird lands.",
+    "image": "second-look.webp",
+    "share_image": "second-look-card.webp",
+    "share_alt": "The illustrated cover of Second Look, with a cat at an arched window overlooking a hillside town.",
+    "alt": "On the pale green cover of Second Look, a black cat in a gold collar watches a red bird from an arched window.",
+    "topic": "design",
+    "action": "Open the four-page journal · PDF",
+    "target": "/work/media/second-look.pdf",
+    "related": "fold nacre-court",
+    "second": "second-look-spread.webp",
+    "caption": "The facing pages show the same window in daylight and at dusk. Each has a short prompt and twelve lines. In the second scene the cat is asleep and the bird has hopped onto the sill.",
+    "description": "A four-page illustrated A5 journal with two prompts about one place, mirrored writing margins and a quiet story told by a cat and a bird."
+  },
+  {
     "id": "fold",
     "name": "Fold",
     "kind": "Product catalogue & 3D illustration",
