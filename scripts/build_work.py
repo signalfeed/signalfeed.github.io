@@ -108,7 +108,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
     alternates = ''
     if languages:
         schema['inLanguage'] = lang
-        brief = labels['brief']
+        if labels:
+            brief = labels['brief']
         alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{link}">\n'
                              for code, link in {**languages, 'x-default': languages['en']}.items())
     if bilingual:
@@ -411,6 +412,10 @@ def case(c, lang='en'):
         crumb=f'<a href="/work/" hreflang="en"><span aria-hidden="true">←</span> Réalisations (EN)</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{english}">English</a>'
     elif k in localised:
         crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}{suffix_for(k,"fr")}">Français</a>'
+    languages = None
+    if k == 'follow-the-light':
+        languages = {'en': path, 'es': path+'es/'}
+        crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{languages["es"]}">Español</a>'
     path+=suffix_for(k,lang)
     intro=f'''<nav class="crumb" aria-label="Portfolio">{crumb}</nav>
 <article class="study">
@@ -432,11 +437,48 @@ def case(c, lang='en'):
     img,alt=c.get('share_image',c['image']),c.get('share_alt',c['alt'])
     if img.endswith('.svg'):
         img,alt=('/assets/og/after-dark.jpg','After Dark podcast website') if k=='after-dark' else ('/assets/og/packing-example.jpg','Ready to ship? Interactive lesson')
-    return shell(path,n+' · '+c['kind'],c['description'],intro,img,alt,lang=lang,bilingual=k if k in localised else '')
+    return shell(path,n+' · '+c['kind'],c['description'],intro,img,alt,lang=lang,bilingual=k if k in localised else '',languages=languages)
+
+def spanish_reel(shell, out, save, version):
+    # The end card is part of the film, so the Spanish edition uses its own master.
+    from scripts.cabina import contact
+    d = json.loads((ROOT/'scripts/cabina.json').read_text(encoding='utf-8'))['es']
+    paths = {'en': '/work/follow-the-light/', 'es': '/work/follow-the-light/es/'}
+    path = paths['es']
+    d.update(brief=path+'proyecto/', share_alt='Una mariquita, un faro y un cangrejo con un farol.')
+    d['form'].update({'return': 'Volver a Sigue la luz',
+                      'hint': 'Por ejemplo, una animación de 15 segundos con la mascota de nuestra marca.'})
+    thumb = 'follow-the-light.webp'
+    form = contact('es', path, d, version, sample='Sigue la luz', work='follow-the-light',
+                   topic='motion', image=thumb)
+    dest = out/'follow-the-light'/'es'
+    save(dest/'proyecto'/'index.html', form)
+    body = f'''<nav class="crumb" aria-label="Idiomas y portafolio"><a href="/work/" hreflang="en"><span aria-hidden="true">←</span> Portafolio (EN)</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{paths['en']}">English</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">Animación de personajes en 2D · Proyecto personal</p>
+<h1>Sigue la luz</h1>
+<p class="line">No pierdas de vista el faro.</p></div>
+<div class="stage"><div class="player">
+<video controls playsinline preload="none" width="1280" height="720" src="/work/media/follow-the-light-es.mp4" poster="/work/media/{thumb}" aria-label="Sigue la luz. 18 segundos, sin sonido" aria-describedby="story detail"></video>
+</div><p class="duration">18 segundos · Sin sonido</p></div>
+<div class="response">
+<p id="story">Una mariquita salta para atrapar un botón. Cae la noche. El farero enciende la luz y un cangrejo le responde con un destello.</p>
+<p id="detail">Uní tres escenas que animé por separado. En el primer corte, la luna ocupa el lugar del sol. En el segundo, el faro se vuelve diminuto, pero sigue en el mismo punto de la pantalla.</p>
+<div class="actions"><a class="proof" href="/work/cabina-33/es/">Ver otro montaje en español · Cabina 33 {ARROW}</a></div>
+<a class="project" href="{d['brief']}">{esc(d['quote'])} <span aria-hidden="true">→</span></a>
+</div>
+</article>'''
+    desc = 'Un botón, un faro y un pequeño cangrejo. Tres escenas se enlazan en una animación de 18 segundos sin diálogo.'
+    page = shell(path, 'Sigue la luz · Animación de personajes en 2D', desc, body, thumb,
+                 d['share_alt'], lang='es', labels=d, languages=paths)
+    save(dest/'index.html', page)
+
 
 def build():
     from scripts.cabina import build_captions, build_film
     build_captions(OUT, save)
+    spanish_reel(shell, OUT, save, version)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -454,7 +496,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

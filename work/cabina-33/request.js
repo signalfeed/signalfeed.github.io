@@ -18,7 +18,7 @@
     validate();
     if (!f.reportValidity()) return;
     const email = fields.email.value.trim();
-    const brief = ['SignalFeed.dev — ' + copy.subject + ' · Cabina 33', copy.message+'\n'+fields.message.value.trim(),
+    const brief = ['SignalFeed.dev — ' + copy.subject + ' · ' + (copy.sample || 'Cabina 33'), copy.message+'\n'+fields.message.value.trim(),
       'Email\n'+email, copy.saved].join('\n\n');
     const body = {fields:[
       {objectTypeId:'0-1',name:'email',value:email},

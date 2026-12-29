@@ -12,7 +12,8 @@ SOURCE = 'https://support.londoneye.com/hc/en-us/articles/213233005-What-is-the-
 HISTORY = 'https://www.londoneye.com/about-us/history/'
 
 
-def contact(lang, path, labels, version):
+def contact(lang, path, labels, version, *, sample='Cabina 33', work='cabina-33', topic='editing', image=None):
+    image = image or f'cabina-33-{lang}-card.webp'
     style = hashlib.sha1((Path(__file__).resolve().parents[1]/'styles.css').read_bytes()).hexdigest()[:8]
     schema = json.dumps({'@context': 'https://schema.org', '@type': 'ContactPage',
                          'name': labels['form']['title'], 'inLanguage': lang,
@@ -21,6 +22,7 @@ def contact(lang, path, labels, version):
     f = labels['form']
     ui = {k: f[k] for k in ('subject', 'message', 'saved', 'missing', 'invalid',
                             'required', 'sending', 'error', 'complete')}
+    ui['sample'] = sample
     messages = json.dumps(ui, ensure_ascii=False).replace('<', r'\u003c')
     return f'''<!doctype html>
 <html lang="{lang}" data-private-request>
@@ -40,7 +42,7 @@ def contact(lang, path, labels, version):
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
 <meta property="og:title" content="{h(f['title'])} | SignalFeed.dev">
 <meta property="og:description" content="{h(f['intro'])}">
-<meta property="og:image" content="https://signalfeed.dev/work/media/cabina-33-{lang}-card.webp">
+<meta property="og:image" content="https://signalfeed.dev/work/media/{h(image)}">
 <meta property="og:image:alt" content="{h(labels['share_alt'])}">
 <script type="application/ld+json">{schema}</script>
 <script id="messages" type="application/json">{messages}</script>
@@ -49,7 +51,7 @@ def contact(lang, path, labels, version):
 <body>
 <header><div class="frame">
 <a href="/" aria-label="{h(labels['home'])}"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="160" height="27" alt="SignalFeed.dev"></a>
-<a lang="en" hreflang="en" id="english" href="/request.html?service=other&amp;topic=editing&amp;work=cabina-33">English</a>
+<a lang="en" hreflang="en" id="english" href="/request.html?service=other&amp;topic={h(topic)}&amp;work={h(work)}">English</a>
 </div></header>
 <main class="frame">
 <a id="back" href="{path}"><span aria-hidden="true">←</span> {h(f['return'])}</a>
