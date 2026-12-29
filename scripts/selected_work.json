@@ -341,6 +341,32 @@
     "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
   },
   {
+    "id": "follow-the-light",
+    "name": "Follow the Light",
+    "kind": "2D character animation",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "Keep an eye on the lighthouse.",
+    "story": "A ladybug leaps for a button. Day turns to night. A keeper lights the tower, and a little crab in the shallows answers with a flash.",
+    "detail": "I cut three of my animated scenes together. At the first cut, the moon takes the sun’s place. At the second, the lighthouse shrinks to a pinprick but stays in the same spot on screen.",
+    "image": "follow-the-light.webp",
+    "alt": "Three scenes from the reel. A ladybug jumps for a button, a keeper lights a lighthouse and a crab raises its claws beneath a glowing lantern.",
+    "topic": "motion",
+    "action": "See the crab’s eight poses",
+    "target": "/work/media/harbour-spark-poses.png",
+    "related": "buttonwood lantern-quay",
+    "film": "/work/media/follow-the-light.mp4",
+    "poster": "follow-the-light.webp",
+    "frame": [
+      1280,
+      720
+    ],
+    "length": "18 seconds · Silent",
+    "description": "From a sunny meadow to a moonlit pier. Three independent character animations meet in an 18-second reel about light.",
+    "extra": "Watch Harbour Spark",
+    "other": "/work/harbour-spark/"
+  },
+  {
     "id": "fanfold",
     "name": "Fanfold",
     "kind": "Poster design & animation",

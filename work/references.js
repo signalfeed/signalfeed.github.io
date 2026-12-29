@@ -15,6 +15,7 @@ window.sfWork = Object.freeze({
   "second-look": "Second Look · Journal design & illustration",
   "light-bench": "The Light Bench · Science animation",
   "fold": "Fold · Product catalogue & 3D illustration",
+  "follow-the-light": "Follow the Light · 2D character animation",
   "fanfold": "Fanfold · Poster design & animation",
   "the-intern": "The Intern · Interview editing",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",

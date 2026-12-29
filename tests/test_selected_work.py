@@ -122,6 +122,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('<track kind="captions" srclang="en"', page)
                 self.assertIn('src="/work/media/front-row.vtt"', page)
                 self.assertIn('topic=editing&work=front-row', unescape(page))
+            elif key == "follow-the-light/":
+                self.assertIn('Independent reel', page)
+                self.assertIn('src="/work/media/follow-the-light.mp4"', page)
+                self.assertIn('poster="/work/media/follow-the-light.webp"', page)
+                self.assertIn('href="/work/media/harbour-spark-poses.png"', page)
+                self.assertIn('href="/work/harbour-spark/"', page)
+                self.assertIn('topic=motion&work=follow-the-light', unescape(page))
+                self.assertEqual((WORK / 'media/follow-the-light.mp4').read_bytes()[4:8], b'ftyp')
             elif key == "light-bench/":
                 self.assertIn('Independent demonstration', page)
                 self.assertIn('100 lux at one meter', page)

@@ -356,6 +356,8 @@ def case(c, lang='en'):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
+    if k == 'follow-the-light':
+        label = 'Independent reel'
     if k == 'light-bench':
         label = 'Independent demonstration'
         proof += f'<a class="proof" href="https://cie.co.at/eilv/912" target="_blank" rel="noopener noreferrer">Check the inverse square law at the CIE {ARROW}</a>'
