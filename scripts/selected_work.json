@@ -214,6 +214,27 @@
     "subtitles": "elevation-en.vtt"
   },
   {
+    "id": "fold",
+    "name": "Fold",
+    "kind": "Product catalogue & 3D illustration",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "A 137 mm handle. A 128 mm order.",
+    "story": "Which size would you order for a cabinet pull that measures 137 mm end to end? For Fold, a fictional hardware range, it’s the 128 mm spacing between the screw holes that matters.",
+    "detail": "I modelled three pulls and drew each one at the same scale. The red drawing on page two takes you to the middle row on page four. Follow that row to the Ink finish and you have the order code, F128-IN.",
+    "image": "fold-web.webp",
+    "share_image": "fold-card.webp",
+    "share_alt": "Three cabinet pulls in silver, soft black and brass on Fold’s red and ivory catalogue cover.",
+    "alt": "The Fold product catalogue shows three sizes of cabinet pull in Silver, Ink and Brass against a red background.",
+    "topic": "design",
+    "action": "Open the four-page catalogue · PDF",
+    "target": "/work/media/fold.pdf",
+    "related": "bec-bain sunnow",
+    "second": "fold-spread.webp",
+    "caption": "The middle drawing shows a 137 mm pull with 128 mm between screw centres. The table highlights F128-IN at the intersection of 128 mm and Ink.",
+    "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
+  },
+  {
     "id": "milwaukee-sunset",
     "name": "Milwaukee at five",
     "kind": "Local data & animation",
