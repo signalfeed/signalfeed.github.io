@@ -1258,7 +1258,7 @@
     "tags": "design",
     "teaser": "An invitation to play doubles, even solo.",
     "story": "A sliced orange borrows the seams of a tennis ball. The same mark takes a guest from the first invitation to check-in on court three.",
-    "detail": "The invitation answers the question most likely to stop someone signing up. Guests can come alone and get paired on arrival.",
+    "detail": "The invitation answers the question most likely to stop someone signing up. Guests can come alone and get paired on arrival. In the sponsor pitch, each player gets half a pairing card and a reason to visit the juice bar.",
     "image": "squeeze1.webp",
     "alt": "An orange slice with tennis ball seams on a green court.",
     "topic": "design",
@@ -1268,7 +1268,9 @@
     "second": "squeeze2.webp",
     "caption": "A phone invitation, a directional sign and a social post for the same event.",
     "description": "An orange slice doubles as a tennis ball. See the invitation, check-in sign and social post for a fictional doubles event where you can come solo.",
-    "formats": "brand"
+    "formats": "brand",
+    "extra": "See the sponsor pitch · PDF",
+    "other": "/work/media/squeeze-partnership.pdf"
   },
   {
     "id": "harbour-spark",
