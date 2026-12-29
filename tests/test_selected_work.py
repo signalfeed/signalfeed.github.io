@@ -427,6 +427,15 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('poster="/work/media/buttonwood-poster.webp"', page)
         self.assertNotIn('autoplay', page)
 
+    def test_ten_minute_gap(self):
+        page = unescape((WORK / 'ten-minute-gap/index.html').read_text())
+        for ext in ('pdf', 'xlsx'):
+            self.assertIn(f'href="/work/media/ten-minute-gap.{ext}"', page)
+        self.assertIn('href="/request.html?service=other&topic=scenario&work=ten-minute-gap"', page)
+        self.assertIn('S$240 short', page)
+        self.assertIn('/work/media/ten-minute-gap-card.webp', page)
+        subprocess.run(["node", "tests/ten-minute-gap.mjs"], cwd=ROOT, check=True, timeout=10)
+
     def test_every_gallery_asset_is_used(self):
         pages = "\n".join(p.read_text() for p in WORK.rglob("*.html"))
         for asset in (WORK / "media").iterdir():

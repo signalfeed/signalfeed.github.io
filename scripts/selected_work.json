@@ -188,6 +188,26 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "ten-minute-gap",
+    "name": "The ten-minute gap",
+    "kind": "Pilot costs & return on investment",
+    "tags": "analysis planning web",
+    "teaser": "A robot saves 150 minutes per shift. Does it pay for itself?",
+    "story": "A layout robot marks walls and doorways on a concrete floor. In this fictional trial, it saves the crew 150 minutes per shift. Only 90 of those minutes come off the overtime bill.",
+    "detail": "The crew can use the other hour elsewhere. To find out whether the robot pays for itself in cash, compare overtime records for shifts with the same amount of finished work. Allow for setup, training and rework.",
+    "image": "ten-minute-gap.webp",
+    "share_image": "ten-minute-gap-card.webp",
+    "share_alt": "A yellow robot marks out a floor plan for a 30-shift trial at S$80 per shift.",
+    "alt": "A yellow layout robot traces a floor plan. The 30-shift trial costs S$80 per shift.",
+    "action": "Read the one-page brief · PDF",
+    "target": "/work/media/ten-minute-gap.pdf",
+    "extra": "Get the editable model · XLSX",
+    "other": "/work/media/ten-minute-gap.xlsx",
+    "related": "cart-margin open-night",
+    "description": "How much overtime would a layout robot have to save to cover its cost? Try a fictional 30-shift trial and download the editable spreadsheet.",
+    "topic": "scenario"
+  },
+  {
     "id": "elevation",
     "name": "Élévation",
     "kind": "Vertical film",

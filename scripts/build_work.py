@@ -124,7 +124,7 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         locale_script = f'<script src="{version("/work/language.js")}"></script>\n'
     if 'class="art art-woodway"' in content:
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
-    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/'):
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/stillmere/':
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
@@ -336,7 +336,7 @@ def case(c, lang='en'):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
-    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7'):
+    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7', 'ten-minute-gap'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('emails'):
         proof+=f'<a class="proof" href="{esc(c["emails"])}">Compare the two emails · PDF {ARROW}</a>'

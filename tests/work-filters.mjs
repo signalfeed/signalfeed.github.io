@@ -36,8 +36,8 @@ const motion = 'cabina-33 elevation milwaukee-sunset table-eleven first-light ou
 const brand = 'wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'fold bec-bain the-other-rush one-good-turn curva-do-farol graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'four-rows milwaukee-sunset table-eleven the-other-rush time-in-space night-count spule kite-brook which-ticket missing-400 pearfold window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
-const web = 'demi-jour window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
+const analysis = 'four-rows milwaukee-sunset table-eleven the-other-rush time-in-space night-count spule kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const web = 'demi-jour ten-minute-gap window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
 function expect(group, ids, format) {
@@ -66,7 +66,7 @@ expect('design',print,'Print');
 go('#analysis');
 expect('analysis',analysis);
 go('#planning');
-expect('planning','spule missing-400 pearfold first-shift window-7 open-night volume cart-margin cash-timing day-rates rent inventory-plan');
+expect('planning','spule missing-400 pearfold first-shift ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates rent inventory-plan');
 go('#web');
 expect('web',web);
 for (const hash of ['#all','','#unknown','#constructor']) {

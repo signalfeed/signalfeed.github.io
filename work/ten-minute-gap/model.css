@@ -1,0 +1,30 @@
+.gap-model { --gold: #ffd044; --mint: #7cdfca; background: #0c2535; color: #fffdf9; font-variant-numeric: tabular-nums; }
+.gap-model img { display: block; width: 100%; height: auto; }
+.gap-body { padding: clamp(1rem,3vw,2.2rem); line-height: 1.45; }
+.gap-body h2 { font-size: clamp(1.65rem,3.2vw,2.4rem); color: inherit; }
+.gap-body p { margin: .68rem 0; }
+.gap-body label, .gap-split, .gap-cost div { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem .6rem; flex-wrap: wrap; }
+.gap-body label { margin-top: 1.3rem; font-weight: 600; }
+.gap-body strong, .gap-split span+span b { color: var(--gold); }
+#gap-overtime { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--mint); cursor: pointer; }
+.gap-presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gap-presets button { font: inherit; font-size: .9rem; color: inherit; padding: .5rem .7rem; background: #143849; border-radius: 5px; border: 1px solid #95b3bc; cursor: pointer; min-height: 44px; }
+.gap-presets button:hover { background: var(--mint); color: #0c2535; }
+.gap-body :is(input,button,summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gap-bars { background: var(--gold); margin: 1.5rem 0 .55rem; border-radius: 3px; overflow: hidden; }
+#gap-bar { background: var(--mint); width: 60%; height: .85rem; box-shadow: 2px 0 #0c2535; }
+.gap-split { font-size: .94rem; }
+.gap-split b { color: var(--mint); }
+.gap-cost { margin: 1.25rem 0 0; }
+.gap-cost div { border-top: 1px solid #52707d; padding: .55rem 0; }
+.gap-cost dd { margin: 0; font-weight: 630; }
+.gap-body .gap-result { padding: .9rem 0 0; margin: 0; border-top: 1px solid #52707d; }
+.gap-result strong { display: block; font-size: clamp(1.55rem,3vw,2.2rem); line-height: 1.3; margin-bottom: .3rem; }
+.gap-body details { font-size: .93rem; color: #e2eef5; line-height: 1.55; }
+.gap-body summary { margin-top: .5rem; cursor: pointer; text-decoration: underline; text-underline-offset: .22em; min-height: 44px; padding: .72rem 0; }
+@media(max-width: 500px) {
+  .gap-presets button { flex: 1 0 auto; font-size: .86rem; }
+  .gap-split span { flex: 1; }
+  .gap-split b { display: block; }
+  .gap-cost dt { flex: 1; }
+}
