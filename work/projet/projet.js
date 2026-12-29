@@ -4,6 +4,7 @@
   const f = byId('projet'), state = byId('status'), fields = f.elements;
   const work = new URLSearchParams(location.search).get('work');
   const [ref,topic,subpage] = new Map([
+    ['bec-bain',['Bec & Bain','design','fr/']],
     ['elevation',['Élévation','editing','fr/']],
     ['entracte',['Entracte','motion','']],
     ['demi-jour',['Demi-jour','motion','']],
@@ -16,7 +17,9 @@
     byId('back').href = '/work/' + work + '/' + subpage;
     byId('back').textContent = '← Retour à ' + ref;
     byId('english').href = '/request.html?service=other&topic=' + topic + '&work=' + work;
-    if (topic === 'editing') {
+    if (work === 'bec-bain') {
+      fields.message.placeholder = 'Par exemple, un catalogue de huit pages avec une grille tarifaire.';
+    } else if (topic === 'editing') {
       fields.message.placeholder = 'Par exemple, un montage vertical de nos vidéos avec des sous-titres en français.';
     } else if (subpage) fields.message.placeholder = topic === 'design'
       ? 'Par exemple, une affiche à décliner sur un billet et une invitation.'

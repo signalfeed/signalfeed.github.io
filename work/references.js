@@ -21,6 +21,7 @@ window.sfWork = Object.freeze({
   "two-spoons": "Two Spoons · Character design & storyboarding",
   "time-in-space": "Time in space · Data visualization & animation",
   "photo-finish": "Photo Finish · Vertical trailer",
+  "bec-bain": "Bec & Bain · Service brochure & price list",
   "kite-brook": "Kite Brook · Data analysis & report design",
   "night-count": "The Night Count · Data analysis & animation",
   "which-ticket": "Which ticket costs less? · Pricing in motion",

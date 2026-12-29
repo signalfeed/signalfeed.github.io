@@ -25,14 +25,14 @@ function fake(search, reply) {
     }});
   return {els,form,calls,controls,send:() => listeners.submit({preventDefault(){}})};
 }
-const newFrench = ['elevation','heron-song','sunnow','lantern-quay'];
+const newFrench = ['bec-bain','elevation','heron-song','sunnow','lantern-quay'];
 for (const slug of ['entracte','demi-jour',...newFrench,'__proto__']) {
   const f = fake('?work='+slug+'&email=never-in-url', [200,'']);
   assert.equal(f.form.hidden,false);
   const subpage = newFrench.includes(slug) ? 'fr/' : '';
   assert.equal(f.els.back.href,slug==='__proto__' ? undefined : '/work/'+slug+'/'+subpage);
   if (slug !== '__proto__') {
-    const topic = slug === 'elevation' ? 'editing' : ['heron-song','sunnow'].includes(slug) ? 'design' : 'motion';
+    const topic = slug === 'elevation' ? 'editing' : ['bec-bain','heron-song','sunnow'].includes(slug) ? 'design' : 'motion';
     assert.equal(f.els.english.href,'/request.html?service=other&topic='+topic+'&work='+slug);
   }
   await f.send();
@@ -64,7 +64,13 @@ for (const slug of ['entracte','demi-jour',...newFrench,'__proto__']) {
   assert.deepEqual(data.fields.map(field=>field.name),['email','message']);
   assert.equal(data.context.pageUri,'https://signalfeed.dev/work/projet/');
   assert.match(data.fields[1].value,/menu pour le cinéma/);
-  if(slug!=='__proto__') assert.ok(data.fields[1].value.toLowerCase().replaceAll(' ', '-').includes(slug === 'elevation' ? 'élévation' : slug));
+  if (slug !== '__proto__') {
+    const title = {
+      'bec-bain':'Bec & Bain', 'demi-jour':'Demi-jour', entracte:'Entracte',
+      elevation:'Élévation', 'heron-song':'Heron Song', sunnow:'Sunnow', 'lantern-quay':'Lantern Quay'
+    }[slug];
+    assert.ok(data.fields[1].value.includes('Exemple\n' + title + '\n\n'));
+  }
   assert.equal(f.form.wasReset,true);
   assert.equal(f.form.hidden,true);
   assert.match(f.els.status.textContent,/bien été reçue/);

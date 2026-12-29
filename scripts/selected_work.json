@@ -494,6 +494,27 @@
     "poster": "photo-finish-poster.webp"
   },
   {
+    "id": "bec-bain",
+    "name": "Bec & Bain",
+    "kind": "Service brochure & price list",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "Who supplies the tap?",
+    "story": "Two prices for the same job. A plumber charges €105 to fit a mixer tap. The bill comes to €173 if the plumber supplies the tap as well.",
+    "detail": "I drew the same tap on the cover and above the price for supply and fitting. On page three, you can see where the extra €68 goes. The last page puts fixed prices and work that needs a quote in the same table.",
+    "image": "bec-bain-en-web.webp",
+    "share_image": "bec-bain-en-card.webp",
+    "share_alt": "The yellow Bec & Bain card shows a gold tap and asks who supplies it.",
+    "alt": "Yellow graphic showing a brochure for the fictional plumbing workshop Bec & Bain, with a gold tap above a white sink.",
+    "topic": "design",
+    "action": "Read the four-page brochure · PDF",
+    "target": "/work/media/bec-bain-en.pdf",
+    "related": "sunnow the-other-rush",
+    "second": "bec-bain-en-spread.webp",
+    "caption": "A side-by-side comparison of fitting charges next to an itemized price list. The customer pays €105 for fitting or €173 for the tap and fitting.",
+    "description": "A four-page plumbing brochure with illustrated services, two tap fitting prices and a guide to when the customer needs a quote."
+  },
+  {
     "id": "kite-brook",
     "name": "Kite Brook",
     "kind": "Data analysis & report design",

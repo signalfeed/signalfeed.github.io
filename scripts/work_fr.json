@@ -80,5 +80,21 @@
     "share_alt": "Une montgolfière rayée de rouge et d’or survole les collines et deux petits ballons à côté du titre « Élévation ».",
     "description": "Quatre vers de Baudelaire en vidéo verticale, avec une lecture en français, des sous-titres animés, un ciel étoilé illustré et une musique originale.",
     "related": "heron-song entracte"
+  },
+  "bec-bain": {
+    "kind": "Catalogue de prestations et grille tarifaire",
+    "teaser": "Qui fournit le mitigeur ?",
+    "story": "Pour remplacer un mitigeur, l’atelier facture 105 € si le client fournit le robinet. Si l’atelier le fournit, la facture passe à 173 €.",
+    "detail": "Le mitigeur de la couverture réapparaît à la page 3 pour expliquer les 68 € d’écart. La dernière page réunit les forfaits et les travaux sur devis dans une même grille.",
+    "image": "bec-bain-fr-web.webp",
+    "share_image": "bec-bain-fr-card.webp",
+    "share_alt": "Le catalogue Bec & Bain sur fond jaune, avec un mitigeur doré et la question « Qui fournit le mitigeur ? ».",
+    "alt": "Couverture du catalogue de plomberie Bec & Bain. Un robinet doré surplombe une vasque blanche.",
+    "action": "Feuilleter le catalogue de quatre pages · PDF",
+    "target": "/work/media/bec-bain-fr.pdf",
+    "related": "sunnow demi-jour",
+    "second": "bec-bain-fr-spread.webp",
+    "caption": "Les deux options figurent côte à côte, face à la grille tarifaire. La pose coûte 105 €, la fourniture et la pose 173 €.",
+    "description": "Un catalogue illustré pour une entreprise de plomberie fictive. Deux options pour un mitigeur, une grille de prix et des travaux sur devis."
   }
 }
