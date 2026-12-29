@@ -10,6 +10,7 @@ window.sfWork = Object.freeze({
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
+  "the-other-rush": "The Other Rush · Film poster & pitch deck",
   "first-light": "First Light · Event film editing",
   "out-for-coffee": "Out for coffee · Travel film editing",
   "front-row": "Front Row · Film editing",

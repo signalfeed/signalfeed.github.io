@@ -51,6 +51,15 @@ class SelectedWork(unittest.TestCase):
                 for total in totals:
                     self.assertIn(f'<td>${total:,}</td>', page)
                 self.assertIn(f'${totals[1] - totals[0]}', page)
+            elif key == "the-other-rush/":
+                self.assertIn('Fictional example', page)
+                self.assertIn('topic=deck&work=the-other-rush', unescape(page))
+                self.assertIn('href="/work/media/the-other-rush.pdf"', page)
+                self.assertIn('href="/work/media/the-other-rush-poster.webp"', page)
+                self.assertTrue((WORK / 'media/the-other-rush.pdf').read_bytes().startswith(b'%PDF-'))
+                for asset in ('the-other-rush.webp', 'the-other-rush-poster.webp'):
+                    self.assertIn(f'src="/work/media/{asset}"', page)
+                    self.assertEqual((WORK / 'media' / asset).read_bytes()[8:12], b'WEBP')
             elif key == "first-light/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional balloon festival", page)

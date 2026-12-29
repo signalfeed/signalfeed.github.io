@@ -237,6 +237,27 @@
     "captions": "table-eleven.vtt"
   },
   {
+    "id": "the-other-rush",
+    "name": "The Other Rush",
+    "kind": "Film poster & pitch deck",
+    "tags": "design analysis",
+    "formats": "print",
+    "teaser": "Who clocks in when the city clocks out?",
+    "story": "At 5:21, a server heads down the subway stairs as an office cleaner heads up. For a second, their footsteps fall into sync. Only one shows up in the station’s entry count.",
+    "detail": "I used five Fridays of subway data to set the scene for a fictional short. The poster turns the handrail into a clock hand. The pitch follows three sounds through the city, then shows how a producer might budget for the shoot.",
+    "image": "the-other-rush.webp",
+    "alt": "Opening slide with the time 5:21 PM and two workers passing each other on a subway staircase.",
+    "topic": "deck",
+    "action": "Read the four slides · PDF",
+    "target": "/work/media/the-other-rush.pdf",
+    "extra": "Open the full poster",
+    "other": "/work/media/the-other-rush-poster.webp",
+    "related": "table-eleven missing-400",
+    "second": "the-other-rush-poster.webp",
+    "caption": "The Other Rush. A server descends as a cleaner climbs the stairs. Their handrail cuts across a clock in the setting sun.",
+    "description": "A short documentary pitch and poster about two shifts crossing paths. Explore a storyboard, real subway counts and a sample production budget."
+  },
+  {
     "id": "first-light",
     "name": "First Light",
     "kind": "Event film editing",
