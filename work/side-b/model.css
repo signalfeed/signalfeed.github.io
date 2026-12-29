@@ -1,0 +1,26 @@
+.sideb { background: #141d32; color: #fff9ec; font-variant-numeric: tabular-nums; }
+.sideb img { display: block; width: 100%; height: auto; }
+.sb-panel { padding: clamp(1rem,2.5vw,2.2rem); line-height: 1.45; }
+.sideb h2 { color: inherit; font-size: clamp(1.7rem,3vw,2.32rem); }
+.sideb p { margin: .62rem 0; font-size: 1rem; color: inherit; }
+.sideb #sb-mode:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.sideb button { flex: 1 0 auto; color: #fff9ec; background: transparent; border: 1px solid #adb4bf; padding: .68rem .5rem; font: 600 .97rem/1.4 Inter,system-ui,sans-serif; border-radius: .36rem; cursor: pointer; }
+.sideb button[aria-pressed="true"] { color: #141d32; background: #fff3ce; border-color: #fff3ce; }
+.sideb button:hover { border-color: #ff957c; text-decoration: underline; }
+.sideb :is(button,summary):focus-visible { outline: 3px solid #ffcb37; outline-offset: 3px; }
+.sideb .sb-key { color: #cad9ed; font-size: .89rem; margin-top: 1.25rem; }
+.sb-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .18rem 1rem; margin-bottom: .68rem; }
+.sb-row strong { font-size: 1.12rem; }
+.sb-track { grid-column: 1 / -1; background: #404a5e; border-radius: .25rem; }
+.sb-track span { display: block; height: .65rem; border-radius: .25rem; }
+#sb-sbar { width: 48%; background: #ff957c; }
+#sb-mbar { width: 60%; background: #ffcb37; }
+.sideb #sb-total { min-height: 3em; margin: 1.1rem 0; }
+.sideb details { border-top: 1px solid #69758b; padding-top: .22rem; }
+.sideb summary { padding: .78rem 0; cursor: pointer; font-weight: 600; color: #fff3ce; }
+.sideb table { width: 100%; font-size: clamp(.82rem,1.4vw,1rem); border-collapse: collapse; }
+.sideb caption { font-size: .86rem; text-align: left; color: #cad9ed; margin-bottom:.3rem; }
+.sideb :is(td,th) { padding: .42rem .15rem; border-bottom: 1px solid #515a70; text-align: left; }
+.sideb :is(td,th):nth-last-child(-n+2) { text-align: right; }
+.sideb tbody tr:first-child { color: #ffcb37; }
+@media(max-width: 430px){ .sideb #sb-total { min-height: 4.4em; } }

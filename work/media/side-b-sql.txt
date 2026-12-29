@@ -1,0 +1,67 @@
+-- SIGNALFEED    /    SIDE B     •     FICTIONAL RECORD SHOP
+-- Five purchases, seven lines, one week. All money is in whole US dollars.
+-- Run this single, read-only statement as a worked example.
+-- Each record is one item. Each basket has one unique receipt number.
+-- "paid" is the whole basket amount printed on every line of that receipt.
+-- The shop separately confirmed five paid orders totalling $270.
+-- Each receipt is assigned to one campaign. No tax, fees, refunds or shipping.
+-- The $50 spends are campaign totals, not costs per receipt or item.
+-- Expected: Search 3 orders, $240 repeated vs $120 checked, 2.4x.
+--           Social 2 orders, $150 repeated vs $150 checked, 3.0x.
+
+WITH spend AS (
+  SELECT 'Search' AS channel, 50 AS cost
+  UNION ALL SELECT 'Social', 50
+),
+lines AS (
+  SELECT 301 AS ticket, 'Search' AS channel, 'Bloom' AS title, 25 AS price, 60 AS paid
+  UNION ALL SELECT 301, 'Search', 'Orbit',  20, 60
+  UNION ALL SELECT 301, 'Search', 'Tide',   15, 60
+  UNION ALL SELECT 302, 'Search', 'Static', 30, 30
+  UNION ALL SELECT 303, 'Search', 'Velvet', 30, 30
+  UNION ALL SELECT 304, 'Social', 'Echo',   90, 90
+  UNION ALL SELECT 305, 'Social', 'Dawn',   60, 60
+),
+-- Check that each receipt has one channel, a consistent amount and item
+-- prices that add up. This particular example assumes one unit per line.
+receipts AS (
+  SELECT ticket, MIN(channel) AS channel, MIN(paid) AS amount,
+         SUM(paid) AS repeated_total,
+         CASE WHEN ticket IS NULL OR COUNT(channel) <> COUNT(*)
+                OR COUNT(paid) <> COUNT(*) OR COUNT(price) <> COUNT(*)
+                OR MIN(channel) <> MAX(channel)
+                OR MIN(paid) <> MAX(paid) OR MIN(paid) <> SUM(price)
+              THEN 1 ELSE 0 END AS issue
+  FROM lines
+  GROUP BY ticket
+),
+-- Hold the entire comparison if the checkout controls fail.
+checks AS (
+  SELECT CASE WHEN COUNT(*) = 5 AND SUM(amount) = 270 AND SUM(issue) = 0
+                    AND COUNT(CASE WHEN channel NOT IN ('Search','Social')
+                                   THEN 1 END) = 0
+              THEN 'OK' ELSE 'CHECK RECEIPTS' END AS result
+  FROM receipts
+),
+by_channel AS (
+  SELECT channel, COUNT(*) AS orders, SUM(amount) AS revenue,
+         SUM(repeated_total) AS naive_revenue
+  FROM receipts
+  GROUP BY channel
+)
+SELECT c.result, s.channel, s.cost,
+       CASE WHEN c.result = 'OK' THEN b.orders END AS orders,
+       CASE WHEN c.result = 'OK' THEN b.naive_revenue END AS repeated_usd,
+       CASE WHEN c.result = 'OK' THEN b.revenue END AS checked_usd,
+       CASE WHEN c.result = 'OK'
+            THEN ROUND(1.0 * b.revenue / NULLIF(s.cost, 0), 2)
+       END AS checked_return
+FROM spend AS s
+CROSS JOIN checks AS c
+LEFT JOIN by_channel AS b ON b.channel = s.channel
+ORDER BY s.channel;
+
+-- Why not sum distinct amounts? Tickets 302 and 303 both cost $30.
+-- They are different purchases. Here the receipt number is the key.
+-- Return means gross sales divided by ad spend. It does not measure
+-- profit or establish how many purchases the ads caused.

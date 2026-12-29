@@ -188,6 +188,26 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "side-b",
+    "name": "Side B",
+    "kind": "Campaign analysis",
+    "tags": "analysis web",
+    "teaser": "One $60 sale showed up as $180. Which ad really led?",
+    "story": "A record shop sells three albums on one receipt. Its sales file lists the full $60 beside each album. Adding that column gives the search ad credit for an extra $120.",
+    "detail": "I counted each receipt once and matched the total to checkout. Social came out ahead by $30. One $90 order accounted for most of its sales, so I’d run the same split again before moving the budget.",
+    "image": "side-b.webp",
+    "alt": "Three illustrated record sleeves and one receipt for $60 at Side B.",
+    "share_image": "side-b-card.webp",
+    "share_alt": "Side B. Three records, one sale. A $60 receipt sits on top of three album covers.",
+    "action": "Trace the five orders · PDF",
+    "target": "/work/media/side-b.pdf",
+    "extra": "Read the sample data and SQL · TXT",
+    "other": "/work/media/side-b-sql.txt",
+    "related": "comet-roll missing-400",
+    "topic": "dashboard",
+    "description": "A record shop spends $50 on each of two ads. Count the same five orders two ways and see why the campaigns trade places."
+  },
+  {
     "id": "comet-roll",
     "name": "Comet Roll",
     "kind": "Campaign research",

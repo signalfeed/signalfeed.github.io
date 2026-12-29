@@ -125,7 +125,7 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         locale_script = f'<script src="{version("/work/language.js")}"></script>\n'
     if 'class="art art-woodway"' in content:
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
-    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/'):
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/stillmere/':
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
@@ -362,7 +362,7 @@ def case(c, lang='en'):
     if k == 'light-bench':
         label = 'Independent demonstration'
         proof += f'<a class="proof" href="https://cie.co.at/eilv/912" target="_blank" rel="noopener noreferrer">Check the inverse square law at the CIE {ARROW}</a>'
-    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7', 'ten-minute-gap'):
+    if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7', 'ten-minute-gap', 'side-b'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('emails'):
         proof+=f'<a class="proof" href="{esc(c["emails"])}">Compare the two emails · PDF {ARROW}</a>'

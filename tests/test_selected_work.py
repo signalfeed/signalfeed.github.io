@@ -14,6 +14,22 @@ GALLERY = (WORK / "index.html").read_text()
 
 
 class SelectedWork(unittest.TestCase):
+    def test_side_b_shop_totals(self):
+        import sqlite3
+        page = unescape((WORK / 'side-b/index.html').read_text())
+        self.assertIn('/request.html?service=dashboard&work=side-b', page)
+        for artifact in ('side-b.pdf', 'side-b-sql.txt'):
+            self.assertIn(f'href="/work/media/{artifact}"', page)
+        query = (WORK / 'media/side-b-sql.txt').read_text()
+        with sqlite3.connect(':memory:') as conn:
+            self.assertEqual(conn.execute(query).fetchall(), [
+                ('OK', 'Search', 50, 3, 240, 120, 2.4),
+                ('OK', 'Social', 50, 2, 150, 150, 3.0)])
+            broken = query.replace("25 AS price", "24 AS price")
+            self.assertEqual(conn.execute(broken).fetchone()[0], 'CHECK RECEIPTS')
+        self.assertIn('id="sb-search">$2.40', page)
+        self.assertIn('id="sb-social">$3.00', page)
+
     def test_index_and_permanent_links(self):
         names = [c["id"] for c in CASES]
         self.assertEqual(len(names), len(set(names)))
