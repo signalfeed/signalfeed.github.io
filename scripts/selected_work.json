@@ -341,6 +341,30 @@
     "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
   },
   {
+    "id": "two-days-club",
+    "name": "Two Days Club",
+    "kind": "Fitness campaign",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "A bike ride on Tuesday. A swim on Thursday.",
+    "story": "Two Days Club is a fictional fitness pass. You pick two activities each week. I wanted someone scrolling past the ad to see how the pass works before they read a word of copy.",
+    "detail": "Four seconds in, the bike’s front wheel turns into the lens of a pair of swimming goggles. The tick beside each session stays in the same place. At the end, both bookings sit together on one screen.",
+    "image": "two-days-club.webp",
+    "alt": "A yellow bike against an orange sunset and a pair of goggles in a blue pool. Tuesday at 6 pm and Thursday at 7 pm.",
+    "topic": "motion",
+    "action": "See the matching feed post",
+    "target": "/work/media/two-days-club-pass.png",
+    "related": "which-ticket follow-the-light",
+    "film": "/work/media/two-days-club.mp4",
+    "poster": "two-days-club-poster.webp",
+    "frame": [
+      720,
+      1280
+    ],
+    "length": "12 seconds · Silent",
+    "description": "A bicycle wheel becomes a goggle lens in a 12-second vertical animation for a fictional fitness pass. See the matching feed post."
+  },
+  {
     "id": "follow-the-light",
     "name": "Follow the Light",
     "kind": "2D character animation",
