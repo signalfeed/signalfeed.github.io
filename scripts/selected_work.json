@@ -234,6 +234,27 @@
     "subtitles": "elevation-en.vtt"
   },
   {
+    "id": "nacre-court",
+    "name": "Nacre Court",
+    "kind": "Hotel identity & invitations",
+    "tags": "design",
+    "formats": "brand print",
+    "teaser": "A pearl in the logo becomes a setting sun.",
+    "story": "Every Friday at six, a fictional hotel opens its roof garden to guests. The invitation starts with a shell. Its pearl becomes the sun between two palms.",
+    "detail": "The feed post opens with the view. The story leads with the time. On the card by the room key, the detail that matters most is which lift to take to level 7.",
+    "image": "nacre-court.webp",
+    "share_image": "nacre-court-card.webp",
+    "share_alt": "A shell mark and a sunset through a terracotta arch introduce Nacre Court Garden Hotel.",
+    "alt": "A pearl inside a shell echoes the round sun over the pool at Nacre Court.",
+    "topic": "design",
+    "action": "See the identity and room card · PDF",
+    "target": "/work/media/nacre-court.pdf",
+    "related": "wrenfold sunday-squeeze",
+    "second": "nacre-court-pair.webp",
+    "caption": "The same roof garden invitation as a feed post and a vertical story. Guests need only their room key.",
+    "description": "A fictional hotel invites guests to its roof garden. See a shell mark become a sunset across a feed post, a story and a two-sided room card."
+  },
+  {
     "id": "fold",
     "name": "Fold",
     "kind": "Product catalogue & 3D illustration",
