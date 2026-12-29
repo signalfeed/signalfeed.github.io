@@ -1,0 +1,326 @@
+{
+  "en": {
+    "home": "SignalFeed.dev home",
+    "skip": "Skip to work",
+    "start": "Start a project",
+    "idea": "Have something else in mind?",
+    "more": "Tell us what you need. We’ll confirm the scope, price and delivery date in writing.",
+    "describe": "Describe your project",
+    "back": "All work",
+    "menu": "Film languages",
+    "note": "Fictional brief",
+    "transcript": "Read the film",
+    "credits": "Sources and credits",
+    "source": "The London Eye explains the numbers",
+    "source2": "More about the 32 boroughs",
+    "footage": "Licensed footage from Mixkit",
+    "clips": [
+      "London Eye",
+      "London streets",
+      "Thames pier",
+      "Tower Bridge at dusk"
+    ],
+    "credit": "SignalFeed created the edit, artwork, music, sound effects and text. This independent example has no affiliation with the London Eye.",
+    "quote": "Start with this example",
+    "cues": [
+      [
+        "00.000",
+        "03.970",
+        "[Light percussion and a lilting melody]\nIf there are only 32 capsules,"
+      ],
+      [
+        "04.050",
+        "07.420",
+        "how can you ride in capsule number 33?"
+      ],
+      [
+        "07.560",
+        "12.420",
+        "London. One capsule for each\nof the city’s 32 boroughs."
+      ],
+      [
+        "12.600",
+        "16.150",
+        "Count them.\n[32 quick clicks]"
+      ],
+      [
+        "16.300",
+        "18.980",
+        "Watch the numbers. 10, 11, 12…"
+      ],
+      [
+        "19.020",
+        "23.650",
+        "After 12…\n[The music fades to a few taps]"
+      ],
+      [
+        "23.820",
+        "26.430",
+        "Here comes 14!\n[The tune resumes]"
+      ],
+      [
+        "26.560",
+        "31.420",
+        "They skipped 13 for good luck."
+      ],
+      [
+        "31.600",
+        "34.990",
+        "1 to 12. That’s 12 capsules."
+      ],
+      [
+        "35.000",
+        "38.950",
+        "14 to 33. That’s 20 more.\nTotal capsules · 32"
+      ],
+      [
+        "39.060",
+        "41.930",
+        "Capsule 33 is real."
+      ],
+      [
+        "42.060",
+        "45.970",
+        "No number 13. 32 capsules.\n[Music ends]"
+      ]
+    ]
+  },
+  "es": {
+    "name": "Cabina 33",
+    "kind": "Video de viajes",
+    "description": "Un paseo de 46 segundos en el London Eye con ilustraciones, música original y textos adaptados al español, al inglés y al italiano.",
+    "teaser": "Si solo hay 32 cabinas, ¿cómo puedes subir a la número 33?",
+    "story": "Pasamos de un autobús rojo de dos pisos a una vista desde el Támesis. De pronto, el London Eye se convierte en un juego de contar cabinas.",
+    "detail": "Al llegar al 12, dejé una pausa en la música para que puedas adivinar qué número sigue. Monté el video, dibujé la rueda y adapté los textos y su composición a cada idioma.",
+    "length": "46 segundos · Música y texto en pantalla · 9:16",
+    "share_alt": "Una cabina del London Eye frente a un sol amarillo junto al título Cabina 33.",
+    "home": "Inicio de SignalFeed.dev (en inglés)",
+    "skip": "Ir al contenido",
+    "start": "Tu proyecto",
+    "idea": "¿Tienes otra idea?",
+    "more": "Cuéntanos qué necesitas. Te enviaremos por escrito el alcance del trabajo, el precio y la fecha de entrega.",
+    "describe": "Describir mi proyecto",
+    "back": "Portafolio (EN)",
+    "menu": "Idiomas del video",
+    "note": "Encargo ficticio",
+    "transcript": "Leer el contenido del video",
+    "credits": "Fuentes y créditos",
+    "source": "El London Eye explica la numeración (en inglés)",
+    "source2": "Los 32 distritos de Londres (en inglés)",
+    "footage": "Videos con licencia de Mixkit (en inglés)",
+    "clips": [
+      "London Eye",
+      "Calles de Londres",
+      "Muelle del Támesis",
+      "Tower Bridge al atardecer"
+    ],
+    "credit": "SignalFeed se encargó del montaje, las ilustraciones, la música, los efectos de sonido y los textos. Este proyecto independiente no está vinculado al London Eye.",
+    "quote": "Pedir un presupuesto",
+    "slug": "proyecto",
+    "cues": [
+      [
+        "00.000",
+        "03.970",
+        "[Percusión suave y una melodía alegre]\nSi solo hay 32 cabinas,"
+      ],
+      [
+        "04.050",
+        "07.420",
+        "¿cómo puedes subir a la cabina 33?"
+      ],
+      [
+        "07.560",
+        "12.420",
+        "Londres. Una cabina por cada uno\nde sus 32 distritos."
+      ],
+      [
+        "12.600",
+        "16.150",
+        "Cuéntalas.\n[32 clics rápidos]"
+      ],
+      [
+        "16.300",
+        "18.980",
+        "Fíjate en los números. 10, 11, 12…"
+      ],
+      [
+        "19.020",
+        "23.650",
+        "Después del 12…\n[Se oyen solo unos toques de percusión]"
+      ],
+      [
+        "23.820",
+        "26.430",
+        "¡Viene el 14!\n[Vuelve la melodía]"
+      ],
+      [
+        "26.560",
+        "31.420",
+        "Se saltaron el 13 por superstición."
+      ],
+      [
+        "31.600",
+        "34.990",
+        "Del 1 al 12. Son 12 cabinas."
+      ],
+      [
+        "35.000",
+        "38.950",
+        "Del 14 al 33. Son 20 más.\nTotal de cabinas · 32"
+      ],
+      [
+        "39.060",
+        "41.930",
+        "La cabina 33 sí existe."
+      ],
+      [
+        "42.060",
+        "45.970",
+        "La 13, no. 32 cabinas.\n[Termina la música]"
+      ]
+    ],
+    "form": {
+      "headline": "Cuéntanos tu idea",
+      "title": "Tu proyecto",
+      "intro": "Con unas líneas basta. Te responderemos en español por correo electrónico en un plazo de dos días hábiles.",
+      "return": "Volver a Cabina 33",
+      "label": "¿Qué te gustaría hacer?",
+      "hint": "Por ejemplo, un video vertical de 45 segundos con imágenes de nuestro viaje y textos en español.",
+      "notice": "Usa solo enlaces públicos. Evita incluir datos personales, médicos o confidenciales en el mensaje.",
+      "email": "Correo electrónico",
+      "web": "Sitio web",
+      "consent": "Acepto que SignalFeed guarde mi mensaje y mi correo electrónico para responder a mi consulta.",
+      "send": "Enviar consulta",
+      "fallback": "Si no ves el formulario, activa JavaScript y vuelve a cargar la página. Si ya recibiste un correo nuestro, también puedes responder directamente.",
+      "privacy": "Privacidad (en inglés)",
+      "missing": "Describe tu idea en unas palabras.",
+      "invalid": "Escribe una dirección de correo electrónico válida.",
+      "required": "Confirma tu consentimiento antes de enviar la consulta.",
+      "sending": "Enviando…",
+      "complete": "Recibimos tu consulta. Te responderemos por correo electrónico en español en un plazo de dos días hábiles.",
+      "error": "No pudimos confirmar el envío. Conserva una copia del mensaje. Si ya recibiste un correo nuestro, también puedes responder directamente.",
+      "subject": "Consulta en español",
+      "saved": "Se autorizó guardar la consulta y responder.",
+      "message": "Mensaje"
+    }
+  },
+  "it": {
+    "name": "Cabina 33",
+    "kind": "Video di viaggio",
+    "description": "Un giro di 46 secondi sul London Eye con illustrazioni, musica originale e testi in italiano, inglese e spagnolo.",
+    "teaser": "Se ci sono solo 32 cabine, come fai a salire sulla numero 33?",
+    "story": "Da un autobus rosso a due piani passiamo a una vista dal Tamigi. Poi il London Eye diventa un gioco. Riesci a contare tutte le cabine?",
+    "detail": "Quando compare il 12, la musica si ferma per un attimo. Hai il tempo di indovinare il numero successivo. Ho curato il montaggio, disegnato la ruota e adattato i testi e la grafica a ogni lingua.",
+    "length": "46 secondi · Musica e testi a schermo · 9:16",
+    "share_alt": "Una cabina del London Eye davanti a un sole giallo, accanto al titolo Cabina 33.",
+    "home": "Pagina iniziale di SignalFeed.dev (in inglese)",
+    "skip": "Vai al contenuto",
+    "start": "Il tuo progetto",
+    "idea": "Hai in mente un’altra idea?",
+    "more": "Raccontaci di cosa hai bisogno. Ti invieremo per iscritto la proposta, il prezzo e la data di consegna.",
+    "describe": "Descrivi il progetto",
+    "back": "Portfolio (EN)",
+    "menu": "Lingue del video",
+    "note": "Progetto dimostrativo",
+    "transcript": "Leggi il testo del video",
+    "credits": "Fonti e crediti",
+    "source": "La numerazione spiegata dal London Eye (in inglese)",
+    "source2": "I 32 distretti di Londra (in inglese)",
+    "footage": "Filmati su licenza di Mixkit (in inglese)",
+    "clips": [
+      "London Eye",
+      "Strade di Londra",
+      "Molo sul Tamigi",
+      "Tower Bridge al tramonto"
+    ],
+    "credit": "Montaggio, illustrazioni, musica, effetti sonori e testi di SignalFeed. Il progetto è indipendente e non è affiliato al London Eye.",
+    "quote": "Richiedi un preventivo",
+    "slug": "progetto",
+    "cues": [
+      [
+        "00.000",
+        "03.970",
+        "[Musica allegra, percussioni leggere]\nSe ci sono solo 32 cabine,"
+      ],
+      [
+        "04.050",
+        "07.420",
+        "come fai a salire sulla cabina numero 33?"
+      ],
+      [
+        "07.560",
+        "12.420",
+        "Londra. Una cabina per ciascuno\ndei suoi 32 distretti."
+      ],
+      [
+        "12.600",
+        "16.150",
+        "Contale.\n[32 scatti in rapida successione]"
+      ],
+      [
+        "16.300",
+        "18.980",
+        "Guarda i numeri. 10, 11, 12…"
+      ],
+      [
+        "19.020",
+        "23.650",
+        "Dopo il 12…\n[La musica si riduce a pochi tocchi]"
+      ],
+      [
+        "23.820",
+        "26.430",
+        "Arriva il 14!\n[Riprende la melodia]"
+      ],
+      [
+        "26.560",
+        "31.420",
+        "Hanno saltato il 13 per scaramanzia."
+      ],
+      [
+        "31.600",
+        "34.990",
+        "Da 1 a 12. Sono 12 cabine."
+      ],
+      [
+        "35.000",
+        "38.950",
+        "Da 14 a 33. Altre 20 cabine.\nTotale cabine · 32"
+      ],
+      [
+        "39.060",
+        "41.930",
+        "La cabina 33 esiste davvero."
+      ],
+      [
+        "42.060",
+        "45.970",
+        "La 13 no. 32 cabine.\n[La musica finisce]"
+      ]
+    ],
+    "form": {
+      "headline": "Parlaci della tua idea",
+      "title": "Il tuo progetto",
+      "intro": "Bastano poche righe. Ti risponderemo via email in italiano entro due giorni lavorativi.",
+      "return": "Torna a Cabina 33",
+      "label": "Che cosa vorresti realizzare?",
+      "hint": "Per esempio, un video verticale di 45 secondi con le riprese del nostro viaggio e testi in italiano.",
+      "notice": "Usa solo link pubblici. Non inserire dati personali, sanitari o riservati nel messaggio.",
+      "email": "Indirizzo email",
+      "web": "Sito web",
+      "consent": "Acconsento alla conservazione del messaggio e del mio indirizzo email da parte di SignalFeed per rispondere alla mia richiesta.",
+      "send": "Invia la richiesta",
+      "fallback": "Se il modulo non compare, attiva JavaScript e ricarica la pagina. Se hai già ricevuto una nostra email, puoi anche rispondere direttamente.",
+      "privacy": "Informativa sulla privacy (in inglese)",
+      "missing": "Descrivi la tua idea in poche parole.",
+      "invalid": "Inserisci un indirizzo email valido.",
+      "required": "Conferma il consenso prima di inviare la richiesta.",
+      "sending": "Invio in corso…",
+      "complete": "Abbiamo ricevuto la tua richiesta. Ti risponderemo via email in italiano entro due giorni lavorativi.",
+      "error": "Non è stato possibile confermare l’invio. Conserva una copia del messaggio. Se hai già ricevuto una nostra email, puoi anche rispondere direttamente.",
+      "subject": "Richiesta in italiano",
+      "saved": "Consenso alla conservazione della richiesta e alla risposta ricevuto.",
+      "message": "Messaggio"
+    }
+  }
+}

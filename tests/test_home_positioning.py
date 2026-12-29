@@ -149,6 +149,18 @@ class HomePositioningTest(unittest.TestCase):
             if page.parent.name == 'projet':
                 self.assertIn('id="projet" method="post"', content, page)
                 self.assertIn('Envoyer ma demande', content, page)
+            elif page.is_relative_to(ROOT / 'work/cabina-33/es') or page.is_relative_to(ROOT / 'work/cabina-33/it'):
+                lang = page.relative_to(ROOT / 'work/cabina-33').parts[0]
+                destination, cta = {'es': ('proyecto', 'Enviar consulta'), 'it': ('progetto', 'Invia la richiesta')}[lang]
+                self.assertIn(f'<html lang="{lang}"', content)
+                if page.parent.name == destination:
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="/work/cabina-33/{lang}/"', content)
+                    self.assertIn(cta, content)
+                else:
+                    self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
+                    self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
+                    self.assertIn(f'srclang="{lang}"', content)
             elif '<html lang="fr">' in content:
                 example = page.parent.parent.name if page.parent.name in ('menu','fr') else page.parent.name
                 self.assertIn(f'href="/work/projet/?work={example}"', content, page)

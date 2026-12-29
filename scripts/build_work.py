@@ -91,7 +91,7 @@ def start(c):
     params['work']=c['id']
     return '/request.html?'+esc(urlencode(params))
 
-def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bilingual=""):
+def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bilingual="", labels=None, languages=None):
     url=DOMAIN+path
     styles_version=hashlib.sha1((ROOT/'styles.css').read_bytes()).hexdigest()[:8]
     # Only the After Dark artwork uses the italic face.
@@ -106,6 +106,11 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
     fr = lang == 'fr'
     brief = french_brief(bilingual) if fr else BRIEF
     alternates = ''
+    if languages:
+        schema['inLanguage'] = lang
+        brief = labels['brief']
+        alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{link}">\n'
+                             for code, link in {**languages, 'x-default': languages['en']}.items())
     if bilingual:
         schema['inLanguage'] = lang
         default = DOMAIN+'/work/'+bilingual+'/'
@@ -156,18 +161,18 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
 {script}
 </head>
 <body class="showcase">
-<a class="skip" href="#main">{"Aller au contenu" if fr else "Skip to work"}</a>
+<a class="skip" href="#main">{esc(labels["skip"]) if labels else "Aller au contenu" if fr else "Skip to work"}</a>
 <header class="topline"><div class="wrap">
-<a class="sf-identity" href="/" aria-label="{"Accueil de SignalFeed.dev (en anglais)" if fr else "SignalFeed.dev home"}">{MARK}</a>
-<a class="project" href="{brief}">{"Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>
+<a class="sf-identity" href="/" aria-label="{esc(labels["home"]) if labels else "Accueil de SignalFeed.dev (en anglais)" if fr else "SignalFeed.dev home"}">{MARK}</a>
+<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>
 </div></header>
 <main class="wrap" tabindex="-1" id="main">
 {content}
 </main>
 <footer class="sendoff"><div class="wrap">
-<div><h2>{"Une autre idée en tête ?" if fr else "Have something else in mind?"}</h2>
-<p>{"Décrivez votre projet en français. Vous recevrez par écrit le détail de la prestation, son prix et la date de livraison." if fr else "Tell us what you need. We’ll confirm the scope, price and delivery date in writing."}</p></div>
-<a class="project" href="{brief}">{"Décrire mon projet" if fr else "Describe your project"} <span aria-hidden="true">→</span></a>
+<div><h2>{esc(labels["idea"]) if labels else "Une autre idée en tête ?" if fr else "Have something else in mind?"}</h2>
+<p>{esc(labels["more"]) if labels else "Décrivez votre projet en français. Vous recevrez par écrit le détail de la prestation, son prix et la date de livraison." if fr else "Tell us what you need. We’ll confirm the scope, price and delivery date in writing."}</p></div>
+<a class="project" href="{brief}">{esc(labels["describe"]) if labels else "Décrire mon projet" if fr else "Describe your project"} <span aria-hidden="true">→</span></a>
 </div></footer>
 </body>
 </html>
@@ -387,10 +392,15 @@ def case(c, lang='en'):
     return shell(path,n+' · '+c['kind'],c['description'],intro,img,alt,lang=lang,bilingual=k if k in localised else '')
 
 def build():
+    from scripts.cabina import build_captions, build_film
+    build_captions(OUT, save)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
-        if k in localised:
+        if k == 'cabina-33':
+            related = '\n'.join(card(cases[key]) for key in c['related'].split())
+            build_film(c, shell, OUT, save, start(c), version, related)
+        elif k in localised:
             for lang in ('en','fr'):
                 save(OUT/k/suffix_for(k,lang)/'index.html',case(c,lang))
         else:
@@ -401,7 +411,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [''] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')
