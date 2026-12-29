@@ -276,6 +276,32 @@
     "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
   },
   {
+    "id": "fanfold",
+    "name": "Fanfold",
+    "kind": "Poster design & animation",
+    "tags": "design",
+    "formats": "brand print motion",
+    "teaser": "Can you spot the first poster in the last frame?",
+    "story": "For the tenth anniversary of a fictional poster fair, I drew a poster for each year. The first stars a swallow. Keep an eye on its yellow sun.",
+    "detail": "As each sheet slips away, a strip of colour takes its place. On the tenth poster, the stack fans out to form the zero in 10. Look just past one o’clock for the swallow.",
+    "alt": "The first Fanfold poster shows a swallow flying over waves against a yellow sun. Beside it are the words “One poster a year.”",
+    "topic": "motion",
+    "related": "heron-song nacre-court",
+    "length": "11 seconds · Silent · 16:9",
+    "description": "An illustrated anniversary film for a fictional poster fair. Ten posters turn into a single number, from the first swallow to the tenth year’s smiling daisy.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "fanfold.webp",
+    "share_image": "fanfold-card.webp",
+    "share_alt": "A folded paper one and a ring of ten illustrated posters spell out 10 for the Fanfold poster fair.",
+    "film": "/work/media/fanfold.mp4",
+    "poster": "fanfold.webp",
+    "second": "fanfold-posters.webp",
+    "caption": "The ten editions in order. A swallow, orbit, flowers, fish, record, staircase, eye, ribbons, citrus and a smiling daisy."
+  },
+  {
     "id": "the-intern",
     "name": "The Intern",
     "kind": "Interview editing",
