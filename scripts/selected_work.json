@@ -296,6 +296,30 @@
     "description": "A four-page illustrated A5 journal with two prompts about one place, mirrored writing margins and a quiet story told by a cat and a bird."
   },
   {
+    "id": "light-bench",
+    "name": "The Light Bench",
+    "kind": "Science animation",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "Twice as far. Half the light?",
+    "story": "The sensor reads 100 lux at one meter. Slide it back another meter and the reading drops to 25. The lamp hasn’t changed. Its beam is now twice as wide and twice as high.",
+    "detail": "I divided the patch of light into four squares. Each one is the size of the original patch. This model uses a point source, with the sensor facing it directly and no other light in the room. The display rounds to the nearest lux.",
+    "image": "light-bench.webp",
+    "alt": "Four squares fill the screen two meters from the light. The meter reads 25 lux, down from 100 lux at one meter.",
+    "topic": "motion",
+    "action": "Open the portrait graphic",
+    "target": "/work/media/light-bench-portrait.png",
+    "related": "time-in-space kite-brook",
+    "film": "/work/media/light-bench.mp4",
+    "poster": "light-bench-poster.webp",
+    "frame": [
+      1920,
+      1080
+    ],
+    "length": "18 seconds · Silent",
+    "description": "Why does 100 lux become 25 when you double the distance? Watch an animated light meter and count the four squares on the screen."
+  },
+  {
     "id": "fold",
     "name": "Fold",
     "kind": "Product catalogue & 3D illustration",

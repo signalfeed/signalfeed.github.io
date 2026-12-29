@@ -122,6 +122,16 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('<track kind="captions" srclang="en"', page)
                 self.assertIn('src="/work/media/front-row.vtt"', page)
                 self.assertIn('topic=editing&work=front-row', unescape(page))
+            elif key == "light-bench/":
+                self.assertIn('Independent demonstration', page)
+                self.assertIn('100 lux at one meter', page)
+                self.assertIn('reading drops to 25', page)
+                self.assertIn('src="/work/media/light-bench.mp4"', page)
+                self.assertIn('poster="/work/media/light-bench-poster.webp"', page)
+                self.assertIn('href="/work/media/light-bench-portrait.png"', page)
+                self.assertIn('href="https://cie.co.at/eilv/912"', page)
+                self.assertIn('topic=motion&work=light-bench', unescape(page))
+                self.assertEqual((WORK / 'media/light-bench.mp4').read_bytes()[4:8], b'ftyp')
             elif key == "time-in-space/":
                 self.assertIn("Independent study of public records", page)
                 self.assertNotIn("Fictional example", page)
