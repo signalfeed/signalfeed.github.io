@@ -67,6 +67,17 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("topic=editing&work=the-intern", unescape(page))
                 self.assertIn('<summary>Read the transcript</summary>', page)
                 self.assertIn('href="/work/media/the-intern.vtt" download', page)
+                self.assertEqual(page.count('<video '), 2)
+                self.assertIn('href="#portrait"', page)
+                self.assertIn('id="portrait"', page)
+                self.assertIn('id="film-credits"', page)
+                self.assertIn('src="/work/media/intern-reel.mp4"', page)
+                self.assertIn('poster="/work/media/intern-reel.webp"', page)
+                self.assertIn('href="/work/media/intern-reel.vtt" download', page)
+                self.assertIn('src="/work/the-intern/players.js"', page)
+                self.assertEqual((WORK / "media/intern-reel.webp").read_bytes()[8:12], b"WEBP")
+                self.assertTrue((WORK / "media/intern-reel.vtt").read_text().startswith("WEBVTT"))
+                self.assertEqual((WORK / "media/intern-reel.mp4").read_bytes()[4:8], b"ftyp")
                 self.assertIn('#cinestudy #framelinestv', page)
                 self.assertIn("© Copyright Sonnyboo™ All Rights Reserved ®", page)
                 self.assertIn("https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/", page)
@@ -281,9 +292,17 @@ class SelectedWork(unittest.TestCase):
         for case in films:
             page = (WORK / case["id"] / "index.html").read_text()
             width, height = case["frame"]
-            self.assertEqual(page.count("<video "), 1)
-            self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', page)
-            self.assertEqual('class="player tall"' in page, height > width)
+            primary, _, extra = page.partition('id="portrait"')
+            self.assertEqual(primary.count("<video "), 1)
+            self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', primary)
+            self.assertEqual('class="player tall"' in primary, height > width)
+            if case['id'] == 'the-intern':
+                self.assertEqual(extra.count("<video "), 1)
+                self.assertIn('class="player tall"', extra)
+                self.assertIn('width="720" height="1280" src="/work/media/intern-reel.mp4"', extra)
+                self.assertIn('controls playsinline preload="none"', extra)
+            else:
+                self.assertNotIn("<video ", extra)
             self.assertIn('controls playsinline preload="none"', page)
             self.assertIn('aria-describedby="story detail"', page)
             if case['id'] in ('entracte','demi-jour'):

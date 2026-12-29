@@ -327,7 +327,7 @@ def case(c, lang='en'):
 <p><strong>On screen</strong><br>Same take. Shorter cut.</p>
 <p><strong>Alex</strong><br>I was at college and things were going well, but it didn’t look like I was gonna get into grad school, so… decided, you know, go for an internship and landed one up here in Ohio.</p>
 <p><a href="/work/media/the-intern.vtt" download>Download English captions (VTT)</a></p></details>
-<details class="figures"><summary>Film credits and footage</summary>
+<details class="figures" id="film-credits"><summary>Film credits and footage</summary>
 <p>This independent edit uses an improvised scene from <a href="https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/">Cinestudy’s mockumentary challenge</a>. I edited the interview, mixed the dialogue and made the titles, illustrations and captions.</p>
 <p>Starring Alex Newman and Peter John Ross<br>Directed by Peter John Ross<br>Written by Alex Newman &amp; Peter John Ross<br>Produced by John Fromes<br>Cinematography by Scott Spears<br>Visual Effects by Joanne Fromes<br>Edited by SignalFeed</p>
 <p>Special Thanks to SMALLRIG<br><a href="https://www.facebook.com/groups/SmallRigStudentSupportSociety">Join their student society</a></p>
@@ -373,6 +373,24 @@ def case(c, lang='en'):
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
+    if k == 'the-intern':
+        proof = '<a class="proof" href="#portrait">Watch the 11-second vertical cut <span aria-hidden="true">↓</span></a>' + proof
+        play = '''<section class="study related" id="portrait" aria-labelledby="reel-title">
+<div class="summary">
+<p class="tag">The Intern · Vertical cut</p>
+<div class="next"><h2 id="reel-title">What’s Plan B?</h2></div></div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="720" height="1280" src="/work/media/intern-reel.mp4" poster="/work/media/intern-reel.webp" aria-label="What’s Plan B? The Intern, 11-second vertical cut with English captions."></video>
+</div><p class="duration">11 seconds · English dialogue and captions · 9:16</p></div>
+<div class="response">
+<p>In the longer film, the interviewer gets the first word. Here, Alex does. I cut straight to his answer and put the question on screen.</p>
+<p>I tightened the frame just as he looks down. The caption stays below his face so you can catch the glance even with the sound off.</p>
+<p><a class="proof" href="#main">Watch the full interview edit <span aria-hidden="true">↑</span></a></p>
+<p><a class="proof" href="/work/media/intern-reel.vtt" download>Download English captions (VTT)</a></p>
+<p><a class="proof" href="#film-credits">Credits for both cuts <span aria-hidden="true">↑</span></a></p>
+</div></section>
+<script src="/work/the-intern/players.js" defer></script>
+'''
     if k=='lantern-quay':
         if not fr:
             proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof
