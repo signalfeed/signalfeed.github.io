@@ -18,6 +18,7 @@ window.sfWork = Object.freeze({
   "out-for-coffee": "Out for coffee · Travel film editing",
   "front-row": "Front Row · Film editing",
   "one-good-turn": "One Good Turn · Character design & storyboarding",
+  "curva-do-farol": "Curva do Farol · Board game design & illustration",
   "graphic-stories": "Photo Finish & The Last Reel · Comics & cover illustration",
   "pearfold": "Pearfold · Pricing & brand strategy",
   "two-spoons": "Two Spoons · Character design & storyboarding",
