@@ -60,6 +60,22 @@ class SelectedWork(unittest.TestCase):
                 for asset in ('the-other-rush.webp', 'the-other-rush-poster.webp'):
                     self.assertIn(f'src="/work/media/{asset}"', page)
                     self.assertEqual((WORK / 'media' / asset).read_bytes()[8:12], b'WEBP')
+            elif key == "elevation/":
+                fr = (WORK / key / "fr/index.html").read_text()
+                self.assertIn("Independent edit", page)
+                self.assertIn("Montage indépendant", fr)
+                self.assertIn("topic=editing&work=elevation", unescape(page))
+                self.assertIn('href="/work/projet/?work=elevation"', fr)
+                self.assertIn('href="/work/heron-song/fr/"', fr)
+                self.assertIn('href="/work/entracte/"', fr)
+                self.assertIn('src="/work/media/elevation-en.vtt" default', page)
+                self.assertNotIn('elevation-en.vtt', fr)
+                self.assertNotRegex(fr, r'Fictional example|Independent edit|Start with|English subtitles|Related work|All work')
+                for view in (page,fr):
+                    self.assertEqual(view.count('href="https://mixkit.co/free-stock-video/'), 4)
+                    self.assertIn("Linda Olsen Fitak", view)
+                    self.assertIn('src="/work/media/elevation.mp4"', view)
+                    self.assertIn('src="/work/media/elevation-fr.vtt"', view)
             elif key == "first-light/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional balloon festival", page)

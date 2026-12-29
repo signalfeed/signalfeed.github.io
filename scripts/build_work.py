@@ -70,7 +70,7 @@ def validate():
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
         assert bool(c.get('share_image')) == bool(c.get('share_alt','').strip())
-        for key in ('image','share_image','second','poster','captions','target','other','emails','film','alternate','alternate_poster'):
+        for key in ('image','share_image','second','poster','captions','subtitles','target','other','emails','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -233,7 +233,11 @@ def case(c, lang='en'):
         tall=height>width
         loop=' loop' if c.get('loop') else ''
         track = ''
-        if c.get('captions'):
+        if k == 'elevation':
+            track = f'<track kind="captions" srclang="fr" label="Français" src="{esc(asset(c["captions"]))}">'
+            if not fr:
+                track += f'<track kind="subtitles" srclang="en" label="English" src="{esc(asset(c["subtitles"]))}" default>'
+        elif c.get('captions'):
             track = f'<track kind="captions" srclang="en" label="English" src="{esc(asset(c["captions"]))}">'
         preview=f'''<div class="player{' tall' if tall else ''}">
 <video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"{loop}>{track}</video>
@@ -275,6 +279,25 @@ def case(c, lang='en'):
 <tr><th scope="row">Total</th><td>$9,200</td><td>$9,525</td></tr></tbody></table>
 <p>Ten tables seat 80. The 81st guest adds one dinner and one table, including flowers and linen. Moving a few place cards gives Ben company without changing the bill.</p></details>
 <a class="proof" href="/work/media/table-eleven-poster.webp">View the thumbnail {ARROW}</a>'''
+    if k == 'elevation':
+        label = 'Montage indépendant' if fr else 'Independent edit'
+        credits = 'Voix, images et musique' if fr else 'Reading, footage and music'
+        reading = 'Lecture de Linda Olsen Fitak pour LibriVox' if fr else 'Read by Linda Olsen Fitak for LibriVox'
+        source = 'Extrait du poème « Élévation » de Charles Baudelaire.' if fr else 'An excerpt from “Élévation” by Charles Baudelaire.'
+        footage = 'Plans sous licence de Mixkit' if fr else 'Licensed footage from Mixkit'
+        credit = ('Montage, animation, illustrations et musique originale de SignalFeed.' if fr
+                  else 'Editing, animation, illustration, English subtitles and original music by SignalFeed.')
+        shots = [
+            ('hot-air-balloon-flying-over-the-fields-4051', 'Vue aérienne', 'Above the fields'),
+            ('multicolored-hot-air-balloon-is-seen-from-below-4055', 'Ballon multicolore', 'Rainbow balloon'),
+            ('orange-hot-air-balloon-flying-4056', 'Ballon orange', 'Orange balloon'),
+            ('bottom-view-of-a-hot-air-balloon-4050', 'Intérieur de l’enveloppe', 'Inside the canopy'),
+        ]
+        links = ' · '.join(f'<a href="https://mixkit.co/free-stock-video/{slug}/" target="_blank" rel="noopener noreferrer">{title_fr if fr else title_en}</a>' for slug,title_fr,title_en in shots)
+        proof = f'''<details class="figures"><summary>{credits}</summary>
+<p>{source} <a href="https://librivox.org/les-fleurs-du-mal-by-charles-baudelaire/" target="_blank" rel="noopener noreferrer">{reading}</a> {'(piste 03, site en anglais)' if fr else '(track 03)'}.</p>
+<p>{footage}{' (site en anglais)' if fr else ''}.</p>
+<p>{links}</p><p>{credit}</p></details>'''
     if k == 'first-light':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>

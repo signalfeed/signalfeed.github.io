@@ -188,6 +188,32 @@
     "other": "/work/harbour-spark/"
   },
   {
+    "id": "elevation",
+    "name": "Élévation",
+    "kind": "Vertical film",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "How high can four lines of poetry take you?",
+    "story": "First you look down on a balloon crossing a field. Three seconds later, you’re looking up into a canopy of colour. By the time you hear the words for “starry spheres,” the balloons are already drifting among the stars.",
+    "detail": "I cut four shots to a French reading, then drew the last stretch of the flight. The captions turn gold as the words land. English subtitles are available in the player.",
+    "alt": "Three illustrated hot air balloons climb into a violet sky beside the title Élévation.",
+    "topic": "editing",
+    "related": "first-light heron-song",
+    "length": "18.5 seconds · French narration · 9:16",
+    "description": "Four lines of Baudelaire in a vertical film with French narration, animated captions, an illustrated night sky and an original score.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "elevation.webp",
+    "share_image": "elevation-card.webp",
+    "share_alt": "A red and gold striped balloon rises above rolling hills and two smaller balloons beside the title Élévation.",
+    "film": "/work/media/elevation.mp4",
+    "poster": "elevation-poster.webp",
+    "captions": "elevation-fr.vtt",
+    "subtitles": "elevation-en.vtt"
+  },
+  {
     "id": "milwaukee-sunset",
     "name": "Milwaukee at five",
     "kind": "Local data & animation",

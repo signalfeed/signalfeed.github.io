@@ -8,6 +8,7 @@ window.sfWork = Object.freeze({
   "energy-scenarios": "Powering data centers · Energy research",
   "inventory-plan": "Three days late · Inventory planning",
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
+  "elevation": "Élévation · Vertical film",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
   "the-other-rush": "The Other Rush · Film poster & pitch deck",
