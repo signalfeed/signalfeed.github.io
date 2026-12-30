@@ -1,8 +1,9 @@
-"""Lock the owner-approved home hero, pre-flight audience line and result standard.
+"""Check the homepage introduction, pre-flight audience line and result standard.
 
 The homepage leads with analysis, design, websites and custom tools. Public-link
 restrictions still apply to intake and document work.
 """
+import html
 import re
 import unittest
 from pathlib import Path
@@ -12,8 +13,11 @@ HOME = (ROOT / "index.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
-OPENING = "We handle the numbers. You discover important insights."
-SUBHEAD = "Let's tell your story. Our research and analysis guide pricing and planning. We design reports, presentations and posters. We build websites, dashboards and tools, create animations and edit films."
+INTRO = [
+    ("Research & analysis", "to guide decisions."),
+    ("Websites & tools", "to simplify your work."),
+    ("Design & film", "to tell your story."),
+]
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
@@ -37,22 +41,22 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn("<em>", h1)
         self.assertNotIn("messy", h1.lower())
 
-    def test_opening_line_leads_the_lede_in_bold_without_a_highlight(self):
+    def test_short_intro_connects_each_field_to_a_benefit(self):
         lede = re.search(r'<p class="lede">(.*?)</p>', HOME, re.S).group(1)
-        opening = re.match(r"<strong>(.*?)</strong>", lede)
-        self.assertIsNotNone(opening)
-        self.assertEqual(opening.group(1), OPENING)
-        story = (ROOT / 'shop-story.css').read_text()
-        self.assertIn('#top .hero-copy .lede {animation:none;max-width:28.8em}', story)
-        self.assertIn('barlow-condensed-bold.woff2', story)
-        self.assertTrue((ROOT / 'assets/fonts/barlow-condensed-bold.woff2').read_bytes().startswith(b'wOF2'))
-        self.assertIn('SIL OPEN FONT LICENSE', (ROOT / 'assets/fonts/barlow-condensed-OFL.txt').read_text())
-        self.assertNotIn('white-space:nowrap', story.split('#signal-demo', 1)[0])
+        lines = re.findall(r"<span><b>(.*?)</b> (.*?)</span>", html.unescape(lede))
+        self.assertEqual(lines, INTRO)
+        self.assertEqual(plain(html.unescape(lede)), " ".join(f"{a} {b}" for a, b in INTRO))
+        self.assertLessEqual(len(plain(lede).split()), 20)
+        self.assertNotRegex(plain(lede), r"(?i)\bwe\b")
         self.assertNotIn('class="mark"', lede)
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
-        self.assertTrue(plain(lede).startswith(f"{OPENING} {SUBHEAD}"))
-        self.assertIn(SUBHEAD, HOME)
-        self.assertLessEqual(len(plain(lede).split()), 37)
+        self.assertNotIn('barlow-condensed-bold.woff2', HOME)
+        self.assertNotIn('white-space:nowrap', (ROOT / 'shop-story.css').read_text().split('#signal-demo', 1)[0])
+        self.assertIn('reports, posters and graphics', HOME.split('id="services"', 1)[1])
+
+    def test_condensed_font_keeps_its_license(self):
+        self.assertTrue((ROOT / 'assets/fonts/barlow-condensed-bold.woff2').read_bytes().startswith(b'wOF2'))
+        self.assertIn('SIL OPEN FONT LICENSE', (ROOT / 'assets/fonts/barlow-condensed-OFL.txt').read_text())
 
     def test_living_home_has_pauses_and_real_static_fallbacks(self):
         # A poster and ordinary links keep both cases usable without JS.
@@ -314,7 +318,13 @@ class HomePositioningTest(unittest.TestCase):
         for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'role="status"', 'href="request.html?mode=services">Choose services']:
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
-        self.assertIn('.hero-cta .btn-ghost{background:#fff;', HOME)
+        self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', hero.split('class="hero-stage"', 1)[0]),
+                         ['request.html', 'request.html?mode=services'])
+        self.assertIn('<section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">', hero)
+        self.assertNotIn('<details class="shop"', hero)
+        self.assertIn('data-theatre', hero)
+        self.assertIn('data-play', hero)
+        self.assertIn('href="#work-in-motion"', HOME)
         self.assertNotIn('Build a basket',HOME)
         self.assertNotIn('id="feature-story"',(ROOT/'request.html').read_text())
 
@@ -329,7 +339,7 @@ class HomePositioningTest(unittest.TestCase):
     def test_no_share_card_carries_the_messy_headline(self):
         cards = sorted((ROOT / "assets/og").glob("*.svg"))
         self.assertTrue(cards, "no og card sources found")
-        hits = [c.name for c in cards if OPENING.lower() in c.read_text(encoding="utf-8").lower()]
+        hits = [c.name for c in cards if "we handle the numbers. you discover important insights." in c.read_text(encoding="utf-8").lower()]
         self.assertEqual(hits, [], "og card source still headlines the messy line: " + ", ".join(hits))
 
     def test_result_standard_on_home_and_preflight(self):

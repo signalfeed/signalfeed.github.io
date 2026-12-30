@@ -82,9 +82,9 @@
 }
 #signal-demo .shop-foot a {color:#baf4e6;text-decoration:none;font-weight:570}
 #signal-demo .shop-foot a:is(:hover,:focus-visible){color:white;text-decoration:underline}
-#top .motion-rate {text-decoration:none;color:#155f60}
-#top .motion-rate::after {content:'↓';margin-left:2px}
-#top .motion-rate:is(:hover,:focus-visible) {color:var(--ink);text-decoration:underline}
+#request .motion-rate {display:inline-flex;align-items:center;gap:.52rem;min-height:44px;color:#a9f1de;font:600 .93rem/1.35 var(--sans);text-decoration:none;margin-top:.5em}
+#request .motion-rate::after {content:'↓'}
+#request .motion-rate:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:.24em}
 @media(min-width:761px) and (max-width:990px) {#request>.wrap{gap:32px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}#request li a small{display:block;margin:2px 0 0}}
 @media(max-width:760px){
   #request>.wrap {grid-template-columns:1fr;gap:32px}

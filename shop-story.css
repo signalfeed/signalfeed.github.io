@@ -1,24 +1,37 @@
-/* The picture and the controls are a single shop display. */
+/* Homepage introduction and interactive sales story. */
 #top .hero-copy h1 {font-style:normal;color:#0a242d;line-height:1.02;letter-spacing:-.046em;animation:none}
-#top .hero-copy .lede {animation:none;max-width:28.8em}
-/* Use the compact cut only in narrow columns. Keep wrapping available at larger text sizes. */
-@font-face {
-  font-family:"Barlow Condensed";
-  src:url("/assets/fonts/barlow-condensed-bold.woff2") format("woff2");
-  font-style:normal;
-  font-weight:700;
-  font-display:swap;
+#top .hero-copy .lede {
+  animation:none;
+  max-width:100%;
+  margin:1.4em 0 1.5em;
+  font-size:clamp(1rem,1.52vw,1.34rem);
+  line-height:1.54;
+  letter-spacing:-.012em;
 }
-@media (max-width:492px), (min-width:821px) and (max-width:999px) {
-  #top .hero-copy .lede strong {
-    font-family:"Barlow Condensed","Arial Narrow",var(--sans);
-    font-size:clamp(.875rem,calc(5vw - .125rem),1.125rem);
-    letter-spacing:-.015em;
-  }
+#top .hero-copy .lede span {display:block}
+#top .hero-copy .lede b {color:#102c34;font-weight:600;letter-spacing:-.02em}
+#top .hero-cta .btn-ghost {border-color:transparent;background:none;color:#155f60}
+#top .hero-cta .btn-ghost span {font-size:.88em}
+#top .hero-cta .btn-ghost:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.2em}
+#top .hero-file-note {font-size:.9rem;line-height:1.45;margin:1em 0 0}
+@media(max-width:820px) {
+  #top .hero-copy .lede {margin:1em 0 1.25em;font-size:clamp(1rem,4.1vw,1.25rem)}
+  #top .hero-file-note {font-size:.825rem;margin:.75em 0 .65em}
+  #top .hero-cta .btn-ghost {justify-content:flex-start;padding-left:1.1em}
 }
-#top .motion-rate {display:inline-flex;align-items:center;gap:.52rem;min-height:44px;color:#12615d;font:600 .93rem/1.35 var(--sans);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;margin-top:14px}
-#top .motion-rate svg {flex:none}
-#top .motion-rate:hover {color:#782416}
+/* Keep the two-line headline and the benefits readable at browser zoom. */
+@media(min-width:821px) and (max-width:1000px) {
+  .sf-landing .hero h1 {font-size:clamp(2.7rem,4.85vw,3rem)}
+}
+@media(max-width:450px) {
+  .sf-landing .hero h1 {font-size:clamp(2rem,10.6vw,2.7rem)}
+  #top .hero-copy .lede {font-size:1rem}
+}
+@media(max-width:365px) {
+  .sf-landing .hero h1 {font-size:2.1rem}
+  #top .hero-cta .btn-ghost {padding-left:.6em}
+  #top .hero-copy .lede {font-size:.94rem}
+}
 #animation {scroll-margin-top:100px}
 #signal-demo {--deep:#071c2c;--jade:#7cebd5;--orange:#ffb390;background:var(--deep);box-shadow:0 18px 35px -14px #061d3266,0 1px 4px #071d322b}
 #signal-demo :is(button,summary,select) {touch-action:manipulation}
@@ -97,9 +110,6 @@
   .shop [data-detail] {font-size:.74rem}
   .shop .theatre {min-height:213px}
   #signal-demo .shop-foot {gap:0 6px}
-}
-@media(max-width:820px){
-  #top .motion-rate {font-size:.86rem;margin-top:2px}
 }
 @media(forced-colors:active){
   .shop [data-beats] button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
