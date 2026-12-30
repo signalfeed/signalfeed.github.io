@@ -71,7 +71,7 @@ def validate():
         assert len(set(related))==len(related)==2 and k not in related
         assert all(r in cases and not cases[r].get('archive') for r in related)
         assert bool(c.get('share_image')) == bool(c.get('share_alt','').strip())
-        for key in ('image','share_image','second','poster','captions','subtitles','target','other','emails','film','alternate','alternate_poster'):
+        for key in ('image','display_image','share_image','second','poster','captions','subtitles','target','other','emails','film','alternate','alternate_poster'):
             if key not in c: continue
             u=urlsplit(asset(c[key]))
             assert not u.scheme and not u.netloc and '..' not in u.path
@@ -187,6 +187,10 @@ def shot(c, eager=False, detail=False):
     mode='eager' if eager else 'lazy'
     alt=esc(c['alt']) if detail else ''
     main=f'<img src="{asset(c["image"])}" alt="{alt}" loading="{mode}" decoding="async">'
+    if detail and c.get('display_size'):
+        width,height=c['display_size']
+        src=asset(c.get('display_image',c['image']))
+        return f'<img src="{src}" width="{width}" height="{height}" alt="{alt}" loading="{mode}" decoding="async">'
     if detail and k=='woodway':
         main=f'<img src="{esc(c["target"])}" alt="{esc(c["caption"])}" loading="eager" decoding="async">'
     if k in ('narrows','kitewake'):
@@ -389,6 +393,18 @@ def case(c, lang='en'):
 <p>The published averages for everyone differ by 0.02 hours. Multiply by 3,600 to get 72 seconds. The survey rounds hours to two decimal places, so the gap is approximate.</p>
 <p>Only the main activity counts. These are estimates from different people. The figures cannot tell us why fewer people took part.</p>
 <p><a href="https://www.bls.gov/news.release/archives/atus_06252026.pdf#page=11">US Bureau of Labor Statistics · 2025 American Time Use Survey · Table 2 (PDF)</a></p></details>'''
+    if k == 'night-porter':
+        proof += '''<details class="figures"><summary>Read a description of the panels</summary>
+<p><strong>1.</strong> A light burns above an empty bench at a forest station. The rails vanish into fog.</p>
+<p><strong>2.</strong> Close up, a pale tip lifts the wire handle clear of the iron hook.</p>
+<p><strong>3.</strong> A white stag walks along the tracks. The lantern swings from an antler. The station behind it is dark.</p></details>'''
+    if k == 'four-or-all':
+        label = 'Independent study of public data'
+        proof += '''<details class="figures"><summary>Check the figure and its source</summary>
+<p>HubSpot reported average subscription revenue per customer of $11,578 in the third quarter of 2025 and $12,038 in the same quarter of 2026. The difference is $460, up 3.97%.</p>
+<p>The company attributed the rise mainly to greater adoption of Professional and Enterprise subscriptions. Growth in lower-priced Starter subscriptions offset some of the increase.</p>
+<p>Both groups of 100 are fictional. Only the $460 difference comes from the filing. The examples cannot tell us how many customers actually upgraded.</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm">HubSpot quarterly filing · September 30, 2026 · Search for “Average Subscription Revenue per Customer”</a></p></details>'''
     if k == 'follow-the-light':
         label = 'Independent reel'
     if k == 'light-bench':

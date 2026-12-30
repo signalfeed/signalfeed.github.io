@@ -373,6 +373,28 @@
     "description": "A clock sets behind the hills. See a fictional poetry cover in color and the same crossing illustrated in black ink for the page inside."
   },
   {
+    "id": "night-porter",
+    "name": "The night porter",
+    "kind": "Comic illustration",
+    "topic": "design",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "Who takes the last light home?",
+    "story": "The last train has gone. The bench is empty. Someone has come for the lantern.",
+    "detail": "In this three-panel story, I wanted the reader to spot the curve of the antler before seeing the animal. The light leaves a trail from the wet boards to the white stag’s chest.",
+    "image": "night-porter.webp",
+    "display_image": "night-porter-page.webp",
+    "display_size": [
+      1024,
+      1536
+    ],
+    "alt": "A lantern lights a station in the woods. An antler slips through the handle. A white stag carries the lantern into the mist.",
+    "action": "Open the full page · PDF",
+    "target": "/work/media/night-porter.pdf",
+    "related": "lost-hours one-good-turn",
+    "description": "A railway station in the mist, a lantern and a late visitor. Read an original fantasy comic told in three panels without a word."
+  },
+  {
     "id": "fold",
     "name": "Fold",
     "kind": "Product catalogue & 3D illustration",
@@ -934,6 +956,31 @@
     "second": "extra-time-brief.webp",
     "caption": "The chart compares weekday participation of 25.1% with 19.3% on weekends and holidays. It suggests asking first-time club members which session lengths suit them.",
     "description": "How can half an hour turn into 72 seconds? An illustrated survey brief and an editable workbook show how the answer changes when you count everyone."
+  },
+  {
+    "id": "four-or-all",
+    "name": "Who paid more?",
+    "kind": "Pricing analysis",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "The average rose $460. Did everyone pay more?",
+    "story": "Picture 100 customers. Raise every bill by $460 and the average goes up $460. Leave prices alone and let four customers upgrade for $11,500 more each. You get the same result.",
+    "detail": "I built those two examples after reading a subscription company’s quarterly filing. Before recommending a price change, I’d want to see what customers who stayed on the same plan paid. The workbook lets you change the size of the group and the number of upgrades.",
+    "image": "four-or-all.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "Two grids of 100 dots. All 100 customers pay more in the first grid. In the second, just four do. Each group averages $460 more.",
+    "action": "Read the pricing brief · PDF",
+    "target": "/work/media/four-or-all.pdf",
+    "related": "ten-minute-gap missing-400",
+    "extra": "Change the assumptions · XLSX",
+    "other": "/work/media/four-or-all.xlsx",
+    "second": "four-or-all-brief.webp",
+    "caption": "The two fictional examples each add $46,000 across 100 accounts. The brief distinguishes the published change in average revenue from a change in prices.",
+    "description": "How can four upgrades look like a price increase for every customer? A one-page pricing brief and editable workbook explore a $460 change in average revenue."
   },
   {
     "id": "kite-brook",

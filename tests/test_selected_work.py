@@ -183,6 +183,18 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("25.1%", page)
                 self.assertIn("19.3%", page)
                 self.assertIn("72 seconds", page)
+            elif key == "night-porter/":
+                self.assertIn("Fictional example", page)
+                self.assertIn('src="/work/media/night-porter-page.webp" width="1024" height="1536"', page)
+                self.assertIn('href="/work/media/night-porter.pdf"', page)
+                self.assertIn('topic=design&work=night-porter', unescape(page))
+            elif key == "four-or-all/":
+                self.assertIn("Independent study of public data", page)
+                self.assertIn("Both groups of 100 are fictional", page)
+                self.assertIn('href="https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm"', page)
+                self.assertIn('href="/work/media/four-or-all.pdf"', page)
+                self.assertIn('href="/work/media/four-or-all.xlsx"', page)
+                self.assertIn('topic=analysis&work=four-or-all', unescape(page))
             elif key == "lost-hours/":
                 self.assertIn("Fictional example", page)
                 self.assertIn("The return fare", page)
