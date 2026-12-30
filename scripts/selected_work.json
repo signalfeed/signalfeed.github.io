@@ -440,6 +440,32 @@
     "description": "A bicycle wheel becomes a goggle lens in a 12-second vertical animation for a fictional fitness pass. See the matching feed post."
   },
   {
+    "id": "quarter-turn",
+    "name": "A quarter turn",
+    "kind": "3D product animation",
+    "tags": "design",
+    "formats": "motion",
+    "topic": "motion",
+    "teaser": "How much time does a 90-degree turn buy you?",
+    "story": "The first shot follows the grooves around the dial. Then the camera moves overhead and the pointer turns from 00 to 15.",
+    "detail": "From the side, the pointer can look a minute off. From above, it stops right on 15. For the finish comparison below, I kept the lighting fixed and set all three timers to zero.",
+    "image": "quarter-turn-poster.webp",
+    "alt": "An orange dial on a navy timer with a rounded ivory case.",
+    "action": "Compare the three finishes",
+    "target": "/work/media/quarter-turn-finishes.webp",
+    "related": "bellwing-48 follow-the-light",
+    "film": "/work/media/quarter-turn.mp4",
+    "poster": "quarter-turn-poster.webp",
+    "frame": [
+      1920,
+      1080
+    ],
+    "length": "9 seconds · Silent",
+    "second": "quarter-turn-finishes.webp",
+    "caption": "The same model with an orange, turquoise and silver dial. All three point to 00.",
+    "description": "A quarter turn sets a fictional timer for 15 minutes. Watch the nine-second 3D animation and compare three finishes under the same light."
+  },
+  {
     "id": "follow-the-light",
     "name": "Follow the Light",
     "kind": "2D character animation",

@@ -155,6 +155,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/media/two-days-club-pass.png"', page)
                 self.assertIn('topic=motion&work=two-days-club', unescape(page))
                 self.assertEqual((WORK / 'media/two-days-club.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "quarter-turn/":
+                self.assertIn('Fictional example', page)
+                self.assertIn('src="/work/media/quarter-turn.mp4"', page)
+                self.assertIn('poster="/work/media/quarter-turn-poster.webp"', page)
+                self.assertIn('topic=motion&work=quarter-turn', unescape(page))
+                self.assertIn('href="/work/media/quarter-turn-finishes.webp"', page)
+                for lang in ('es', 'de'):
+                    self.assertIn(f'href="/work/quarter-turn/{lang}/"', page)
             elif key == "follow-the-light/":
                 self.assertIn('Independent reel', page)
                 self.assertIn('src="/work/media/follow-the-light.mp4"', page)

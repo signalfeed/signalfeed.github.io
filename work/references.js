@@ -20,6 +20,7 @@ window.sfWork = Object.freeze({
   "night-porter": "The night porter · Comic illustration",
   "fold": "Fold · Product catalogue & 3D illustration",
   "two-days-club": "Two Days Club · Fitness campaign",
+  "quarter-turn": "A quarter turn · 3D product animation",
   "follow-the-light": "Follow the Light · 2D character animation",
   "fanfold": "Fanfold · Poster design & animation",
   "pocket-post": "Pocket Post · 3D character animation",

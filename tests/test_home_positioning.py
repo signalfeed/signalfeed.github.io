@@ -153,6 +153,24 @@ class HomePositioningTest(unittest.TestCase):
             if page.parent.name == 'projet':
                 self.assertIn('id="projet" method="post"', content, page)
                 self.assertIn('Envoyer ma demande', content, page)
+            elif any(page.is_relative_to(ROOT / 'work/quarter-turn' / code) for code in ('es', 'de')):
+                code = page.relative_to(ROOT / 'work/quarter-turn').parts[0]
+                slug, sample, cta = {
+                    'es': ('proyecto', 'Un cuarto de vuelta', 'Enviar consulta'),
+                    'de': ('projekt', 'Eine Vierteldrehung', 'Anfrage senden'),
+                }[code]
+                self.assertIn(f'<html lang="{code}"', content)
+                if page.parent.name == slug:
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="/work/quarter-turn/{code}/"', content)
+                    self.assertIn(f'"sample": "{sample}"', content)
+                    self.assertIn(cta, content)
+                else:
+                    self.assertIn(f'src="/work/media/quarter-turn-{code}.mp4"', content)
+                    self.assertEqual(content.count(f'href="/work/quarter-turn/{code}/{slug}/"'), 3)
+                    self.assertIn('href="/work/quarter-turn/"', content)
+                    mp4 = ROOT / f'work/media/quarter-turn-{code}.mp4'
+                    self.assertEqual(mp4.read_bytes()[4:8], b'ftyp')
             elif page.is_relative_to(ROOT / 'work/rollwerk/de'):
                 self.assertIn('<html lang="de"', content)
                 if page.parent.name == 'projekt':

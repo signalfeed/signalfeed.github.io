@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import rollwerk
+from scripts import quarter_turn, rollwerk
 import hashlib
 import json
 import re
@@ -496,6 +496,9 @@ def case(c, lang='en'):
     elif k in localised:
         crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}{suffix_for(k,"fr")}">Français</a>'
     languages = None
+    if k == 'quarter-turn':
+        languages = quarter_turn.LANGS
+        crumb = '<a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> ' + quarter_turn.switcher(lang)
     if k == 'rollwerk':
         languages = rollwerk.LANGS
         preview = rollwerk.panel()
@@ -566,6 +569,7 @@ def build():
     from scripts.cabina import build_captions, build_film
     build_captions(OUT, save)
     spanish_reel(shell, OUT, save, version)
+    quarter_turn.build(shell, OUT, save, version)
     rollwerk.german(shell, OUT, save, version)
     validate()
     save(OUT/'index.html',index())
@@ -584,7 +588,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')
