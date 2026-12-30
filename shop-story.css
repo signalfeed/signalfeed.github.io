@@ -10,14 +10,17 @@
 }
 #top .hero-copy .lede span {display:block}
 #top .hero-copy .lede b {color:#102c34;font-weight:600;letter-spacing:-.02em}
-#top .hero-cta .btn-ghost {border-color:transparent;background:none;color:#155f60}
-#top .hero-cta .btn-ghost span {font-size:.88em}
-#top .hero-cta .btn-ghost:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.2em}
+#top .hero-cta .btn-light {
+  background:var(--sf-amber);
+  border-color:var(--sf-deep);
+  color:var(--sf-deep);
+}
+#top .hero-cta .btn-light:hover {background:var(--sf-sun);box-shadow:3px 3px 0 var(--sf-deep)}
+#top .hero-cta .btn-light:active {transform:translateY(1px);box-shadow:none}
 #top .hero-file-note {font-size:.9rem;line-height:1.45;margin:1em 0 0}
 @media(max-width:820px) {
   #top .hero-copy .lede {margin:1em 0 1.25em;font-size:clamp(1rem,4.1vw,1.25rem)}
   #top .hero-file-note {font-size:.825rem;margin:.75em 0 .65em}
-  #top .hero-cta .btn-ghost {justify-content:flex-start;padding-left:1.1em}
 }
 /* Keep the two-line headline and the benefits readable at browser zoom. */
 @media(min-width:821px) and (max-width:1000px) {
@@ -29,7 +32,6 @@
 }
 @media(max-width:365px) {
   .sf-landing .hero h1 {font-size:2.1rem}
-  #top .hero-cta .btn-ghost {padding-left:.6em}
   #top .hero-copy .lede {font-size:.94rem}
 }
 #animation {scroll-margin-top:100px}
