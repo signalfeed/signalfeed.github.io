@@ -25,13 +25,24 @@
 <link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
 <link rel="stylesheet" href="/work/work.css?v=52477c8f75">
 <script src="/analytics.js?v=84c305d7" defer></script>
-<script src="/work/browse.js?v=a296c09ccf" defer></script><link rel="stylesheet" href="/work/woodway/poster.css?v=bdb34fa226">
+<script src="/work/browse.js?v=a296c09ccf" defer></script><link rel="stylesheet" href="/work/woodway/poster.css?v=bdb34fa226"><style>
+.booking { display: flex; gap: 9px; }
+.booking .project.btn-light { background: var(--signal); color: var(--ink); border: 1px solid var(--ink); }
+@media (max-width: 680px) {
+  .booking { width: 100%; }
+  .booking .project { flex: 1 1 0; padding-inline: 5px; text-align: center; }
+  .booking .project span { display: none; }
+}
+</style>
 </head>
 <body class="showcase">
 <a class="skip" href="#main">Skip to work</a>
 <header class="topline"><div class="wrap">
 <a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
-<a class="project" href="/request.html?service=other">Start a project <span aria-hidden="true">→</span></a>
+<div class="booking">
+<a class="project" href="/request.html">Start a project <span aria-hidden="true">→</span></a>
+<a class="project btn-light" href="/request.html?mode=services">Choose services <span aria-hidden="true">↗</span></a>
+</div>
 </div></header>
 <main class="wrap" tabindex="-1" id="main">
 <div class="lead">

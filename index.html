@@ -52,7 +52,12 @@
   .hero-stage {padding:0;min-height:0}
   /* Keep “information” inside its column when a reader enlarges text. */
   .hero h1{font-size:clamp(min(2.7rem,8vw),4.85vw,4.45rem);overflow-wrap:anywhere}
-  .hero-cta{max-width:24rem}
+  .hero-cta{max-width:33rem}
+  .hero-cta .btn.btn-ghost{flex:0 1 auto}
+  @media(max-width:1200px){
+    .hero-cta{max-width:24rem}
+    .hero-cta .btn.btn-ghost{flex-basis:100%;min-height:44px;padding-block:8px}
+  }
   .hero-cta .btn{flex:1 1 0;white-space:nowrap;padding-inline:14px}
   @media(max-width:1080px){.head-inner{gap:16px}.nav{gap:14px;font-size:.85rem}.head-cta{padding-inline:12px}}
   @media(max-width:920px){
@@ -206,6 +211,7 @@
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-light" href="request.html?mode=services">Choose services <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="/work/">Portfolio <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-file-note">Get a written quote and delivery date.</p>
       </div>

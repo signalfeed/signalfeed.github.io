@@ -144,13 +144,16 @@ class HomePositioningTest(unittest.TestCase):
         portfolio = (ROOT / 'work/index.html').read_text()
         heron = (ROOT / 'work/heron-song/index.html').read_text()
         self.assertIn('href="/work/heron-song/"', portfolio)
-        self.assertIn('href="/request.html?service=other">Start a project', portfolio)
+        self.assertIn('href="/request.html">Start a project', portfolio)
+        self.assertIn('href="/request.html?mode=services">Choose services', portfolio)
         self.assertIn('href="/request.html?service=other&amp;topic=design&amp;work=heron-song"', heron)
         self.assertIn('/assets/studio/loops/heron-song.mp4', heron)
         for page in (ROOT / 'work').rglob('index.html'):
             content = page.read_text()
             self.assertNotIn('before you pay', content, page)
-            if page.parent.name == 'projet':
+            if page == ROOT / 'work/index.html':
+                self.assertIn('href="/request.html?service=other">Bring your own idea', content)
+            elif page.parent.name == 'projet':
                 self.assertIn('id="projet" method="post"', content, page)
                 self.assertIn('Envoyer ma demande', content, page)
             elif any(page.is_relative_to(ROOT / 'work/quarter-turn' / code) for code in ('es', 'de')):
@@ -337,7 +340,7 @@ class HomePositioningTest(unittest.TestCase):
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
         self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', hero.split('class="hero-stage"', 1)[0]),
-                         ['request.html', 'request.html?mode=services'])
+                         ['request.html', 'request.html?mode=services', '/work/'])
         self.assertIn('<section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">', hero)
         self.assertNotIn('<details class="shop"', hero)
         self.assertIn('data-theatre', hero)

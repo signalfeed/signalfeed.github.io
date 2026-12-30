@@ -137,6 +137,21 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
     if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
+    actions = f'''<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>'''
+    if path == '/work/':
+        actions = """<div class="booking">
+<a class="project" href="/request.html">Start a project <span aria-hidden="true">→</span></a>
+<a class="project btn-light" href="/request.html?mode=services">Choose services <span aria-hidden="true">↗</span></a>
+</div>"""
+        script += """<style>
+.booking { display: flex; gap: 9px; }
+.booking .project.btn-light { background: var(--signal); color: var(--ink); border: 1px solid var(--ink); }
+@media (max-width: 680px) {
+  .booking { width: 100%; }
+  .booking .project { flex: 1 1 0; padding-inline: 5px; text-align: center; }
+  .booking .project span { display: none; }
+}
+</style>"""
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -170,7 +185,7 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
 <a class="skip" href="#main">{esc(labels["skip"]) if labels else "Aller au contenu" if fr else "Skip to work"}</a>
 <header class="topline"><div class="wrap">
 <a class="sf-identity" href="/" aria-label="{esc(labels["home"]) if labels else "Accueil de SignalFeed.dev (en anglais)" if fr else "SignalFeed.dev home"}">{MARK}</a>
-<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>
+{actions}
 </div></header>
 <main class="wrap" tabindex="-1" id="main">
 {content}
