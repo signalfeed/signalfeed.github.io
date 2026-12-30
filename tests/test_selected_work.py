@@ -212,6 +212,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/media/first-refill.pdf"', page)
                 self.assertIn('href="/work/media/first-refill.xlsx"', page)
                 self.assertIn("topic=analysis&work=first-refill", unescape(page))
+            elif key == "getting-there/":
+                self.assertIn("Independent study of public data", page)
+                self.assertIn("44% of households", page)
+                self.assertIn("27 percentage points", page)
+                self.assertIn("Could you get home", page)
+                self.assertIn('href="/work/media/getting-there.pdf"', page)
+                self.assertIn('href="/work/media/getting-there.xlsx"', page)
+                self.assertIn("topic=analysis&work=getting-there", unescape(page))
             elif key == "four-or-all/":
                 self.assertIn("Independent study of public data", page)
                 self.assertIn("Both groups of 100 are fictional", page)

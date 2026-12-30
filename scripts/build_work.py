@@ -267,7 +267,7 @@ def case(c, lang='en'):
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
     if fr:
         label='Exemple fictif'
-    if k == 'duck-pier':
+    if k in ('duck-pier', 'getting-there'):
         label = 'Independent study of public data'
     if k == 'milwaukee-sunset':
         label = 'Independent study of public data'

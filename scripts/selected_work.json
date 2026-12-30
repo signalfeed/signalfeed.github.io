@@ -1104,6 +1104,31 @@
     "description": "Two fictional ads sell the same hand wash. Trace 85 events back to 80 paid subscriptions and compare what each group contributed by day 45."
   },
   {
+    "id": "getting-there",
+    "name": "Can you get there by seven?",
+    "kind": "Survey design",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "The workshop ends at nine. The last bus leaves at eight.",
+    "story": "Imagine a charity planning an evening workshop. To find out who can make it, the organisers want to ask, “Does your household have a car?”",
+    "detail": "I compared two tables from England’s 2025 National Travel Survey. In the lowest income fifth, 44% of households had no car or van. Even a household with a car might struggle. Someone else could be driving it to work.",
+    "image": "getting-there.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "A yellow double-decker on route seven passes a bus stop at dusk. Can you get there by seven?",
+    "action": "Read the one-page study · PDF",
+    "target": "/work/media/getting-there.pdf",
+    "related": "kite-brook duck-pier",
+    "extra": "Check the figures and formulas · XLSX",
+    "other": "/work/media/getting-there.xlsx",
+    "second": "getting-there-sheet.webp",
+    "caption": "The two groups look similar if you count households with exactly one vehicle. Look at those with none and the gap is 27 percentage points. The national figures can’t predict local attendance. I’d send the address and date with two questions. Could you get there by 7 pm? Could you get home if we finish at 9 pm?",
+    "description": "Explore England’s 2025 National Travel Survey, check the formulas and see what to ask before planning an evening workshop."
+  },
+  {
     "id": "four-or-all",
     "name": "Who paid more?",
     "kind": "Pricing analysis",
