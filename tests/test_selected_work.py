@@ -188,6 +188,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('src="/work/media/night-porter-page.webp" width="1024" height="1536"', page)
                 self.assertIn('href="/work/media/night-porter.pdf"', page)
                 self.assertIn('topic=design&work=night-porter', unescape(page))
+            elif key == "sun-print/":
+                self.assertIn("Fictional example", page)
+                self.assertIn("10,000 kWh", page)
+                self.assertIn("$840 in avoided purchases", page)
+                self.assertIn("40% on-site use", page)
+                self.assertIn('href="/work/media/sun-print.pdf"', page)
+                self.assertIn('href="/work/media/sun-print.xlsx"', page)
+                self.assertIn("topic=analysis&work=sun-print", unescape(page))
             elif key == "four-or-all/":
                 self.assertIn("Independent study of public data", page)
                 self.assertIn("Both groups of 100 are fictional", page)

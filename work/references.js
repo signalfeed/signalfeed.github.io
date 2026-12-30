@@ -45,6 +45,7 @@ window.sfWork = Object.freeze({
   "bec-bain": "Bec & Bain · Service brochure & price list",
   "duck-pier": "Noon at Duck Pier · Editorial illustration & data",
   "extra-time": "Extra time · Survey analysis & illustration",
+  "sun-print": "Print while the sun shines · Energy costs",
   "four-or-all": "Who paid more? · Pricing analysis",
   "kite-brook": "Kite Brook · Data analysis & report design",
   "night-count": "The Night Count · Data analysis & animation",

@@ -1028,6 +1028,31 @@
     "description": "How can half an hour turn into 72 seconds? An illustrated survey brief and an editable workbook show how the answer changes when you count everyone."
   },
   {
+    "id": "sun-print",
+    "name": "Print while the sun shines",
+    "kind": "Energy costs",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "Same panels. Same sunlight. Why is the print shop $400 better off?",
+    "story": "The print shop leases rooftop panels for $1,000 a month. Each kilowatt-hour it uses as the panels produce it saves 14 cents on the electricity bill. Each one it sends to the grid earns only 4 cents.",
+    "detail": "I kept monthly output at 10,000 kWh and changed when the presses run. At 40% on-site use, the shop falls $200 short of the lease. At 80%, it comes out $200 ahead. Try your own rates in the workbook to see where the answer changes.",
+    "image": "sun-print.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "A print shop with solar panels on its roof. Moving from four to eight yellow blocks of on-site use turns a $200 monthly loss into a $200 gain.",
+    "action": "Read the one-page comparison · PDF",
+    "target": "/work/media/sun-print.pdf",
+    "related": "ten-minute-gap energy-scenarios",
+    "extra": "Try different rates · XLSX",
+    "other": "/work/media/sun-print.xlsx",
+    "second": "sun-print-sheet.webp",
+    "caption": "At 60% on-site use, $840 in avoided purchases and $160 in export credits cover the $1,000 lease. This fictional example assumes flat rates, no battery and no change in other costs.",
+    "description": "A print shop gets $400 more from the same solar output in this fictional example. Test the break-even point with different rates in an editable workbook."
+  },
+  {
     "id": "four-or-all",
     "name": "Who paid more?",
     "kind": "Pricing analysis",
