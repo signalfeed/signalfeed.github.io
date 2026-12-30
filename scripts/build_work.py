@@ -535,6 +535,40 @@ def case(c, lang='en'):
     if k == 'fold':
         proof = '<a class="proof" href="#films">Compare two 14-second ads <span aria-hidden="true">↓</span></a>' + proof
         play = (ROOT/'scripts'/'fold.inc').read_text(encoding='utf-8')
+    if k == 'on-mic':
+        label = 'Independent edit'
+        preview = preview.replace('class="player tall"', 'class="player tall" id="phone"', 1)
+        proof = '''<a class="proof" href="#router">Watch the router cut · 13 seconds ↓</a>
+<a class="proof" href="/work/media/on-mic-phone-square.mp4" type="video/mp4">Watch the iPhone cut in square format ↗</a>
+<details class="figures"><summary>Read the iPhone transcript</summary>
+<p><strong>Lucas</strong> When Apple launched the iPhone in 2007, the iPhone came without an App Store. But then they realized that opening up their system for the contribution of third-party developers, well, they could benefit from network effects.</p>
+<a href="/work/media/on-mic-phone.vtt" download>Download English captions (VTT)</a></details>
+<a class="proof" href="#film-credits">Source and credits ↓</a>'''
+        play = '''<section class="study related" id="router" aria-labelledby="router-title">
+<div class="summary">
+<p class="tag">On mic · The second cut</p>
+<div class="next"><h2 id="router-title">Where’s my router?</h2></div></div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="1080" height="1920" src="/work/media/on-mic-router.mp4" poster="/work/media/on-mic-router.webp" aria-label="Where’s my router? 13-second vertical podcast cut with English captions." aria-describedby="router-copy"><track kind="captions" srclang="en" label="English" src="/work/media/on-mic-router.vtt"></video>
+</div><p class="duration">13 seconds · English dialogue and captions · 9:16</p></div>
+<div class="response">
+<p id="router-copy">Lucas jumps in from off camera. I kept the shot on Dario, changed the speaker label and let the router lights go out just before Dario asks where it is.</p>
+<p>I set the type and framed each shot twice so the square versions keep both the speaker’s expression and the captions in view.</p>
+<div class="actions">
+<a class="proof" href="/work/media/on-mic-router-square.mp4" type="video/mp4">Watch the router cut in square format ↗</a>
+<a class="proof" href="#phone">Back to the iPhone cut ↑</a>
+<details class="figures"><summary>Read the router transcript</summary>
+<p><strong>Dario</strong> We do forget about routers, you know, because they just sit in this cupboard and we forget, and they become super dusty.</p>
+<p><strong>Lucas, off camera</strong> We just remember them when they are not working.</p>
+<p><strong>Dario</strong> Exactly. “Where’s my router?”</p>
+<p><strong>Off camera</strong> [Laughter] Yeah.</p>
+<a href="/work/media/on-mic-router.vtt" download>Download English captions (VTT)</a></details>
+<details class="figures" id="film-credits"><summary>Source and credits</summary>
+<p>Audio and video from the Software Freedom Podcast, <a href="https://media.ccc.de/v/40c3-sendezentrum-110843-my-device-my-choice-a-live-podcast-about-device-neutrality" target="_blank" rel="noopener noreferrer">My Device, My Choice. A live podcast about Device Neutrality</a>, with Dario Presutti, Ana Galan and Lucas Lasota. Recorded on the Sendezentrum stage at 40C3, December 2026. Source licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+<p>SignalFeed selected and shortened these excerpts, reframed and color corrected the shots, mixed the dialogue and added illustrations and captions. This independent study has no affiliation with the speakers or producers.</p></details>
+</div></div></section>
+<script src="/work/the-intern/players.js" defer></script>
+'''
     if k == 'the-intern':
         proof = '<a class="proof" href="#portrait">Watch the 11-second vertical cut <span aria-hidden="true">↓</span></a>' + proof
         play = '''<section class="study related" id="portrait" aria-labelledby="reel-title">

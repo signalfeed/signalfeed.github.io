@@ -135,6 +135,29 @@
     "share_alt": "Before we go. An overhead view of a wedding couple framed by flowers beside two gold rings."
   },
   {
+    "id": "on-mic",
+    "name": "On mic",
+    "kind": "Podcast editing",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "What was missing from the first iPhone?",
+    "story": "Lucas remembers a detail that’s easy to forget. I left a moment for you to guess, then changed one icon on the phone as he gave the answer.",
+    "detail": "I pulled two moments from a 43-minute conversation. In this cut, I tightened a repeated phrase. In the next one, a voice from off camera gets the laugh.",
+    "alt": "Two podcast speakers wearing headsets alongside the words “On mic. One conversation. Two shorts.”",
+    "topic": "editing",
+    "related": "the-intern first-light",
+    "length": "17 seconds · English dialogue and captions · 9:16",
+    "description": "Two short edits from the Software Freedom Podcast, with animated illustrations, timed captions, dialogue cleanup and separate portrait and square compositions.",
+    "frame": [
+      1080,
+      1920
+    ],
+    "image": "on-mic.webp",
+    "film": "/work/media/on-mic-phone.mp4",
+    "poster": "on-mic-phone.webp",
+    "captions": "on-mic-phone.vtt"
+  },
+  {
     "id": "sunnow",
     "name": "Sunnow",
     "kind": "Packaging & film",

@@ -76,6 +76,25 @@ class SelectedWork(unittest.TestCase):
                 for asset in ('the-other-rush.webp', 'the-other-rush-poster.webp'):
                     self.assertIn(f'src="/work/media/{asset}"', page)
                     self.assertEqual((WORK / 'media' / asset).read_bytes()[8:12], b'WEBP')
+            elif key == "on-mic/":
+                self.assertIn("Independent edit", page)
+                self.assertIn("topic=editing&work=on-mic", unescape(page))
+                self.assertEqual(page.count("<video "), 2)
+                for cut in ("phone","router"):
+                    self.assertEqual(page.count(f'id="{cut}"'), 1)
+                    self.assertIn(f'href="#{cut}"', page)
+                    self.assertIn(f'src="/work/media/on-mic-{cut}.mp4"', page)
+                    self.assertIn(f'src="/work/media/on-mic-{cut}.vtt"', page)
+                    self.assertIn(f'href="/work/media/on-mic-{cut}-square.mp4"', page)
+                    track = (WORK/f"media/on-mic-{cut}.vtt").read_text()
+                    self.assertTrue(track.startswith("WEBVTT"))
+                    self.assertIn("40C3", track)
+                self.assertIn('id="film-credits"', page)
+                self.assertIn('href="https://creativecommons.org/licenses/by/4.0/"', page)
+                self.assertIn("https://media.ccc.de/v/40c3-sendezentrum-110843-", page)
+                self.assertIn("Dario Presutti, Ana Galan and Lucas Lasota", page)
+                self.assertIn("SignalFeed selected and shortened", page)
+                self.assertIn('src="/work/the-intern/players.js"', page)
             elif key == "the-intern/":
                 self.assertIn("Independent edit", page)
                 self.assertIn('src="/work/media/the-intern.mp4"', page)
@@ -479,11 +498,17 @@ class SelectedWork(unittest.TestCase):
         for case in films:
             page = (WORK / case["id"] / "index.html").read_text()
             width, height = case["frame"]
-            primary, _, extra = page.partition('id="portrait"')
+            secondary_id = 'router' if case['id'] == 'on-mic' else 'portrait'
+            primary, _, extra = page.partition(f'id="{secondary_id}"')
             self.assertEqual(primary.count("<video "), 1)
             self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', primary)
             self.assertEqual('class="player tall"' in primary, height > width)
-            if case['id'] == 'the-intern':
+            if case['id'] == 'on-mic':
+                self.assertEqual(extra.count("<video "), 1)
+                self.assertIn('width="1080" height="1920" src="/work/media/on-mic-router.mp4"', extra)
+                self.assertIn('class="player tall"', extra)
+                self.assertIn('controls playsinline preload="none"', extra)
+            elif case['id'] == 'the-intern':
                 self.assertEqual(extra.count("<video "), 1)
                 self.assertIn('class="player tall"', extra)
                 self.assertIn('width="720" height="1280" src="/work/media/intern-reel.mp4"', extra)
