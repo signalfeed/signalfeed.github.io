@@ -785,6 +785,27 @@
     "captions": "front-row.vtt"
   },
   {
+    "id": "two-grams-short",
+    "name": "Two grams short",
+    "kind": "Editorial illustration",
+    "topic": "design",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "A 250 g bag. An 18 g dose. One empty cup.",
+    "story": "An orange cat peers over a bag of coffee. Follow its gaze across the fold and you’ll find fourteen cups. Which one is empty?",
+    "detail": "I drew a two-page puzzle about the last scoop. Thirteen doses use 234 g of coffee, leaving 16 g in the bag. Would you change your recipe for one cup or open the next bag? The example assumes no waste or grounds left in the grinder.",
+    "image": "two-grams-short.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "An orange cat looks over a coffee bag at fourteen cups on a tiled counter. The cup at the bottom right is empty.",
+    "related": "pearfold two-spoons",
+    "action": "Open both pages · PDF",
+    "target": "/work/media/two-grams-short.pdf",
+    "description": "A cat, a 250 g bag and fourteen espresso cups. Open this illustrated coffee puzzle to see why the final cup stays empty."
+  },
+  {
     "id": "one-good-turn",
     "name": "One Good Turn",
     "kind": "Character design & storyboarding",
@@ -960,6 +981,30 @@
     "second": "bec-bain-en-spread.webp",
     "caption": "A side-by-side comparison of fitting charges next to an itemized price list. The customer pays €105 for fitting or €173 for the tap and fitting.",
     "description": "A four-page plumbing brochure with illustrated services, two tap fitting prices and a guide to when the customer needs a quote."
+  },
+  {
+    "id": "duck-pier",
+    "name": "Noon at Duck Pier",
+    "kind": "Editorial illustration & data",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "The same beach, at the same hour. Which way is the tide going?",
+    "story": "Sanderlings follow the waves as they wash back down the beach. The tide keeps a slower clock. At Duck Pier, North Carolina, NOAA predicted a rising tide at noon on January 1, 2026, and a falling tide at noon the next day.",
+    "detail": "I drew the tide curves on the same scale and lined them up at noon. On the first day, NOAA put low tide at 11:42 AM. On the second, it was 12:38 PM. That 56-minute shift puts noon on opposite sides of the low.",
+    "image": "duck-pier.webp",
+    "display_size": [
+      1800,
+      2700
+    ],
+    "display_image": "duck-full.webp",
+    "alt": "Three sanderlings at Duck Pier, North Carolina. The January 1 and 2, 2026 predictions show opposite tide directions at noon.",
+    "related": "kite-brook milwaukee-sunset",
+    "action": "Open the illustrated tide chart · PDF",
+    "target": "/work/media/duck-pier.pdf",
+    "other": "/work/media/duck-pier-sources.pdf",
+    "extra": "Check the times and sources · PDF",
+    "description": "Two days of NOAA tide predictions, three sanderlings and a 56-minute shift. An illustrated field note from Duck Pier, North Carolina."
   },
   {
     "id": "extra-time",

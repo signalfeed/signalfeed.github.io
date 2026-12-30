@@ -195,6 +195,22 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/media/four-or-all.pdf"', page)
                 self.assertIn('href="/work/media/four-or-all.xlsx"', page)
                 self.assertIn('topic=analysis&work=four-or-all', unescape(page))
+            elif key == "duck-pier/":
+                self.assertIn("Independent study of public data", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn("NOAA", page)
+                self.assertIn("11:42 AM", page)
+                self.assertIn("12:38 PM", page)
+                self.assertIn("56-minute shift", page)
+                self.assertIn('href="/work/media/duck-pier.pdf"', page)
+                self.assertIn('href="/work/media/duck-pier-sources.pdf"', page)
+                self.assertIn("topic=analysis&work=duck-pier", unescape(page))
+            elif key == "two-grams-short/":
+                self.assertIn("Fictional example", page)
+                self.assertIn("Thirteen doses use 234 g", page)
+                self.assertIn("leaving 16 g", page)
+                self.assertIn('href="/work/media/two-grams-short.pdf"', page)
+                self.assertIn("topic=design&work=two-grams-short", unescape(page))
             elif key == "lost-hours/":
                 self.assertIn("Fictional example", page)
                 self.assertIn("The return fare", page)
