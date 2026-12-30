@@ -541,6 +541,31 @@
     "share_alt": "Before we go. An overhead view of a wedding couple framed by flowers beside two gold rings."
   },
   {
+    "id": "quarter-light",
+    "name": "A quarter of the light",
+    "kind": "Technical animation",
+    "topic": "motion",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "One lens. One lamp. Two ways to get to 25%.",
+    "story": "Watch the four green bars beside the camera lens drop to one. Then watch a patch of light from a lamp spread over four squares.",
+    "detail": "I cut two optical demonstrations together and drew a final shot that puts them side by side. On the left, the lens opening gets smaller. On the right, the same beam covers a bigger area. Each reading falls to a quarter of its starting value.",
+    "image": "quarter-light-card.webp",
+    "alt": "Eight orange aperture blades surround a star. The title reads “A quarter of the light.”",
+    "related": "bellwing-48 light-bench",
+    "film": "/work/media/quarter-light.mp4",
+    "poster": "quarter-light.webp",
+    "captions": "quarter-light.vtt",
+    "length": "30 seconds · Sound effects · No dialogue",
+    "description": "A camera lens closes two stops. A screen moves twice as far from a lamp. See why both readings drop to 25% in this 30-second technical animation.",
+    "frame": [
+      1280,
+      720
+    ],
+    "share_image": "quarter-light-card.webp",
+    "share_alt": "An orange aperture around a star on a dark plum background."
+  },
+  {
     "id": "the-intern",
     "name": "The Intern",
     "kind": "Interview editing",

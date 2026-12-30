@@ -24,6 +24,7 @@ window.sfWork = Object.freeze({
   "fanfold": "Fanfold · Poster design & animation",
   "pocket-post": "Pocket Post · 3D character animation",
   "before-we-go": "Before we go · Wedding reel",
+  "quarter-light": "A quarter of the light · Technical animation",
   "the-intern": "The Intern · Interview editing",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "cabina-33": "Capsule 33 · Travel film",

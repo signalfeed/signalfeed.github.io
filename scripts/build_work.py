@@ -405,6 +405,13 @@ def case(c, lang='en'):
 <p>The company attributed the rise mainly to greater adoption of Professional and Enterprise subscriptions. Growth in lower-priced Starter subscriptions offset some of the increase.</p>
 <p>Both groups of 100 are fictional. Only the $460 difference comes from the filing. The examples cannot tell us how many customers actually upgraded.</p>
 <p><a href="https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm">HubSpot quarterly filing · September 30, 2026 · Search for “Average Subscription Revenue per Customer”</a></p></details>'''
+    if k == 'quarter-light':
+        label = 'Independent reel'
+        proof += '''<details class="figures"><summary>How both examples get to 25%</summary>
+<p><strong>Lens.</strong> The opening seen from the front of the fictional Bellwing 48 mm lens measures 24 mm at f/2 and 12 mm at f/4. A circle half as wide has a quarter of the area. With the same scene and exposure time, a quarter as much light passes through this ideal lens.</p>
+<p><strong>Lamp.</strong> Double the distance from a point source and the beam spreads over four times the area. A sensor facing the lamp at the center of the beam reads 100 lux at one meter and 25 lux at two meters. The model assumes no other light.</p>
+<p>The displays round the intermediate values. The two demonstrations use separate light sources.</p>
+<p><a href="https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/">Edmund Optics on aperture and light</a> · <a href="https://cie.co.at/eilv/912">International Commission on Illumination on distance and light</a></p></details>'''
     if k == 'follow-the-light':
         label = 'Independent reel'
     if k == 'light-bench':
