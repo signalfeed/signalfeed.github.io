@@ -49,6 +49,7 @@ window.sfWork = Object.freeze({
   "sun-print": "Print while the sun shines · Energy costs",
   "first-refill": "The first refill · Subscription sales",
   "getting-there": "Can you get there by seven? · Survey design",
+  "row-b": "Where’s B6? · Editorial writing",
   "four-or-all": "Who paid more? · Pricing analysis",
   "kite-brook": "Kite Brook · Data analysis & report design",
   "night-count": "The Night Count · Data analysis & animation",

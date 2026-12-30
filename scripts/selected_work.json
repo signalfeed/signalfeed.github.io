@@ -1129,6 +1129,26 @@
     "description": "Explore England’s 2025 National Travel Survey, check the formulas and see what to ask before planning an evening workshop."
   },
   {
+    "id": "row-b",
+    "name": "Where’s B6?",
+    "kind": "Editorial writing",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "Two tickets, one armrest and a missing number.",
+    "story": "Your friend wants to know if you’ll be sitting together. The box office wants to know what happens if you buy just one ticket.",
+    "detail": "I wrote two short articles about the same row of seats. One starts with a text message. The other starts two minutes before curtain.",
+    "image": "row-b.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "Theater marquee above row B. From left to right, seats B9, B7, B5, B3 and B1 face the stage. Across the aisle are B2, B4, B6, B8 and B10. B7 and B5 are highlighted.",
+    "action": "Download both articles · PDF",
+    "target": "/work/media/row-b.pdf",
+    "related": "which-ticket table-eleven",
+    "description": "Two articles about a fictional theater. Find B6, then choose a seat and see how one $18 ticket could change box office sales by $36."
+  },
+  {
     "id": "four-or-all",
     "name": "Who paid more?",
     "kind": "Pricing analysis",

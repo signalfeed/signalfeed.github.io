@@ -220,6 +220,16 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/media/getting-there.pdf"', page)
                 self.assertIn('href="/work/media/getting-there.xlsx"', page)
                 self.assertIn("topic=analysis&work=getting-there", unescape(page))
+            elif key == "row-b/":
+                self.assertIn('href="#articles"', page)
+                self.assertIn('id="articles"', page)
+                self.assertIn('href="/work/media/row-b.pdf"', page)
+                self.assertIn("service=other&work=row-b", unescape(page))
+                self.assertIn("You bring the popcorn.", page)
+                self.assertIn("That’s an extra $36.", page)
+                self.assertEqual(page.count('<details name="offer">'), 3)
+                self.assertEqual(page.count('$54 for three tickets.'), 2)
+                self.assertEqual(page.count('$18 for one ticket.'), 1)
             elif key == "four-or-all/":
                 self.assertIn("Independent study of public data", page)
                 self.assertIn("Both groups of 100 are fictional", page)

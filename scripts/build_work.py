@@ -128,6 +128,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
+    if path=='/work/row-b/':
+        script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
     if path=='/work/stillmere/':
@@ -430,7 +432,40 @@ def case(c, lang='en'):
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
     companion=''
-    if k=='woodway':
+    if k=='row-b':
+        proof='<a class="proof" href="#articles">Read both articles ↓</a>'+proof
+        companion='''<div class="detail-view row-b" id="articles">
+<section aria-labelledby="reader-1">
+<p class="tag">01 · Audience guide</p>
+<h2 id="reader-1">Is someone sitting between us?</h2>
+<p>You buy two tickets. You text your friend a screenshot. Three little dots appear, disappear, then come back.</p>
+<p><strong>“Who’s in B6?”</strong></p>
+<p>Somebody across the aisle, as it turns out. Your tickets say B5 and B7, and at this theater those seats share an armrest.</p>
+<p>Stand at the back and face the stage. The odd numbers are on your left. The even numbers are on your right. Both sides count up as you move away from the center aisle. That puts B6 as far from the aisle as B5, on the opposite side.</p>
+<p>If you’re on ticket duty, you can settle this before anyone texts you. Open the seating chart and tap the first seat. Then check the dot right beside it, in the same row. Look for an aisle, too.</p>
+<p>Say one of you wants the aisle. B1 and B2 look like a perfect pair on paper. Pick those and you’ll be waving across the carpet. Try B1 and B3 instead.</p>
+<p>Text your friend back. “We’re good. You bring the popcorn.”</p>
+</section>
+<section aria-labelledby="reader-2">
+<p class="tag">02 · Box office notes</p>
+<h2 id="reader-2">What’s the best seat for one?</h2>
+<p>“Just one, please. Anywhere.”</p>
+<p>The curtain goes up in two minutes. You’ve got three seats left at $18 apiece. B3, B5 and B7 sit side by side. Any one of them will do. The last two people in line want to sit together.</p>
+<p>Give the first customer B5. Two seats are still for sale, but there’s no longer a pair. The couple leaves. You take in $18.</p>
+<p>Rewind a minute. “How about B3? It’s one seat in from the aisle.” If the first customer says yes, the couple can take B5 and B7. Those three seats bring in $54. That’s an extra $36.</p>
+<p>The difference depends on who turns up. Three people arriving alone could fill the row either way. And if the first person prefers B5, sell them B5.</p>
+<p>Want to know how often it matters? Keep a tally of the pairs you turn away because the last seats are scattered. You won’t find those people in the sales report.</p>
+</section>
+<section class="row-b-try" aria-labelledby="row-b-question">
+<h2 id="row-b-question">Which seat would you offer first?</h2>
+<p>B7, B5 and B3 are the last seats available. Each costs $18. One person will take any seat. The last two will only buy seats together.</p>
+<details name="offer"><summary>Offer B7</summary><p><strong>$54 for three tickets.</strong> B5 and B3 share an armrest. The pair takes them.</p></details>
+<details name="offer"><summary>Offer B5</summary><p><strong>$18 for one ticket.</strong> B7 and B3 are now separated. The pair leaves.</p></details>
+<details name="offer"><summary>Offer B3</summary><p><strong>$54 for three tickets.</strong> B7 and B5 share an armrest. The pair takes them.</p></details>
+</section>
+</div>
+'''
+    elif k=='woodway':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
         label='Fictional brief'
     elif c.get('second') and k not in ('kitewake','narrows'):
