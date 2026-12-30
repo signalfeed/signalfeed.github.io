@@ -39,6 +39,7 @@ window.sfWork = Object.freeze({
   "bec-bain": "Bec & Bain · Service brochure & price list",
   "kite-brook": "Kite Brook · Data analysis & report design",
   "night-count": "The Night Count · Data analysis & animation",
+  "upper-circle": "Upper Circle · Bilingual interface animation",
   "which-ticket": "Which ticket costs less? · Pricing in motion",
   "missing-400": "The missing $400 · Sales analysis & presentation",
   "rent": "The rent puzzle · Animated explainer",

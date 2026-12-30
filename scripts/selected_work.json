@@ -896,6 +896,34 @@
     "share_alt": "A glowing firefly and two moths hover above a forest. 90% accurate. Did the model find any fireflies?"
   },
   {
+    "id": "upper-circle",
+    "name": "Upper Circle",
+    "kind": "Bilingual interface animation",
+    "topic": "motion",
+    "tags": "design",
+    "teaser": "Who’s hiding behind seat G12?",
+    "story": "Two ears twitch behind a red cinema seat. The cat can hide there as long as it takes to book the seat. When the booking goes through, up come two paws and a ticket.",
+    "detail": "I made two animations for this fictional cinema. The waiting loop can repeat without ever showing a ticket. Play the English and Arabic versions side by side and watch the seat number stay in place as the words change.",
+    "image": "upper-circle-card.webp",
+    "alt": "A tuxedo cat peeks over a red cinema seat with a mint ticket. Upper Circle appears in English and Arabic.",
+    "related": "which-ticket pocket-post",
+    "film": "/work/media/upper-circle.mp4",
+    "poster": "upper-circle.webp",
+    "length": "8 seconds · Silent · English and Arabic",
+    "description": "Watch a cat confirm a cinema booking in English and Arabic. Choose the side-by-side film, square English version or vertical Arabic version.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "formats": "motion",
+    "action": "English · Square video",
+    "target": "/work/media/upper-circle-en.mp4",
+    "extra": "Arabic · Vertical video",
+    "other": "/work/media/upper-circle-ar.mp4",
+    "share_image": "upper-circle-card.webp",
+    "share_alt": "An illustrated cat delivers a ticket for seat G12. A booking animation in English and Arabic."
+  },
+  {
     "id": "which-ticket",
     "name": "Which ticket costs less?",
     "kind": "Pricing in motion",
