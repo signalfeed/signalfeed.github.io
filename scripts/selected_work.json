@@ -317,6 +317,29 @@
     "formats": "motion"
   },
   {
+    "id": "flow-test",
+    "name": "Which tap runs faster?",
+    "kind": "Product test editing",
+    "tags": "editing design analysis",
+    "formats": "motion",
+    "teaser": "Forty seconds beats fifty. Or does it?",
+    "story": "Tap A stops ten seconds before tap B. I held back the measuring cups until the clocks stopped so you could make a guess before seeing how much each tap poured.",
+    "detail": "I cut between licensed footage and two animated stopwatches. When the cups fill a second time, they show what each tap would deliver in a minute at its average rate. The timings and volumes are fictional.",
+    "alt": "Water runs from a silver tap beside the question “Which tap runs faster?”",
+    "topic": "editing",
+    "related": "light-bench first-light",
+    "length": "24 seconds · Sound effects · 16:9",
+    "description": "A fictional water test in 24 seconds. Two stopwatches, two measuring cups and one calculation reveal which tap delivers more water per minute.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "flow-test.webp",
+    "film": "/work/media/flow-test.mp4",
+    "poster": "flow-test.webp",
+    "captions": "flow-test.vtt"
+  },
+  {
     "id": "table-eleven",
     "name": "Table Eleven",
     "kind": "Video editing & pricing analysis",

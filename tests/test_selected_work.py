@@ -460,6 +460,19 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('topic=motion&work=night-light', unescape(page))
         self.assertNotIn('autoplay', page)
 
+    def test_kitchen_tap_rates(self):
+        page = (WORK / "flow-test/index.html").read_text()
+        self.assertIn("topic=editing&work=flow-test", unescape(page))
+        self.assertIn('src="/work/media/flow-test.vtt"', page)
+        self.assertIn('aria-label="Which tap runs faster? 24 seconds', page)
+        rates = []
+        for ml, seconds in [(500, 40), (750, 50)]:
+            flow = ml * 60 // seconds
+            self.assertIn(f"{flow} mL/min", page)
+            rates.append(flow)
+        self.assertEqual((rates[1]-rates[0]) * 100, rates[0] * 20)
+        self.assertIn("20%", page)
+
     def test_motion_dimensions(self):
         films = [case for case in CASES if case.get("film")]
         self.assertEqual(len(films), len({case["film"] for case in films}))

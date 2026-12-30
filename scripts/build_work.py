@@ -288,8 +288,9 @@ def case(c, lang='en'):
             track = f'<track kind="captions" srclang="{lang}" label="{caption_label}" src="{esc(asset(c["captions"]))}">'
         elif c.get('captions'):
             track = f'<track kind="captions" srclang="en" label="English" src="{esc(asset(c["captions"]))}">'
+        spoken_title = n if n.endswith(('?', '!', '.')) else n + '.'
         preview=f'''<div class="player{' tall' if tall else ''}">
-<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(n)}. {esc(c['length'])}" aria-describedby="story detail"{loop}>{track}</video>
+<video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(spoken_title)} {esc(c['length'])}" aria-describedby="story detail"{loop}>{track}</video>
 </div>'''
     if c.get('alternate'):
         # Keep the original design study available through the film and PDF.
@@ -321,6 +322,15 @@ def case(c, lang='en'):
 <tr><th scope="row">Jan 31</th><td>7:08 AM</td><td>5:03 PM</td></tr></tbody></table>
 <p>Times shown to the nearest minute for 43.04° N, 87.91° W in Central Standard Time. The skyline is an illustration. Buildings and weather can change what you see.</p>
 <p><a href="https://aa.usno.navy.mil/calculated/rstt/year?ID=AA&amp;year=2027&amp;task=0&amp;lat=43.04&amp;lon=-87.91&amp;label=Milwaukee&amp;tz=6.00&amp;tz_sign=-1&amp;submit=Get+Data" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory annual table</a> · <a href="/work/media/milwaukee-january.csv" download>Download the nine dates with sources (CSV)</a></p></details>'''
+    if k == 'flow-test':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Check the two flow rates</summary>
+<table><caption>Fictional test · Average flow per minute</caption>
+<thead><tr><th scope="col">Tap</th><th scope="col">Pour</th><th scope="col">Time</th><th scope="col">Flow</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>500 mL</td><td>40 s</td><td>750 mL/min</td></tr>
+<tr><th scope="row">B</th><td>750 mL</td><td>50 s</td><td>900 mL/min</td></tr></tbody></table>
+<p>Divide the volume by the number of seconds, then multiply by 60. Tap B delivers an extra 150 mL per minute. That’s 20% of tap A’s 750 mL.</p>
+<p>Licensed footage from Mixkit, <a href="https://mixkit.co/free-stock-video/tap-turns-on-to-pour-water-seen-from-below-10334/" target="_blank" rel="noopener noreferrer">opening tap</a> and <a href="https://mixkit.co/free-stock-video/water-coming-out-of-a-tap-in-a-sink-3891/" target="_blank" rel="noopener noreferrer">closing tap</a>. Editing, illustration and sound design by SignalFeed.</p></details>'''
     if k == 'table-eleven':
         proof = f'''<details class="figures"><summary>Compare the two quotes</summary>
 <table><caption>Eight seats per table · Fictional prices in US dollars</caption>
