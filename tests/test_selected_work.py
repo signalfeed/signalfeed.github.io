@@ -207,6 +207,12 @@ class SelectedWork(unittest.TestCase):
             self.assertNotRegex(page, r'(?i)\bautoplay\b|mailto:|tel:|/Users/')
             if key:
                 self.assertIn('<h2 id="related-work">Related work</h2>', page)
+            if key in ("pocket-post/", "bellwing-48/"):
+                localised = f"/work/media/{key[:-1]}-zh-cn.mp4"
+                self.assertIn(f'hreflang="zh-Hans" type="video/mp4" href="{localised}"', page)
+                self.assertIn(f'src="/work/media/{key[:-1]}.mp4"', page)
+                with (WORK.parent / localised.lstrip("/")).open("rb") as clip:
+                    self.assertEqual(clip.read(8)[4:], b'ftyp')
             self.assertEqual(page.count("<h1>"), 1)
             for path in re.findall(r'(?:href|src|poster)="(/[^"]*)"', page):
                 f = ROOT / urlsplit(unescape(path)).path.lstrip("/")

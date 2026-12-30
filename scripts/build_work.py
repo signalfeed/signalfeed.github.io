@@ -398,6 +398,8 @@ def case(c, lang='en'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
     if c.get('emails'):
         proof+=f'<a class="proof" href="{esc(c["emails"])}">Compare the two emails · PDF {ARROW}</a>'
+    if k in ('pocket-post', 'bellwing-48'):
+        proof += f'<a class="proof" lang="zh-Hans" hreflang="zh-Hans" type="video/mp4" href="/work/media/{k}-zh-cn.mp4">观看简体中文版 · MP4 {ARROW}</a>'
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):
