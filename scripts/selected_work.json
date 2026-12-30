@@ -478,6 +478,30 @@
     "share_alt": "Pocket Post. One photo. Nine downloads. A wide-eyed pigeon wears a navy cap and a gold envelope pin."
   },
   {
+    "id": "before-we-go",
+    "name": "Before we go",
+    "kind": "Wedding reel",
+    "topic": "editing",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "The last few steps become a keepsake.",
+    "story": "He straightens his bow tie. A glint of silver, then he gives the bow one more tug. As the music swells, the view opens up to the couple walking to their car.",
+    "detail": "I cut six licensed clips to an original score. For the last shot, I followed the couple across a wide frame, then drew a floral frame around them. The film stops on the moment they lean in together.",
+    "image": "before-we-go-card.webp",
+    "alt": "Before we go. An overhead view of a couple beside a white car, framed by flowers and two gold rings.",
+    "related": "first-light elevation",
+    "film": "/work/media/before-we-go.mp4",
+    "poster": "before-we-go.webp",
+    "length": "24 seconds · Original score · 9:16",
+    "description": "A vertical wedding reel cut from six licensed clips. The last overhead shot becomes a floral keepsake with an illustrated title and two gold rings.",
+    "frame": [
+      720,
+      1280
+    ],
+    "share_image": "before-we-go-card.webp",
+    "share_alt": "Before we go. An overhead view of a wedding couple framed by flowers beside two gold rings."
+  },
+  {
     "id": "the-intern",
     "name": "The Intern",
     "kind": "Interview editing",

@@ -307,6 +307,12 @@ def case(c, lang='en'):
 <p>{source} <a href="https://librivox.org/les-fleurs-du-mal-by-charles-baudelaire/" target="_blank" rel="noopener noreferrer">{reading}</a> {'(piste 03, site en anglais)' if fr else '(track 03)'}.</p>
 <p>{footage}{' (site en anglais)' if fr else ''}.</p>
 <p>{links}</p><p>{credit}</p></details>'''
+    if k == 'before-we-go':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Footage and music credits</summary>
+<p>Six clips from <a href="https://mixkit.co/license/" target="_blank" rel="noopener noreferrer">Mixkit</a>, licensed for this demonstration.</p>
+<p><a href="https://mixkit.co/free-stock-video/groom-adjusting-the-bow-tie-of-his-tuxedo-5185/" target="_blank" rel="noopener noreferrer">Bow tie</a> · <a href="https://mixkit.co/free-stock-video/case-with-engagement-or-promise-rings-5225/" target="_blank" rel="noopener noreferrer">Rings</a> · <a href="https://mixkit.co/free-stock-video/bouquets-of-flowers-carried-by-a-bride-at-her-wedding-5205/" target="_blank" rel="noopener noreferrer">Bouquet</a> · <a href="https://mixkit.co/free-stock-video/elegant-outdoor-wedding-table-5216/" target="_blank" rel="noopener noreferrer">Reception</a> · <a href="https://mixkit.co/free-stock-video/wedding-couple-hugging-in-a-garden-5187/" target="_blank" rel="noopener noreferrer">Embrace</a> · <a href="https://mixkit.co/free-stock-video/newlyweds-entering-their-wedding-car-5219/" target="_blank" rel="noopener noreferrer">Wedding car</a></p>
+<p>Editing, title illustration, animation and original music by SignalFeed.</p></details>'''
     if k == 'first-light':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>

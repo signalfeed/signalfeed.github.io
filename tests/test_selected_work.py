@@ -98,6 +98,15 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("© Copyright Sonnyboo™ All Rights Reserved ®", page)
                 self.assertIn("https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/", page)
                 self.assertNotIn("Fictional example", page)
+            elif key == "before-we-go/":
+                self.assertIn("Independent edit", page)
+                self.assertIn("topic=editing&work=before-we-go", unescape(page))
+                self.assertIn('src="/work/media/before-we-go.mp4"', page)
+                self.assertIn('poster="/work/media/before-we-go.webp"', page)
+                self.assertIn("original music by SignalFeed", page)
+                clips = re.findall(r'href="https://mixkit.co/free-stock-video/[^"]+-(\d+)/"', page)
+                self.assertCountEqual(clips, ["5185", "5225", "5205", "5216", "5187", "5219"])
+                self.assertEqual((WORK / 'media/before-we-go.mp4').read_bytes()[4:8], b'ftyp')
             elif key == "elevation/":
                 fr = (WORK / key / "fr/index.html").read_text()
                 self.assertIn("Independent edit", page)
