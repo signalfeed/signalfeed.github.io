@@ -126,7 +126,7 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         locale_script = f'<script src="{version("/work/language.js")}"></script>\n'
     if 'class="art art-woodway"' in content:
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
-    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/'):
+    if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/', '/work/sixth-editor/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path=='/work/row-b/':
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
@@ -432,7 +432,11 @@ def case(c, lang='en'):
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
     companion=''
-    if k=='row-b':
+    if k=='sixth-editor':
+        label='Public prices, fictional production'
+        proof='<a class="proof" href="#calculator">Try the calculator ↓</a>'+proof
+        companion=(ROOT/'scripts'/'sixth-editor.inc').read_text(encoding='utf-8').strip()
+    elif k=='row-b':
         proof='<a class="proof" href="#articles">Read both articles ↓</a>'+proof
         companion='''<div class="detail-view row-b" id="articles">
 <section aria-labelledby="reader-1">

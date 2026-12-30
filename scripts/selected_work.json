@@ -1149,6 +1149,26 @@
     "description": "Two articles about a fictional theater. Find B6, then choose a seat and see how one $18 ticket could change box office sales by $36."
   },
   {
+    "id": "sixth-editor",
+    "name": "The sixth editor",
+    "kind": "Software pricing guide",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "Five paid seats. One more person. Will the bill double?",
+    "story": "A producer needs to see Friday’s cut. Should she get a seat or a link?",
+    "detail": "I compared two Frame.io plans using a fictional production budget. Change the crew size and the producer’s job to see what happens to the monthly bill.",
+    "image": "sixth-editor.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "A film slate for take six. Five paid memberships on Pro cost $75 a month. Six on Team cost $150.",
+    "action": "Read the guide · PDF",
+    "target": "/work/media/sixth-editor.pdf",
+    "related": "ten-minute-gap row-b",
+    "description": "Compare Frame.io Pro and Team with a working calculator. See when one more person costs $0, $25 or $75 a month in an independent example."
+  },
+  {
     "id": "four-or-all",
     "name": "Who paid more?",
     "kind": "Pricing analysis",

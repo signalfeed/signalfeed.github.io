@@ -50,6 +50,7 @@ window.sfWork = Object.freeze({
   "first-refill": "The first refill · Subscription sales",
   "getting-there": "Can you get there by seven? · Survey design",
   "row-b": "Where’s B6? · Editorial writing",
+  "sixth-editor": "The sixth editor · Software pricing guide",
   "four-or-all": "Who paid more? · Pricing analysis",
   "kite-brook": "Kite Brook · Data analysis & report design",
   "night-count": "The Night Count · Data analysis & animation",
