@@ -70,6 +70,17 @@
     "related": "heron-song entracte",
     "target": "/work/media/lantern-quay-map-fr.pdf"
   },
+  "a-ton-tour": {
+    "kind": "Film de danse",
+    "teaser": "L’un lance le pied vers l’objectif. L’autre le pose au sol.",
+    "story": "À dix secondes, une semelle remplit l’écran. Quand le pied retombe, c’est celui de l’autre danseur. Je raccorde les deux prises en plein mouvement pour que le pas semble continu.",
+    "detail": "Les percussions s’arrêtent. Je fige le geste en rose. Quand le rythme reprend, l’écran se partage en deux. C’est la première fois qu’on voit les deux danseurs ensemble.",
+    "length": "20 s · Musique originale · 16:9",
+    "alt": "Deux danseurs côte à côte derrière le titre À ton tour, souligné d’une flèche rose.",
+    "description": "Deux danseurs se répondent en vingt secondes. Un raccord dans le mouvement, un arrêt sur image et un écran partagé au retour des percussions.",
+    "related": "elevation heron-song",
+    "captions": "a-ton-tour-fr.vtt"
+  },
   "elevation": {
     "kind": "Vidéo verticale",
     "teaser": "Jusqu’où peut-on aller en quatre vers ?",

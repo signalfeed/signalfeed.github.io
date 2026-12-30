@@ -267,6 +267,9 @@ def case(c, lang='en'):
             track = f'<track kind="captions" srclang="fr" label="Français" src="{esc(asset(c["captions"]))}">'
             if not fr:
                 track += f'<track kind="subtitles" srclang="en" label="English" src="{esc(asset(c["subtitles"]))}" default>'
+        elif k == 'a-ton-tour':
+            caption_label = 'Français' if fr else 'English'
+            track = f'<track kind="captions" srclang="{lang}" label="{caption_label}" src="{esc(asset(c["captions"]))}">'
         elif c.get('captions'):
             track = f'<track kind="captions" srclang="en" label="English" src="{esc(asset(c["captions"]))}">'
         preview=f'''<div class="player{' tall' if tall else ''}">
@@ -311,6 +314,17 @@ def case(c, lang='en'):
 <tr><th scope="row">Total</th><td>$9,200</td><td>$9,525</td></tr></tbody></table>
 <p>Ten tables seat 80. The 81st guest adds one dinner and one table, including flowers and linen. Moving a few place cards gives Ben company without changing the bill.</p></details>
 <a class="proof" href="/work/media/table-eleven-poster.webp">View the thumbnail {ARROW}</a>'''
+    if k == 'a-ton-tour':
+        label = 'Montage indépendant' if fr else 'Independent edit'
+        credits = 'Images et musique' if fr else 'Footage and music'
+        material = 'Plans sous licence de Mixkit (liens en anglais)' if fr else 'Licensed footage from Mixkit'
+        views = ('Premier danseur', 'Second danseur') if fr else ('First dancer', 'Second dancer')
+        credit = ('Montage, étalonnage, titrage et musique originale de SignalFeed.' if fr
+                  else 'Editing, color, titles and original music by SignalFeed.')
+        proof = f'''<details class="figures"><summary>{credits}</summary>
+<p>{material}</p>
+<p><a href="https://mixkit.co/free-stock-video/feet-and-face-of-a-man-dancing-at-night-on-51311/" hreflang="en" target="_blank" rel="noopener noreferrer">{views[0]}</a> · <a href="https://mixkit.co/free-stock-video/talented-man-dancing-a-choreography-at-night-51317/" hreflang="en" target="_blank" rel="noopener noreferrer">{views[1]}</a></p>
+<p>{credit}</p></details>'''
     if k == 'elevation':
         label = 'Montage indépendant' if fr else 'Independent edit'
         credits = 'Voix, images et musique' if fr else 'Reading, footage and music'

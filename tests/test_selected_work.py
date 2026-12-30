@@ -107,6 +107,18 @@ class SelectedWork(unittest.TestCase):
                 clips = re.findall(r'href="https://mixkit.co/free-stock-video/[^"]+-(\d+)/"', page)
                 self.assertCountEqual(clips, ["5185", "5225", "5205", "5216", "5187", "5219"])
                 self.assertEqual((WORK / 'media/before-we-go.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "a-ton-tour/":
+                fr = (WORK / key / 'fr/index.html').read_text()
+                self.assertIn('topic=editing&work=a-ton-tour', unescape(page))
+                self.assertIn('href="/work/projet/?work=a-ton-tour"', fr)
+                self.assertIn('href="/work/elevation/fr/"', fr)
+                self.assertIn('href="/work/heron-song/fr/"', fr)
+                for lang, view in [('en', page), ('fr', fr)]:
+                    self.assertIn('src="/work/media/a-ton-tour.mp4"', view)
+                    self.assertIn(f'src="/work/media/a-ton-tour-{lang}.vtt"', view)
+                    self.assertIn(f'srclang="{lang}"', view)
+                    self.assertIn('51311/', view)
+                    self.assertIn('51317/', view)
             elif key == "elevation/":
                 fr = (WORK / key / "fr/index.html").read_text()
                 self.assertIn("Independent edit", page)
