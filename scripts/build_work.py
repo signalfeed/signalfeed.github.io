@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import quarter_turn, rollwerk
+from scripts import quarter_turn, rollwerk, travel_tw
 import hashlib
 import json
 import re
@@ -138,6 +138,15 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
     actions = f'''<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>'''
+    if lang == travel_tw.LANG:
+        script += """<style>
+.summary h1,.sendoff h2{font-family:"Songti TC","Noto Serif CJK TC",serif;font-weight:700;line-height:1.2;letter-spacing:0;word-break:keep-all;font-size:clamp(1.65rem,8.65vw,3.3rem)}
+.summary .line,.response p,.sendoff p,.tag,.duration{font-family:"PingFang TC",system-ui,sans-serif;letter-spacing:normal;line-height:1.76}
+.summary .line{font-size:clamp(1.12rem,2.15vw,1.42rem);line-height:1.5}
+.crumb{font-size:.91rem;gap:.35rem .72rem}
+.sendoff h2{font-size:clamp(1.5rem,5.8vw,2.5rem)}
+@media(min-width:761px) and (max-width:1040px){.summary h1{font-size:3.7vw}}
+</style>"""
     if path == '/work/':
         actions = """<div class="booking">
 <a class="project" href="/request.html">Start a project <span aria-hidden="true">→</span></a>
@@ -634,6 +643,9 @@ def case(c, lang='en'):
         languages = rollwerk.LANGS
         preview = rollwerk.panel()
         crumb += f' <span aria-hidden="true">/</span> <a lang="de" hreflang="de" href="{languages["de"]}">Deutsch</a>'
+    if k in travel_tw.FILMS:
+        languages = travel_tw.languages(k)
+        crumb += f' <span aria-hidden="true">/</span> <a lang="{travel_tw.LANG}" hreflang="{travel_tw.LANG}" href="{languages[travel_tw.LANG]}">繁體中文</a>'
     if k == 'follow-the-light':
         languages = {'en': path, 'es': path+'es/'}
         crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{languages["es"]}">Español</a>'
@@ -702,6 +714,7 @@ def build():
     spanish_reel(shell, OUT, save, version)
     quarter_turn.build(shell, OUT, save, version)
     rollwerk.german(shell, OUT, save, version)
+    travel_tw.build(shell, OUT, save, version)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -719,7 +732,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

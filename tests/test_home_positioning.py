@@ -210,6 +210,20 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
                     self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
                     self.assertIn(f'srclang="{lang}"', content)
+            elif any(page.is_relative_to(ROOT / 'work' / slug / 'zh-tw')
+                     for slug in ('front-row', 'out-for-coffee')):
+                slug = page.relative_to(ROOT / 'work').parts[0]
+                target = f'/work/{slug}/zh-tw/'
+                self.assertIn('<html lang="zh-Hant-TW"', content)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('送出詢問', content)
+                    name = {'front-row': '我要坐第一排', 'out-for-coffee': '說好只喝杯咖啡'}[slug]
+                    self.assertIn(f'"sample": "{name}"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn(f'href="{target}request/">洽詢剪輯', content)
             elif '<html lang="fr">' in content:
                 example = page.parent.parent.name if page.parent.name in ('menu','fr') else page.parent.name
                 self.assertIn(f'href="/work/projet/?work={example}"', content, page)
