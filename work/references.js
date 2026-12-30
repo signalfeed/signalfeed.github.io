@@ -20,6 +20,7 @@ window.sfWork = Object.freeze({
   "two-days-club": "Two Days Club · Fitness campaign",
   "follow-the-light": "Follow the Light · 2D character animation",
   "fanfold": "Fanfold · Poster design & animation",
+  "pocket-post": "Pocket Post · 3D character animation",
   "the-intern": "The Intern · Interview editing",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "cabina-33": "Capsule 33 · Travel film",
