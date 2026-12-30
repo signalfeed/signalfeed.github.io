@@ -9,6 +9,7 @@ window.sfWork = Object.freeze({
   "inventory-plan": "Three days late · Inventory planning",
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "side-b": "Side B · Campaign analysis",
+  "rollwerk": "Rollwerk · Production dashboard",
   "comet-roll": "Comet Roll · Campaign research",
   "ten-minute-gap": "The ten-minute gap · Pilot costs & return on investment",
   "elevation": "Élévation · Vertical film",

@@ -1,0 +1,18 @@
+-- Rollwerk | Fiktives Beispiel | SignalFeed
+-- Bestand um 08:00 Uhr in Metern. Jede Linie braucht eine andere Drahtstärke.
+-- Der Verbrauch ist konstant. Nachschub ist bei Ankunft sofort verfügbar.
+-- Lieferzeit in Minuten nach 08:00 Uhr. Für 08:50 Uhr die 35 durch 50 ersetzen.
+-- Reicht der Bestand genau bis zur Lieferung, sind Rest und Fehlmenge beide null.
+-- Ergebnis bei 08:35 Uhr: A hat 120 m übrig, B fehlen 50 m, C hat 375 m übrig.
+-- SQL (SQLite)
+
+WITH rollwerk(linie, bestand_m, verbrauch_m_pro_min) AS (
+  VALUES ('A', 540, 12), ('B', 300, 10), ('C', 900, 15)
+),
+eta(minuten_ab_acht) AS (VALUES (35))
+SELECT linie,
+       1.0 * bestand_m / verbrauch_m_pro_min AS reichweite_min,
+       max(bestand_m - verbrauch_m_pro_min * minuten_ab_acht, 0) AS rest_m,
+       max(verbrauch_m_pro_min * minuten_ab_acht - bestand_m, 0) AS fehlmenge_m
+FROM rollwerk CROSS JOIN eta
+ORDER BY linie;

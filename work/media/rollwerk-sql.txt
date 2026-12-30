@@ -1,0 +1,18 @@
+-- Rollwerk | Fictional example | SignalFeed
+-- Stock at 08:00 in metres. Each line takes a different wire gauge.
+-- Consumption stays steady. Deliveries are usable on arrival.
+-- Set the arrival time in minutes after 08:00. For 08:50, replace 35 with 50.
+-- If stock lasts exactly until delivery, both remaining stock and shortfall are zero.
+-- At 08:35, A has 120 m left, B is 50 m short and C has 375 m left.
+-- SQL (SQLite)
+
+WITH rollwerk(line_id, stock_m, metres_per_min) AS (
+  VALUES ('A', 540, 12), ('B', 300, 10), ('C', 900, 15)
+),
+eta(minutes_after_eight) AS (VALUES (35))
+SELECT line_id,
+       1.0 * stock_m / metres_per_min AS minutes_of_stock,
+       max(stock_m - metres_per_min * minutes_after_eight, 0) AS remaining_m,
+       max(metres_per_min * minutes_after_eight - stock_m, 0) AS shortfall_m
+FROM rollwerk CROSS JOIN eta
+ORDER BY line_id;

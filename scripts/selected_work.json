@@ -208,6 +208,22 @@
     "description": "A record shop spends $50 on each of two ads. Count the same five orders two ways and see why the campaigns trade places."
   },
   {
+    "id": "rollwerk",
+    "name": "Rollwerk",
+    "kind": "Production dashboard",
+    "tags": "analysis web",
+    "teaser": "Will the wire last until the next delivery?",
+    "story": "At 08:00, line B has 300 metres of wire and uses ten metres a minute. That gives it half an hour. A truck arriving at 08:35 leaves a five-minute gap, or 50 metres to find.",
+    "detail": "Select 08:50. Now line A needs another 60 metres too. Line C has wire to spare, but it uses a different gauge. The model assumes steady use and immediate unloading. At zero metres left, there’s no buffer.",
+    "image": "rollwerk.webp",
+    "alt": "A copper spool and three lines of wire stock. Line B runs out at 08:30, five minutes before delivery.",
+    "action": "See the sample data and SQL · TXT",
+    "target": "/work/media/rollwerk-sql.txt",
+    "related": "window-7 side-b",
+    "topic": "dashboard",
+    "description": "How much wire will three production lines need before the next delivery? Change the arrival time to see where the stock runs short."
+  },
+  {
     "id": "comet-roll",
     "name": "Comet Roll",
     "kind": "Campaign research",

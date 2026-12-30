@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
+from scripts import rollwerk
 import hashlib
 import json
 import re
@@ -127,6 +128,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
+    if path in rollwerk.LANGS.values():
+        script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
     if path=='/work/stillmere/':
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
     if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
@@ -413,6 +416,10 @@ def case(c, lang='en'):
     elif k in localised:
         crumb+=f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{path}{suffix_for(k,"fr")}">Français</a>'
     languages = None
+    if k == 'rollwerk':
+        languages = rollwerk.LANGS
+        preview = rollwerk.panel()
+        crumb += f' <span aria-hidden="true">/</span> <a lang="de" hreflang="de" href="{languages["de"]}">Deutsch</a>'
     if k == 'follow-the-light':
         languages = {'en': path, 'es': path+'es/'}
         crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{languages["es"]}">Español</a>'
@@ -479,6 +486,7 @@ def build():
     from scripts.cabina import build_captions, build_film
     build_captions(OUT, save)
     spanish_reel(shell, OUT, save, version)
+    rollwerk.german(shell, OUT, save, version)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -496,7 +504,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

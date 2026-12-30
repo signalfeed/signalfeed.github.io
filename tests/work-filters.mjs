@@ -36,8 +36,8 @@ const motion = 'cabina-33 elevation two-days-club follow-the-light fanfold the-i
 const brand = 'nacre-court fanfold wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'nacre-court second-look fold fanfold bec-bain the-other-rush one-good-turn curva-do-farol graphic-stories wrenfold kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
-const analysis = 'four-rows side-b comet-roll milwaukee-sunset table-eleven the-other-rush light-bench time-in-space night-count spule kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
-const web = 'demi-jour side-b ten-minute-gap window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
+const analysis = 'four-rows side-b rollwerk comet-roll milwaukee-sunset table-eleven the-other-rush light-bench time-in-space night-count spule kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';
+const web = 'demi-jour side-b rollwerk ten-minute-gap window-7 open-night cart-margin cash-timing day-rates after-dark missing-hour sales inventory-plan packing invoices';
 const all = [...new Set([design,analysis,web].join(' ').split(' '))].join(' ');
 
 function expect(group, ids, format) {

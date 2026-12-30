@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollwerk · Production dashboard | SignalFeed.dev</title>
+<meta name="description" content="How much wire will three production lines need before the next delivery? Change the arrival time to see where the stock runs short.">
+<meta name="theme-color" content="#f8f6f0">
+<link rel="canonical" href="https://signalfeed.dev/work/rollwerk/">
+<link rel="alternate" hreflang="en" href="https://signalfeed.dev/work/rollwerk/">
+<link rel="alternate" hreflang="de" href="https://signalfeed.dev/work/rollwerk/de/">
+<link rel="alternate" hreflang="x-default" href="https://signalfeed.dev/work/rollwerk/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Rollwerk · Production dashboard", "url": "https://signalfeed.dev/work/rollwerk/", "description": "How much wire will three production lines need before the next delivery? Change the arrival time to see where the stock runs short.", "image": "https://signalfeed.dev/work/media/rollwerk.webp", "creator": {"@type": "Organization", "name": "SignalFeed", "url": "https://signalfeed.dev/"}, "inLanguage": "en"}</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://signalfeed.dev/work/rollwerk/">
+<meta property="og:title" content="Rollwerk · Production dashboard | SignalFeed.dev">
+<meta property="og:description" content="How much wire will three production lines need before the next delivery? Change the arrival time to see where the stock runs short.">
+<meta property="og:image" content="https://signalfeed.dev/work/media/rollwerk.webp">
+<meta property="og:image:alt" content="A copper spool and three lines of wire stock. Line B runs out at 08:30, five minutes before delivery.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/signalfeed-mark.svg?v=sf2">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=sf2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=27f43642">
+<link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
+<link rel="stylesheet" href="/work/work.css?v=7b75585f0c">
+<script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="stylesheet" href="/work/rollwerk/model.css?v=d188e88fd2">
+<script defer src="/work/rollwerk/model.js?v=1543933589"></script>
+</head>
+<body class="showcase">
+<a class="skip" href="#main">Skip to work</a>
+<header class="topline"><div class="wrap">
+<a class="sf-identity" href="/" aria-label="SignalFeed.dev home"><img class="sf-wordmark" src="/assets/brand/signalfeed.svg?v=sf2" width="176" height="27" alt="SignalFeed.dev"></a>
+<a class="project" href="/request.html?service=other">Start a project <span aria-hidden="true">→</span></a>
+</div></header>
+<main class="wrap" tabindex="-1" id="main">
+<nav class="crumb" aria-label="Portfolio"><a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> <a href="/work/#analysis">Analysis</a> <span aria-hidden="true">/</span> <a lang="de" hreflang="de" href="/work/rollwerk/de/">Deutsch</a></nav>
+<article class="study">
+<div class="summary">
+<p class="tag">Production dashboard · Fictional example</p>
+<h1>Rollwerk</h1>
+<p class="line">Will the wire last until the next delivery?</p></div>
+<div class="stage"><section class="rw" aria-label="Wire stock by line">
+<div class="rw-tape" aria-hidden="true"></div>
+<div class="rw-body">
+<div class="rw-head"><div><span>Stock at 08:00</span>
+<h2>Wire supply</h2></div>
+<svg width="82" height="58" viewBox="0 0 90 64" fill="none" aria-hidden="true">
+<g transform="rotate(-12 45 32)" stroke="#082f3b" stroke-width="2"><ellipse cx="21" cy="32" rx="13" ry="25" fill="#81d8c6"/>
+<path d="M20 11h46v42H20c-14 0-14-42 0-42Z" fill="#ff8250"/>
+<path d="M25 12c-13 0-13 40 0 40m8-40c-13 0-13 40 0 40m8-40c-13 0-13 40 0 40m8-40c-13 0-13 40 0 40m8-40c-13 0-13 40 0 40" stroke="#9a361c"/>
+<ellipse cx="65" cy="32" rx="15" ry="25" fill="#81d8c6"/><ellipse cx="65" cy="32" rx="7" ry="12" fill="#ffcd60"/>
+<ellipse cx="65" cy="32" rx="3" ry="6" fill="#082f3b"/></g></svg></div>
+<div id="rw-picker" hidden><span id="rw-time">Delivery time</span>
+<div class="rw-buttons" role="group" aria-labelledby="rw-time"><button type="button" data-min="20" aria-pressed="false">08:20</button><button type="button" data-min="30" aria-pressed="false">08:30</button><button type="button" data-min="35" aria-pressed="true">08:35</button><button type="button" data-min="45" aria-pressed="false">08:45</button><button type="button" data-min="50" aria-pressed="false">08:50</button></div></div>
+<p id="rw-result" role="status" aria-atomic="true">By 08:35, line B will be 50 m short.</p>
+<div class="rw-clock" aria-hidden="true"><span>08:00</span><span>08:15</span><span>08:30</span><span>08:45</span><span>09:00</span></div>
+<div class="rw-row" data-code="A" data-stock="540" data-rate="12" data-state="ok">
+<div class="rw-key"><strong>Line A</strong><span>540 m · 12 m/min</span></div>
+<div class="rw-rail" style="--until:75%" aria-hidden="true"><i></i><b></b></div>
+<div class="rw-key"><span>Runs to 08:45</span><strong class="rw-left">120 m left</strong></div>
+</div><div class="rw-row" data-code="B" data-stock="300" data-rate="10" data-state="short">
+<div class="rw-key"><strong>Line B</strong><span>300 m · 10 m/min</span></div>
+<div class="rw-rail" style="--until:50%" aria-hidden="true"><i></i><b></b></div>
+<div class="rw-key"><span>Runs to 08:30</span><strong class="rw-left">50 m short</strong></div>
+</div><div class="rw-row" data-code="C" data-stock="900" data-rate="15" data-state="ok">
+<div class="rw-key"><strong>Line C</strong><span>900 m · 15 m/min</span></div>
+<div class="rw-rail" style="--until:100%" aria-hidden="true"><i></i><b></b></div>
+<div class="rw-key"><span>Runs to 09:00</span><strong class="rw-left">375 m left</strong></div>
+</div>
+<div class="rw-note"><i aria-hidden="true"></i>Delivery <span id="rw-eta">08:35</span>
+<span class="rw-pattern" aria-hidden="true"></span>Shortfall</div>
+</div></section></div>
+<div class="response">
+<p id="story">At 08:00, line B has 300 metres of wire and uses ten metres a minute. That gives it half an hour. A truck arriving at 08:35 leaves a five-minute gap, or 50 metres to find.</p>
+<p id="detail">Select 08:50. Now line A needs another 60 metres too. Line C has wire to spare, but it uses a different gauge. The model assumes steady use and immediate unloading. At zero metres left, there’s no buffer.</p>
+<div class="actions"><a class="proof" href="/work/media/rollwerk-sql.txt">See the sample data and SQL · TXT <span aria-hidden="true">↗</span></a></div>
+<a class="project" href="/request.html?service=dashboard&amp;work=rollwerk">Start with this example <span aria-hidden="true">→</span></a>
+</div>
+
+</article>
+<section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+<div class="work-grid"><article class="piece" data-groups="analysis planning web">
+<a class="peek" href="/work/window-7/">
+<div class="art art-window-7"><img src="/work/media/window-7.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Game interface &amp; inventory planning</div>
+<h2>Window 7 <span aria-hidden="true">↗</span></h2>
+<p>Four orders short. Is it worth buying six more buns?</p>
+</a></article>
+<article class="piece" data-groups="analysis web">
+<a class="peek" href="/work/side-b/">
+<div class="art art-side-b"><img src="/work/media/side-b.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tag">Campaign analysis</div>
+<h2>Side B <span aria-hidden="true">↗</span></h2>
+<p>One $60 sale showed up as $180. Which ad really led?</p>
+</a></article></div></section>
+</main>
+<footer class="sendoff"><div class="wrap">
+<div><h2>Have something else in mind?</h2>
+<p>Tell us what you need. We’ll confirm the scope, price and delivery date in writing.</p></div>
+<a class="project" href="/request.html?service=other">Describe your project <span aria-hidden="true">→</span></a>
+</div></footer>
+</body>
+</html>

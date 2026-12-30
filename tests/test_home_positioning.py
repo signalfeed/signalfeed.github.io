@@ -149,6 +149,17 @@ class HomePositioningTest(unittest.TestCase):
             if page.parent.name == 'projet':
                 self.assertIn('id="projet" method="post"', content, page)
                 self.assertIn('Envoyer ma demande', content, page)
+            elif page.is_relative_to(ROOT / 'work/rollwerk/de'):
+                self.assertIn('<html lang="de"', content)
+                if page.parent.name == 'projekt':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn('href="/work/rollwerk/de/"', content)
+                    self.assertIn('Anfrage senden', content)
+                    self.assertIn('"sample": "Rollwerk"', content)
+                else:
+                    self.assertIn('href="/work/rollwerk/de/projekt/">Projekt anfragen', content)
+                    self.assertEqual(content.count('href="/work/rollwerk/de/projekt/"'), 3)
+                    self.assertIn('href="/work/media/rollwerk-de-sql.txt"', content)
             elif page.is_relative_to(ROOT / 'work/follow-the-light/es'):
                 self.assertIn('<html lang="es"', content)
                 if page.parent.name == 'proyecto':
