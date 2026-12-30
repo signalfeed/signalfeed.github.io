@@ -360,6 +360,14 @@ def case(c, lang='en'):
     if c.get('target'):
         preview = preview if c.get('film') else f'<a href="{esc(c["target"])}" aria-label="{esc(c["action"])}">{preview}</a>'
         proof=f'<a class="proof" href="{esc(c["target"])}">{esc(c["action"])} {ARROW}</a>'
+    if k == 'fanfold':
+        proof = '''<details class="figures" lang="pl">
+<summary>Plakaty i animacje po polsku</summary>
+<p><a class="proof" href="/work/media/signalfeed-festiwale-pl.pdf">Fanfold i Heron Song (PDF)</a></p>
+<p>Dwa ostatnie występy na fikcyjnym festiwalu Wpół zaczynają się po północy. Jak pokazać na plakacie, o którą noc chodzi?</p>
+<p><a class="proof" href="/work/media/wpol-pl.pdf">Wpół · plakat i program (PDF)</a></p>
+<p><a class="proof" href="/work/media/wpol-pl.mp4">Wpół · animacja (8 s, MP4)</a></p>
+</details>'''
     if k == 'follow-the-light':
         label = 'Independent reel'
     if k == 'light-bench':
