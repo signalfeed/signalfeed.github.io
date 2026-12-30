@@ -1,0 +1,22 @@
+.fold-film, .fold-pair figure { scroll-margin-top: 1.2rem; }
+.fold-film .next { gap: .65rem 1.5rem; padding-bottom: .9rem; }
+.fold-film #fold-note, .fold-caption { max-width: 68ch; color: var(--ink-soft); font-size: 1.06rem; line-height: 1.54; }
+.fold-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.25rem,3vw,2rem); max-width: 42rem; margin: 1.15rem auto; }
+.fold-pair figure { margin: 0; min-width: 0; }
+.fold-pair figcaption { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin-bottom: .75rem; font-weight: 600; }
+.fold-pair strong { padding: .1rem .48rem; border-radius: .2rem; color: #fffaee; background: #a62028; }
+.fold-pair a { color: #085c59; min-height: 44px; display: inline-flex; align-items: center; font-size: .93rem; gap: .5rem; text-underline-offset: .2em; }
+.fold-pair figcaption a { display: none; }
+.fold-pair video { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff4db; box-shadow: 0 0 0 1px #322c211f; }
+.fold-pair video:focus-visible { outline: 3px solid #0f6961; outline-offset: 4px; }
+.fold-caption { margin: 0 auto; }
+.fold-caption p + p { margin-top: .65rem; }
+.fold-caption summary { cursor: pointer; min-height: 44px; padding: .7rem 0; color: var(--ink); font-weight: 600; }
+@media (max-width: 42rem) {
+  .fold-pair { grid-template-columns: minmax(0,1fr); max-width: 21rem; }
+  .fold-pair figcaption a { display: inline-flex; margin-left: auto; }
+  .fold-film .next { padding-top: .7rem; padding-bottom: .35rem; }
+  .fold-film .next h2 { font-size: 1.92rem; }
+  .fold-pair { margin-top: .3rem; }
+  .fold-pair figcaption { margin-bottom: .25rem; }
+}

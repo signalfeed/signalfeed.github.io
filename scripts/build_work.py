@@ -132,7 +132,7 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
-    if path=='/work/stillmere/':
+    if path in ('/work/stillmere/', '/work/fold/'):
         script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
     if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
         pier='/work/lantern-quay/'
@@ -477,6 +477,9 @@ def case(c, lang='en'):
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
+    if k == 'fold':
+        proof = '<a class="proof" href="#films">Compare two 14-second ads <span aria-hidden="true">↓</span></a>' + proof
+        play = (ROOT/'scripts'/'fold.inc').read_text(encoding='utf-8')
     if k == 'the-intern':
         proof = '<a class="proof" href="#portrait">Watch the 11-second vertical cut <span aria-hidden="true">↓</span></a>' + proof
         play = '''<section class="study related" id="portrait" aria-labelledby="reel-title">
