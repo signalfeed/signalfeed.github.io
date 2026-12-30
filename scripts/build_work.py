@@ -454,6 +454,30 @@ def case(c, lang='en'):
 </div></section>
 <script src="/work/the-intern/players.js" defer></script>
 '''
+    if k == 'entracte':
+        jump = 'Voir la version verticale' if fr else 'Watch the vertical cut'
+        label2 = 'Version suisse · Exemple fictif' if fr else 'Swiss edition · Fictional example'
+        title2 = 'De la salle au téléphone' if fr else 'From cinema screen to phone'
+        alt2 = 'Duo ciné. Format vertical, en francs suisses.' if fr else 'Duo ciné. Vertical menu in French with a price in Swiss francs.'
+        length2 = '6 s · Boucle sans son · 1080 × 1920' if fr else '6 seconds · Silent loop · 1080 × 1920'
+        body2 = ('Sur le téléphone, le gobelet et le pot de pop-corn passent au-dessus du prix. Même au sommet de leur course, les grains laissent le titre dégagé.' if fr else
+                 'On a phone, the cup and popcorn tub sit above the price. Even at the top of each bounce, the kernels stay clear of the headline.')
+        price2 = ('La même formule réunit 50 g de pop-corn salé et 33 cl de limonade. Le prix fictif de cette édition suisse est de 8,50 francs.' if fr else
+                  'The same combo pairs 50 g of salted popcorn with 33 cl of lemonade. The fictional Swiss offer is CHF 8.50.')
+        back = 'Revoir le menu horizontal' if fr else 'Back to the widescreen menu'
+        proof = f'<a class="proof" href="#portrait">{jump} <span aria-hidden="true">↓</span></a>' + proof
+        play = f'''<section class="study related" id="portrait" aria-labelledby="reel-title">
+<div class="summary"><p class="tag">{label2}</p>
+<div class="next"><h2 id="reel-title">{title2}</h2></div></div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="1080" height="1920" src="/work/media/entracte-ch.mp4" poster="/work/media/entracte-ch.webp" aria-label="{alt2}" aria-describedby="portrait-copy portrait-price" loop></video>
+</div><p class="duration">{length2}</p></div>
+<div class="response">
+<p id="portrait-copy">{body2}</p>
+<p id="portrait-price">{price2}</p>
+<p><a class="proof" href="#main">{back} <span aria-hidden="true">↑</span></a></p>
+</div></section>
+'''
     if k=='lantern-quay':
         if not fr:
             proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof

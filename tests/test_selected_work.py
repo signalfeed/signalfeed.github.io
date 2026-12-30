@@ -385,6 +385,19 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('class="player tall"', extra)
                 self.assertIn('width="720" height="1280" src="/work/media/intern-reel.mp4"', extra)
                 self.assertIn('controls playsinline preload="none"', extra)
+            elif case['id'] == 'entracte':
+                for lang, path, price in [('fr','index.html','8,50 francs'), ('en','en/index.html','CHF 8.50')]:
+                    local_page = (WORK/'entracte'/path).read_text()
+                    self.assertEqual(local_page.count('href="#portrait"'), 1)
+                    self.assertEqual(local_page.count('id="portrait"'), 1)
+                    portrait = local_page.split('id="portrait"', 1)[1]
+                    self.assertEqual(portrait.count("<video "), 1)
+                    self.assertIn('class="player tall"', portrait)
+                    self.assertIn('controls playsinline preload="none" width="1080" height="1920" src="/work/media/entracte-ch.mp4"', portrait)
+                    self.assertIn('poster="/work/media/entracte-ch.webp"', portrait)
+                    self.assertIn('aria-describedby="portrait-copy portrait-price" loop', portrait)
+                    self.assertIn(price, portrait)
+                    self.assertIn('href="#main"', portrait)
             else:
                 self.assertNotIn("<video ", extra)
             self.assertIn('controls playsinline preload="none"', page)
