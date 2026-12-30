@@ -196,6 +196,14 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/media/sun-print.pdf"', page)
                 self.assertIn('href="/work/media/sun-print.xlsx"', page)
                 self.assertIn("topic=analysis&work=sun-print", unescape(page))
+            elif key == "first-refill/":
+                self.assertIn("Fictional example", page)
+                self.assertIn("85 ad events", page)
+                self.assertIn("80 paid subscriptions", page)
+                self.assertIn("Each square", page)
+                self.assertIn('href="/work/media/first-refill.pdf"', page)
+                self.assertIn('href="/work/media/first-refill.xlsx"', page)
+                self.assertIn("topic=analysis&work=first-refill", unescape(page))
             elif key == "four-or-all/":
                 self.assertIn("Independent study of public data", page)
                 self.assertIn("Both groups of 100 are fictional", page)

@@ -1053,6 +1053,31 @@
     "description": "A print shop gets $400 more from the same solar output in this fictional example. Test the break-even point with different rates in an editable workbook."
   },
   {
+    "id": "first-refill",
+    "name": "The first refill",
+    "kind": "Subscription sales",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "One ad brought in 50 subscribers. The other brought in 30. Where would you spend the next $600?",
+    "story": "A hand wash brand tried two ads. One offered $10 off the first bottle. The other showed how to refill it and charged full price. Each ad cost $600 to run.",
+    "detail": "I matched 85 ad events to 81 orders. Four orders showed up twice and one order was voided. That left 80 paid subscriptions. After 45 days, the discount group was $200 short of covering costs. The full-price group had $90 left after product costs, shipping, fees and ads.",
+    "image": "first-refill.webp",
+    "display_size": [
+      1600,
+      1200
+    ],
+    "alt": "A cobalt soap bottle and a lime green refill pouch. The discount ad had 50 paid starts and 10 refills. The full-price ad had 30 starts and 21 refills.",
+    "action": "Read the one-page comparison · PDF",
+    "target": "/work/media/first-refill.pdf",
+    "related": "sun-print pearfold",
+    "extra": "Trace the orders · XLSX",
+    "other": "/work/media/first-refill.xlsx",
+    "second": "first-refill-sheet.webp",
+    "caption": "Each square stands for a paid start. Blue marks a refill. The black line shows how many refills each group needed to cover the ad spend. The workbook uses invented orders. To isolate the effects of price, the next test would use the same creative and split the audience at random.",
+    "description": "Two fictional ads sell the same hand wash. Trace 85 events back to 80 paid subscriptions and compare what each group contributed by day 45."
+  },
+  {
     "id": "four-or-all",
     "name": "Who paid more?",
     "kind": "Pricing analysis",
