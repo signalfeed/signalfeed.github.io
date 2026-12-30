@@ -10,7 +10,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'work'
 SLUG = re.compile(r'[a-z][a-z0-9-]*')
-TAGS = {'all':'All work','analysis':'Analysis','planning':'Strategy & planning','design':'Design & motion','web':'Web & tools'}
+TAGS = {'all':'All work','editing':'Video editing','design':'Design & motion','analysis':'Analysis','planning':'Strategy & planning','web':'Web & tools'}
 # Keep the narrower collections available to people following earlier proposals.
 FORMATS = {'brand':'Brand design','print':'Print','motion':'Motion'}
 ARROW = '<span aria-hidden="true">↗</span>'
@@ -145,6 +145,18 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
 </div>"""
         script += """<style>
 .booking { display: flex; gap: 9px; }
+.peek .tag { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .75rem; }
+.runtime { white-space: nowrap; color: #116257; letter-spacing: .03em; }
+.runtime span { font-family: var(--sans); font-size: .83em; }
+@media (max-width: 680px) {
+  .lead { padding-block: 1.75rem 1.1rem; gap: .55rem; }
+  .lead p a:first-of-type { display: inline-block; }
+  .filters { margin-bottom: 1.15rem; }
+}
+@media (max-width: 370px) {
+  .filters { column-gap: .65rem; }
+  .filters a { font-size: .85rem; }
+}
 .booking .project.btn-light { background: var(--signal); color: var(--ink); border: 1px solid var(--ink); }
 @media (max-width: 680px) {
   .booking { width: 100%; }
@@ -218,12 +230,16 @@ def shot(c, eager=False, detail=False):
         main+='<span class="lesson-title" aria-hidden="true">Ready to ship?</span>'
     return f'<div class="art art-{k}">{main}</div>'
 
-def card(c, first=False, suffix=''):
+def card(c, first=False, suffix='', gallery=False):
+    runtime = ''
+    if gallery and c.get('film'):
+        seconds = c['length'].split(' · ')[0]
+        runtime = f'<span class="runtime"><span aria-hidden="true">▶</span> {esc(seconds)}</span>'
     formats=f' data-formats="{c["formats"]}"' if c.get('formats') else ''
     return f'''<article class="piece" data-groups="{c['tags']}"{formats}>
 <a class="peek" href="/work/{c['id']}/{suffix}">
 {shot(c,first)}
-<div class="tag">{esc(c['kind'])}</div>
+<div class="tag">{esc(c['kind'])}{runtime}</div>
 <h2>{esc(c['name'])} {ARROW}</h2>
 <p>{esc(c['teaser'])}</p>
 </a></article>'''
@@ -232,10 +248,10 @@ def index():
     bar=''.join(f'<a href="#{k}" data-group="{k}">{esc(name)}</a>' for k,name in TAGS.items())
     legacy=''.join(f'<span data-format="{k}" hidden>{esc(name)}</span>' for k,name in FORMATS.items())
     active=[c for c in items if not c.get('archive')]
-    previews='\n'.join(card(c,n<2) for n,c in enumerate(active))
+    previews='\n'.join(card(c,n<2,gallery=True) for n,c in enumerate(active))
     intro=f'''<div class="lead">
 <h1>Selected work.</h1>
-<p>Independent projects using fictional briefs and public data. <br><a href="{BRIEF}">Bring your own idea</a> or <a data-ga-event="contra_portfolio_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">hire us on Contra for creative work</a>.</p>
+<p>Independent projects with licensed footage, fictional briefs and public data. <br><a href="{BRIEF}">Bring your own idea</a> or <a data-ga-event="contra_portfolio_click" href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer">hire us on Contra for creative work</a>.</p>
 </div>
 <nav class="filters" aria-label="Filter portfolio" hidden>{bar}</nav>
 <p class="format-note" id="format-note" hidden>{legacy}<a href="#design">Show all design &amp; motion <span aria-hidden="true">→</span></a></p>
@@ -244,7 +260,7 @@ def index():
 {previews}
 </section>'''
     first=active[0]
-    return shell('/work/','Selected work','Explore SignalFeed’s analysis, planning, design and motion work. Test a pricing decision, compare energy scenarios or try a stock planner.',intro,first['image'],first['alt'],True)
+    return shell('/work/','Selected work','Watch interview and event edits, compare two product ads or try a pricing tool. Explore SignalFeed’s video, design, analysis and web projects.',intro,first['image'],first['alt'],True)
 
 def case(c, lang='en'):
     k=c['id']

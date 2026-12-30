@@ -317,9 +317,16 @@ class SelectedWork(unittest.TestCase):
 
     def test_filters_and_existing_buyer_links(self):
         subprocess.run(["node", "tests/work-filters.mjs"], cwd=ROOT, check=True, timeout=20)
-        first = [c["id"] for c in CASES if not c.get("archive")][:8]
-        self.assertEqual(first[:2], ["volume", "sunnow"])
-        self.assertTrue({"energy-scenarios", "inventory-plan", "alder-row", "lantern-quay"} <= set(first))
+        active = [c for c in CASES if not c.get("archive")]
+        first = [c["id"] for c in active][:14]
+        self.assertEqual(first[:2], ["the-intern", "missing-400"])
+        self.assertTrue({"a-ton-tour", "before-we-go", "fanfold", "inventory-plan"} <= set(first[:6]))
+        self.assertTrue({"volume", "sunnow", "energy-scenarios", "alder-row", "lantern-quay", "fold"} <= set(first))
+        for c in active:
+            if c.get("topic") == "editing":
+                self.assertIn("editing", c["tags"].split())
+                self.assertIn("film", c)
+        self.assertEqual(GALLERY.count('class="runtime"'), sum("film" in c for c in active))
         self.assertIn('href="/request.html?service=other">Bring your own idea</a>', GALLERY)
         self.assertIn(">hire us on Contra for creative work</a>", GALLERY)
         planner = unescape((WORK / "inventory-plan/index.html").read_text())

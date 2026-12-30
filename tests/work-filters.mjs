@@ -12,7 +12,7 @@ const links = [...html.matchAll(/<a href="(#[\w-]+)" data-group="(\w+)">([^<]+)<
     focus() { document.activeElement = this; }
   }));
 assert.deepEqual(links.map(a => a.textContent),
-  ['All work', 'Analysis', 'Strategy & planning', 'Design & motion', 'Web & tools']);
+  ['All work', 'Video editing', 'Design & motion', 'Analysis', 'Strategy & planning', 'Web & tools']);
 
 const pieces = [...html.matchAll(/data-groups="([^"]+)"(?: data-formats="([^"]+)")?>\s*<a class="peek" href="\/work\/([\w-]+)\/"/g)]
   .map(([,groups,formats,id]) => ({id,dataset:{groups,formats}}));
@@ -63,6 +63,8 @@ go('#brand','pageshow');
 expect('design',brand,'Brand design');
 go('#print');
 expect('design',print,'Print');
+go('#editing');
+expect('editing','the-intern a-ton-tour before-we-go table-eleven first-light front-row cabina-33 out-for-coffee elevation');
 go('#analysis');
 expect('analysis',analysis);
 go('#planning');
