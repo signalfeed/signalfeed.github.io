@@ -25,6 +25,7 @@ window.sfWork = Object.freeze({
   "the-intern": "The Intern · Interview editing",
   "milwaukee-sunset": "Milwaukee at five · Local data & animation",
   "cabina-33": "Capsule 33 · Travel film",
+  "bellwing-48": "Bellwing 48 · 3D product animation",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
   "the-other-rush": "The Other Rush · Film poster & pitch deck",
   "first-light": "First Light · Event film editing",

@@ -575,6 +575,31 @@
     "captions": "cabina-33-en.vtt"
   },
   {
+    "id": "bellwing-48",
+    "name": "Bellwing 48",
+    "kind": "3D product animation",
+    "topic": "motion",
+    "tags": "design",
+    "formats": "motion",
+    "teaser": "Half the diameter. A quarter of the light.",
+    "story": "Watch the bright circle inside the lens. Each time the blades close down one stop, they let in half as much light. Four bars on the meter become two, then one.",
+    "detail": "I designed this fictional lens to show why two clicks make such a difference. Divide its 48 mm focal length by 2 and the opening seen from the front is 24 mm wide. At f/4 it’s 12 mm. Half the diameter means a quarter of the area. This example assumes an ideal lens and a fixed shutter speed. The middle stop rounds to f/2.8 and 17 mm.",
+    "image": "bellwing-48-card.webp",
+    "alt": "A blue-black Bellwing lens with a bright yellow-green aperture beside the words “Half the diameter. A quarter of the light.”",
+    "related": "light-bench pocket-post",
+    "film": "/work/media/bellwing-48.mp4",
+    "poster": "bellwing-48.webp",
+    "captions": "bellwing-48.vtt",
+    "length": "14 seconds · Sound effects · No dialogue",
+    "description": "A 14-second 3D product film. Follow two clicks on a fictional 48 mm lens to see why half the diameter lets through a quarter of the light.",
+    "frame": [
+      1440,
+      810
+    ],
+    "share_image": "bellwing-48-card.webp",
+    "share_alt": "The Bellwing 48 camera lens with its aperture set to f/4."
+  },
+  {
     "id": "table-eleven",
     "name": "Table Eleven",
     "kind": "Video editing & pricing analysis",
