@@ -33,6 +33,7 @@
 .art { aspect-ratio: 16/9; overflow: hidden; position: relative; background: var(--paper-deep); border-radius: 8px; isolation: isolate; }
 .art::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(11,33,41,.08); border-radius: inherit; pointer-events: none; }
 .art img { width: 100%; height: 100%; object-fit: contain; }
+.stage .art-extra-time,.stage .art-lost-hours { aspect-ratio: 4/3; }
 .art-narrows,.art-kitewake { background: #bdcfc4; }
 .art-kitewake { background: #bacdd6; }
 .art-narrows img,.art-kitewake img { position: absolute; width: 38%; height: auto; top: 6.4%; left: 12.3%; transform: rotate(-4deg); box-shadow: 0 .48em 1.05em #102d3830,0 .08em .16em #102d3822; }

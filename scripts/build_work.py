@@ -374,6 +374,21 @@ def case(c, lang='en'):
 <p><a class="proof" href="/work/media/wpol-pl.pdf">Wpół · plakat i program (PDF)</a></p>
 <p><a class="proof" href="/work/media/wpol-pl.mp4">Wpół · animacja (8 s, MP4)</a></p>
 </details>'''
+    if k == 'lost-hours':
+        proof += '''<details class="figures"><summary>Read the poem</summary>
+<p><strong>The return fare</strong></p>
+<p>I paid the man with an hour of sleep.<br>He tore it in two at the fold.<br>One half went into his coat.<br>The other I keep in a book.</p></details>'''
+    if k == 'extra-time':
+        label = 'Independent study of public data'
+        proof += '''<details class="figures"><summary>Check the numbers and the source</summary>
+<table><caption>US daily averages in 2025, ages 15 and over</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Weekdays</th><th scope="col">Weekends and holidays</th></tr></thead>
+<tbody><tr><th scope="row">Took part</th><td>25.1%</td><td>19.3%</td></tr>
+<tr><th scope="row">Minutes per participant</th><td>81</td><td>111</td></tr>
+<tr><th scope="row">Minutes per person</th><td>20.4</td><td>21.6</td></tr></tbody></table>
+<p>The published averages for everyone differ by 0.02 hours. Multiply by 3,600 to get 72 seconds. The survey rounds hours to two decimal places, so the gap is approximate.</p>
+<p>Only the main activity counts. These are estimates from different people. The figures cannot tell us why fewer people took part.</p>
+<p><a href="https://www.bls.gov/news.release/archives/atus_06252026.pdf#page=11">US Bureau of Labor Statistics · 2025 American Time Use Survey · Table 2 (PDF)</a></p></details>'''
     if k == 'follow-the-light':
         label = 'Independent reel'
     if k == 'light-bench':

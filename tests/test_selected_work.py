@@ -173,6 +173,21 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="https://cie.co.at/eilv/912"', page)
                 self.assertIn('topic=motion&work=light-bench', unescape(page))
                 self.assertEqual((WORK / 'media/light-bench.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "extra-time/":
+                self.assertIn("Independent study of public data", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn('href="https://www.bls.gov/news.release/archives/atus_06252026.pdf#page=11"', page)
+                self.assertIn('href="/work/media/extra-time.xlsx"', page)
+                self.assertIn('href="/work/media/extra-time.pdf"', page)
+                self.assertIn('topic=analysis&work=extra-time', unescape(page))
+                self.assertIn("25.1%", page)
+                self.assertIn("19.3%", page)
+                self.assertIn("72 seconds", page)
+            elif key == "lost-hours/":
+                self.assertIn("Fictional example", page)
+                self.assertIn("The return fare", page)
+                self.assertIn('href="/work/media/lost-hours.pdf"', page)
+                self.assertIn('topic=design&work=lost-hours', unescape(page))
             elif key == "time-in-space/":
                 self.assertIn("Independent study of public records", page)
                 self.assertNotIn("Fictional example", page)

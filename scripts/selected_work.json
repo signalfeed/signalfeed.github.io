@@ -356,6 +356,23 @@
     "description": "Why does 100 lux become 25 when you double the distance? Watch an animated light meter and count the four squares on the screen."
   },
   {
+    "id": "lost-hours",
+    "name": "A Ferry for Lost Hours",
+    "kind": "Book cover & illustration",
+    "topic": "design",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "The fare is an hour of sleep.",
+    "story": "A little ferry crosses a lake at ten past ten. Look at the sunset again. The hills hide the bottom of a clock.",
+    "detail": "I designed a cover and an inside page for a fictional collection of poems. Inside, the sky and the hills disappear. The cabin windows, the flag and the hands of the clock hold the scene together in black ink.",
+    "image": "lost-hours.webp",
+    "alt": "The book cover shows a ferry crossing a lake beneath a sunset shaped like a clock. A smaller black ink illustration sits above the poem inside.",
+    "action": "Open the cover and poem · PDF",
+    "target": "/work/media/lost-hours.pdf",
+    "related": "second-look one-good-turn",
+    "description": "A clock sets behind the hills. See a fictional poetry cover in color and the same crossing illustrated in black ink for the page inside."
+  },
+  {
     "id": "fold",
     "name": "Fold",
     "kind": "Product catalogue & 3D illustration",
@@ -896,6 +913,27 @@
     "second": "bec-bain-en-spread.webp",
     "caption": "A side-by-side comparison of fitting charges next to an itemized price list. The customer pays €105 for fitting or €173 for the tap and fitting.",
     "description": "A four-page plumbing brochure with illustrated services, two tap fitting prices and a guide to when the customer needs a quote."
+  },
+  {
+    "id": "extra-time",
+    "name": "Extra time",
+    "kind": "Survey analysis & illustration",
+    "topic": "analysis",
+    "tags": "analysis design",
+    "formats": "print",
+    "teaser": "How much longer do people play on weekends?",
+    "story": "The answer depends on who you count. On weekends and holidays, people who played sports, exercised or took part in recreation spent 111 minutes doing so, on average. On weekdays they spent 81. That’s half an hour more.",
+    "detail": "Include everyone aged 15 and over in the US survey and the gap is about 72 seconds. A smaller share took part on weekends and holidays. Change the participation rate in the workbook to see what happens when you hold it steady across both kinds of day.",
+    "image": "extra-time.webp",
+    "alt": "A yellow tennis ball flies past two possible answers to a survey question, 30 minutes or 72 seconds.",
+    "action": "Read the illustrated brief · PDF",
+    "target": "/work/media/extra-time.pdf",
+    "related": "kite-brook milwaukee-sunset",
+    "extra": "Try the calculation · XLSX",
+    "other": "/work/media/extra-time.xlsx",
+    "second": "extra-time-brief.webp",
+    "caption": "The chart compares weekday participation of 25.1% with 19.3% on weekends and holidays. It suggests asking first-time club members which session lengths suit them.",
+    "description": "How can half an hour turn into 72 seconds? An illustrated survey brief and an editable workbook show how the answer changes when you count everyone."
   },
   {
     "id": "kite-brook",
