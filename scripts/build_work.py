@@ -591,6 +591,30 @@ def case(c, lang='en'):
         proof += f'<a class="proof" lang="zh-Hans" hreflang="zh-Hans" type="video/mp4" href="/work/media/{k}-zh-cn.mp4">观看简体中文版 · MP4 {ARROW}</a>'
     if c.get('extra'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
+    if k == 'window-7':
+        proof = f'<a class="proof" href="/work/media/window-7-lesson.pdf" type="application/pdf">Student sheet and teacher’s guide · PDF {ARROW}</a>' + proof
+        proof += '''<details class="figures" id="lesson">
+<summary>Read the 12-minute lesson here</summary>
+<p><strong>Before you play.</strong> The diner has 16 buns, already paid for. It can buy one tray of six for $9 or skip the tray. Each extra burger uses one bun and brings in $3 after all other costs. Leftovers go to waste. With 20 orders, what would you do and why?</p>
+<p><strong>Try four forecasts.</strong> Assume each forecast comes true. For 18, 19, 20 and 24 orders, count the extra sales and the unused buns from the tray. Multiply the extra sales by $3, then subtract $9. Decide whether to buy. Check each answer with the slider or use six counters. At 24 orders, how many customers still go without a burger if you buy the tray?</p>
+<p><strong>Try a new price.</strong> Suppose the tray now costs $12. The slider still uses $9, so solve this one on paper. What’s the gain or loss at 20 orders? How many orders do you need to come out ahead?</p>
+<details class="figures"><summary>Teacher’s guide and answers</summary>
+<p><strong>Goal for ages 12 and up.</strong> Students identify the first order that makes buying worthwhile, explain why three extra sales just cover a $9 tray and test a change in price.</p>
+<p><strong>First 2 minutes.</strong> Hide the slider. Ask students to predict on their own and then compare reasons in pairs.</p>
+<p><strong>Next 5 minutes.</strong> One partner counts extra sales. The other tracks dollars. Swap after two forecasts.</p>
+<p><strong>Next 3 minutes.</strong> Compare 19 orders with 20. What costs the same? If students count all 20 sales, ask how many burgers the diner could sell without the tray.</p>
+<p><strong>Last 2 minutes.</strong> Have each student solve the new price question with a drawing, calculation or explanation.</p>
+<table><caption>Buying one $9 tray compared with skipping it</caption>
+<thead><tr><th scope="col">Orders</th><th scope="col">Extra sales</th><th scope="col">Buns left</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><th scope="row">18</th><td>2</td><td>4</td><td>−$3</td></tr>
+<tr><th scope="row">19</th><td>3</td><td>3</td><td>$0</td></tr>
+<tr><th scope="row">20</th><td>4</td><td>2</td><td>+$3</td></tr>
+<tr><th scope="row">24</th><td>6</td><td>0</td><td>+$9</td></tr>
+</tbody></table>
+<p>Skip at 18. Either choice works at 19. Buy at 20 and 24. With 24 orders you can serve only 22, so two customers miss out.</p>
+<p><strong>New price.</strong> Give one point for the tie at 20 orders (4 × $3 − $12 = $0) and one for the first gain at 21 orders (5 × $3 − $12 = +$3).</p>
+</details></details>'''
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
     if k == 'watch-the-edges':

@@ -444,6 +444,17 @@ class SelectedWork(unittest.TestCase):
     def test_window_7_restaurant(self):
         page = unescape((WORK / 'window-7/index.html').read_text())
         self.assertIn('href="/work/media/window-7.pdf"', page)
+        self.assertEqual(page.count('href="/work/media/window-7-lesson.pdf"'), 1)
+        self.assertTrue((WORK / "media/window-7-lesson.pdf").read_bytes().startswith(b"%PDF-"))
+        self.assertIn('<details class="figures" id="lesson">', page)
+        self.assertIn('Teacher’s guide and answers', page)
+        for orders in (18, 19, 20, 24):
+            used = min(6, orders - 16)
+            gain = used * 3 - 9
+            sign = '−' if gain < 0 else '+' if gain else ''
+            self.assertIn(f'<th scope="row">{orders}</th><td>{used}</td><td>{6 - used}</td><td>{sign}${abs(gain)}</td>', page)
+        self.assertIn('4 × $3 − $12 = $0', page)
+        self.assertIn('5 × $3 − $12 = +$3', page)
         self.assertIn('href="/work/media/window-7-card.png"', page)
         self.assertIn('href="/request.html?service=other&work=window-7"', page)
         self.assertIn('href="/work/window-7/"', (WORK / 'inventory-plan/index.html').read_text())
