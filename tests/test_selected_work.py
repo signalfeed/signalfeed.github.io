@@ -79,7 +79,13 @@ class SelectedWork(unittest.TestCase):
             elif key == "on-mic/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("topic=editing&work=on-mic", unescape(page))
-                self.assertEqual(page.count("<video "), 2)
+                self.assertEqual(page.count("<video "), 3)
+                self.assertEqual(page.count('id="trailer"'), 1)
+                self.assertIn('href="/request.html?service=other&topic=editing&work=on-mic">Get a trailer quote', unescape(page))
+                self.assertIn('href="#trailer"', page)
+                self.assertIn('poster="/work/media/houseguest.webp"', page)
+                self.assertIn('src="/work/media/houseguest.vtt"', page)
+                self.assertIn("40C3", (WORK / "media/houseguest.vtt").read_text())
                 for cut in ("phone","router"):
                     self.assertEqual(page.count(f'id="{cut}"'), 1)
                     self.assertIn(f'href="#{cut}"', page)
@@ -517,7 +523,8 @@ class SelectedWork(unittest.TestCase):
             self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', primary)
             self.assertEqual('class="player tall"' in primary, height > width)
             if case['id'] == 'on-mic':
-                self.assertEqual(extra.count("<video "), 1)
+                self.assertEqual(extra.count("<video "), 2)
+                self.assertIn('width="900" height="1600" src="/work/media/houseguest.mp4"', extra)
                 self.assertIn('width="1080" height="1920" src="/work/media/on-mic-router.mp4"', extra)
                 self.assertIn('class="player tall"', extra)
                 self.assertIn('controls playsinline preload="none"', extra)

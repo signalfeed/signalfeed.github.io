@@ -577,7 +577,8 @@ def case(c, lang='en'):
     if k == 'on-mic':
         label = 'Independent edit'
         preview = preview.replace('class="player tall"', 'class="player tall" id="phone"', 1)
-        proof = '''<a class="proof" href="#router">Watch the router cut · 13 seconds ↓</a>
+        proof = '''<a class="proof" href="#trailer">Watch The houseguest · 40-second trailer ↓</a>
+<a class="proof" href="#router">Watch the router cut · 13 seconds ↓</a>
 <a class="proof" href="/work/media/on-mic-phone-square.mp4" type="video/mp4">Watch the iPhone cut in square format ↗</a>
 <details class="figures"><summary>Read the iPhone transcript</summary>
 <p><strong>Lucas</strong> When Apple launched the iPhone in 2007, the iPhone came without an App Store. But then they realized that opening up their system for the contribution of third-party developers, well, they could benefit from network effects.</p>
@@ -602,10 +603,33 @@ def case(c, lang='en'):
 <p><strong>Dario</strong> Exactly. “Where’s my router?”</p>
 <p><strong>Off camera</strong> [Laughter] Yeah.</p>
 <a href="/work/media/on-mic-router.vtt" download>Download English captions (VTT)</a></details>
+<a class="proof" href="#trailer">Watch the podcast trailer ↓</a>
+</div></div></section>
+<section class="study related" id="trailer" aria-labelledby="trailer-title">
+<div class="summary">
+<p class="tag">On mic · Podcast trailer</p>
+<div class="next"><h2 id="trailer-title">The houseguest</h2></div></div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="900" height="1600" src="/work/media/houseguest.mp4" poster="/work/media/houseguest.webp" aria-label="The houseguest, a 40-second podcast trailer with English captions." aria-describedby="trailer-copy"><track kind="captions" srclang="en" label="English" src="/work/media/houseguest.vtt"></video>
+</div><p class="duration">40 seconds · English dialogue and captions · 9:16</p></div>
+<div class="response">
+<p id="trailer-copy">The episode is about smartphones. I opened with a neighbor raiding the fridge.</p>
+<p>When Ana interrupts, I let the music drop out. I kept the laugh, then cut to the apps Lucas is talking about. The front door becomes the phone screen.</p>
+<div class="actions">
+<details class="figures"><summary>Read the trailer transcript</summary>
+<p><strong>Lucas</strong> Imagine that you have a neighbor. And this neighbor is a little bit weird, right? You invited him to your home, but then this person doesn’t want to leave. They open your refrigerator and they start eating your, your food. So this analogy of the, the boring neighbor…</p>
+<p><strong>Ana</strong> Or your cat? It could be your cat.</p>
+<p><strong>Lucas</strong> Or your cat as well. [Laughter]</p>
+<p><strong>Lucas</strong> Think about the App Store. Think about the browser. Think about the search engine. We buy the devices, but then it’s very difficult to get rid of this strange behavior, right?</p>
+<p><strong>On screen</strong> You bought the phone. Who has the keys?</p>
+<a href="/work/media/houseguest.vtt" download>Download English captions (VTT)</a></details>
+<a class="proof" href="#phone">Back to the first short ↑</a>
 <details class="figures" id="film-credits"><summary>Source and credits</summary>
 <p>Audio and video from the Software Freedom Podcast, <a href="https://media.ccc.de/v/40c3-sendezentrum-110843-my-device-my-choice-a-live-podcast-about-device-neutrality" target="_blank" rel="noopener noreferrer">My Device, My Choice. A live podcast about Device Neutrality</a>, with Dario Presutti, Ana Galan and Lucas Lasota. Recorded on the Sendezentrum stage at 40C3, December 2026. Source licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
-<p>SignalFeed selected and shortened these excerpts, reframed and color corrected the shots, mixed the dialogue and added illustrations and captions. This independent study has no affiliation with the speakers or producers.</p></details>
-</div></div></section>
+<p>SignalFeed selected and shortened these excerpts, reframed and color corrected the shots, mixed the dialogue and added illustrations and captions. For the trailer, I rearranged parts of the conversation and added an original score and sound effects. This independent study has no affiliation with the speakers or producers.</p></details>
+</div>
+<a class="project" href="/request.html?service=other&amp;topic=editing&amp;work=on-mic">Get a trailer quote <span aria-hidden="true">→</span></a>
+</div></section>
 <script src="/work/the-intern/players.js" defer></script>
 '''
     if k == 'the-intern':
