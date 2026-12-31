@@ -9,7 +9,10 @@ ARROW = '<span aria-hidden="true">→</span>'
 
 def languages(key):
     base = f'/work/{key}/'
-    return {'en': base, LANG: base + SLUG + '/'}
+    urls = {'en': base, LANG: base + SLUG + '/'}
+    if key == 'out-for-coffee':
+        urls['ja'] = base + 'ja/'
+    return urls
 
 
 FORM = {
@@ -79,6 +82,7 @@ FILMS = {
 def build(shell, out, save, version):
     for key, film in FILMS.items():
         urls = languages(key)
+        ja_link = f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{urls["ja"]}">日本語</a>' if 'ja' in urls else ''
         path = urls[LANG]
         dest = out / key / SLUG
         name = film['name']
@@ -95,7 +99,7 @@ def build(shell, out, save, version):
         refs = ' · '.join(
             f'<a href="{escape(url)}" hreflang="en" target="_blank" rel="noopener noreferrer">{text}</a>'
             for text, url in film['sources'])
-        body = f'''<nav class="crumb" aria-label="作品與語言"><a href="{languages(other)[LANG]}">看另一支短片《{FILMS[other]["name"]}》</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{urls['en']}">English</a></nav>
+        body = f'''<nav class="crumb" aria-label="作品與語言"><a href="{languages(other)[LANG]}">看另一支短片《{FILMS[other]["name"]}》</a> <span aria-hidden="true">/</span> <a lang="en" hreflang="en" href="{urls['en']}">English</a>{ja_link}</nav>
 <article class="study">
 <div class="summary">
 <p class="tag">{film['kind']}短片 · 獨立剪輯練習</p>

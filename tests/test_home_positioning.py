@@ -210,6 +210,26 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
                     self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
                     self.assertIn(f'srclang="{lang}"', content)
+            elif any(page.is_relative_to(ROOT / 'work' / slug / 'ja')
+                     for slug in ('turn-to-shine', 'out-for-coffee')):
+                slug = page.relative_to(ROOT / 'work').parts[0]
+                target = f'/work/{slug}/ja/'
+                name, media, alternate = {
+                    'turn-to-shine': ('光る番', 'turn-to-shine', 'out-for-coffee'),
+                    'out-for-coffee': ('コーヒーだけのはずが', 'coffee-ja', 'turn-to-shine'),
+                }[slug]
+                self.assertIn('<html lang="ja"', content, page)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('送信する', content)
+                    self.assertIn(f'"sample": "{name}"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn(f'href="/work/{alternate}/ja/"', content)
+                    self.assertIn(f'src="/work/media/{media}.mp4"', content)
+                    self.assertIn(f'srclang="ja" label="日本語" src="/work/media/{media}.vtt"', content)
+                    self.assertIn(f'href="{target}request/">制作のご相談', content)
             elif any(page.is_relative_to(ROOT / 'work' / slug / 'zh-tw')
                      for slug in ('front-row', 'out-for-coffee')):
                 slug = page.relative_to(ROOT / 'work').parts[0]

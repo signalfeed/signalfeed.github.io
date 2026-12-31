@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import quarter_turn, rollwerk, travel_tw
+from scripts import films_ja, quarter_turn, rollwerk, travel_tw
 import hashlib
 import json
 import re
@@ -138,6 +138,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
     actions = f'''<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>'''
+    if lang == films_ja.LANG:
+        script += films_ja.STYLES
     if lang == travel_tw.LANG:
         script += """<style>
 .summary h1,.sendoff h2{font-family:"Songti TC","Noto Serif CJK TC",serif;font-weight:700;line-height:1.2;letter-spacing:0;word-break:keep-all;font-size:clamp(1.65rem,8.65vw,3.3rem)}
@@ -349,6 +351,8 @@ def case(c, lang='en'):
 <tr><th scope="row">Total</th><td>$9,200</td><td>$9,525</td></tr></tbody></table>
 <p>Ten tables seat 80. The 81st guest adds one dinner and one table, including flowers and linen. Moving a few place cards gives Ben company without changing the bill.</p></details>
 <a class="proof" href="/work/media/table-eleven-poster.webp">View the thumbnail {ARROW}</a>'''
+    if k == films_ja.STAGE:
+        proof = f'<a class="proof" href="{films_ja.path_for(k)}" lang="ja" hreflang="ja">日本語で見る {ARROW}</a>'
     if k == 'et-derriere':
         label = 'Montage indépendant' if fr else 'Independent edit'
         credits = 'Images et son' if fr else 'Footage and sound'
@@ -668,6 +672,9 @@ def case(c, lang='en'):
     if k in travel_tw.FILMS:
         languages = travel_tw.languages(k)
         crumb += f' <span aria-hidden="true">/</span> <a lang="{travel_tw.LANG}" hreflang="{travel_tw.LANG}" href="{languages[travel_tw.LANG]}">繁體中文</a>'
+    if k in films_ja.FILMS:
+        languages = {**(languages or {'en': path}), films_ja.LANG: films_ja.path_for(k)}
+        crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
     if k == 'follow-the-light':
         languages = {'en': path, 'es': path+'es/'}
         crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{languages["es"]}">Español</a>'
@@ -737,6 +744,7 @@ def build():
     quarter_turn.build(shell, OUT, save, version)
     rollwerk.german(shell, OUT, save, version)
     travel_tw.build(shell, OUT, save, version)
+    films_ja.build(shell, OUT, save, version, travel_tw.languages)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -754,7 +762,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

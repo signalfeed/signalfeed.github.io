@@ -15,6 +15,7 @@ window.sfWork = Object.freeze({
   "energy-scenarios": "Powering data centers · Energy research",
   "alder-row": "Alder Row · Vertical video",
   "et-derriere": "Et derrière ? · Barbershop reel",
+  "turn-to-shine": "My Turn to Shine · Lyric video",
   "flow-test": "Which tap runs faster? · Product test editing",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
   "nacre-court": "Nacre Court · Hotel identity & invitations",
