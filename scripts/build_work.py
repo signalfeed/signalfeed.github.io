@@ -139,6 +139,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
+    if path == '/work/kite-brook/':
+        script+=f'<link rel="stylesheet" href="{version("/work/kite-brook/check.css")}">\n'
     if path == '/work/giltleaf/':
         script+=f'<link rel="stylesheet" href="{version("/work/giltleaf/reader.css")}">\n'
     if path in ('/work/stillmere/', '/work/fold/', '/work/pocket-check/', '/work/giltleaf/'):
@@ -818,6 +820,9 @@ def case(c, lang='en'):
 <p><a class="proof" href="#main">{back} <span aria-hidden="true">↑</span></a></p>
 </div></section>
 '''
+    if k == 'kite-brook':
+        proof = '<a class="proof" href="#check">Try the field exercise <span aria-hidden="true">↓</span></a>' + proof
+        play = (ROOT / 'scripts' / 'kite-brook-check.inc').read_text(encoding='utf-8')
     if k=='lantern-quay':
         if not fr:
             proof=f'<a class="proof" href="/work/media/lantern-quay-map.pdf">Compare tide maps (PDF) {ARROW}</a>'+proof

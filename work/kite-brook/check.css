@@ -1,0 +1,84 @@
+/* Only the optional field note exercise uses these styles. */
+.brook-check {
+  --pine: #133e35;
+  --paper: #fffbee;
+  --ochre: #ffcc7d;
+  --gutter: clamp(1rem, 5vw, 2.6rem);
+  max-width: 48rem;
+  container-type: inline-size;
+  margin: clamp(2.4rem, 6vw, 5rem) auto 0;
+  scroll-margin-top: 1.25rem;
+  border: 1px solid #83998b;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: var(--pine);
+  background: var(--paper);
+  font-family: Inter, sans-serif;
+}
+.brook-check .brook-question { padding: 1.2rem var(--gutter) 1.3rem; background: var(--pine); color: var(--paper); }
+.brook-strip { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: baseline; justify-content: space-between; color: var(--ochre); }
+.brook-strip span:first-child { font: 600 1.27rem/1 var(--serif); letter-spacing: -.04em; }
+.brook-strip span:last-child, .brook-check figcaption, .brook-check li {
+  font: 600 .76rem/1.36 'JetBrains Mono', monospace;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.brook-check h2 {
+  color: inherit;
+  font: 450 clamp(2.05rem, 5.3vw, 3.15rem)/1.02 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 1.25rem 0 .5rem;
+}
+.brook-check h2 em { color: var(--ochre); }
+.brook-check p { color: inherit; font-size: 1rem; line-height: 1.5; margin: 0; max-width: 55ch; }
+.brook-check figure { margin: 0; }
+.brook-check figure img { display: block; width: 100%; height: auto; }
+.brook-check ul { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; }
+.brook-check li { padding: .55rem .08rem .46rem; text-align: center; min-width: 0; background: #e6efdf; }
+.brook-check li + li { border-left: 1px solid #b1c4b1; }
+.brook-check li b { display: block; font: 700 clamp(1.4rem, 3.4vw, 2rem)/1.1 Inter, sans-serif; letter-spacing: -.04em; margin-top: .18rem; }
+.brook-check li.brook-gap { background: #f7d9a9; color: #653315; }
+.brook-check li.brook-gap b { font-size: clamp(.77rem, 2vw, 1.1rem); line-height: 1.25; text-transform: none; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.brook-check figcaption { font-size: .72rem; text-align: center; padding: .64rem .8rem 0; color: #37584a; }
+.brook-check figcaption span { text-transform: none; }
+.brook-check fieldset { position: relative; display: flex; flex-wrap: wrap; border: 0; margin: 0; padding: .8rem var(--gutter) .15rem; gap: .62rem; min-width: 0; }
+.brook-check legend { padding: 1.1rem 0 0; font-weight: 650; font-size: 1.12rem; line-height: 1.35; text-wrap: pretty; max-width: 100%; }
+.brook-check fieldset input { position: absolute; margin: 0; padding: 0; width: 1px; height: 1px; white-space: nowrap; overflow: hidden; clip-path: inset(50%); }
+.brook-check label {
+  flex: 1 1 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 48px;
+  padding: .68rem .32rem;
+  border-radius: .5rem;
+  border: 2px solid var(--pine);
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.24;
+}
+.brook-check label:hover { background: #e6efdf; }
+.brook-check input:checked + label { color: var(--paper); background: var(--pine); }
+.brook-check input:checked + label::before { content: ""; display: inline-block; border: .18rem solid currentColor; border-radius: 50%; margin-right: .38rem; width: .67rem; height: .67rem; }
+.brook-check input:focus-visible + label { outline: 3px solid #8e3916; outline-offset: 3px; }
+#brook-feedback { flex: 1 0 100%; }
+#brook-feedback p { display: none; max-width: none; border-left: .3rem solid #8d4217; background: #f8e1bc; padding: .82rem 1rem; color: #452811; }
+#brook-feedback strong { display: block; font-size: 1.15rem; margin-bottom: .24rem; }
+#brook-feedback .brook-right { border-left-color: #1b6856; background: #e4efdc; color: var(--pine); }
+#brook-four:checked ~ #brook-feedback .brook-right,
+#brook-five:checked ~ #brook-feedback .brook-wrong { display: block; }
+.brook-source { padding: .1rem var(--gutter) 1rem; }
+.brook-source a { color: var(--pine); font-size: .91rem; display: inline-block; padding: .4rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+@container (max-width: 13rem) {
+  .brook-check h2 { font-size: 1.75rem; overflow-wrap: anywhere; }
+  .brook-check ul { display: block; }
+  .brook-check li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .75rem; }
+  .brook-check li + li { border-left: none; border-top: 1px solid #b1c4b1; }
+  .brook-check li b { margin: 0; font-size: 1.05rem; }
+  .brook-check li.brook-gap b { text-align: right; }
+}
+@media (forced-colors: active) {
+  .brook-check input:checked + label { outline: 2px solid Highlight; }
+}

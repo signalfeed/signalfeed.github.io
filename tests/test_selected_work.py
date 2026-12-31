@@ -715,6 +715,21 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('/work/media/woodway-frame.webp', poster)
         self.assertIn('/work/open-night/', poster)
 
+    def test_kite_brook_exercise_counts_only_measured_values(self):
+        page = unescape((WORK / "kite-brook/index.html").read_text())
+        self.assertIn('href="#check"', page)
+        self.assertEqual(page.count('id="check"'), 1)
+        self.assertIn('/work/kite-brook/check.css?v=', page)
+        self.assertIn('src="/work/media/kite-brook-rack.svg"', page)
+        readings = [18, 22, 48, None, 37]
+        for i, reading in enumerate(readings, 1):
+            self.assertIn(f'K{i:02d} <b>{reading if reading is not None else "No sample"}</b>', page)
+        total = sum(n for n in readings if n is not None)
+        for count in (4, 5):
+            self.assertIn(f"{total} ÷ {count} = {total/count:g} mg/L", page)
+        self.assertEqual(page.count('name="brook-choice"'), 2)
+        self.assertIn('href="/work/media/kite-brook.pdf#page=2"', page)
+
     def test_kite_brook_readings_and_report(self):
         page = unescape((WORK / "kite-brook/index.html").read_text())
         readings = [18, 22, 48, None, 37]

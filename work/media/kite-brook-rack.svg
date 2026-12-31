@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 238" width="900" height="238">
+<title>Four water samples on the bank of Kite Brook. The fourth slot is empty.</title>
+<defs>
+<linearGradient id="glass"><stop stop-color="#c4d7cd"/><stop offset=".18" stop-color="#fefff1"/><stop offset=".68" stop-color="#fffceb"/><stop offset="1" stop-color="#b6d7ca"/></linearGradient>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#fff5c9" stop-opacity=".52"/><stop offset="1" stop-color="#142d23" stop-opacity=".12"/></linearGradient>
+<pattern id="lines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path stroke="#e8efcd" stroke-width="3.2" d="M6 0v12"/></pattern>
+<path id="river" d="M-52 0C63 -48 120 17 180 72S323 167 436 95 648 78 743 120 879 180 966 45"/>
+<g id="grove"><circle r="7" cx="-4" cy="2" fill="#587d53"/><circle r="7" cx="4" cy="-5" fill="#a7bc7f"/><circle r="4" cx="8" cy="5" fill="#749768"/><circle r="3" cy="-3" cx="-7" fill="#93af78"/></g>
+<g id="bottle">
+<ellipse cx="2" cy="202" rx="65" ry="7" fill="#092b27" opacity=".2"/>
+<path d="M-30 32h60v26c0 14 24 14 24 34v93a15 15 0 0 1-15 15h-78a15 15 0 0 1-15-15V92c0-20 24-20 24-34z" fill="url(#glass)" stroke="#183f38" stroke-width="4"/>
+<path d="M-47 94c25-9 58 8 94 0v87q0 12-12 12h-70q-12 0-12-12z" fill="currentColor"/>
+<path d="M-47 94c25-9 58 8 94 0v87q0 12-12 12h-70q-12 0-12-12z" fill="url(#wash)"/>
+<path d="M-46 94c23-9 55 9 93 0" stroke="currentColor" fill="none" stroke-width="3"/>
+<path d="M-19 53v6c0 15-20 14-20 34v82" stroke="white" stroke-opacity=".72" stroke-linecap="round" fill="none" stroke-width="6"/>
+<path d="M35 110h12m-9 12h9m-12 12h12m-9 12h9m-12 12h12m-9 12h9" stroke="#173d33" stroke-width="2" opacity=".7"/>
+<rect x="-39" y="18" width="78" height="26" rx="5" fill="#133d34" stroke="#0b342d" stroke-width="3"/>
+<path d="M-29 23v15m8-15v15m8-15v15m8-15v15m8-15v15m8-15v15m8-15v15m8-15v15" stroke="#51877a" stroke-width="3"/>
+<path d="M-29 49h58" stroke="#366658" stroke-width="3"/>
+<circle cy="153" r="17" fill="#fff6d9"/><path d="M0 141Q-15 157-5 162Q12 168 7 152Z" fill="#15564d"/>
+</g></defs>
+<rect width="900" height="238" fill="#e3ebca"/>
+<path fill="#cedfb0" d="M0 0h900v105L745 93 545 55 180 92 0 119z"/>
+<path d="M251 0h177L310 75 208 71zM870 0h30v116L767 53zM0 63l185 97L0 159z" fill="#afc58f"/>
+<path d="M256 0h153L307 66 212 66zm514 45L869 0h31v106z" fill="url(#lines)"/>
+<path fill="none" stroke-width="9" stroke="#fff9e7" d="M133-18 233 94 380 207M250 108 464 0m164 259L801-28"/>
+<use href="#river" stroke="#7faa91" stroke-width="58" fill="none"/>
+<use href="#river" stroke="#123f37" stroke-width="38" fill="none"/>
+<use href="#river" stroke="#66bdb3" stroke-width="32" fill="none"/>
+<use href="#river" stroke="#c9eee3" stroke-width="2.5" fill="none" stroke-dasharray="17 18"/>
+<use href="#grove" x="14" y="121"/><use href="#grove" x="147" y="140"/><use href="#grove" x="165" y="129"/><use href="#grove" x="382" y="28"/><use href="#grove" x="365" y="15"/><use href="#grove" x="542" y="128"/><use href="#grove" x="555" y="140"/><use href="#grove" x="706" y="35"/><use href="#grove" x="722" y="47"/><use href="#grove" x="886" y="16"/>
+<path fill="#ddae76" d="M0 178h900v47H0z"/><path fill="#fff1c8" d="M0 202h900v7H0z"/>
+<path fill="#835437" d="M0 209h900v12H0z"/><path fill="#133e35" d="M0 221h900v17H0z"/><path d="M28 190h60m-36 6h65m61-5h31m113-2h72m-34 6h14m301-3h49m-38 5h66" stroke-width="2" stroke="#bf8656"/>
+<use href="#bottle" x="90" color="#8bc9ba"/><use href="#bottle" x="270" color="#61b5ab"/><use href="#bottle" x="450" color="#106862"/>
+<g transform="translate(630)">
+<path d="M-36 20h72v25H30v13c0 14 24 14 24 34v93a15 15 0 0 1-15 15h-78a15 15 0 0 1-15-15V92c0-20 24-20 24-34V45h-6z" fill="#fff9e7" fill-opacity=".88" stroke="#64321d" stroke-dasharray="8 6" stroke-width="3"/>
+<g transform="rotate(-11 0 123)"><path d="M-44 91h88v63h-88z" fill="#f6c26d" stroke="#61381f" stroke-width="3"/><path fill="#562817" d="M-20 119h40v7h-40z"/><path d="M-21 84h42v14h-42z" fill="#f9edd4" opacity=".95"/></g>
+</g><use href="#bottle" x="810" color="#228e83"/>
+</svg>

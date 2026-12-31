@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/assets/brand/identity.css?v=fef18434">
 <link rel="stylesheet" href="/work/work.css?v=52477c8f75">
 <script src="/analytics.js?v=84c305d7" defer></script>
+<link rel="stylesheet" href="/work/kite-brook/check.css?v=7241459386">
 
 </head>
 <body class="showcase">
@@ -44,11 +45,41 @@
 <div class="response">
 <p id="story">The crew came back from the second visit with four water samples. The orchard reading was missing. Entering a zero there would lower the average concentration of suspended solids from 31.25 to 25 mg/L.</p>
 <p id="detail">The table marks the gap with a dash. Match the bottle label to the highlighted cell, then follow the map to see where flow rose by 1.8 million litres a day.</p>
-<div class="actions"><a class="proof" href="/work/media/kite-brook.pdf">Read the two-page report · PDF <span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="proof" href="#check">Try the field exercise <span aria-hidden="true">↓</span></a><a class="proof" href="/work/media/kite-brook.pdf">Read the two-page report · PDF <span aria-hidden="true">↗</span></a></div>
 <a class="project" href="/request.html?service=other&amp;topic=analysis&amp;work=kite-brook">Start with this example <span aria-hidden="true">→</span></a>
 </div>
 <img class="detail-view" loading="lazy" src="/work/media/kite-brook-data.webp" alt="On visit two, stations K01 to K05 recorded 18, 22, 48, no sample and 37 mg/L. A bottle label matches the 48 mg/L result at the bridge.">
 </article>
+<section class="brook-check" id="check" aria-labelledby="brook-title">
+  <div class="brook-question">
+    <div class="brook-strip"><span>Kite Brook</span><span>Check the draft</span></div>
+    <h2 id="brook-title">Would you publish <em>25 mg/L?</em></h2>
+    <p>A draft gives that average for suspended solids on the second visit. Check it against the field notes.</p>
+  </div>
+  <figure>
+    <img src="/work/media/kite-brook-rack.svg" alt="" width="900" height="238">
+    <ul aria-label="Readings in milligrams per litre" role="list">
+      <li>K01 <b>18</b></li>
+      <li>K02 <b>22</b></li>
+      <li>K03 <b>48</b></li>
+      <li class="brook-gap">K04 <b>No sample</b></li>
+      <li>K05 <b>37</b></li>
+    </ul>
+    <figcaption>Visit 02 · <span>mg/L</span> · Fictional data</figcaption>
+  </figure>
+  <fieldset>
+    <legend>The readings add up to 125. What do you divide by?</legend>
+    <input type="radio" id="brook-four" name="brook-choice" aria-controls="brook-feedback">
+    <label for="brook-four">4 samples</label>
+    <input type="radio" id="brook-five" name="brook-choice" aria-controls="brook-feedback">
+    <label for="brook-five">5 stations</label>
+    <div id="brook-feedback" role="status" aria-live="polite" aria-atomic="true">
+      <p class="brook-wrong"><strong>125 ÷ 5 = 25 mg/L</strong> That’s how the draft got 25. It counted a missing sample as zero. Try counting only the bottles.</p>
+      <p class="brook-right"><strong>125 ÷ 4 = 31.25 mg/L</strong> Exactly. No sample came back from the orchard. Report the average across the four stations with readings.</p>
+    </div>
+  </fieldset>
+  <div class="brook-source"><a href="/work/media/kite-brook.pdf#page=2">Check the source table · PDF, page 2 <span aria-hidden="true">↗</span></a></div>
+</section>
 <section class="related" aria-labelledby="related-work"><div class="next"><h2 id="related-work">Related work</h2><a href="/work/">View all work <span aria-hidden="true">→</span></a></div>
 <div class="work-grid"><article class="piece" data-groups="analysis">
 <a class="peek" href="/work/energy-scenarios/">
