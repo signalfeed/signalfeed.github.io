@@ -16,6 +16,7 @@ window.sfWork = Object.freeze({
   "alder-row": "Alder Row · Vertical video",
   "et-derriere": "Et derrière ? · Barbershop reel",
   "turn-to-shine": "My Turn to Shine · Lyric video",
+  "pocket-check": "Pocket Check · Product demo editing",
   "flow-test": "Which tap runs faster? · Product test editing",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
   "nacre-court": "Nacre Court · Hotel identity & invitations",

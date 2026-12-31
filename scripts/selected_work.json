@@ -386,6 +386,36 @@
     "captions": "turn-to-shine-en.vtt"
   },
   {
+    "id": "pocket-check",
+    "name": "Pocket Check",
+    "kind": "Product demo editing",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "Where are the cat’s eyes?",
+    "story": "The ears made it onto the shirt. The eyes disappeared under the pocket. I drew a fictional fit review screen to show how a change to one measurement would look on a sample.",
+    "detail": "One opening asks you to find the eyes. The other gives you the measurement. The last 12 seconds match frame for frame, right down to the pocket sliding from 17 to 19 cm below the shoulder.",
+    "alt": "Two pointed black ears peek above a blue pocket on a yellow shirt. The cat’s eyes are hidden.",
+    "topic": "editing",
+    "related": "fold on-mic",
+    "length": "Two cuts · 15 seconds each · Sound effects",
+    "description": "A blue pocket hides the cat’s eyes. Compare two ways to open a 15-second phone demo about checking a shirt sample.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "pocket-check-card.webp",
+    "film": "/work/media/pocket-check.mp4",
+    "poster": "pocket-check-intro.webp",
+    "alternate": "/work/media/pocket-check-b.mp4",
+    "alternate_poster": "pocket-check-b.webp",
+    "captions": "pocket-check.vtt",
+    "openings": [
+      "Question first",
+      "Number first"
+    ],
+    "opening_label": "15 seconds with sound effects."
+  },
+  {
     "id": "flow-test",
     "name": "Which tap runs faster?",
     "kind": "Product test editing",

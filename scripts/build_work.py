@@ -132,8 +132,9 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
-    if path in ('/work/stillmere/', '/work/fold/'):
-        script+=f'<link rel="stylesheet" href="{version(path+"cuts.css")}">\n<script defer src="{version(path+"cuts.js")}"></script>'
+    if path in ('/work/stillmere/', '/work/fold/', '/work/pocket-check/'):
+        controls = '/work/stillmere/' if path == '/work/pocket-check/' else path
+        script+=f'<link rel="stylesheet" href="{version(controls+"cuts.css")}">\n<script defer src="{version(controls+"cuts.js")}"></script>'
     if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
@@ -304,12 +305,13 @@ def case(c, lang='en'):
 <video controls playsinline preload="none" width="{width}" height="{height}" src="{asset(c['film'])}" poster="{asset(c['poster'])}" aria-label="{esc(spoken_title)} {esc(c['length'])}" aria-describedby="story detail"{loop}>{track}</video>
 </div>'''
     if c.get('alternate'):
-        # Keep the original design study available through the film and PDF.
         buttons=[]
+        first, second = c.get('openings', ('Question first', 'Answer first'))
+        cut_label = c.get('opening_label', '10 seconds, silent.')
         for title,source,poster,current in (
-            ('Question first',c['film'],c['poster'],' aria-current="true"'),
-            ('Answer first',c['alternate'],c['alternate_poster'],'')):
-            buttons.append(f'<a href="{asset(source)}" data-poster="{asset(poster)}" data-label="{esc(n)}. {title}. 10 seconds, silent."{current}>{title}</a>')
+            (first,c['film'],c['poster'],' aria-current="true"'),
+            (second,c['alternate'],c['alternate_poster'],'')):
+            buttons.append(f'<a href="{asset(source)}" data-poster="{asset(poster)}" data-label="{esc(n)}. {esc(title)}. {esc(cut_label)}"{current}>{esc(title)}</a>')
         preview='<div class="openings" role="group" aria-label="Play an opening">'+''.join(buttons)+'</div>'+preview
     proof=''
     label='Public rates, fictional purchase' if k=='day-rates' else 'Fictional example'
