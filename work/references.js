@@ -38,6 +38,7 @@ window.sfWork = Object.freeze({
   "ten-minute-gap": "The ten-minute gap · Pilot costs & return on investment",
   "elevation": "Élévation · Vertical film",
   "second-look": "Second Look · Journal design & illustration",
+  "alibi": "Alibi · Film poster",
   "light-bench": "The Light Bench · Science animation",
   "lost-hours": "A Ferry for Lost Hours · Book cover & illustration",
   "night-porter": "The night porter · Comic illustration",

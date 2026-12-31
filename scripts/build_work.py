@@ -154,6 +154,14 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
     actions = f'''<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>'''
+    if path == '/work/alibi/':
+        script += """<style>
+.stage img { width: auto; margin-inline: auto; max-height: 88svh; }
+@media (min-width: 901px) {
+  .study { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 67rem; margin-inline: auto; }
+  .stage img { max-height: max(27rem, 100svh - 13rem); }
+}
+</style>"""
     if path in brief_edits.PAGES:
         script += brief_edits.STYLES
     if lang == film_id.LANG:

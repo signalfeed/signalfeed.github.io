@@ -860,6 +860,28 @@
     "description": "A four-page illustrated A5 journal with two prompts about one place, mirrored writing margins and a quiet story told by a cat and a bird."
   },
   {
+    "id": "alibi",
+    "name": "Alibi",
+    "kind": "Film poster",
+    "tags": "design",
+    "formats": "print",
+    "teaser": "Two halves of a story that don’t quite line up.",
+    "story": "“You were with me. Remember?” Read it as a question, then as a threat.",
+    "detail": "I drew the five letters of Alibi for a fictional crime film. The quote cuts through the title. Below it, the letters shift to the right and the ink changes sides. Even the last word of the quote leans away from the rest.",
+    "image": "alibi-title.webp",
+    "display_image": "alibi-type.webp",
+    "display_size": [
+      1620,
+      2400
+    ],
+    "alt": "Alibi, 2027. A diagonal line reads “You were with me. Remember?” The tops of the letters are cream on black. The bottoms are black on cream and shifted to the right.",
+    "topic": "design",
+    "action": "Open the full poster · PDF, 27 × 40 in",
+    "target": "/work/media/alibi.pdf",
+    "related": "fanfold the-other-rush",
+    "description": "A teaser poster for a fictional crime film. Five custom letters, a release year and a line of dialogue that splits the title in two."
+  },
+  {
     "id": "light-bench",
     "name": "The Light Bench",
     "kind": "Science animation",

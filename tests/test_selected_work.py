@@ -14,6 +14,18 @@ GALLERY = (WORK / "index.html").read_text()
 
 
 class SelectedWork(unittest.TestCase):
+    def test_alibi_print_and_landscape_art(self):
+        page = unescape((WORK / 'alibi/index.html').read_text())
+        self.assertIn('topic=design&work=alibi', page)
+        self.assertIn('src="/work/media/alibi-type.webp" width="1620" height="2400"', page)
+        self.assertIn('You were with me. Remember?', page)
+        self.assertIn('fictional crime film', page)
+        self.assertIn('href="/work/media/alibi.pdf"', page)
+        self.assertIn('src="/work/media/alibi-title.webp"', (WORK / 'index.html').read_text())
+        pdf = (WORK / 'media/alibi.pdf').read_bytes()
+        self.assertTrue(pdf.startswith(b'%PDF-'))
+        self.assertIn(b'/MediaBox [ 0 0 1944 2880 ]', pdf)
+
     def test_window_seat(self):
         page = unescape((WORK / 'window-seat/index.html').read_text())
         self.assertIn('topic=editing&work=window-seat', page)
