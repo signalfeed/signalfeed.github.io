@@ -622,7 +622,8 @@ def case(c, lang='en'):
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
         label='Fictional brief'
     elif c.get('second') and k not in ('kitewake','narrows'):
-        companion=f'<img class="detail-view" loading="lazy" src="{asset(c["second"])}" alt="{esc(c["caption"])}">'
+        size = ' width="1600" height="910"' if k == 'kite-brook' else ''
+        companion=f'<img class="detail-view"{size} loading="lazy" src="{asset(c["second"])}" alt="{esc(c["caption"])}">'
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''

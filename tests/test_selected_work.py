@@ -738,6 +738,7 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/work/media/kite-brook.pdf"', page)
         self.assertIn('topic=analysis&work=kite-brook', page)
         self.assertIn('src="/work/media/kite-brook-data.webp"', page)
+        self.assertIn('width="1600" height="910" loading="lazy" src="/work/media/kite-brook-data.webp"', page)
 
     def test_buttonwood_animation_and_sprite_sheet(self):
         page = (WORK / "buttonwood/index.html").read_text()
