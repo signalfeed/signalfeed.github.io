@@ -1,0 +1,32 @@
+.gilt{
+  position:relative;container-type:inline-size;isolation:isolate;width:min(100%,390px);aspect-ratio:9 / 16;overflow:hidden;background:#7b142e;color:#32172a;margin:0 auto;text-align:center;line-height:1.15;font-weight:400;font-family:Georgia,"Times New Roman",serif;letter-spacing:normal;
+}
+.gilt, .gilt *{box-sizing:border-box}
+.gilt .gilt-top{height:15cqw;color:#fff1cb;font:normal 7.9cqw/1 Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;gap:4.6cqw;letter-spacing:-.32cqw}
+.gilt .gilt-top span{font-size:3.3cqw;color:#f8bc66}
+.gilt>img{width:100%;height:auto;display:block;max-width:none;aspect-ratio:720/424;border:0;border-radius:0;margin:0;object-fit:cover}
+.gilt .gilt-page{position:absolute;inset:71cqw 0 0;border-radius:6.4cqw 6.4cqw 0 0;background:#fff7de;color:#32172a}
+.gilt .gilt-spot{position:absolute;top:-6.4cqw;left:43.6cqw;display:grid;place-items:center;height:12.8cqw;width:12.8cqw;border-radius:50%;color:#82132a;background:#ffce65;box-shadow:0 0 0 1.2cqw #fff7de}
+.gilt .gilt-spot svg{height:8.6cqw;width:8.6cqw}
+.gilt .gilt-first,.gilt .gilt-both{position:absolute;inset:11cqw 2.8cqw auto}
+.gilt .gilt-tag,.gilt .gilt-place,.gilt .gilt-footer,.gilt .gilt-flip summary{font-family:"Avenir Next",Arial,sans-serif}
+.gilt .gilt-tag{font-size:3.15cqw;letter-spacing:.48cqw;font-weight:750;text-transform:uppercase;color:#882638;line-height:1.5}
+.gilt .gilt-saying{font-size:11.2cqw;line-height:1.1;letter-spacing:-.56cqw;margin:4.2cqw auto}
+.gilt .gilt-saying i{color:#8a1f31;font-family:inherit;font-style:italic}
+.gilt .gilt-meta{font-size:5.3cqw;letter-spacing:-.12cqw}
+.gilt .gilt-place{font-size:3.8cqw;font-weight:500;letter-spacing:.03cqw;color:#6d4545;margin-top:1.35cqw}
+.gilt .gilt-flip{position:static;margin:0;padding:0;outline:none;border:0;background:transparent;border-radius:0}
+.gilt .gilt-flip summary{cursor:pointer;list-style:none;position:absolute;left:12cqw;top:68.5cqw;width:76cqw;display:flex;justify-content:center;align-items:center;margin:0;padding:0;min-height:15cqw;background:#78132e;color:#fff7de;font-size:4.6cqw;font-weight:650;letter-spacing:0;line-height:1.25;border-radius:8cqw}
+.gilt .gilt-flip summary::-webkit-details-marker{display:none}
+.gilt .gilt-flip summary::after,.gilt .gilt-flip summary::before{display:none}
+.gilt .gilt-flip summary:focus-visible{outline:3px solid #251638;outline-offset:4px}
+.gilt .gilt-flip summary:hover{background:#55112b}
+.gilt .gilt-flip summary b{display:inline-block;color:#ffda81;font-size:6cqw;line-height:1;vertical-align:middle;margin:0 .5cqw .6cqw}
+.gilt .gilt-flip[open]~.gilt-first,.gilt .gilt-flip[open] .gilt-go,.gilt .gilt-close{display:none}
+.gilt .gilt-flip[open] .gilt-close{display:inline}
+.gilt .gilt-pair{font-size:6.97cqw;line-height:1.4;letter-spacing:-.34cqw;white-space:nowrap;margin-top:1.65cqw}
+.gilt .gilt-pair mark{font-size:inherit;font-weight:700;letter-spacing:normal;background:#ffd053;border-radius:.75cqw;color:#721936;box-shadow:0 0 0 .25cqw #ffd053}
+.gilt .gilt-rule{display:flex;align-items:center;justify-content:center;color:#ac402d;font-size:4cqw;line-height:1;gap:2cqw;margin:6.2cqw auto 5.6cqw}
+.gilt .gilt-rule:before,.gilt .gilt-rule:after{content:"";height:1px;width:30cqw;background:#cc9f70}
+.gilt .gilt-footer{position:absolute;top:164cqw;width:100%;font-size:3.22cqw;color:#633743;font-weight:600;letter-spacing:.13cqw}
+.gilt .gilt-footer span{color:#9b2537;margin:0 .8cqw}

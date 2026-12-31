@@ -476,6 +476,22 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('href="/work/media/stillmere.pdf"', (WORK / 'stillmere/index.html').read_text())
         self.assertNotIn('href="/work/stillmere/"', GALLERY)
 
+    def test_giltleaf_edits_and_interactive_comparison(self):
+        page = (WORK / 'giltleaf/index.html').read_text()
+        self.assertEqual(page.count('<video '), 1)
+        self.assertIn('src="/work/stillmere/cuts.js?v=',page)
+        self.assertIn('/work/giltleaf/reader.css?v=',page)
+        self.assertIn('class="gilt-flip"', page)
+        for stem in ('giltleaf', 'giltleaf-typo'):
+            self.assertIn(f'href="/work/media/{stem}.mp4"', page)
+            self.assertIn(f'data-poster="/work/media/{stem}.webp"', page)
+        self.assertIn('>MIT</div>', page)
+        self.assertIn('gli<mark>t</mark>ters', page)
+        self.assertIn('gli<mark>s</mark>ters', page)
+        self.assertIn('merchant/merchant.2.7.html', page)
+        self.assertIn('the-merchant-of-venice/read/2/7/', page)
+        self.assertIn('topic=editing&work=giltleaf', unescape(page))
+
     def test_stillmere_openings(self):
         page = (WORK / 'stillmere/index.html').read_text()
         for cut in ('question','answer'):

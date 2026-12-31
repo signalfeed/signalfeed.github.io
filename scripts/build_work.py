@@ -139,8 +139,10 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
-    if path in ('/work/stillmere/', '/work/fold/', '/work/pocket-check/'):
-        controls = '/work/stillmere/' if path == '/work/pocket-check/' else path
+    if path == '/work/giltleaf/':
+        script+=f'<link rel="stylesheet" href="{version("/work/giltleaf/reader.css")}">\n'
+    if path in ('/work/stillmere/', '/work/fold/', '/work/pocket-check/', '/work/giltleaf/'):
+        controls = '/work/stillmere/' if path in ('/work/pocket-check/', '/work/giltleaf/') else path
         script+=f'<link rel="stylesheet" href="{version(controls+"cuts.css")}">\n<script defer src="{version(controls+"cuts.js")}"></script>'
     if bilingual=='lantern-quay' or path=='/work/lantern-quay/':
         pier='/work/lantern-quay/'
@@ -622,6 +624,54 @@ def case(c, lang='en'):
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
+    if k == 'giltleaf':
+        preview = preview.replace('class="openings"', 'class="openings" id="both-cuts"', 1)
+        proof = '''<a class="proof" href="#reader">Try the reader <span aria-hidden="true">↓</span></a>
+<details class="figures"><summary>Read the two cuts</summary>
+<p>One asks “Glitters or glisters?” The other asks “Is ‘glisters’ a typo?”</p>
+<p>Both show the same reader. A tap on “Compare editions” reveals two versions of a line from Act 2, scene 7. MIT has “glitters” and the Folger Shakespeare Library has “glisters.” The films end with “Same play. Two editions. Compare the lines.”</p>
+</details>'''
+        play = '''<section class="study related" id="reader" aria-labelledby="read-title">
+<div class="summary">
+<p class="tag">Interactive example</p>
+<h2 id="read-title">Try the reader</h2>
+</div>
+<div class="stage">
+<div class="gilt" id="gilt-reader" aria-label="Giltleaf. An interactive comparison of two editions." role="group">
+<div class="gilt-top"><span aria-hidden="true">✦</span> Giltleaf <span aria-hidden="true">✦</span></div>
+<img src="/work/media/giltleaf-venice.svg" width="720" height="424" alt="An illustrated gondola glides under the arch of a bridge at sunset.">
+<div class="gilt-page">
+<div class="gilt-spot" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 27C14 23 10 23 4 23V9C10 9 14 10 18 14C22 10 26 9 32 9V23C26 23 22 23 18 27ZM18 14V27M8 13C10 13 12 14 14 15M22 15L28 13M8 17C10 17 12 18 14 19M22 19L28 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<details class="gilt-flip">
+<summary><span class="gilt-go">Compare editions <b aria-hidden="true">→</b></span><span class="gilt-close"><b aria-hidden="true">←</b> Back to the line</span></summary>
+<div class="gilt-both">
+<div class="gilt-tag">MIT</div>
+<div class="gilt-pair">“All that gli<mark>t</mark>ters is not gold”</div>
+<div class="gilt-rule" aria-hidden="true">✦</div>
+<div class="gilt-tag">Folger Shakespeare Library</div>
+<div class="gilt-pair">“All that gli<mark>s</mark>ters is not gold”</div>
+</div>
+</details>
+<div class="gilt-first">
+<div class="gilt-tag">The Merchant of Venice</div>
+<div class="gilt-saying">“All that <i>glitters</i><br> is not gold”</div>
+<div class="gilt-meta">William Shakespeare</div>
+<div class="gilt-place">MIT edition · Act 2, scene 7</div>
+</div>
+</div>
+<div class="gilt-footer">Giltleaf <span aria-hidden="true">✦</span> A fictional reading app</div>
+</div>
+</div>
+<div class="response">
+<p>Choose “Compare editions” under the quote. The yellow marks pick out the two letters to look at.</p>
+<p>Both lines come from the scroll inside the gold casket in Act 2, scene 7. Read the scene in each edition.</p>
+<div class="actions">
+<a class="proof" href="https://shakespeare.mit.edu/merchant/merchant.2.7.html" target="_blank" rel="noopener noreferrer">MIT · glitters <span aria-hidden="true">↗</span></a>
+<a class="proof" href="https://www.folger.edu/explore/shakespeares-works/the-merchant-of-venice/read/2/7/" target="_blank" rel="noopener noreferrer">Folger · glisters <span aria-hidden="true">↗</span></a>
+<a class="proof" href="#both-cuts">Back to the edits <span aria-hidden="true">↑</span></a>
+</div>
+</div>
+</section>'''
     if k == 'foldmark':
         preview = preview.replace('class="player"', 'class="player" id="program"', 1)
         proof = '''<a class="proof" href="#beat">Watch the first vertical edit <span aria-hidden="true">↓</span></a>

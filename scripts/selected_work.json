@@ -363,6 +363,35 @@
     "captions": "foldmark.vtt"
   },
   {
+    "id": "giltleaf",
+    "name": "Giltleaf",
+    "kind": "Reading app demo",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "Glitters or glisters?",
+    "story": "I opened one cut with a choice and the other with a suspected typo. Three seconds in, both show the same tap. A single letter changes.",
+    "detail": "I drew Venice and built a little reader for this fictional app. Try it below, then check the two editions of The Merchant of Venice for yourself.",
+    "alt": "An illustrated gondola under a stone bridge at sunset. Over the rooftops appear the words Glitters or glisters?",
+    "topic": "editing",
+    "related": "pocket-check on-mic",
+    "length": "Two cuts · 18 seconds each · Silent",
+    "description": "Compare two 18-second phone demos and try the reading tool. One tap reveals why glitters and glisters both appear in Shakespeare’s play.",
+    "frame": [
+      1080,
+      1920
+    ],
+    "image": "giltleaf-card.webp",
+    "film": "/work/media/giltleaf.mp4",
+    "poster": "giltleaf.webp",
+    "alternate": "/work/media/giltleaf-typo.mp4",
+    "alternate_poster": "giltleaf-typo.webp",
+    "openings": [
+      "Pick a word",
+      "Is it a typo?"
+    ],
+    "opening_label": "18 seconds, silent."
+  },
+  {
     "id": "midnight-shift",
     "name": "Midnight shift",
     "kind": "Social graphics",
