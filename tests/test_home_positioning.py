@@ -210,6 +210,22 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
                     self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
                     self.assertIn(f'srclang="{lang}"', content)
+            elif page.is_relative_to(ROOT / 'work/on-mic/es'):
+                target = '/work/on-mic/es/'
+                self.assertIn('<html lang="es"', content, page)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('Enviar consulta', content)
+                    self.assertIn('"sample": "¿Quién se comió mi cena?"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn('src="/work/media/sospechoso.mp4"', content)
+                    self.assertIn('srclang="es" label="Español" src="/work/media/sospechoso.vtt"', content)
+                    self.assertIn('licenses/by/4.0/deed.es', content)
+                    self.assertIn('media.ccc.de/v/40c3-', content)
+                    self.assertNotIn('<link rel="alternate"', content)
+                    self.assertIn(f'href="{target}"', (ROOT / 'work/on-mic/index.html').read_text())
             elif page.is_relative_to(ROOT / 'work/out-for-coffee/id'):
                 target = '/work/out-for-coffee/id/'
                 self.assertIn('<html lang="id"', content, page)

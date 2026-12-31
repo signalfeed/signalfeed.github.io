@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import film_id, films_ja, quarter_turn, rollwerk, travel_tw
+from scripts import brief_edits, film_id, films_ja, quarter_turn, rollwerk, travel_tw
 import hashlib
 import json
 import re
@@ -107,10 +107,11 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
     fr = lang == 'fr'
     brief = french_brief(bilingual) if fr else BRIEF
     alternates = ''
-    if languages:
+    if labels:
+        brief = labels['brief']
+    if labels or languages:
         schema['inLanguage'] = lang
-        if labels:
-            brief = labels['brief']
+    if languages:
         alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{link}">\n'
                              for code, link in {**languages, 'x-default': languages['en']}.items())
     if bilingual:
@@ -139,6 +140,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         pier='/work/lantern-quay/'
         script+=f'<link rel="stylesheet" href="{version(pier+"pier.css")}">\n<script defer src="{version(pier+"pier.js")}"></script>'
     actions = f'''<a class="project" href="{brief}">{esc(labels["start"]) if labels else "Votre projet" if fr else "Start a project"} <span aria-hidden="true">→</span></a>'''
+    if path in brief_edits.PAGES:
+        script += brief_edits.STYLES
     if lang == film_id.LANG:
         script += film_id.STYLES
     if lang == films_ja.LANG:
@@ -703,6 +706,8 @@ def case(c, lang='en'):
     if k in films_ja.FILMS:
         languages = {**(languages or {'en': path}), films_ja.LANG: films_ja.path_for(k)}
         crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
+    if k == 'on-mic':
+        crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{brief_edits.ES}">Humor en español</a>'
     if k == film_id.WORK:
         crumb += f' <span aria-hidden="true">/</span> <a lang="id" hreflang="id" href="{languages["id"]}">Bahasa Indonesia</a>'
     if k == 'follow-the-light':
@@ -776,6 +781,7 @@ def build():
     travel_tw.build(shell, OUT, save, version)
     films_ja.build(shell, OUT, save, version, travel_tw.languages)
     film_id.build(shell, OUT, save, version, travel_tw.languages)
+    brief_edits.build(shell, OUT, save, version)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -793,7 +799,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [film_id.WORK+'/id/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')
