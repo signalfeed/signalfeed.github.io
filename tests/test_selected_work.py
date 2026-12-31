@@ -152,6 +152,21 @@ class SelectedWork(unittest.TestCase):
                 clips = re.findall(r'href="https://mixkit.co/free-stock-video/[^"]+-(\d+)/"', page)
                 self.assertCountEqual(clips, ["5185", "5225", "5205", "5216", "5187", "5219"])
                 self.assertEqual((WORK / 'media/before-we-go.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "ligne-d-or/":
+                fr = (WORK / key / "fr/index.html").read_text()
+                self.assertIn("topic=editing&work=ligne-d-or", unescape(page))
+                self.assertIn('href="/work/projet/?work=ligne-d-or"', fr)
+                self.assertIn("Voir le montage carré", fr)
+                self.assertIn("Watch the square cut", page)
+                for view in (page, fr):
+                    self.assertEqual(view.count('<video controls playsinline'), 2)
+                    self.assertEqual(view.count("https://mixkit.co/free-stock-video/"), 4)
+                    self.assertIn('href="#square"', view)
+                    self.assertIn('id="square"', view)
+                    for cut in ("square", "portrait"):
+                        self.assertIn(f'src="/work/media/ligne-or-{cut}.mp4"', view)
+                        self.assertIn(f'poster="/work/media/ligne-or-{cut}.webp"', view)
+                        self.assertEqual((WORK / f"media/ligne-or-{cut}.mp4").read_bytes()[4:8], b"ftyp")
             elif key == "et-derriere/":
                 fr = (WORK / key / "fr/index.html").read_text()
                 self.assertIn("Independent edit", page)
@@ -576,7 +591,7 @@ class SelectedWork(unittest.TestCase):
         for case in films:
             page = (WORK / case["id"] / "index.html").read_text()
             width, height = case["frame"]
-            secondary_id = {'on-mic': 'router', 'foldmark': 'beat'}.get(case['id'], 'portrait')
+            secondary_id = {'on-mic': 'router', 'foldmark': 'beat', 'ligne-d-or': 'square'}.get(case['id'], 'portrait')
             primary, _, extra = page.partition(f'id="{secondary_id}"')
             self.assertEqual(primary.count("<video "), 1)
             self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', primary)
@@ -601,6 +616,11 @@ class SelectedWork(unittest.TestCase):
                     for suffix in (".mp4", "-vertical.mp4"):
                         with (WORK / "media" / (stem + suffix)).open("rb") as media:
                             self.assertEqual(media.read(8)[4:], b"ftyp")
+            elif case['id'] == 'ligne-d-or':
+                self.assertIn('href="#square"', primary)
+                self.assertEqual(extra.count("<video "), 1)
+                self.assertIn('controls playsinline preload="none" width="1080" height="1080" src="/work/media/ligne-or-square.mp4"', extra)
+                self.assertIn('poster="/work/media/ligne-or-square.webp"', extra)
             elif case['id'] == 'the-intern':
                 self.assertEqual(extra.count("<video "), 1)
                 self.assertIn('class="player tall"', extra)

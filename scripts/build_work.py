@@ -847,6 +847,35 @@ def case(c, lang='en'):
 </div></section>
 <script src="/work/the-intern/players.js" defer></script>
 '''
+    if k == 'ligne-d-or':
+        jump = 'Voir le montage carré' if fr else 'Watch the square cut'
+        heading = 'Plus de place pour le sillage' if fr else 'More room for the wake'
+        title = 'Version carrée' if fr else 'Square cut'
+        copy = ('Le carré laisse voir davantage de quai. J’amorce donc la transition plus tôt. À six secondes, je laisse plus de place au sillage blanc sur la droite.' if fr else
+                'The square frame shows more of the pier, so I start the transition earlier. At six seconds, there’s more room on the right for the boat’s white wake.')
+        length = '14 s · Sans son · 1:1' if fr else '14 seconds · Silent · 1:1'
+        back = 'Revoir le montage vertical' if fr else 'Back to the vertical cut'
+        source = 'Images sous licence de Mixkit (liens en anglais)' if fr else 'Licensed footage from Mixkit'
+        views = ('Le port', 'La côte', 'Le sillage', 'Le coucher de soleil') if fr else ('Marina', 'Coast', 'Wake', 'Sunset')
+        shots = (
+            'panorama-of-a-tourist-port-full-of-boats-and-sailboats-40096',
+            'ships-sailing-through-the-sea-around-an-archipelago-40078',
+            'ship-leaving-a-coast-sailing-fast-through-the-sea-40071',
+            'boats-and-motorboats-sailing-along-a-coastline-during-sunset-40074',
+        )
+        links = ' · '.join(f'<a href="https://mixkit.co/free-stock-video/{slug}/" hreflang="en" target="_blank" rel="noopener noreferrer">{view}</a>' for slug, view in zip(shots, views))
+        proof = f'''<a class="proof" href="#square">{jump} <span aria-hidden="true">↓</span></a>
+<details class="figures"><summary>{source}</summary><p>{links}</p></details>'''
+        play = f'''<section class="study related" id="square" aria-labelledby="square-title">
+<div class="summary"><p class="tag">{title}</p>
+<div class="next"><h2 id="square-title">{heading}</h2></div></div>
+<div class="stage"><div class="player">
+<video controls playsinline preload="none" width="1080" height="1080" src="/work/media/ligne-or-square.mp4" poster="/work/media/ligne-or-square.webp" aria-label="Ligne d’or. {title}. {length}" aria-describedby="square-copy"></video>
+</div><p class="duration">{length}</p></div>
+<div class="response"><p id="square-copy">{copy}</p>
+<p><a class="proof" href="#main">{back} <span aria-hidden="true">↑</span></a></p></div>
+</section>
+'''
     if k == 'entracte':
         jump = 'Voir la version verticale' if fr else 'Watch the vertical cut'
         label2 = 'Version suisse · Exemple fictif' if fr else 'Swiss edition · Fictional example'

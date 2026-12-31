@@ -14,6 +14,7 @@ window.sfWork = Object.freeze({
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "energy-scenarios": "Powering data centers · Energy research",
   "alder-row": "Alder Row · Vertical video",
+  "ligne-d-or": "Ligne d’or · Sunset cruise teaser",
   "first-light": "First Light · Event film editing",
   "four-crossings": "Four Crossings · Science animation",
   "foldmark": "The Foldmark Prizes · Awards film",

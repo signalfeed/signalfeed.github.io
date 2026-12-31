@@ -128,5 +128,15 @@
     "description": "Le coiffeur lève le miroir. La nuque et la réaction du client apparaissent en même temps dans ce montage vertical de quatorze secondes.",
     "related": "a-ton-tour elevation",
     "captions": "et-derriere-fr.vtt"
+  },
+  "ligne-d-or": {
+    "kind": "Bande-annonce pour une sortie en mer",
+    "teaser": "Un trait doré traverse le quai. De l’autre côté, le large.",
+    "story": "« La journée s’achève. La soirée prend le large. » Quatre plans sous licence racontent une sortie en mer avec Ligne d’or, une marque fictive.",
+    "detail": "Suivez le poteau sur le quai. Un filet doré accompagne son mouvement et dévoile peu à peu les bateaux au large.",
+    "length": "14 s · Sans son · 9:16",
+    "alt": "Le soleil doré de Ligne d’or au-dessus de la baie. À droite, le sillage blanc d’un bateau vu du ciel.",
+    "description": "Un même départ en mer, en vertical et en carré. Le cadrage et la durée de la transition changent avec le format.",
+    "related": "et-derriere a-ton-tour"
   }
 }

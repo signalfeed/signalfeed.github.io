@@ -338,6 +338,28 @@
     "formats": "motion"
   },
   {
+    "id": "ligne-d-or",
+    "name": "Ligne d’or",
+    "kind": "Sunset cruise teaser",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "A gold line sweeps past the pier. On the other side, open water.",
+    "story": "“The day is ending. The evening sets sail.” I cut four licensed shots into a French teaser for a fictional sunset cruise.",
+    "detail": "Watch the post on the pier. A gold line follows it across the screen, replacing the boats at the dock with a view out to sea.",
+    "alt": "The Ligne d’or sunset emblem above dark water beside a vertical shot of a boat leaving a white wake.",
+    "topic": "editing",
+    "related": "et-derriere before-we-go",
+    "length": "14 seconds · Silent · 9:16",
+    "description": "Watch one French sunset cruise teaser in vertical and square formats. The same four shots use different framing and transition timing.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "ligne-or-cover.webp",
+    "film": "/work/media/ligne-or-portrait.mp4",
+    "poster": "ligne-or-portrait.webp"
+  },
+  {
     "id": "first-light",
     "name": "First Light",
     "kind": "Event film editing",
