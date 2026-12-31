@@ -19,6 +19,7 @@ window.sfWork = Object.freeze({
   "four-crossings": "Four Crossings · Science animation",
   "foldmark": "The Foldmark Prizes · Awards film",
   "giltleaf": "Giltleaf · Reading app demo",
+  "kite-season": "Kite Season · Marathi app demo",
   "midnight-shift": "Midnight shift · Social graphics",
   "et-derriere": "Et derrière ? · Barbershop reel",
   "turn-to-shine": "My Turn to Shine · Lyric video",

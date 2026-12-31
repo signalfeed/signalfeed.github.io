@@ -14,6 +14,18 @@ GALLERY = (WORK / "index.html").read_text()
 
 
 class SelectedWork(unittest.TestCase):
+    def test_kite_shop(self):
+        page = unescape((WORK / 'kite-season/index.html').read_text())
+        self.assertIn('topic=editing&work=kite-season', page)
+        self.assertIn('width="1080" height="1920" src="/work/media/kite-season.mp4"', page)
+        self.assertIn('poster="/work/media/kite-season-poster.webp"', page)
+        self.assertIn('src="/work/media/kite-season-en.vtt"', page)
+        self.assertIn('fictional app', page)
+        cues = (WORK / 'media/kite-season-en.vtt').read_text()
+        self.assertEqual(cues.count('-->'), 5)
+        self.assertIn('00:00:12.000', cues)
+        self.assertIn('Happy Makar Sankranti!', cues)
+
     def test_side_b_shop_totals(self):
         import sqlite3
         page = unescape((WORK / 'side-b/index.html').read_text())

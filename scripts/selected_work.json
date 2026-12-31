@@ -461,6 +461,29 @@
     "opening_label": "18 seconds, silent."
   },
   {
+    "id": "kite-season",
+    "name": "Kite Season",
+    "kind": "Marathi app demo",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "Look for the fourth kite.",
+    "story": "Three kites fly over the rooftops on a Makar Sankranti card. The greeting is ready, but who’s it from?",
+    "detail": "In this fictional app demo, a shopkeeper adds the shop’s name in Marathi. A fourth kite appears beside it. When the Send button disappears, that little kite stays on the card as the shop’s logo.",
+    "alt": "Three kites above the rooftops on a Marathi greeting card, with a kite shop’s name below the festival wishes.",
+    "topic": "editing",
+    "related": "giltleaf pricefold",
+    "length": "12 seconds · Silent · Marathi · 9:16",
+    "description": "Three kites fly over the rooftops. A fourth becomes a logo. Watch a 12-second festival greeting in Marathi with optional English captions.",
+    "frame": [
+      1080,
+      1920
+    ],
+    "image": "kite-season-cover.webp",
+    "film": "/work/media/kite-season.mp4",
+    "poster": "kite-season-poster.webp",
+    "captions": "kite-season-en.vtt"
+  },
+  {
     "id": "midnight-shift",
     "name": "Midnight shift",
     "kind": "Social graphics",
