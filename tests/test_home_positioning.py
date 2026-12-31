@@ -256,6 +256,21 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertIn('srclang="id" label="Bahasa Indonesia" src="/work/media/coffee-id.vtt"', content)
                     for code in ('en', 'ja', 'zh-Hant-TW'):
                         self.assertIn(f'<a lang="{code}" hreflang="{code}"', content)
+            elif page.is_relative_to(ROOT / 'work' / 'side-note' / 'ja'):
+                self.assertIn('<html lang="ja"', content, page)
+                self.assertNotIn('動画制作のお問い合わせ', content)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn('href="/work/side-note/ja/"', content)
+                    self.assertIn('"sample": "Side Note"', content)
+                    self.assertIn('"subject": "デザインのお問い合わせ（日本語）"', content)
+                    self.assertIn('topic=design&amp;work=side-note', content)
+                    self.assertIn('送信する', content)
+                else:
+                    self.assertEqual(content.count('href="/work/side-note/ja/request/"'), 3)
+                    self.assertIn('src="/work/media/side-note.webp"', content)
+                    self.assertIn('for="scale-small"', content)
+                    self.assertIn('href="/work/side-note/ja/request/">制作のご相談', content)
             elif any(page.is_relative_to(ROOT / 'work' / slug / 'ja')
                      for slug in ('turn-to-shine', 'out-for-coffee')):
                 slug = page.relative_to(ROOT / 'work').parts[0]

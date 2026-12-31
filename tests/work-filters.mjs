@@ -33,7 +33,7 @@ const location = {hash:'#motion'};
 vm.runInNewContext(readFileSync('work/browse.js','utf8'), {document,window,location});
 
 const motion = 'on-mic et-derriere turn-to-shine pocket-check flow-test cabina-33 a-ton-tour elevation two-days-club quarter-turn follow-the-light fanfold pocket-post before-we-go quarter-light the-intern milwaukee-sunset bellwing-48 table-eleven first-light out-for-coffee front-row photo-finish pocket-star light-bench time-in-space night-count demi-jour entracte buttonwood teeth pelagic upper-circle which-ticket sunnow lantern-quay two-wheels rent alder-row heron-song driftleaf pricefold loop-juniors';
-const brand = 'nacre-court fanfold wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
+const brand = 'nacre-court midnight-shift side-note fanfold wrenfold pearfold sunnow heron-song driftleaf sunday-squeeze pricefold loop-juniors';
 const print = 'nacre-court second-look lost-hours night-porter fold fanfold bec-bain the-other-rush two-grams-short one-good-turn curva-do-farol graphic-stories wrenfold duck-pier extra-time sun-print first-refill getting-there row-b sixth-editor four-or-all kite-brook two-spoons first-shift narrows kitewake woodway';
 const design = [...new Set([motion,brand,print].join(' ').split(' '))].join(' ');
 const analysis = 'flow-test four-rows side-b rollwerk comet-roll milwaukee-sunset table-eleven the-other-rush light-bench time-in-space night-count spule duck-pier extra-time sun-print first-refill getting-there row-b sixth-editor four-or-all kite-brook which-ticket missing-400 pearfold ten-minute-gap window-7 open-night volume cart-margin cash-timing day-rates energy-scenarios inventory-plan rent missing-hour sales kitewake invoices';

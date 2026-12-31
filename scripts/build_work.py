@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import brief_edits, film_id, films_ja, quarter_turn, rollwerk, travel_tw
+from scripts import brief_edits, film_id, films_ja, quarter_turn, rollwerk, side_note, travel_tw
 import hashlib
 import json
 import re
@@ -129,6 +129,10 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version("/work/woodway/poster.css")}">'
     if path in ('/work/cart-margin/', '/work/cash-timing/', '/work/day-rates/', '/work/open-night/', '/work/window-7/', '/work/ten-minute-gap/', '/work/side-b/', '/work/sixth-editor/'):
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
+    if path in side_note.LANGS.values():
+        script+=f'<link rel="stylesheet" href="{version("/work/side-note/sizes.css")}">'
+    if path=='/work/midnight-shift/':
+        script+=f'<link rel="stylesheet" href="{version(path+"cards.css")}">'
     if path=='/work/row-b/':
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
@@ -483,6 +487,23 @@ def case(c, lang='en'):
         proof += '''<details class="figures"><summary>Read the poem</summary>
 <p><strong>The return fare</strong></p>
 <p>I paid the man with an hour of sleep.<br>He tore it in two at the fold.<br>One half went into his coat.<br>The other I keep in a book.</p></details>'''
+    if k == side_note.KEY:
+        preview = side_note.preview('en', esc(c['alt']))
+    if k == 'midnight-shift':
+        label = 'Fictional publication, true story'
+        slides = (
+            ('Ball', 'December 31, 1907. A golden ball over Times Square. The first ball drop had a second light show.'),
+            ('Bulb', 'A glowing bulb beside the figures. The ball was five feet across and weighed 700 pounds. Each of the 100 bulbs drew 25 watts.'),
+            ('Hat', 'A top hat with 1908 in lights. At midnight waiters in nearby hotels lit up the new year on their hats with battery-powered bulbs.'),
+        )
+        preview = '<div class="night-cards" tabindex="0" role="region" aria-label="Three illustrated cards. Scroll across or use the links below.">'
+        controls = '<nav class="night-controls" aria-label="Show a card">'
+        for i, (name, alt) in enumerate(slides, 1):
+            art = f'/work/media/midnight-{i}.webp'
+            preview += f'<a id="card-{i}" href="{art}"><img width="1080" height="1350" src="{art}" alt="Card {i} of 3. {esc(alt)}"></a>'
+            controls += f'<a href="#card-{i}">{i} · {name}</a>'
+        preview += '</div>' + controls + '</nav>'
+        proof = f'<a class="proof" href="https://www.timessquarenyc.org/nye/nye-history-times-square-ball" rel="noopener noreferrer" target="_blank">Read the Times Square Alliance history {ARROW}</a>'
     if k == 'extra-time':
         label = 'Independent study of public data'
         proof += '''<details class="figures"><summary>Check the numbers and the source</summary>
@@ -703,6 +724,9 @@ def case(c, lang='en'):
     if k in travel_tw.FILMS:
         languages = travel_tw.languages(k)
         crumb += f' <span aria-hidden="true">/</span> <a lang="{travel_tw.LANG}" hreflang="{travel_tw.LANG}" href="{languages[travel_tw.LANG]}">繁體中文</a>'
+    if k == side_note.KEY:
+        languages = side_note.LANGS
+        crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
     if k in films_ja.FILMS:
         languages = {**(languages or {'en': path}), films_ja.LANG: films_ja.path_for(k)}
         crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
@@ -782,6 +806,7 @@ def build():
     rollwerk.german(shell, OUT, save, version)
     travel_tw.build(shell, OUT, save, version)
     films_ja.build(shell, OUT, save, version, travel_tw.languages)
+    side_note.build(shell, OUT, save, version)
     film_id.build(shell, OUT, save, version, travel_tw.languages)
     brief_edits.build(shell, OUT, save, version)
     validate()
@@ -801,7 +826,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

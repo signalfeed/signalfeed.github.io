@@ -340,6 +340,23 @@
     "formats": "motion"
   },
   {
+    "id": "midnight-shift",
+    "name": "Midnight shift",
+    "kind": "Social graphics",
+    "tags": "design",
+    "formats": "brand",
+    "teaser": "Where was the second light show at the first Times Square ball drop?",
+    "story": "The first ball carried 100 light bulbs. At midnight on December 31, 1907, another set of lights came on in the dining rooms below.",
+    "detail": "I drew one bulb for every light on the ball, then saved my favorite detail for the last card. The three illustrations use the same gold glow. The headlines and the year stay in view even when a square preview trims the top and bottom.",
+    "image": "midnight-cover.webp",
+    "alt": "An illustrated ball glows above the New York skyline on a navy and gold cover for Midnight shift.",
+    "action": "Open the first card",
+    "target": "/work/media/midnight-1.webp",
+    "related": "fanfold milwaukee-sunset",
+    "topic": "design",
+    "description": "An illustrated story in three social graphics about the first Times Square ball drop and the people who lit up the hotel dining rooms below."
+  },
+  {
     "id": "et-derriere",
     "name": "Et derrière ?",
     "kind": "Barbershop reel",
@@ -384,6 +401,23 @@
     "film": "/work/media/turn-to-shine.mp4",
     "poster": "turn-to-shine-poster.webp",
     "captions": "turn-to-shine-en.vtt"
+  },
+  {
+    "id": "side-note",
+    "name": "Side Note",
+    "kind": "Product thumbnail",
+    "tags": "design",
+    "formats": "brand",
+    "teaser": "Can you still see the crescent at 180 pixels?",
+    "story": "I gave a fictional jacket a silver crescent on its zip. It catches the light just under the collar. At shop size, the first thing you see is the diagonal line of the zip. Open the full image and you can see what’s hanging from it.",
+    "detail": "I split the name over two lines so it would clear the sleeve. Switch between the full square and a 180-pixel storefront preview to see how much space the lettering needs.",
+    "image": "side-note.webp",
+    "alt": "Side Note in burgundy type beside a fitted dark cherry jacket with a silver zip and a crescent pull.",
+    "action": "View the full image",
+    "target": "/work/media/side-note.webp",
+    "related": "pearfold nacre-court",
+    "topic": "design",
+    "description": "A square jacket thumbnail with a 180-pixel preview. A two-line wordmark keeps the sleeve in view, even in a small storefront grid."
   },
   {
     "id": "pocket-check",

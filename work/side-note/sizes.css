@@ -1,0 +1,21 @@
+.side-size { min-inline-size: 0; border: none; padding: 0; margin: 0; }
+.side-size legend, .side-size input {
+  width: 1px; height: 1px; position: absolute; clip-path: inset(50%); overflow: hidden;
+}
+.side-size label {
+  display: inline-flex; cursor: pointer; border-radius: 32px;
+  min-height: 44px; padding: 0 .9em; align-items: center; color: var(--ink);
+  margin: 0 .24rem .8rem 0; border: 1px solid #64747a; font-size: .95rem;
+}
+.side-size label:hover { border-color: #0c5551; text-decoration: underline; }
+.side-size input:checked + label { color: #fff; background: #103d40; border-color: #103d40; }
+.side-size input:focus-visible + label { outline: 3px solid #156c79; outline-offset: 3px; }
+.side-size .side-preview {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+  border-radius: 8px; background-color: #efe9e5;
+}
+.side-preview a { width: 100%; }
+.side-preview img { display: block; height: auto; width: 100%; border-radius: 8px; }
+#scale-small:checked ~ .side-preview a { width: min(180px, 100%); }
+@media(max-width:365px) { .side-size label { font-size: .86rem; padding: 0 .72em; } }
+@media(forced-colors:active) { .side-size input:checked + label { border: 3px solid LinkText; } }
