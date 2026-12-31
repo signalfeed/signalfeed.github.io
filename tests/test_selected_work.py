@@ -241,6 +241,18 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('href="/work/harbour-spark/"', page)
                 self.assertIn('topic=motion&work=follow-the-light', unescape(page))
                 self.assertEqual((WORK / 'media/follow-the-light.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "four-crossings/":
+                self.assertIn('Independent demonstration', page)
+                self.assertIn('Two circles go right and two diamonds go left.', page)
+                self.assertIn('Three circles go right and one diamond goes left.', page)
+                self.assertIn('bringing it to eight', page)
+                self.assertIn('src="/work/media/four-crossings.mp4"', page)
+                self.assertIn('poster="/work/media/four-crossings-poster.webp"', page)
+                self.assertIn('href="/work/media/four-crossings-board.pdf"', page)
+                self.assertIn('topic=motion&work=four-crossings', unescape(page))
+                self.assertIn('26 seconds · Silent', page)
+                self.assertEqual((WORK / 'media/four-crossings.mp4').read_bytes()[4:8], b'ftyp')
+                self.assertTrue((WORK / 'media/four-crossings-board.pdf').read_bytes().startswith(b'%PDF-'))
             elif key == "light-bench/":
                 self.assertIn('Independent demonstration', page)
                 self.assertIn('100 lux at one meter', page)

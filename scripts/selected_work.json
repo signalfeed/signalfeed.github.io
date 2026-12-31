@@ -363,6 +363,30 @@
     "captions": "first-light.vtt"
   },
   {
+    "id": "four-crossings",
+    "name": "Four Crossings",
+    "kind": "Science animation",
+    "tags": "analysis design",
+    "formats": "motion",
+    "teaser": "Can four markers cross the line and leave six on each side?",
+    "story": "Watch the top two rows. Two circles go right and two diamonds go left. The counters above the board stay at six. If you only saw the totals, you’d miss the swap.",
+    "detail": "At 0:12 the bottom rows take a turn. Three circles go right and one diamond goes left. Four markers crossed in each round. This time the right side gained two, bringing it to eight. That difference between the two directions is the net movement.",
+    "image": "four-crossings.webp",
+    "alt": "Two amber circles travel right as two green diamonds travel left across a dashed line.",
+    "topic": "motion",
+    "action": "Read the timed storyboard and voiceover script (PDF)",
+    "target": "/work/media/four-crossings-board.pdf",
+    "related": "light-bench kite-brook",
+    "film": "/work/media/four-crossings.mp4",
+    "poster": "four-crossings-poster.webp",
+    "frame": [
+      1920,
+      1080
+    ],
+    "length": "26 seconds · Silent",
+    "description": "Follow twelve markers through two exchanges. The number of crossings stays the same, but the net movement changes. Includes a six-panel storyboard."
+  },
+  {
     "id": "foldmark",
     "name": "The Foldmark Prizes",
     "kind": "Awards film",

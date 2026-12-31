@@ -579,8 +579,9 @@ def case(c, lang='en'):
 <p><a href="https://www.edmundoptics.com/knowledge-center/application-notes/imaging/lens-iris-aperture-setting/">Edmund Optics on aperture and light</a> · <a href="https://cie.co.at/eilv/912">International Commission on Illumination on distance and light</a></p></details>'''
     if k == 'follow-the-light':
         label = 'Independent reel'
-    if k == 'light-bench':
+    if k in ('four-crossings', 'light-bench'):
         label = 'Independent demonstration'
+    if k == 'light-bench':
         proof += f'<a class="proof" href="https://cie.co.at/eilv/912" target="_blank" rel="noopener noreferrer">Check the inverse square law at the CIE {ARROW}</a>'
     if k in ('cart-margin', 'cash-timing', 'day-rates', 'open-night', 'window-7', 'ten-minute-gap', 'side-b'):
         preview=(ROOT/'scripts'/f'{k}.inc').read_text(encoding='utf-8').strip()
