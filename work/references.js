@@ -14,6 +14,7 @@ window.sfWork = Object.freeze({
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "energy-scenarios": "Powering data centers · Energy research",
   "alder-row": "Alder Row · Vertical video",
+  "foldmark": "The Foldmark Prizes · Awards film",
   "midnight-shift": "Midnight shift · Social graphics",
   "et-derriere": "Et derrière ? · Barbershop reel",
   "turn-to-shine": "My Turn to Shine · Lyric video",

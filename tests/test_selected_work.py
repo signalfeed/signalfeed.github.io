@@ -517,7 +517,7 @@ class SelectedWork(unittest.TestCase):
         for case in films:
             page = (WORK / case["id"] / "index.html").read_text()
             width, height = case["frame"]
-            secondary_id = 'router' if case['id'] == 'on-mic' else 'portrait'
+            secondary_id = {'on-mic': 'router', 'foldmark': 'beat'}.get(case['id'], 'portrait')
             primary, _, extra = page.partition(f'id="{secondary_id}"')
             self.assertEqual(primary.count("<video "), 1)
             self.assertIn(f'width="{width}" height="{height}" src="{case["film"]}"', primary)
@@ -528,6 +528,20 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn('width="1080" height="1920" src="/work/media/on-mic-router.mp4"', extra)
                 self.assertIn('class="player tall"', extra)
                 self.assertIn('controls playsinline preload="none"', extra)
+            elif case['id'] == 'foldmark':
+                self.assertEqual(extra.count("<video "), 2)
+                self.assertEqual(extra.count('class="player tall"'), 2)
+                self.assertEqual(extra.count('controls playsinline preload="none"'), 2)
+                for chapter in ("beat", "investigative"):
+                    stem = f'foldmark-{chapter}'
+                    self.assertIn(f'href="#{chapter}"', primary)
+                    self.assertIn(f'width="1080" height="1920" src="/work/media/{stem}-vertical.mp4"', extra)
+                    self.assertIn(f'poster="/work/media/{stem}-vertical.webp"', extra)
+                    self.assertIn(f'src="/work/media/{stem}.vtt"', extra)
+                    self.assertIn(f'href="/work/media/{stem}.mp4"', extra)
+                    for suffix in (".mp4", "-vertical.mp4"):
+                        with (WORK / "media" / (stem + suffix)).open("rb") as media:
+                            self.assertEqual(media.read(8)[4:], b"ftyp")
             elif case['id'] == 'the-intern':
                 self.assertEqual(extra.count("<video "), 1)
                 self.assertIn('class="player tall"', extra)

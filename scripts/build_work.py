@@ -622,6 +622,49 @@ def case(c, lang='en'):
     elif k=='pricefold':
         companion=f'<img class="detail-view" loading="lazy" src="{asset(c["image"])}" alt="{esc(c["alt"])}">'
     play=''
+    if k == 'foldmark':
+        preview = preview.replace('class="player"', 'class="player" id="program"', 1)
+        proof = '''<a class="proof" href="#beat">Watch the first vertical edit <span aria-hidden="true">↓</span></a>
+<a class="proof" href="#investigative">Watch the second vertical edit <span aria-hidden="true">↓</span></a>
+<details class="figures"><summary>Read the film</summary>
+<p>Instrumental music accompanies two illustrated stories. There is no dialogue.</p>
+<p><strong>Beat Reporting.</strong> The last train leaves at 11:40 PM. The shift ends at midnight, twenty minutes too late. How do you get home? Lucía Reyes wins for <em>The Last Train Home</em> in The Lantern Ledger.</p>
+<p><strong>Investigative, small newsroom.</strong> On a street map, 27 trees line Bay Street and three line Clay Street, one block apart. Anita Okafor and Eli Moreno win for <em>Where the Shade Stops</em> in The Almanac Desk.</p>
+<p>The Foldmark Prizes congratulate the winners.</p></details>'''
+        play = f'''<section class="study related" id="beat" aria-labelledby="headline-beat">
+<div class="summary">
+<p class="tag">Beat Reporting · Vertical cut</p>
+<div class="next"><h2 id="headline-beat">The Last Train Home</h2></div>
+</div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="1080" height="1920" src="/work/media/foldmark-beat-vertical.mp4" poster="/work/media/foldmark-beat-vertical.webp" aria-label="Beat Reporting. A train leaves twenty minutes before a shift ends. Lucía Reyes of The Lantern Ledger wins for The Last Train Home." aria-describedby="beat-detail"><track kind="captions" srclang="en" label="English" src="/work/media/foldmark-beat.vtt"></video>
+</div><p class="duration">24 seconds · Original music · 1080 × 1920</p></div>
+<div class="response">
+<p id="beat-detail">The train rolls out of the frame. I held on the empty tracks so you can picture what the workers see when they clock out.</p>
+<p>In the vertical edit, the train runs between the two times. The final frame leaves time to read the headline, the byline and the paper’s name.</p>
+<div class="actions">
+<a class="proof" href="/work/media/foldmark-beat.mp4">Watch this award in widescreen <span aria-hidden="true">↗</span></a>
+<a class="proof" href="#investigative">See the second award <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</section>
+<section class="study related" id="investigative" aria-labelledby="headline-investigative">
+<div class="summary">
+<p class="tag">Investigative · Vertical cut</p>
+<div class="next"><h2 id="headline-investigative">Where the Shade Stops</h2></div>
+</div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="1080" height="1920" src="/work/media/foldmark-investigative-vertical.mp4" poster="/work/media/foldmark-investigative-vertical.webp" aria-label="Investigative. A map compares 27 trees on Bay Street with three on Clay Street. Anita Okafor and Eli Moreno of The Almanac Desk win for Where the Shade Stops." aria-describedby="investigative-detail"><track kind="captions" srclang="en" label="English" src="/work/media/foldmark-investigative.vtt"></video>
+</div><p class="duration">24 seconds · Original music · 1080 × 1920</p></div>
+<div class="response">
+<p id="investigative-detail">Bay Street has 27 trees. Clay Street, one block away, has three. You can count them on the map.</p>
+<p>A center crop would cut off both ends of the block. I kept the whole map, moved the labels above and below it, and gave each reporter a line in the credits.</p>
+<div class="actions">
+<a class="proof" href="/work/media/foldmark-investigative.mp4">Watch this award in widescreen <span aria-hidden="true">↗</span></a>
+<a class="proof" href="#program">Back to the full film <span aria-hidden="true">↑</span></a>
+</div>
+</div>
+</section>'''
     if k == 'fold':
         proof = '<a class="proof" href="#films">Compare two 14-second ads <span aria-hidden="true">↓</span></a>' + proof
         play = (ROOT/'scripts'/'fold.inc').read_text(encoding='utf-8')

@@ -340,6 +340,29 @@
     "formats": "motion"
   },
   {
+    "id": "foldmark",
+    "name": "The Foldmark Prizes",
+    "kind": "Awards film",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "The last train leaves at 11:40. Your shift ends at midnight.",
+    "story": "How do you get home? By the time Lucía Reyes’s name appears, you know what her reporting set out to answer.",
+    "detail": "I made this fictional journalism awards film for two screens. On stage, each story leads into the next. On a phone, each winner gets a complete story in 24 seconds. The awards, bylines, publications and figures are invented.",
+    "image": "foldmark-card.webp",
+    "alt": "An illustrated train crosses an elevated track under a gold moon beside the title The Foldmark Prizes.",
+    "topic": "editing",
+    "related": "first-light the-intern",
+    "length": "56 seconds · Original music · 1920 × 1080",
+    "description": "Watch two fictional journalism prizes unfold in one widescreen film, then compare the separate 24-second vertical edits.",
+    "frame": [
+      1920,
+      1080
+    ],
+    "film": "/work/media/foldmark.mp4",
+    "poster": "foldmark.webp",
+    "captions": "foldmark.vtt"
+  },
+  {
     "id": "midnight-shift",
     "name": "Midnight shift",
     "kind": "Social graphics",
