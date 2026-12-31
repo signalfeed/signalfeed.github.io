@@ -131,6 +131,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"model.css")}">\n<script defer src="{version(path+"model.js")}"></script>'
     if path in side_note.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version("/work/side-note/sizes.css")}">'
+    if bilingual == 'ecume':
+        script+=f'<link rel="stylesheet" href="{version("/work/ecume/kit.css")}">\n<script src="{version("/work/ecume/kit.js")}" defer></script>'
     if path=='/work/midnight-shift/':
         script+=f'<link rel="stylesheet" href="{version(path+"cards.css")}">'
     if path=='/work/row-b/':
@@ -489,6 +491,31 @@ def case(c, lang='en'):
 <p>I paid the man with an hour of sleep.<br>He tore it in two at the fold.<br>One half went into his coat.<br>The other I keep in a book.</p></details>'''
     if k == side_note.KEY:
         preview = side_note.preview('en', esc(c['alt']))
+    if k == 'ecume':
+        prompt = 'Essayez un pseudo' if fr else 'Try a player name'
+        hint = '12 caractères maximum. Le pseudo reste sur cette page.' if fr else 'Up to 12 characters. The name stays on this page.'
+        error = ('Utilisez des lettres, des chiffres, un espace, un point, un tiret ou un tiret bas. BRISELAME reste affiché.'
+                 if fr else 'Use letters, numbers, a space, dot, hyphen or underscore. The preview shows BRISELAME.')
+        back = 'Agrandir le dos' if fr else 'Zoom in on the back'
+        front = 'Revoir le maillot' if fr else 'Show both sides'
+        preview = f'''<div id="kit">
+<div class="kit-photo" role="img" aria-label="{esc(c['alt'])}">
+<img src="/work/media/ecume-fit.webp" width="2160" height="1230" alt="" decoding="async" fetchpriority="high">
+<svg aria-hidden="true" viewBox="0 0 2160 1230" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(1587.6 602.7) rotate(3.5) scale(1.168605 1.168649) translate(0 -288.5)" fill="#fff8dd" fill-rule="evenodd">
+<g class="kit-name" transform="scale(.504909 .52)"><path transform="translate(-356.5)" d="M0 0H51L68 17V40L58 49L70 61V83L53 100H0ZM22 19V40H42L47 35V24L42 19ZM22 59V81H43L48 76V64L43 59Z"/><path transform="translate(-271.5)" d="M0 0H54L70 16V49L56 63L74 100H49L33 66H22V100H0ZM22 20V47H42L48 41V26L42 20Z"/><path transform="translate(-182.5)" d="M0 0H22V100H0Z"/><path transform="translate(-145.5)" d="M16 0H69L64 20H27L22 25V36L55 42L70 56V83L53 100H0L5 80H43L48 75V63L15 57L0 43V16Z"/><path transform="translate(-60.5)" d="M0 0H70L65 20H22V40H60V58H22V80H70L65 100H0Z"/><path transform="translate(24.5)" d="M0 0H22V80H62L57 100H0Z"/><path transform="translate(101.5)" d="M0 100L21 0H52L73 100H51L48 82H25L22 100ZM29 64H44L36 23Z"/><path transform="translate(189.5)" d="M0 0H23L41 47L59 0H82V100H61V43L46 81H36L21 43V100H0Z"/><path transform="translate(286.5)" d="M0 0H70L65 20H22V40H60V58H22V80H70L65 100H0Z"/></g></g></svg>
+</div>
+<div class="kit-controls" hidden>
+<label for="kit-player">{prompt}</label>
+<input id="kit-player" type="text" value="BRISELAME" maxlength="12" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="kit-note kit-warning">
+<p id="kit-note">{hint}</p>
+<p hidden id="kit-warning" class="kit-error" role="alert">{error}</p>
+<div class="kit-buttons">
+<button type="button" data-tag="NAO">NAO</button>
+<button type="button" data-tag="BRISELAME">BRISELAME</button>
+<button type="button" class="kit-close" data-all="{front}" data-back="{back}" aria-pressed="false">{back}</button>
+</div>
+</div></div>'''
     if k == 'midnight-shift':
         label = 'Fictional publication, true story'
         slides = (

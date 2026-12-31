@@ -1,4 +1,14 @@
 {
+  "ecume": {
+    "kind": "Design de maillot esport",
+    "teaser": "Votre pseudo tient‑il au‑dessus du 47 ?",
+    "story": "C’est la vague qui a donné son nom à cette équipe fictive. Elle se dessine d’abord sur l’écusson, puis traverse le maillot et se prolonge dans le dos, sous le numéro.",
+    "detail": "Passez de NAO à BRISELAME. Les lettres se resserrent, le 47 reste en place. Pour passer de cette maquette à l’impression, il faudrait adapter le motif au gabarit du fabricant et vérifier les raccords sur un prototype.",
+    "alt": "Maillot bleu marine vu de face et de dos. Une vague blanche traverse le bas du maillot. Écume sur la poitrine, BRISELAME au-dessus du 47 dans le dos.",
+    "action": "Voir la maquette originale en grand",
+    "related": "heron-song sunnow",
+    "description": "Essayez votre pseudo sur le maillot d’une équipe esport fictive. L’écusson, la vague et le numéro 47 se retrouvent sur une maquette interactive."
+  },
   "entracte": {
     "kind": "Menu animé pour un cinéma",
     "teaser": "Le pop-corn saute. Le prix reste en place.",

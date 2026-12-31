@@ -551,6 +551,23 @@
     "description": "Try a free shipping calculator for a fictional $140 cart. Change the add-on price, item cost and extra postage to see what the shop keeps."
   },
   {
+    "id": "ecume",
+    "name": "Écume",
+    "kind": "Esports jersey design",
+    "tags": "design",
+    "formats": "brand",
+    "teaser": "Will your name fit above the 47?",
+    "story": "The wave gave this fictional team its name. I drew it breaking across the front of the jersey, then picked it up on the back, low enough to leave the number clear.",
+    "detail": "Switch from NAO to BRISELAME. The letters narrow as the name gets longer. The number stays put. This is a digital mockup. For production, I’d fit the artwork to the maker’s template and check the seams on a proof.",
+    "image": "ecume-card.webp",
+    "alt": "Two views of a navy jersey with a white wave and coral trim. Écume runs across the chest, with BRISELAME above 47 on the back.",
+    "action": "View the original 47 design",
+    "target": "/work/media/ecume-long.webp",
+    "related": "side-note nacre-court",
+    "topic": "design",
+    "description": "Try a player name on an illustrated esports jersey. The wave on the crest runs across the front and back of this fictional team kit."
+  },
+  {
     "id": "four-rows",
     "name": "Four rows, three sessions",
     "kind": "Data quality & reporting",

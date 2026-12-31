@@ -24,6 +24,7 @@ window.sfWork = Object.freeze({
   "nacre-court": "Nacre Court · Hotel identity & invitations",
   "rollwerk": "Rollwerk · Production dashboard",
   "cart-margin": "The $20 add-on · E-commerce pricing",
+  "ecume": "Écume · Esports jersey design",
   "four-rows": "Four rows, three sessions · Data quality & reporting",
   "side-b": "Side B · Campaign analysis",
   "comet-roll": "Comet Roll · Campaign research",
