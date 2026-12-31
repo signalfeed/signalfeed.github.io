@@ -1,0 +1,309 @@
+Independent podcast edit · SignalFeed
+My Device, My Choice
+31:01 · English · All times include the opening teaser.
+
+Edited transcript
+
+Edited for readability. Some repeated words and false starts have been omitted. Dates and opinions reflect the speakers at the time of recording.
+
+[00:00]  Ana Galan
+Smartphones and laptops are not our only devices, right? So what about routers? We were talking a bit before about this. Why are routers important?
+
+[00:10]  Dario Presutti
+Yeah, that’s true. Because sometimes we do forget about routers. They just sit in this cupboard and we forget, and they become super dusty. We turn them on once and then you forget about them. But actually…
+
+[00:22]  Lucas Lasota
+We just remember them when they are not working.
+
+[00:25]  Dario Presutti
+Exactly. [Laughter] When the internet connection is not working, you say, “Where’s my router?”
+
+[00:30]  Ana Galan
+Today we are here for a special live episode at the Chaos Communication Congress. This podcast is brought to you by the Free Software Foundation Europe, a charity that empowers users to control technology.
+
+[00:44]  Ana
+I’m Ana, and I’m taking over for this special 60th episode. Joining me today are my colleagues Lucas and Dario, who work both at FSFE on various legal and policy topics concerning devices, from mobile phones to routers. Hello, Lucas, and hello, Dario. Thank you for being here.
+
+[01:06]  Lucas
+My name is Lucas Lasota. I work for the Free Software Foundation Europe since 2019 as a legal project manager.
+
+[01:14]  Dario
+Hello, everyone. I’m Dario. I’m also working at FSFE on different legal and policy topics.
+
+[01:19]  Ana
+Okay, let’s start from the beginning. What is device neutrality and why should we all care about it?
+
+[01:26]  Lucas
+I would like to propose an analogy. Imagine that you have a neighbor. This neighbor is a little bit weird. You invited him to your home, and this person comes, but then this person doesn’t want to leave. You ask them politely to leave, but they don’t leave. They open your refrigerator and they start eating your food. If someone comes, they look at the door, and they use your energy. So this analogy of the boring neighbor…
+
+[01:53]  Ana
+Or your cat. It could be your cat.
+
+[01:55]  Lucas
+Or your cat as well. [Laughter]
+
+[01:57]  Lucas
+Today most people use an Android device or an Apple device, although there are other types of devices out there. Both of these companies dominate the market for mobile operating systems. These companies, if we allow ourselves to make this analogy, sometimes they act just like that, this very strange neighbor. We buy the devices, but then it’s very difficult to get rid of this strange behavior, right?
+
+[02:27]  Lucas
+The operating system is controlled by these companies. Sometimes these companies, they are also the manufacturer of the device themselves, for example Apple. Inside the device, the type of software and apps that we are using, they are also controlled by these companies. Think about the App Store, think about the browser, think about the search engine.
+
+[02:49]  Lucas
+In order for us to regain control of our devices, there’s this concept. The concept that everyone should be able to install and run software on their own devices. We are calling this neutrality. It means that the device manufacturer or device vendor, they should be neutral in relation to the software that is running on the device.
+
+[03:17]  Ana
+What is the FSFE doing now to make sure that everyone has this right? The right Lucas was talking about, the right to install any software on any of their devices?
+
+[03:26]  Dario
+Yeah, exactly, because at FSFE we have a vision and we would like to see everyone being able to install any software on any other device by 2048. 2048 is a number because the probability of us being alive in 4096, maybe it’s a bit far-fetched. But we are optimistic that maybe by 2048 everyone will be able to install any software on any other devices.
+
+[03:50]  Dario
+In order to do so, we are active on many fronts. And of course, devices are not only mobile phones, so we are active also on different kinds of devices. For example, we don’t find it right that when you buy a laptop, you also are forced to buy with the laptop a license for an operating system bundled to it. So we created an activity called Refund for Freedom, where we help and empower users to get the license cost that they had to pay with the devices refunded.
+
+[04:23]  Dario
+And we share knowledge about this in different countries with manufacturers. People can share knowledge on how they did it, if it was difficult, if it was easy. What can other people learn from them?
+
+[04:34]  Dario
+We also empower and help people to get control on their Android devices. We have this activity called Free Your Android where we basically share knowledge on how to install alternative operating systems that are not developed by Google. For example, people can install an operating system like GrapheneOS, or different kinds of operating systems in their phones.
+
+[05:00]  Dario
+We also recently have been analyzing all these different operating systems and what’s good about them, so people can also make a choice about which kind of operating system they want to install on their device. And then we also work a lot on routers, but maybe we can talk about this a bit later because that’s a bigger topic for us.
+
+[05:23]  Dario
+At the European level there are many kinds of laws that apply to a device and we’re trying to understand which ones apply to the device. One of them on which we’re very active recently is the Digital Markets Act. And we got active on this law because we believe that it contains some device neutrality principles. For example, the right to uninstall any software on your device. And also alternative app stores, so you can use alternative app stores to download your apps.
+
+[05:59]  Dario
+A very important topic that we’re acting on is the topic of interoperability. The Digital Markets Act imposes on some so-called gatekeepers a provision that gives access to alternative developers that are trying to develop alternatives, access to the same software and other features that they have access to. So we got active on this topic, and we’ve been analyzing how gatekeepers, in this case for example Apple and Google, are complying with this law and trying to make sure that this law is implemented in a developer-friendly way.
+
+[06:37]  Ana
+This sounds really interesting for two sides, right? The users, as all of us have been dealing with this thing of getting apps in our phones we don’t need, we don’t want and we cannot uninstall. But also from the developer’s point of view, right? Here at the Congress we have a lot of them, that they might not be able to upload their apps into things like the Apple Store.
+
+[07:04]  Ana
+How are the big tech taking this news? What are their answers about the Digital Markets Act and all these things that the European Union is imposing on them?
+
+[07:15]  Lucas
+Although we are using the term “imposing,” we should take into consideration that the Digital Markets Act is a law that was democratically passed by the European Parliament in 2022 and started to enter into force in 2024.
+
+[07:34]  Lucas
+But this law is a little bit different, because this law wants to regulate the dynamics of the market itself. And what does that mean? That means that there are laws that regulate the security, there are laws that regulate the safety of the services and products, but the Digital Markets Act wants to regulate how these companies behave towards their competitors.
+
+[08:00]  Lucas
+It’s pretty interesting, sometimes a little bit even crazy, how simple the obligations are that this law puts forward, from the perspective of anyone that already had access to, for example, the ideas of free software.
+
+[08:19]  Lucas
+The obligation to uninstall preinstalled apps, the obligation to not discriminate against their own products or services, the obligations of interoperability. What Dario was just saying. Look, if you control the operating system on a device, especially the ones that you self-manufacture, and if you are a gatekeeper, this concept that the law introduces into Europe, it means that you are so powerful, you are so big, that actually you act like a gatekeeper of the entire digital market in Europe. You need to provide access to features and functionalities of the operating system to your competitors as well.
+
+[09:03]  Ana
+So that’s basically what the Digital Markets Act is doing. They’ve designated some gatekeepers, which are mainly big tech companies, the ones we were talking about, and then are asking them to comply with some easy, as we were talking, some basic rights, like the right of install and uninstall, for example.
+
+[09:24]  Lucas
+Easy for us, because actually they are really mad at this law. First of all, you mentioned a very important concept, which is the designation of a gatekeeper. This law doesn’t apply to any company which is operating in the EU market. It’s only dealing with the largest companies that are operating, that are really monopolies. Monopolies over operating systems, monopolies over devices, monopoly over search engines, monopoly over app stores, right?
+
+[09:57]  Lucas
+Just for an example, this company should have 45 million end users in Europe. So it’s a really large company, right? And when we are starting to talk about, “Look, you need to allow end users to install alternative app stores into their devices or alternative browsers,” these companies react very, very violently against.
+
+[10:25]  Ana
+Why is that not surprising?
+
+[10:27]  Lucas
+Yes. And the company that has reacted most violently, I would say, against this law is Apple. At this moment. We are seeing other companies also taking the route that Apple has taken.
+
+[10:41]  Dario
+You never know.
+
+[10:42]  Lucas
+Yes, but Apple started serious litigation against the European Commission. They are questioning legally these very basic rules that we are talking about.
+
+[10:53]  Ana
+So what is FSFE doing about this?
+
+[10:57]  Lucas
+So in 2023, when Apple was designated as a gatekeeper, which both of you already mentioned, right? The law works like this. The law should designate not only the company, but also should designate the service to which these obligations will apply. And of course, designated the Apple mobile operating system, designated also the App Store and designated the browser.
+
+[11:27]  Lucas
+So basically this type of obligations, the interoperability obligations, that Apple should allow competitors to have access to the same features that the company controls itself. Let’s imagine, for example, the company controls the microphone in the device, the company controls the camera in the device, the company controls the NFC chip on the device, right? And controls many, many other features and functionalities that are running on the operating system. And therefore the law says you need to give access to the same functionalities to the competitors.
+
+[12:03]  Lucas
+What Apple did is, Apple thinks that this law is not legal. It’s a law that does not comply with the threshold of constitutionality in the European Union, a law that infringes Apple’s human rights, the right to conduct business, the right to intellectual property and many, many other rights that they are claiming. However, when we saw that, it was three years ago, we were in shock, to be frank.
+
+[12:41]  Ana
+I’m in shock.
+
+[12:43]  Lucas
+And we thought, “What? No. These are really basic rights. These are rights that everyone should have. It’s very basic. Anyone should have this.” And they are claiming that a law that establishes this in the European Union is unconstitutional. So therefore we said we need to do something about this.
+
+[13:06]  Lucas
+And I’m very happy that the FSFE decided to intervene in this case against Apple because we would like to demonstrate, and we demonstrated, because we won this case.
+
+[13:18]  Ana
+So, all of the people not knowing the legal terms, what means the FSFE had the right to intervene?
+
+[13:23]  Lucas
+Right. When Apple started the litigation against the European Commission, basically we helped the European Commission against Apple. And we brought the argument that Apple was being regulated from the public interest. And we think that as soon as a company gets big enough in order to control the market, there must be some different obligations towards them. And that was our main position, because we do think that Apple also benefited.
+
+[13:53]  Lucas
+Let’s remember, when Apple launched the iPhone in 2007, the iPhone came without an App Store. But then they realized that opening up their ecosystem, opening up their system for the contribution of third-party developers, well, they could benefit from network effects. So they emerged as being one of the controllers of the entire world market because of that. And now they are closing everything down and keeping everything to themselves. And we think that is very unfair.
+
+[14:26]  Lucas
+And that’s why we said that, look, the DMA, this law should be enforced in a developer-friendly way, as Dario said in the beginning of this podcast. Because we think that if the developer contributed with code, free and open source code, if the developer is contributing to the ecosystem, the developer should also benefit from this obligation of this law. And that was our argument in the whole case.
+
+[14:53]  Ana
+And then, as you said, the case was won. So the court rejected Apple’s arguments. So was it a good win?
+
+[15:02]  Lucas
+That was a huge victory, actually. And we got our decision in July this year. So basically the court confirmed Apple’s status of being a gatekeeper in the EU market and that this law should apply to Apple.
+
+[15:22]  Lucas
+But I have some other news. Apple was not happy with the outcome of this court case.
+
+[15:29]  Ana
+So I was going to say, “That’s great news, then let’s move to another topic,” but I guess we have more. Apple has a bit more to say, right?
+
+[15:38]  Lucas
+Right.
+
+[15:39]  Ana
+Unfortunately.
+
+[15:41]  Lucas
+And they are not happy with this and they want to question again interoperability, because what happened in 2025? So they questioned the legality of the law as a whole. And when we say this, actually it’s just one article in this law. But this article is like a can opener, if we can use this analogy. This article, Article 6(7) of this law, is trying to open closed ecosystems via interoperability, as Dario was just saying some minutes ago.
+
+[16:16]  Lucas
+And this law also allows the European Commission, which is the regulator here in Europe, on the basis of this article to set a whole series of obligations on Apple, how Apple should comply with this precise article.
+
+[16:37]  Lucas
+And usually these regulatory processes are very complex, very technical. The Commission started two regulatory processes, one about the process, about software, and another one about hardware. The decision got almost 600 pages. They are very complex, many, many technical…
+
+[16:56]  Ana
+Something you can read at night, right?
+
+[16:58]  Lucas
+Yes. And then Apple said, “Look, this is too much again.” They started another litigation, actually two litigations, against these regulatory processes. And again, we decided to intervene. However, I cannot say too much about this because our deadline is in January to submit our position. So perhaps in the next podcast we can talk a little bit more about this.
+
+[17:24]  Ana
+Perhaps then we’ll keep these fingers crossed for this.
+
+[17:28]  Dario
+We hope. If I can add something, because during this whole process of the first Apple case and our work on interoperability, we’ve been talking with a lot of developers. And it’s been really, really nice to see how many great things developers want to develop and are developing. I’m really looking forward to see all these alternatives actually finally working with Apple’s operating system, but not only there. I want to give a big shout-out to them as we are at Congress. And I think they also deserve a big shout-out because also for them it’s very hard to face this kind of legal processes and legal questions. And of course we’re happy to also help them.
+
+[18:12]  Lucas
+And many, many of them also helped us to understand the technical aspects and to collect evidence for our cases. So many of them, we reach out and say, “Look, we need to understand how interoperability works with Apple’s operating system, how you access these features and functionalities.” And many of them, they are just volunteers and they are helping us without a financial contribution back, just because they think that this is the right thing to do.
+
+[18:43]  Ana
+I hope some Apple people will come here to talk with these developers that are here, that are doing great things and deserve that the apps are able to get to this App Store and then go to the people who really want to use them.
+
+[18:59]  Lucas
+If they talk with the community, I think they would see the potential to contribute more and to collaborate more. And to see that openness, to see that free software is the only way to move forward in a fair way that respects other people’s freedom and also is good for the market. So I think other companies, they realize this and they interact more with our community.
+
+[19:26]  Lucas
+So we are not antagonizing Apple, making them our enemies. Actually, we are educating them on the importance of free software. And this is something that we really want to bring forward and to say, look, without free software, the rights of the developers, the rights of people using this cannot be safeguarded.
+
+[19:50]  Ana
+So kudos to all the developers here at Chaos and also everyone making this happen, the events like this where we can also interact with each other.
+
+[20:01]  Ana
+So as we were saying at the beginning, smartphones and laptops are not our only devices. We can all see here, we are surrounded by devices. A lot. Maybe at home not as many as here at Congress, but our lives depend on a lot of them. So what about routers? We were talking a bit before about this. What is FSFE doing about routers? Why are routers important?
+
+[20:27]  Dario
+Yeah, that’s true. Because sometimes we do forget about routers, you know, because they just sit in this cupboard and we forget, and they become super dusty. We turn them on once and then you forget about them. But actually…
+
+[20:39]  Lucas
+We just remember them when they are not working.
+
+[20:42]  Dario
+Exactly. [Laughter] When the internet connection is not working, you say, “Where’s my router?”
+
+[20:47]  Dario
+So of course those are also extremely important devices because your internet traffic goes through the router. You’re not the only actor that can control the router because your internet service provider has access to the network itself. And of course having control on the device that makes this work is extremely important.
+
+[21:05]  Ana
+Indeed, a lot of users, they just get the router from their internet provider.
+
+[21:11]  Lucas
+The vast majority.
+
+[21:12]  Dario
+Yeah. So we also believe in router freedom. So the freedom to choose your own router, not only because we believe in it, but because it’s also a right recognized by European law. And let’s say that router freedom, so the freedom to choose your own router, is the hardware layer of net neutrality.
+
+[21:33]  Dario
+So net neutrality is this concept that the internet service provider cannot discriminate the content that’s being transmitted on the internet. So you have the right to access any website without any discrimination. And in the same way, you should be able to choose the device that will connect you to the internet. So basically there is a regulation in the European Union called the Open Internet Regulation that recognizes this right. We’ve been working on this topic since more than ten years now.
+
+[22:07]  Dario
+And so still many users cannot choose their own routers. The internet service provider imposes on them the router. And the issues may sound simple but stay in a very simple question, which is the network termination point. So basically the network termination point is this boundary that says when the private network ends and the public network starts. This definition, where the NTP is defined, will also have an impact on your router freedom. And that’s a tricky question because the NTP is defined in different locations in different countries.
+
+[22:52]  Dario
+So for example, we have a socket where you can…
+
+[22:54]  Lucas
+In the wall, yeah.
+
+[22:55]  Dario
+In the wall. If the public network ends there, then everything that comes after the socket is property of the user. So the user is free to choose their own router. But in some countries in the European Union, the national regulatory authorities, they define the NTP after the modem or after the router.
+
+[23:14]  Dario
+This means that the public network never really ends, or it ends after the router. So basically there is nothing, unless you can put a bridge mode, it’s called. So you put your own router that connects to the router that is imposed by the internet service provider. You actually have no router freedom.
+
+[23:33]  Dario
+So what we’ve been doing is trying to make sure that this is not the case. And we’ve been talking with different national regulatory authorities that have been issuing these decisions. So Lucas, you also were active on this since many years and we got some victories, right?
+
+[23:51]  Lucas
+Very significant ones.
+
+[23:52]  Dario
+In Germany, we have router freedom. In Italy we have router freedom, not for all network topologies. But we’ve been trying and also educating national regulatory authorities there, and also trying to represent users’ wills. We had a survey to demonstrate that European users want router freedom and they also really want to exercise their right to choose their own routers.
+
+[24:19]  Ana
+So as a user, if you want router freedom, you should go first to the national regulatory authority with the European law in your hand, right?
+
+[24:30]  Lucas
+In principle, yes. [Laughter] Yes. So what Dario just described here is the framework that we had. And it was a big victory back in the days, a big victory when net neutrality was introduced in Europe in 2015.
+
+[24:48]  Lucas
+Today this is a right in the European Union. Router freedom is a right. However, depending on how the technical element is introduced in each country, and as Dario said, each country has an authority which is responsible for defining how the network is organized in the country. And based on how the network is organized, then the router can be property of the internet service provider or can be property of the user.
+
+[25:17]  Lucas
+In 2016, Germany was the first country to introduce a law safeguarding router freedom here, which was pretty cool at the time. And then in 2018, Italy was doing this and then the Netherlands, Belgium, Finland. However, internet service providers, just like Apple, what we were talking about some time ago, they are also not happy with this law. And in many countries like in Belgium, in the Netherlands and even in Germany, they questioned this law.
+
+[25:48]  Lucas
+Two years ago, here in Germany, an association of fiber providers, they questioned this law and they entered in a process against Bundesnetzagentur. They wanted to cancel router freedom for fiber networks, right? But last year Bundesnetzagentur decided against it and they confirmed router freedom for fiber networks. However, this is not the situation in Italy. In Italy, the fiber providers managed to convince the regulatory authority in Italy to cancel router freedom for fiber networks. And this is also a problem in Greece. It’s a problem in Portugal and Spain and in other countries as well.
+
+[26:30]  Lucas
+For ten years we have been fighting for the rights of users to use their own routers in order to connect to the internet. But now we still have to fight the big boss, right? Because if in 2015 the European Union introduced new rules safeguarding router freedom, the situation is about to change in the coming years.
+
+[26:52]  Ana
+And this takes us to our last question for today, I guess. So we were talking about the Digital Markets Act, DMA, but we have another one. [Laughter] Do not confuse it. It’s called DNA, so the Digital Networks Act. And I heard there’s something related with router freedom there. Can you, Dario, explain to us a bit more what this means for router freedom and what the FSFE is pushing for?
+
+[27:21]  Dario
+Absolutely. The DNA, the Digital Networks Act, it’s a European Union proposal. It’s been published more or less in January 2026, so almost one year ago. And basically it’s a regulation that will reform telecommunication law. That’s something that happens almost every ten years in European law and it’s very normal for telecommunication law to be reformed. But the big difference here is that until now, telecommunication law in Europe was regulated by a directive.
+
+[27:54]  Dario
+And what does it mean? It means that the European Union approved this directive and then they only publish guidelines and benchmarks and objectives. And then each member state is able to choose their own way to reach this benchmark and to reach these goals. But in this case the Digital Networks Act will be a regulation. This means that rules will be imposed on every European country and will be the same for everyone.
+
+[28:26]  Dario
+And of course, this is telecommunication law, so also network and net neutrality are involved because part of the Open Internet Regulation will be integrated in the DNA. And we saw an opportunity here because we said, “Okay, let’s finally try to close the fragmentation that’s been put into place until now.”
+
+[28:50]  Dario
+And what we would like to see is this network termination point defined at the socket, which in a technical way is called the passive physical point. We would like to see it defined by default in the DNA. So basically European users have all the same right to choose their own router. And then of course there could be some technical exceptions, depending on the countries or on different kinds of connections. But we would really like to see, and that’s what we’re working on, the NTP defined in the regulation at the passive physical point for all European users.
+
+[29:30]  Ana
+That sounds really, really good. I hope you manage.
+
+[29:34]  Lucas
+Yes, I think that our main goal there is to educate the policymakers to confirm what they did already in 2015. So in 2015 they safeguarded this, but the implementation of that then fragmented the regulatory framework. So what we want is to consolidate this. Of course we are working with many stakeholders. We are working with civil society in order to support these demands. We are working with router manufacturers. We are working with our partners at the European Parliament.
+
+[30:12]  Lucas
+So we should not take it for granted that our rights are consolidated anywhere. Anything is subject to change, and therefore we need to revisit again and to go back again and to convince people again and to educate decision makers again. So this is something that we need to do, as Dario said, every ten years, I think.
+
+[30:31]  Dario
+Exactly. So very excited about the next ten years. [Laughter]
+
+[30:34]  Ana
+Hopefully by 2048 this will be a reality and then we could focus on other things like enjoying Congress with a lot of devices. [Laughter] So thank you very much for being here today.
+
+[30:49]  Lucas
+Thank you.
+
+[30:50]  Ana
+Thank you for everyone listening outside. Thank you for everyone who came to see us live. This was the Software Freedom Podcast.
+
+My Device, My Choice. A live podcast about Device Neutrality | 40C3, Sendezentrum, 27 December 2026 | Software Freedom Podcast, Free Software Foundation Europe | Ana Galan, Lucas Lasota, Dario Presutti | https://media.ccc.de/v/40c3-sendezentrum-110843-my-device-my-choice-a-live-podcast-about-device-neutrality | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Excerpted, reordered, remixed and transcribed by SignalFeed. Independent study. No endorsement.

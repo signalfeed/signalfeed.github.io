@@ -1,0 +1,58 @@
+.air { --tone: #173933; --sand: #fae3a8; --clay: #a4461e; scroll-margin-top: 6.2rem; padding-top: clamp(1.7rem,4.2vw,3.6rem); }
+.air .air-intro { max-width: 48rem; }
+.air .air-intro h2 { margin: .7rem 0 .82rem; max-width: 22ch; font: 500 clamp(2.35rem,4.9vw,4.25rem)/1.04 var(--serif,Georgia,serif); letter-spacing:-.045em; text-wrap: balance; }
+.air p { color: var(--ink-soft); font-size:1.04rem; line-height:1.58; margin:0; }
+.air .tag, .air-print, .air .time { font: 500 .77rem/1.5 var(--mono); text-transform: uppercase; letter-spacing:.05em; }
+.air .tag { color:var(--clay); }
+.air-desk { display:grid; grid-template-columns: 1.15fr 1fr; align-items:start; gap:clamp(1.6rem,4.6vw,4.1rem); margin-top: 1.7rem; }
+.air-desk > * { min-width:0; }
+.air-panel { border-radius:.65rem; padding:clamp(1rem,2.7vw,2.15rem); color:#fff9eb; background:var(--tone); }
+.air .air-print { display:flex; justify-content:space-between; gap:.65rem; flex-wrap:wrap; color:var(--sand); }
+.air-art { margin:1.2rem 0; }
+.air-art svg { display:block; width:100%; height:auto; overflow:visible; }
+.air-panel .air-track { margin-bottom:1.1rem; }
+.air h3 { margin:0; font-size:clamp(1.22rem,1.9vw,1.55rem); font-weight:700; line-height:1.22; letter-spacing:-.025em; color:inherit; }
+.air-panel .air-track p { color:#deeadf; margin-top:.32rem; font-size:.94rem; }
+.air-panel audio { display:block; width:100%; max-width:100%; height:3.375rem; color-scheme:light; }
+.air-panel .air-downloads, .air .air-files { display:flex; flex-wrap:wrap; gap:.38rem 1.5rem; }
+.air .air-downloads { margin-top:.7rem; }
+.air .air-downloads a { color:#fae3a8; text-underline-offset:.22em; font-size:.92rem; padding:.28rem 0; text-decoration:underline; }
+.air .air-sheet { padding-top:.24rem; }
+.air .air-sheet p { font-size:.96rem; margin:.5rem 0 .8rem; }
+.air-marks { list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line-strong); }
+.air .air-marks li { border-top:1px solid var(--line-strong); padding:0; margin:0; }
+.air .air-marks a { display:grid; padding:.76rem 0; grid-template-columns:auto 1fr; gap: .92rem; color:var(--ink); align-items:baseline; line-height:1.36; font-size:1rem; text-decoration:none; }
+.air .air-marks a:hover,.air .air-marks a:focus-visible { text-decoration: underline; text-underline-offset:.18em; }
+.air .air-marks .time { color:var(--clay); font-size:.9rem; letter-spacing:0; }
+.air .air-marks a[aria-current] { font-weight:700; }
+.air .air-marks a[aria-current] .time { background:var(--tone); color:white; outline:.2rem solid var(--tone); border-radius:.15rem; }
+.air #air-status:empty { display:none; }
+.air .air-note { margin:1.25rem 0; font-size:.96rem; max-width:66ch; }
+.air-extras { max-width:48rem; }
+.air-extras summary { cursor:pointer; color:var(--tone); font-weight:700; font-size:1.1rem; padding:.82rem 0; }
+.air #episode-text { border-block:1px solid var(--line-strong); scroll-margin-top:6.5rem; }
+.air .air-transcript { margin:.9rem 0 .4rem; }
+.air .air-transcript p { margin:0 0 1em; }
+.air .air-transcript strong { color:var(--ink); margin-right:.24em; }
+.air .air-transcript .time { margin-right:.5rem; color:var(--clay); letter-spacing:0; font-size:.89rem; }
+.air .air-files { margin:.8rem 0 0; }
+.air .air-credit { font-size:.94rem; margin:1.05rem 0 1.4rem; }
+.air .air-credit a { text-decoration:underline; text-underline-offset:.2em; }
+.air :is(a,summary,audio):focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.air-panel audio:focus-visible { outline-color:var(--sand); }
+@media (max-width:900px) {
+ .air { max-width:42rem; margin-inline:auto; }
+ .air-desk { grid-template-columns:minmax(0,1fr); gap:1.4rem; margin-top:1.3rem; }
+ .air .air-print { font-size:.72rem; }
+ .air .air-marks a { gap:.65rem; }
+ .air .air-files { gap:.6rem; }
+}
+@media (max-width:390px) {
+ .air .air-intro h2 { font-size:2.06rem; }
+ .air .air-downloads { gap:.15rem 1rem; }
+ .air .air-downloads a { font-size:.85rem; }
+}
+@media (forced-colors:active) {
+ .air .air-marks a[aria-current] { outline:1px solid; }
+ .air-panel { border:1px solid; }
+}

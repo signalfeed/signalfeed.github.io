@@ -715,6 +715,35 @@ class SelectedWork(unittest.TestCase):
         self.assertIn('/work/media/woodway-frame.webp', poster)
         self.assertIn('/work/open-night/', poster)
 
+    def test_on_mic_podcast(self):
+        import re
+        page = unescape((WORK / "on-mic/index.html").read_text())
+        text = (WORK / "media/on-mic-transcript.txt").read_text()
+        sheet = (WORK / "media/on-mic-cues.txt").read_text()
+        self.assertEqual(page.count('id="episode"'), 1)
+        self.assertIn('href="#episode"', page)
+        self.assertIn('/work/on-mic/episode.css?v=', page)
+        self.assertIn('/work/on-mic/episode.js?v=', page)
+        self.assertIn('aria-label="Full podcast edit, including the teaser"', page)
+        self.assertEqual(text.count('Where’s my router?'), 2)
+        self.assertIn('When the internet connection is not working', text)
+        for source in (text, sheet, page):
+            self.assertIn('creativecommons.org/licenses/by/4.0/', source)
+            self.assertIn('Dario Presutti', source)
+            self.assertIn('31:01', source)
+        cues = [float(t) for t in re.findall(r'data-in="([0-9.]+)"', page)]
+        self.assertEqual(len(cues), 8)
+        self.assertEqual(cues, sorted(set(cues)))
+        self.assertEqual(cues[0], 0.0)
+        self.assertLess(cues[-1], 1860.864)
+        for time in cues:
+            self.assertIn(f'{int(time // 60):02d}:{time % 60:06.3f}', sheet)
+        self.assertEqual(sheet.count('Ad cue '), 2)
+        for tag in ('edit.m4a', 'teaser.m4a', 'transcript.txt', 'cues.txt'):
+            self.assertIn('/work/media/on-mic-' + tag, page)
+            self.assertGreater((WORK / ('media/on-mic-' + tag)).stat().st_size, 250)
+        self.assertNotIn('%%', page)
+
     def test_kite_brook_exercise_counts_only_measured_values(self):
         page = unescape((WORK / "kite-brook/index.html").read_text())
         self.assertIn('href="#check"', page)

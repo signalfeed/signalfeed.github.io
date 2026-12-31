@@ -1,0 +1,30 @@
+Independent podcast edit · SignalFeed
+My Device, My Choice
+31:01 · English · All times include the opening teaser.
+
+Cue sheet · on-mic-edit.m4a
+
+Times are measured from the start of the unmodified edit. No ads are included. When inserting audio, start at the second ad cue and work backwards so earlier timecodes stay put.
+
+00:00.000  Teaser · The dusty cupboard
+00:30.230  The conversation begins
+01:28.437  A houseguest who won’t leave
+05:23.162  Ad cue 1 · From apps to the law
+13:53.413  The iPhone without an App Store
+20:00.584  Ad cue 2 · Back to the router
+22:52.165  The socket in the wall
+26:52.569  Two acronyms, one letter apart
+31:00.864  End of file
+
+First break
+Out after Dario says “a bigger topic for us.”
+Back in with Dario on European law.
+
+Second break
+Out after Ana thanks the developers and event organizers.
+Back in with Ana on devices beyond phones and laptops.
+
+Separate teaser file · on-mic-teaser.m4a
+The same 30-second teaser is already at the beginning of the full episode.
+
+My Device, My Choice. A live podcast about Device Neutrality | 40C3, Sendezentrum, 27 December 2026 | Software Freedom Podcast, Free Software Foundation Europe | Ana Galan, Lucas Lasota, Dario Presutti | https://media.ccc.de/v/40c3-sendezentrum-110843-my-device-my-choice-a-live-podcast-about-device-neutrality | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Excerpted, reordered, remixed and transcribed by SignalFeed. Independent study. No endorsement.

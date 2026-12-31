@@ -47,9 +47,18 @@ def wording_problems(name, text):
     return found
 
 
+# A speaker names an external campaign in the independent podcast transcript.
+PODCAST_CAMPAIGN = (
+    "So we created an activity called Refund for Freedom, where we help and empower users "
+    "to get the license cost that they had to pay with the devices refunded."
+)
+
+
 def refund_problems(name, text):
     found = []
     for sentence in re.split(r"(?<=[.!?])\s+", plain(text)):
+        if name == "work/on-mic/index.html" and sentence.strip() == PODCAST_CAMPAIGN:
+            continue
         low = sentence.lower()
         if "refund" not in low or len(sentence) < 15:
             continue
@@ -97,6 +106,13 @@ class SiteClaimsGuardTest(unittest.TestCase):
                                  and "verapdf_reports" not in l)
             problems += wording_problems(str(path.relative_to(ROOT)), text)
         self.assertEqual(problems, [], "\n".join(problems))
+
+    def test_campaign_quote_does_not_exempt_any_offer(self):
+        page = "work/on-mic/index.html"
+        self.assertFalse(refund_problems(page, PODCAST_CAMPAIGN))
+        self.assertTrue(refund_problems("request.html", PODCAST_CAMPAIGN))
+        self.assertTrue(refund_problems(page, PODCAST_CAMPAIGN + " I offer a full refund."))
+        self.assertTrue(refund_problems(page, "Refund for Freedom includes a full refund."))
 
     def test_every_refund_promise_names_the_fee(self):
         problems = []

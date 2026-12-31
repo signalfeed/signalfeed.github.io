@@ -139,6 +139,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
+    if path == '/work/on-mic/':
+        script+=f'<link rel="stylesheet" href="{version("/work/on-mic/episode.css")}">\n<script defer src="{version("/work/on-mic/episode.js")}"></script>\n'
     if path == '/work/kite-brook/':
         script+=f'<link rel="stylesheet" href="{version("/work/kite-brook/check.css")}">\n'
     if path == '/work/giltleaf/':
@@ -724,7 +726,8 @@ def case(c, lang='en'):
     if k == 'on-mic':
         label = 'Independent edit'
         preview = preview.replace('class="player tall"', 'class="player tall" id="phone"', 1)
-        proof = '''<a class="proof" href="#trailer">Watch The houseguest · 40-second trailer ↓</a>
+        proof = '''<a class="proof" href="#episode">Listen to the podcast edit · 31 minutes ↓</a>
+<a class="proof" href="#trailer">Watch The houseguest · 40-second trailer ↓</a>
 <a class="proof" href="#router">Watch the router cut · 13 seconds ↓</a>
 <a class="proof" href="/work/media/on-mic-phone-square.mp4" type="video/mp4">Watch the iPhone cut in square format ↗</a>
 <details class="figures"><summary>Read the iPhone transcript</summary>
@@ -779,6 +782,7 @@ def case(c, lang='en'):
 </div></section>
 <script src="/work/the-intern/players.js" defer></script>
 '''
+        play += (ROOT / 'scripts' / 'on-mic-episode.inc').read_text(encoding='utf-8')
     if k == 'the-intern':
         proof = '<a class="proof" href="#portrait">Watch the 11-second vertical cut <span aria-hidden="true">↓</span></a>' + proof
         play = '''<section class="study related" id="portrait" aria-labelledby="reel-title">
