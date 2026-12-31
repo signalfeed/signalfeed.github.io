@@ -99,7 +99,7 @@ def build(shell, out, save, version, other_languages):
                 f'<a href="https://mixkit.co/free-stock-video/{slug}/" hreflang="en" target="_blank" rel="noopener noreferrer">{text}</a>'
                 for text, (_, slug) in zip(subjects, LONDON_SOURCES, strict=True))
             sources = f'<p>映像素材（英語）<br>{refs}</p>'
-        links = ' '.join(f'<span aria-hidden="true">/</span> <a lang="{code}" hreflang="{code}" href="{escape(u)}">{"English" if code == "en" else "繁體中文"}</a>' for code, u in urls.items() if code != LANG)
+        links = ' '.join(f'<span aria-hidden="true">/</span> <a lang="{code}" hreflang="{code}" href="{escape(u)}">{"English" if code == "en" else "Bahasa Indonesia" if code == "id" else "繁體中文"}</a>' for code, u in urls.items() if code != LANG)
         size = ' tall' if d['height'] > d['width'] else ''
         body = f'''<nav class="crumb" aria-label="作品と言語"><a href="{path_for(other)}">「{other_name}」を見る</a> {links}</nav>
 <article class="study">

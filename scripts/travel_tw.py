@@ -12,6 +12,7 @@ def languages(key):
     urls = {'en': base, LANG: base + SLUG + '/'}
     if key == 'out-for-coffee':
         urls['ja'] = base + 'ja/'
+        urls['id'] = base + 'id/'
     return urls
 
 
@@ -83,6 +84,8 @@ def build(shell, out, save, version):
     for key, film in FILMS.items():
         urls = languages(key)
         ja_link = f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{urls["ja"]}">日本語</a>' if 'ja' in urls else ''
+        if 'id' in urls:
+            ja_link += f' <span aria-hidden="true">/</span> <a lang="id" hreflang="id" href="{urls["id"]}">Bahasa Indonesia</a>'
         path = urls[LANG]
         dest = out / key / SLUG
         name = film['name']

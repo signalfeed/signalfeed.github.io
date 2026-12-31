@@ -210,6 +210,21 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
                     self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
                     self.assertIn(f'srclang="{lang}"', content)
+            elif page.is_relative_to(ROOT / 'work/out-for-coffee/id'):
+                target = '/work/out-for-coffee/id/'
+                self.assertIn('<html lang="id"', content, page)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('Kirim pesan', content)
+                    self.assertIn('"sample": "Niatnya cuma ngopi"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn(f'href="{target}request/">Minta penawaran', content)
+                    self.assertIn('src="/work/media/coffee-id.mp4"', content)
+                    self.assertIn('srclang="id" label="Bahasa Indonesia" src="/work/media/coffee-id.vtt"', content)
+                    for code in ('en', 'ja', 'zh-Hant-TW'):
+                        self.assertIn(f'<a lang="{code}" hreflang="{code}"', content)
             elif any(page.is_relative_to(ROOT / 'work' / slug / 'ja')
                      for slug in ('turn-to-shine', 'out-for-coffee')):
                 slug = page.relative_to(ROOT / 'work').parts[0]
