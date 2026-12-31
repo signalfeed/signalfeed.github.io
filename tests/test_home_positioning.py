@@ -210,6 +210,21 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count(f'href="/work/cabina-33/{lang}/{destination}/"'), 3)
                     self.assertIn(f'src="/work/media/cabina-33-{lang}.mp4"', content)
                     self.assertIn(f'srclang="{lang}"', content)
+            elif page.is_relative_to(ROOT / 'work/cong-truong/vi'):
+                target = '/work/cong-truong/vi/'
+                self.assertIn('<html lang="vi"', content, page)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('Gửi yêu cầu', content)
+                    self.assertIn('"sample": "Một năm trên công trường"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn('src="/work/media/cong-truong.mp4"', content)
+                    self.assertIn('srclang="vi" label="Tiếng Việt" src="/work/media/cong-truong.vtt"', content)
+                    self.assertEqual(content.count('https://mixkit.co/free-stock-video/'), 4)
+                    self.assertNotIn('<link rel="alternate"', content)
+                    self.assertIn(f'href="{target}"', (ROOT / 'work/first-light/index.html').read_text())
             elif page.is_relative_to(ROOT / 'work/on-mic/es'):
                 target = '/work/on-mic/es/'
                 self.assertIn('<html lang="es"', content, page)

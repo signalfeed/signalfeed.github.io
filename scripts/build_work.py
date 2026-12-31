@@ -708,6 +708,8 @@ def case(c, lang='en'):
         crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
     if k == 'on-mic':
         crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{brief_edits.ES}">Humor en español</a>'
+    if k == 'first-light':
+        crumb += f' <span aria-hidden="true">/</span> <a lang="vi" hreflang="vi" href="{brief_edits.VI}">Phim tổng kết năm</a>'
     if k == film_id.WORK:
         crumb += f' <span aria-hidden="true">/</span> <a lang="id" hreflang="id" href="{languages["id"]}">Bahasa Indonesia</a>'
     if k == 'follow-the-light':
