@@ -15,6 +15,7 @@ window.sfWork = Object.freeze({
   "energy-scenarios": "Powering data centers · Energy research",
   "alder-row": "Alder Row · Vertical video",
   "ligne-d-or": "Ligne d’or · Sunset cruise teaser",
+  "window-seat": "Window Seat · Property reel",
   "first-light": "First Light · Event film editing",
   "four-crossings": "Four Crossings · Science animation",
   "foldmark": "The Foldmark Prizes · Awards film",

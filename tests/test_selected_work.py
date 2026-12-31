@@ -14,6 +14,21 @@ GALLERY = (WORK / "index.html").read_text()
 
 
 class SelectedWork(unittest.TestCase):
+    def test_window_seat(self):
+        page = unescape((WORK / 'window-seat/index.html').read_text())
+        self.assertIn('topic=editing&work=window-seat', page)
+        self.assertIn('width="720" height="1280" src="/work/media/window-seat.mp4"', page)
+        self.assertIn('poster="/work/media/window-seat-poster.webp"', page)
+        self.assertIn('src="/work/media/window-seat-en.vtt"', page)
+        self.assertIn('fictional office rental', page)
+        self.assertIn('wooden-furniture-3090/', page)
+        self.assertIn('wooden-furniture-3091/', page)
+        self.assertEqual(page.count("https://mixkit.co/free-sound-effects/"), 3)
+        cues = (WORK / 'media/window-seat-en.vtt').read_text()
+        self.assertEqual(cues.count('-->'), 5)
+        self.assertIn('00:00:14.000', cues)
+        self.assertIn('Private offices', cues)
+
     def test_kite_shop(self):
         page = unescape((WORK / 'kite-season/index.html').read_text())
         self.assertIn('topic=editing&work=kite-season', page)

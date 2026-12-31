@@ -360,6 +360,29 @@
     "poster": "ligne-or-portrait.webp"
   },
   {
+    "id": "window-seat",
+    "name": "Window Seat",
+    "kind": "Property reel",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "First one in. Which seat would you take?",
+    "story": "Follow the silver curve on the table. Just before the five-second mark, the view cuts from the doorway to a close-up. I lined up the tip of the curve in both shots so your eye has a place to land.",
+    "detail": "I edited two views of the same room for a fictional office rental. The frame widens to show all five chairs. Then the room becomes a seating plan and one gold chair slides out.",
+    "alt": "A gold chair beside a window on a seating plan, next to a view of the wooden table and its curved silver ornament.",
+    "topic": "editing",
+    "related": "ligne-d-or front-row",
+    "length": "14 seconds · Sound effects · 9:16",
+    "description": "Follow a silver curve between two views of a meeting room. A 14-second vertical property reel with sound effects and a seating plan.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "window-seat-cover.webp",
+    "film": "/work/media/window-seat.mp4",
+    "poster": "window-seat-poster.webp",
+    "captions": "window-seat-en.vtt"
+  },
+  {
     "id": "first-light",
     "name": "First Light",
     "kind": "Event film editing",

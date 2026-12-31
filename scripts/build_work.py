@@ -847,6 +847,10 @@ def case(c, lang='en'):
 </div></section>
 <script src="/work/the-intern/players.js" defer></script>
 '''
+    if k == 'window-seat':
+        proof += '''<details class="figures"><summary>Footage and sound credits</summary>
+<p>Both views are licensed from Mixkit. I matched the <a href="https://mixkit.co/free-stock-video/modern-living-room-with-wooden-furniture-3090/" target="_blank" rel="noopener noreferrer">shot through the glass</a> to a <a href="https://mixkit.co/free-stock-video/minimalist-room-with-wooden-furniture-3091/" target="_blank" rel="noopener noreferrer">closer view of the table</a>.</p>
+<p>The street gets quieter as the door slides shut. Listen for a pencil as the seating plan appears. The three Mixkit effects are <a href="https://mixkit.co/free-sound-effects/city/" target="_blank" rel="noopener noreferrer">Urban park and traffic</a>, <a href="https://mixkit.co/free-sound-effects/slide/" target="_blank" rel="noopener noreferrer">Cupboard soft sliding door</a> and <a href="https://mixkit.co/free-sound-effects/write/" target="_blank" rel="noopener noreferrer">Short pencil writing</a>.</p></details>'''
     if k == 'ligne-d-or':
         jump = 'Voir le montage carré' if fr else 'Watch the square cut'
         heading = 'Plus de place pour le sillage' if fr else 'More room for the wake'
