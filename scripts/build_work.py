@@ -139,6 +139,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
+    if path == '/work/watch-the-edges/':
+        script+=f'<link rel="stylesheet" href="{version(path+"scenes.css")}">\n<script defer src="{version(path+"scenes.js")}"></script>\n'
     if path == '/work/on-mic/':
         script+=f'<link rel="stylesheet" href="{version("/work/on-mic/episode.css")}">\n<script defer src="{version("/work/on-mic/episode.js")}"></script>\n'
     if path == '/work/kite-brook/':
@@ -336,6 +338,14 @@ def case(c, lang='en'):
         label='Exemple fictif'
     if k in ('duck-pier', 'getting-there'):
         label = 'Independent study of public data'
+    if k == 'watch-the-edges':
+        label = 'Independent edit'
+        proof = '''<details id="film-credits" class="figures"><summary>Footage, credits and field notes</summary>
+<p>Video courtesy of NOAA Ocean Exploration, Windows to the Deep 2019. The images, radio conversations and vehicle positions come from <a href="https://oceanexplorer.noaa.gov/ex1903-dailyupdates-june28/">the June 28 dive at Shark Rock</a>. I used the <a href="https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex1903l2/">expedition archive</a> to track the route and line up the views from the overhead camera and four cameras on the vehicle.</p>
+<p>The crew says “grouper” over the radio. <a href="https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-1-grouper/">NOAA later identified it as a wreckfish</a>. You can see the shark’s tail in its mouth. The bite itself is out of sight in these views.</p>
+<p>Map outlines from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>. I edited this independently. NOAA didn’t commission or endorse the film.</p>
+<p><a href="/work/media/watch-the-edges.vtt" download>Download English captions (VTT)</a></p>
+</details>'''
     if k == 'milwaukee-sunset':
         label = 'Independent study of public data'
         proof = '''<details class="figures"><summary>Sunrise and sunset times</summary>
@@ -582,6 +592,17 @@ def case(c, lang='en'):
         proof+=f'<a class="proof" href="{esc(c["other"])}">{esc(c["extra"])} {ARROW}</a>'
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
+    if k == 'watch-the-edges':
+        preview += '''<nav class="dive-scenes" aria-label="Play a scene">
+<p class="dive-note">Contains real footage of sharks feeding. You’ll hear some static on the radio.</p>
+<div class="dive-list">
+<a href="/work/media/watch-the-edges.mp4#t=23.292" data-seconds="23.292"><time datetime="PT23S">0:23</time>The dive map</a>
+<a href="/work/media/watch-the-edges.mp4#t=236" data-seconds="236"><time datetime="PT236S">3:56</time>Who eats first?</a>
+<a href="/work/media/watch-the-edges.mp4#t=667.917" data-seconds="667.917"><time datetime="PT668S">11:08</time>“Zoom out!”</a>
+<a href="/work/media/watch-the-edges.mp4#t=796.875" data-seconds="796.875"><time datetime="PT797S">13:17</time>The replay</a>
+</div>
+<p class="dive-message" role="status"></p>
+</nav>'''
     companion=''
     if k=='sixth-editor':
         label='Public prices, fictional production'

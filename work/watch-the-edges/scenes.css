@@ -1,0 +1,18 @@
+.dive-scenes { margin-top: 1rem; }
+.dive-scenes .dive-note { margin: .1rem 0 .95rem; line-height: 1.45; font-size: .9rem; color: var(--ink-soft); }
+.dive-scenes .dive-list { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.dive-scenes .dive-list a { display: flex; gap: .7rem; align-items: baseline; border: 1px solid #b6c7c3; border-radius: .42rem; padding: .8rem; font-size: .95rem; font-weight: 650; color: #0d3034; line-height: 1.4; }
+.dive-scenes time { color: #0b615c; flex-shrink: 0; font: 600 .82rem/1.45 ui-monospace, Menlo, monospace; }
+.dive-scenes .dive-list a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18rem; background: #edf6f4; }
+.dive-scenes .dive-list a[aria-current] { color: #fff; background: #063635; border-color: #063635; }
+.dive-scenes a[aria-current] time { color: #fbe57b; }
+.dive-scenes [role="status"]:not(:empty) { margin-top: .8rem; line-height: 1.5; }
+#film-credits { width: 100%; }
+#film-credits a { text-decoration: underline; text-underline-offset: .17rem; }
+@media (max-width: 480px), (min-width: 901px) and (max-width: 965px) {
+    .dive-scenes .dive-list a { gap: .2rem; padding: .61rem .65rem; flex-direction: column; }
+}
+@media (max-width: 340px) {
+    .dive-scenes .dive-list { grid-template-columns: 1fr; }
+    .dive-scenes .dive-list a { flex-direction: row; gap: .66rem; }
+}

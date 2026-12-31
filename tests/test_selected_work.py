@@ -49,6 +49,26 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
+            elif key == "watch-the-edges/":
+                self.assertIn("Independent edit", page)
+                self.assertNotIn("Fictional example", page)
+                self.assertIn('src="/work/media/watch-the-edges.mp4"', page)
+                self.assertIn('src="/work/media/watch-the-edges.vtt"', page)
+                self.assertIn('topic=editing&work=watch-the-edges', unescape(page))
+                self.assertIn('Video courtesy of NOAA Ocean Exploration, Windows to the Deep 2019.', page)
+                self.assertIn('NOAA later identified it as a wreckfish', page)
+                scenes = re.findall(r'watch-the-edges.mp4#t=([0-9.]+)" data-seconds="([0-9.]+)"', page)
+                self.assertEqual([a for a,b in scenes if a == b], ['23.292','236','667.917','796.875'])
+                cues = (WORK / 'media/watch-the-edges.vtt').read_text().strip().split('\n\n')
+                self.assertEqual(cues[0], 'WEBVTT')
+                self.assertGreater(len(cues),300)
+                last = '00:00:00.000'
+                for cue in cues[1:]:
+                    stamp, *lines = cue.splitlines()
+                    start, stop = stamp.split(' --> ')
+                    self.assertTrue(last <= start < stop <= '00:15:50.834', stamp)
+                    self.assertTrue(1 <= len(lines) <= 2 and all(0 < len(t) <= 42 for t in lines))
+                    last = stop
             elif key == "milwaukee-sunset/":
                 self.assertIn("Independent study of public data", page)
                 self.assertNotIn("Fictional example", page)

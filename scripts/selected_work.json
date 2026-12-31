@@ -158,6 +158,29 @@
     "captions": "on-mic-phone.vtt"
   },
   {
+    "id": "watch-the-edges",
+    "name": "Watch the Edges",
+    "kind": "Wildlife documentary",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "“Zoom out!” Four other cameras are already rolling.",
+    "story": "A crew searching for a shipwreck off South Carolina finds a dead swordfish and at least eleven hungry sharks. Then something happens just outside the frame.",
+    "detail": "I let you hear the crew react before you see why. At 13:17, I replay the same few seconds from four angles, first at full speed and then at half speed. Look along the lower edge.",
+    "alt": "An illustrated shark swims past the title Watch the Edges on a dark blue chart.",
+    "topic": "editing",
+    "related": "the-intern on-mic",
+    "length": "15:51 · English audio and captions · 16:9",
+    "description": "A deep-sea crew nearly misses a surprise at the edge of the frame. An independent wildlife film with five camera feeds, radio audio and a moving map.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "watch-the-edges.webp",
+    "film": "/work/media/watch-the-edges.mp4",
+    "poster": "watch-the-edges.webp",
+    "captions": "watch-the-edges.vtt"
+  },
+  {
     "id": "sunnow",
     "name": "Sunnow",
     "kind": "Packaging & film",
@@ -223,31 +246,6 @@
     "second": "fold-spread.webp",
     "caption": "The middle drawing shows a 137 mm pull with 128 mm between screw centres. The table highlights F128-IN at the intersection of 128 mm and Ink.",
     "description": "A four-page hardware catalogue with original 3D product illustrations, dimension drawings and an ordering table for nine cabinet pulls."
-  },
-  {
-    "id": "first-light",
-    "name": "First Light",
-    "kind": "Event film editing",
-    "tags": "editing design",
-    "formats": "motion",
-    "teaser": "What does takeoff sound like?",
-    "story": "A crew pulls the ropes tight. A burner roars. We watch a basket rise overhead, then look down at a balloon crossing the fields.",
-    "detail": "I cut seven clips into a recap of a fictional balloon festival. The strings climb as the balloons rise. In the last shot, the curve of a balloon opens a window onto the festival poster.",
-    "alt": "Three illustrated balloons rise over the hills on a peach First Light festival poster.",
-    "topic": "editing",
-    "related": "out-for-coffee front-row",
-    "length": "34.5 seconds · Music and sound effects · 16:9",
-    "description": "A balloon festival in seven shots, from the field crew to the view from above. An independent edit with original music and illustrated titles.",
-    "frame": [
-      1280,
-      720
-    ],
-    "image": "first-light.webp",
-    "share_image": "first-light-card.webp",
-    "share_alt": "First Light Balloon Festival, illustrated balloons and a peach sky over rolling hills.",
-    "film": "/work/media/first-light.mp4",
-    "poster": "first-light-poster.webp",
-    "captions": "first-light.vtt"
   },
   {
     "id": "lantern-quay",
@@ -338,6 +336,31 @@
     ],
     "description": "See a fictional dining room go from breakfast for two to dinner for six in a silent 15-second vertical film for a property listing.",
     "formats": "motion"
+  },
+  {
+    "id": "first-light",
+    "name": "First Light",
+    "kind": "Event film editing",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "What does takeoff sound like?",
+    "story": "A crew pulls the ropes tight. A burner roars. We watch a basket rise overhead, then look down at a balloon crossing the fields.",
+    "detail": "I cut seven clips into a recap of a fictional balloon festival. The strings climb as the balloons rise. In the last shot, the curve of a balloon opens a window onto the festival poster.",
+    "alt": "Three illustrated balloons rise over the hills on a peach First Light festival poster.",
+    "topic": "editing",
+    "related": "out-for-coffee front-row",
+    "length": "34.5 seconds · Music and sound effects · 16:9",
+    "description": "A balloon festival in seven shots, from the field crew to the view from above. An independent edit with original music and illustrated titles.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "first-light.webp",
+    "share_image": "first-light-card.webp",
+    "share_alt": "First Light Balloon Festival, illustrated balloons and a peach sky over rolling hills.",
+    "film": "/work/media/first-light.mp4",
+    "poster": "first-light-poster.webp",
+    "captions": "first-light.vtt"
   },
   {
     "id": "foldmark",
