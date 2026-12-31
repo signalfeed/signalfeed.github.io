@@ -340,6 +340,29 @@
     "formats": "motion"
   },
   {
+    "id": "et-derriere",
+    "name": "Et derrière ?",
+    "kind": "Barbershop reel",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "The client can see the front. What about the back?",
+    "story": "The title asks, “What about the back?” I kept the camera close on the scissors, the clippers and the edge of the beard until the barber lifted the mirror.",
+    "detail": "At ten seconds the screen splits. Watch the bottom half. The mirror swings into view, then I cut to a close-up of the neckline while the client studies his reflection above.",
+    "alt": "A close-up of a fresh haircut beside scissors closing over a comb, with the title Et derrière ?",
+    "topic": "editing",
+    "related": "a-ton-tour before-we-go",
+    "length": "14 seconds · Original music · 9:16",
+    "description": "A barber lifts a mirror. A split screen shows the back of the cut and the client’s reaction together in this independent vertical edit.",
+    "frame": [
+      720,
+      1280
+    ],
+    "image": "et-derriere.webp",
+    "film": "/work/media/et-derriere.mp4",
+    "poster": "et-derriere-poster.webp",
+    "captions": "et-derriere-en.vtt"
+  },
+  {
     "id": "flow-test",
     "name": "Which tap runs faster?",
     "kind": "Product test editing",

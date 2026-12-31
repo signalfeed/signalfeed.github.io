@@ -6,6 +6,7 @@
   const [ref,topic,subpage] = new Map([
     ['bec-bain',['Bec & Bain','design','fr/']],
     ['a-ton-tour',['À ton tour','editing','fr/']],
+    ['et-derriere',['Et derrière ?','editing','fr/']],
     ['elevation',['Élévation','editing','fr/']],
     ['entracte',['Entracte','motion','']],
     ['demi-jour',['Demi-jour','motion','']],
@@ -20,6 +21,8 @@
     byId('english').href = '/request.html?service=other&topic=' + topic + '&work=' + work;
     if (work === 'bec-bain') {
       fields.message.placeholder = 'Par exemple, un catalogue de huit pages avec une grille tarifaire.';
+    } else if (work === 'et-derriere') {
+      fields.message.placeholder = 'Par exemple, un montage vertical de quinze secondes à partir des vidéos du salon.';
     } else if (work === 'a-ton-tour') {
       fields.message.placeholder = 'Par exemple, un clip de deux minutes à partir de trois prises et du morceau final.';
     } else if (topic === 'editing') {

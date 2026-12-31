@@ -14,6 +14,7 @@ window.sfWork = Object.freeze({
   "lantern-quay": "Lantern Quay · Pixel art & 3D animation",
   "energy-scenarios": "Powering data centers · Energy research",
   "alder-row": "Alder Row · Vertical video",
+  "et-derriere": "Et derrière ? · Barbershop reel",
   "flow-test": "Which tap runs faster? · Product test editing",
   "table-eleven": "Table Eleven · Video editing & pricing analysis",
   "nacre-court": "Nacre Court · Hotel identity & invitations",

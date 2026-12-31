@@ -107,5 +107,16 @@
     "second": "bec-bain-fr-spread.webp",
     "caption": "Les deux options figurent côte à côte, face à la grille tarifaire. La pose coûte 105 €, la fourniture et la pose 173 €.",
     "description": "Un catalogue illustré pour une entreprise de plomberie fictive. Deux options pour un mitigeur, une grille de prix et des travaux sur devis."
+  },
+  "et-derriere": {
+    "kind": "Reel pour un salon de coiffure",
+    "teaser": "De face, le client voit déjà le résultat. Et de dos ?",
+    "story": "Un coup de ciseaux, un passage de tondeuse, le contour de la barbe. Je reste en plan serré jusqu’au moment où le coiffeur lève le miroir.",
+    "detail": "À dix secondes, l’écran se partage en deux. En bas, le miroir laisse place à un gros plan sur la nuque. En haut, on voit le client qui se découvre sous un autre angle.",
+    "length": "14 s · Musique originale · 9:16",
+    "alt": "Une coupe vue de près et des ciseaux sur un peigne, sous le titre « Et derrière ? ».",
+    "description": "Le coiffeur lève le miroir. La nuque et la réaction du client apparaissent en même temps dans ce montage vertical de quatorze secondes.",
+    "related": "a-ton-tour elevation",
+    "captions": "et-derriere-fr.vtt"
   }
 }

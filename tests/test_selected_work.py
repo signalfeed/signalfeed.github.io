@@ -126,6 +126,19 @@ class SelectedWork(unittest.TestCase):
                 clips = re.findall(r'href="https://mixkit.co/free-stock-video/[^"]+-(\d+)/"', page)
                 self.assertCountEqual(clips, ["5185", "5225", "5205", "5216", "5187", "5219"])
                 self.assertEqual((WORK / 'media/before-we-go.mp4').read_bytes()[4:8], b'ftyp')
+            elif key == "et-derriere/":
+                fr = (WORK / key / "fr/index.html").read_text()
+                self.assertIn("Independent edit", page)
+                self.assertIn("Montage indépendant", fr)
+                self.assertIn("topic=editing&work=et-derriere", unescape(page))
+                self.assertIn('href="/work/projet/?work=et-derriere"', fr)
+                for lang, view in [("en", page), ("fr", fr)]:
+                    self.assertIn('src="/work/media/et-derriere.mp4"', view)
+                    self.assertIn('poster="/work/media/et-derriere-poster.webp"', view)
+                    self.assertIn(f'src="/work/media/et-derriere-{lang}.vtt"', view)
+                    self.assertIn(f'srclang="{lang}"', view)
+                    self.assertEqual(view.count("https://mixkit.co/free-stock-video/"), 8)
+                    self.assertEqual((WORK / f"media/et-derriere-{lang}.vtt").read_text().count("-->"), 4)
             elif key == "a-ton-tour/":
                 fr = (WORK / key / 'fr/index.html').read_text()
                 self.assertIn('topic=editing&work=a-ton-tour', unescape(page))

@@ -292,7 +292,7 @@ def case(c, lang='en'):
             track = f'<track kind="captions" srclang="fr" label="Français" src="{esc(asset(c["captions"]))}">'
             if not fr:
                 track += f'<track kind="subtitles" srclang="en" label="English" src="{esc(asset(c["subtitles"]))}" default>'
-        elif k == 'a-ton-tour':
+        elif k in ('a-ton-tour', 'et-derriere'):
             caption_label = 'Français' if fr else 'English'
             track = f'<track kind="captions" srclang="{lang}" label="{caption_label}" src="{esc(asset(c["captions"]))}">'
         elif c.get('captions'):
@@ -349,6 +349,28 @@ def case(c, lang='en'):
 <tr><th scope="row">Total</th><td>$9,200</td><td>$9,525</td></tr></tbody></table>
 <p>Ten tables seat 80. The 81st guest adds one dinner and one table, including flowers and linen. Moving a few place cards gives Ben company without changing the bill.</p></details>
 <a class="proof" href="/work/media/table-eleven-poster.webp">View the thumbnail {ARROW}</a>'''
+    if k == 'et-derriere':
+        label = 'Montage indépendant' if fr else 'Independent edit'
+        credits = 'Images et son' if fr else 'Footage and sound'
+        material = 'Huit plans sous licence de Mixkit (liens en anglais)' if fr else 'Eight licensed shots from Mixkit'
+        views = (('La cape', 'Les outils', 'Le regard', 'Les ciseaux', 'La nuque', 'La barbe', 'Les contours', 'Le miroir') if fr
+                 else ('Cape', 'Tools', 'Expression', 'Scissors', 'Neckline', 'Beard', 'Edges', 'Mirror'))
+        shots = (
+            'barber-preparing-his-client-43220',
+            'hairdressing-equipment-43231',
+            'bearded-man-getting-a-haircut-43228',
+            'barber-cutting-hair-with-scissors-and-comb-43232',
+            'close-up-of-a-barber-working-43242',
+            'barber-cutting-a-mans-beard-43227',
+            'man-getting-a-beard-trim-43224',
+            'barber-showing-the-haircut-to-his-client-43233',
+        )
+        links = ' · '.join(f'<a href="https://mixkit.co/free-stock-video/{slug}/" hreflang="en" target="_blank" rel="noopener noreferrer">{view}</a>' for slug, view in zip(shots, views))
+        credit = ('Montage, étalonnage, titrage, bruitages et musique originale de SignalFeed.' if fr
+                  else 'Editing, color, titles, sound effects and original music by SignalFeed.')
+        proof = f'''<details class="figures"><summary>{credits}</summary>
+<p>{material}</p><p>{links}</p>
+<p>{credit}</p></details>'''
     if k == 'a-ton-tour':
         label = 'Montage indépendant' if fr else 'Independent edit'
         credits = 'Images et musique' if fr else 'Footage and music'
