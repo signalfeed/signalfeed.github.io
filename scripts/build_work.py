@@ -139,6 +139,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
+    if path == '/work/a-roll-of-color/':
+        script+=f'<link rel="stylesheet" href="{version(path+"scenes.css")}">\n<script defer src="{version(path+"scenes.js")}"></script>\n'
     if path == '/work/on-mic/':
         script+=f'<link rel="stylesheet" href="{version("/work/on-mic/episode.css")}">\n<script defer src="{version("/work/on-mic/episode.js")}"></script>\n'
     if path == '/work/kite-brook/':
@@ -816,6 +818,23 @@ def case(c, lang='en'):
 <script src="/work/the-intern/players.js" defer></script>
 '''
         play += (ROOT / 'scripts' / 'on-mic-episode.inc').read_text(encoding='utf-8')
+    if k == 'a-roll-of-color':
+        label = 'Independent edit'
+        proof = '''<details class="figures" id="film-credits"><summary>Photographs, reconstruction and sound</summary>
+<p><a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">Bill Anders, NASA</a> photographed Earth on December 24, 1968. The three exposures, in order, are <a href="https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS08/AS08-13-2329.JPG">AS08-13-2329</a>, <a href="https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS08/AS08-14-2383.JPG">AS08-14-2383</a> and <a href="https://eol.jsc.nasa.gov/DatabaseImages/ISD/highres/AS08/AS08-14-2384.JPG">AS08-14-2384</a>. The film uses cropped, aligned views.</p>
+<p>Spacecraft and window views come from <a href="https://science.nasa.gov/svs/earthrise-the-45th-anniversary/">Ernie Wright (STC), NASA Scientific Visualization Studio</a>. The reconstruction uses imagery from NASA’s Lunar Reconnaissance Orbiter. Earth imagery by Reto Stöckli, NASA Goddard Space Flight Center.</p>
+<p>The counter follows three minutes of the fourth orbit. After the three prints appear together, the view of the ground runs at five times normal speed. Read the <a href="https://apollojournals.org/afj/ap08fj/16day4_orbit4.html">Apollo 8 Flight Journal</a> for the crew’s own words.</p>
+<p>SignalFeed created this independent educational edit, including the narration, illustrations, score and recreated shutter sounds. NASA did not commission or endorse it.</p>
+<p><a href="/work/media/a-roll-of-color.vtt" download>Download English captions (VTT)</a></p></details>'''
+        preview += '''<nav class="chapter-scenes" aria-label="Play a scene">
+<p class="chapter-note">Hollow circles mark reconstructions and illustrations. An orange square marks each photograph.</p>
+<div class="chapter-list">
+<a href="/work/media/a-roll-of-color.mp4#t=80" data-seconds="80"><time datetime="PT80S">1:20</time>The roll begins</a>
+<a href="/work/media/a-roll-of-color.mp4#t=163" data-seconds="163"><time datetime="PT163S">2:43</time>Black and white</a>
+<a href="/work/media/a-roll-of-color.mp4#t=220" data-seconds="220"><time datetime="PT220S">3:40</time>First color frame</a>
+<a href="/work/media/a-roll-of-color.mp4#t=270" data-seconds="270"><time datetime="PT270S">4:30</time>The crater clue</a>
+</div>
+<div role="status"></div></nav>'''
     if k == 'print-run':
         proof = '''<a class="proof" href="#portrait">Try the 15-second quiz <span aria-hidden="true">↓</span></a>
 <details class="figures"><summary>Check the lesson’s numbers</summary>
@@ -1045,7 +1064,7 @@ def build():
             save(OUT/k/'index.html',case(c))
     # A few proposals link to a retired film. Keep the address useful without
     # publishing the old footage or silently attributing its credits to a new film.
-    replacement = 'first-light'
+    replacement = 'a-roll-of-color'
     updated = (OUT/replacement/'index.html').read_text(encoding='utf-8')
     updated = updated.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
     notice = ('<p class="duration">Watch the Edges has been retired. '

@@ -158,26 +158,27 @@
     "captions": "on-mic-phone.vtt"
   },
   {
-    "id": "print-run",
-    "name": "Print Run",
-    "kind": "Course video editing",
-    "tags": "editing analysis design",
+    "id": "a-roll-of-color",
+    "name": "A Roll of Color",
+    "kind": "Space documentary",
+    "tags": "editing design",
     "formats": "motion",
-    "teaser": "When is $4 a copy cheaper than $2?",
-    "story": "Two shops can print the same poster. One charges $4 a copy. The other charges $2 a copy and a $100 setup fee. For a run of 51, which would you choose?",
-    "detail": "I drew a koi poster for the lesson. Each tiny print on the grid saves $2 at the second shop. Watch the last space fill up, then see what happens when the order grows by one.",
-    "alt": "A red and teal koi on a Night Swim poster beside two quotes for 51 copies.",
+    "teaser": "Earth is rising. Where’s the color film?",
+    "story": "On Christmas Eve in 1968, Bill Anders saw Earth slip into view from Apollo 8. He took one picture in black and white. By the time he had color film, Earth had vanished from his window.",
+    "detail": "At 1:20, a clock starts. I cut between three windows in NASA’s reconstruction as the spacecraft turns. Each click of the shutter brings up the photograph Anders took at that moment.",
+    "alt": "A Roll of Color in ivory and orange beside a strip of film showing Earth above the Moon.",
     "topic": "editing",
-    "related": "table-eleven light-bench",
-    "length": "44 seconds · Silent · 16:9",
-    "description": "A 44-second lesson and a 15-second vertical quiz use one illustrated poster to show when a lower price per copy covers a setup fee.",
+    "related": "time-in-space first-light",
+    "length": "5:30 · English narration and captions · 16:9",
+    "description": "A 5½-minute documentary about the scramble for color film aboard Apollo 8. Follow three minutes in real time and see Bill Anders’s Earthrise photographs.",
     "frame": [
       1280,
       720
     ],
-    "image": "print-run.webp",
-    "film": "/work/media/print-run.mp4",
-    "poster": "print-run.webp"
+    "image": "a-roll-of-color.webp",
+    "film": "/work/media/a-roll-of-color.mp4",
+    "poster": "a-roll-of-color.webp",
+    "captions": "a-roll-of-color.vtt"
   },
   {
     "id": "sunnow",
@@ -357,6 +358,28 @@
     "image": "ligne-or-cover.webp",
     "film": "/work/media/ligne-or-portrait.mp4",
     "poster": "ligne-or-portrait.webp"
+  },
+  {
+    "id": "print-run",
+    "name": "Print Run",
+    "kind": "Course video editing",
+    "tags": "editing analysis design",
+    "formats": "motion",
+    "teaser": "When is $4 a copy cheaper than $2?",
+    "story": "Two shops can print the same poster. One charges $4 a copy. The other charges $2 a copy and a $100 setup fee. For a run of 51, which would you choose?",
+    "detail": "I drew a koi poster for the lesson. Each tiny print on the grid saves $2 at the second shop. Watch the last space fill up, then see what happens when the order grows by one.",
+    "alt": "A red and teal koi on a Night Swim poster beside two quotes for 51 copies.",
+    "topic": "editing",
+    "related": "table-eleven light-bench",
+    "length": "44 seconds · Silent · 16:9",
+    "description": "A 44-second lesson and a 15-second vertical quiz use one illustrated poster to show when a lower price per copy covers a setup fee.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "print-run.webp",
+    "film": "/work/media/print-run.mp4",
+    "poster": "print-run.webp"
   },
   {
     "id": "window-seat",

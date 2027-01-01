@@ -241,6 +241,13 @@ class SelectedWork(unittest.TestCase):
                     self.assertIn("Linda Olsen Fitak", view)
                     self.assertIn('src="/work/media/elevation.mp4"', view)
                     self.assertIn('src="/work/media/elevation-fr.vtt"', view)
+            elif key == "a-roll-of-color/":
+                self.assertIn("Independent edit", page)
+                self.assertIn("Bill Anders, NASA", page)
+                self.assertIn("NASA Scientific Visualization Studio", page)
+                self.assertIn("NASA did not commission or endorse it.", page)
+                self.assertIn('src="/work/media/a-roll-of-color.mp4"', page)
+                self.assertNotIn("Fictional example", page)
             elif key == "first-light/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("fictional balloon festival", page)
@@ -433,6 +440,23 @@ class SelectedWork(unittest.TestCase):
         groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
         self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
 
+    def test_apollo_photographs_and_chapters(self):
+        page = unescape((WORK / 'a-roll-of-color/index.html').read_text())
+        self.assertIn('topic=editing&work=a-roll-of-color', page)
+        self.assertIn('5:30 · English narration and captions', page)
+        self.assertIn('src="/work/media/a-roll-of-color.vtt"', page)
+        self.assertNotIn('autoplay', page)
+        self.assertEqual(re.findall(r'data-seconds="([0-9]+)"', page), ['80','163','220','270'])
+        for tick in (80,163,220,270):
+            self.assertIn(f'/work/media/a-roll-of-color.mp4#t={tick}"', page)
+        self.assertIn('NASA Scientific Visualization Studio', page)
+        self.assertIn('Bill Anders', page)
+        for frame in ('AS08-13-2329','AS08-14-2383','AS08-14-2384'):
+            self.assertIn(frame+'.JPG', page)
+        captions = (WORK / 'media/a-roll-of-color.vtt').read_text()
+        self.assertTrue(captions.startswith('WEBVTT'))
+        self.assertEqual(captions.count(' --> '), 62)
+
     def test_retired_film_leaves_a_working_link(self):
         old = 'watch-the-edges'
         for listing in [GALLERY, (ROOT / "sitemap.xml").read_text(), (WORK / "references.js").read_text()]:
@@ -440,8 +464,8 @@ class SelectedWork(unittest.TestCase):
         page = (WORK / old / 'index.html').read_text()
         self.assertIn('name="robots" content="noindex"', page)
         self.assertIn('Watch the Edges has been retired', page)
-        self.assertIn('rel="canonical" href="https://signalfeed.dev/work/first-light/"', page)
-        self.assertIn('src="/work/media/first-light.mp4"', page)
+        self.assertIn('rel="canonical" href="https://signalfeed.dev/work/a-roll-of-color/"', page)
+        self.assertIn('src="/work/media/a-roll-of-color.mp4"', page)
         self.assertNotIn(old, page)
         self.assertNotIn('autoplay', page)
         self.assertFalse(list((WORK / 'media').glob(old + '.*')))
