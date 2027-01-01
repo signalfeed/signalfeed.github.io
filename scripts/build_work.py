@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import brief_edits, film_id, films_ja, quarter_turn, rollwerk, side_note, travel_tw
+from scripts import brief_edits, film_id, films_ja, front_de, quarter_turn, rollwerk, side_note, travel_tw
 import hashlib
 import json
 import re
@@ -966,6 +966,8 @@ def case(c, lang='en'):
     if k in travel_tw.FILMS:
         languages = travel_tw.languages(k)
         crumb += f' <span aria-hidden="true">/</span> <a lang="{travel_tw.LANG}" hreflang="{travel_tw.LANG}" href="{languages[travel_tw.LANG]}">繁體中文</a>'
+        if 'de' in languages:
+            crumb += f' <span aria-hidden="true">/</span> <a lang="de" hreflang="de" href="{languages["de"]}">Deutsch</a>'
     if k == side_note.KEY:
         languages = side_note.LANGS
         crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
@@ -1047,6 +1049,7 @@ def build():
     quarter_turn.build(shell, OUT, save, version)
     rollwerk.german(shell, OUT, save, version)
     travel_tw.build(shell, OUT, save, version)
+    front_de.build(shell, OUT, save, version)
     films_ja.build(shell, OUT, save, version, travel_tw.languages)
     side_note.build(shell, OUT, save, version)
     film_id.build(shell, OUT, save, version, travel_tw.languages)
@@ -1077,7 +1080,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/', 'front-row/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

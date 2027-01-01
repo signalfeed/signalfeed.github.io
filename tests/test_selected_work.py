@@ -440,6 +440,24 @@ class SelectedWork(unittest.TestCase):
         groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
         self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
 
+    def test_front_row_german_edit(self):
+        base = WORK / 'front-row'
+        for version in ('', 'zh-tw', 'de'):
+            html = (base / version / 'index.html').read_text()
+            self.assertIn('hreflang="de"', html)
+            self.assertIn('/work/front-row/de/', html)
+        german = (base / 'de/index.html').read_text()
+        self.assertIn('href="/work/front-row/de/projekt/"', german)
+        self.assertIn('srclang="de"', german)
+        for ext in ('mp4', 'vtt', 'webp'):
+            filename = 'erste-reihe.' + ext
+            self.assertIn('/work/media/' + filename, german)
+            self.assertGreater((WORK / 'media' / filename).stat().st_size, 200)
+        form = (base / 'de/projekt/index.html').read_text()
+        self.assertIn('lang="de"', form)
+        self.assertIn('Erste Reihe', form)
+        self.assertNotIn('Vierteldrehung', form)
+
     def test_apollo_photographs_and_chapters(self):
         page = unescape((WORK / 'a-roll-of-color/index.html').read_text())
         self.assertIn('topic=editing&work=a-roll-of-color', page)

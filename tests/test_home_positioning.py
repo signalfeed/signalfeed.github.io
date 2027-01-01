@@ -174,6 +174,18 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertIn('href="/work/quarter-turn/"', content)
                     mp4 = ROOT / f'work/media/quarter-turn-{code}.mp4'
                     self.assertEqual(mp4.read_bytes()[4:8], b'ftyp')
+            elif page.is_relative_to(ROOT / 'work/front-row/de'):
+                self.assertIn('<html lang="de"', content)
+                if page.parent.name == 'projekt':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn('href="/work/front-row/de/"', content)
+                    self.assertIn('Anfrage senden', content)
+                    self.assertIn('"sample": "Erste Reihe"', content)
+                else:
+                    self.assertIn('href="/work/front-row/de/projekt/">Projekt anfragen', content)
+                    self.assertEqual(content.count('href="/work/front-row/de/projekt/"'), 3)
+                    self.assertIn('src="/work/media/erste-reihe.mp4"', content)
+                    self.assertIn('src="/work/media/erste-reihe.vtt"', content)
             elif page.is_relative_to(ROOT / 'work/rollwerk/de'):
                 self.assertIn('<html lang="de"', content)
                 if page.parent.name == 'projekt':
