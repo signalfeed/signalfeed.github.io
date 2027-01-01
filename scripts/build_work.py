@@ -840,6 +840,12 @@ def case(c, lang='en'):
 <a href="/work/media/a-roll-of-color.mp4#t=270" data-seconds="270"><time datetime="PT270S">4:30</time>The crater clue</a>
 </div>
 <div role="status"></div></nav>'''
+    if k == 'three-finishes':
+        label = 'Independent edit'
+        proof = '''<details class="figures"><summary>Footage and edit notes</summary>
+<p>Pavel Danilyuk filmed all three plays. See the original clips on Pexels for the <a href="https://www.pexels.com/video/a-man-dunking-a-basketball-with-two-hands-5192148/">two-hand dunk</a>, the <a href="https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/">right-hand layup</a> and the <a href="https://www.pexels.com/video/a-man-shooting-a-basketball-by-a-reverse-layup-5192147/">reverse layup</a>.</p>
+<p>The yellow triangle marks the player before each drive. The arrows sketch his route. At 0:30, three stills put the finishes side by side.</p>
+<p>SignalFeed edited this practice footage independently. The player and filmmaker have no affiliation with SignalFeed.</p></details>'''
     if k == 'curva-do-farol':
         proof = '<a class="proof" href="/work/one-frame-ahead/">Watch the animated finish · 17 seconds <span aria-hidden="true">→</span></a>' + proof
     if k == 'print-run':

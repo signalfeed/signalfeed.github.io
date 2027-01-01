@@ -338,6 +338,28 @@
     "formats": "motion"
   },
   {
+    "id": "three-finishes",
+    "name": "Three Finishes",
+    "kind": "Basketball highlights",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "One hoop. Three ways to get there.",
+    "story": "Watch the player’s hands. On the dunk they rise together. On the next drive he lets the ball go high with his right hand. For the reverse, he slips under the rim and finishes on the far side.",
+    "detail": "I mark the player just before each drive and let the whole play run at full speed. Then I cut closer and replay the finish at half speed. A court diagram traces the route while the ball stays in view.",
+    "alt": "Three views of a basketball player finishing a dunk, a right-hand layup and a reverse layup on a red outdoor court.",
+    "topic": "editing",
+    "related": "front-row a-roll-of-color",
+    "length": "33 seconds · Silent · 16:9",
+    "description": "A basketball practice reel with three full-speed drives, half-speed replays and court diagrams. Follow the player from his first step to the finish.",
+    "frame": [
+      1280,
+      720
+    ],
+    "image": "three-finishes.webp",
+    "film": "/work/media/three-finishes.mp4",
+    "poster": "three-finishes.webp"
+  },
+  {
     "id": "ligne-d-or",
     "name": "Ligne d’or",
     "kind": "Sunset cruise teaser",

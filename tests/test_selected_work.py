@@ -266,6 +266,16 @@ class SelectedWork(unittest.TestCase):
                     self.assertIn("Linda Olsen Fitak", view)
                     self.assertIn('src="/work/media/elevation.mp4"', view)
                     self.assertIn('src="/work/media/elevation-fr.vtt"', view)
+            elif key == "three-finishes/":
+                self.assertIn('Independent edit', page)
+                self.assertNotIn('Fictional example', page)
+                self.assertIn('topic=editing&work=three-finishes', unescape(page))
+                self.assertIn('src="/work/media/three-finishes.mp4"', page)
+                self.assertIn('poster="/work/media/three-finishes.webp"', page)
+                self.assertIn('Pavel Danilyuk', page)
+                for clip in ('5192148', '5192155', '5192147'):
+                    self.assertIn(f'-{clip}/"', page)
+                self.assertIn('33 seconds · Silent · 16:9', page)
             elif key == "a-roll-of-color/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("Bill Anders, NASA", page)
