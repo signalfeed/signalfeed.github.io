@@ -4,6 +4,7 @@
   const f = byId('projet'), state = byId('status'), fields = f.elements;
   const work = new URLSearchParams(location.search).get('work');
   const [ref,topic,subpage] = new Map([
+    ['the-intern',['Le stagiaire','editing','fr/']],
     ['ecume',['Écume','design','fr/']],
     ['bec-bain',['Bec & Bain','design','fr/']],
     ['a-ton-tour',['À ton tour','editing','fr/']],
@@ -21,7 +22,9 @@
     byId('back').href = '/work/' + work + '/' + subpage;
     byId('back').textContent = '← Retour à ' + ref;
     byId('english').href = '/request.html?service=other&topic=' + topic + '&work=' + work;
-    if (work === 'ecume') {
+    if (work === 'the-intern') {
+      fields.message.placeholder = 'Par exemple, un teaser de 45 secondes à partir de deux interviews déjà filmées.';
+    } else if (work === 'ecume') {
       fields.message.placeholder = 'Par exemple, un maillot pour notre équipe, avec notre logo et six pseudos différents.';
     } else if (work === 'bec-bain') {
       fields.message.placeholder = 'Par exemple, un catalogue de huit pages avec une grille tarifaire.';

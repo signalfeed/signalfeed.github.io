@@ -14,6 +14,31 @@ GALLERY = (WORK / "index.html").read_text()
 
 
 class SelectedWork(unittest.TestCase):
+    def test_sports_replay_and_french_interview(self):
+        race = (WORK / 'one-frame-ahead/index.html').read_text()
+        self.assertIn('href="/work/one-frame-ahead/"', (WORK / 'curva-do-farol/index.html').read_text())
+        self.assertIn('0.04 seconds', race)
+        for base in ('last-frame', 'por-um-fotograma'):
+            for aspect in ('', '-vertical'):
+                name = f'{base}{aspect}.mp4'
+                self.assertIn('/work/media/' + name, race)
+                self.assertGreater((WORK / 'media' / name).stat().st_size, 100000)
+        self.assertIn('src="/work/media/last-frame.vtt"', race)
+        en = (WORK / 'the-intern/index.html').read_text()
+        fr = (WORK / 'the-intern/fr/index.html').read_text()
+        self.assertIn('href="/work/the-intern/fr/"', en)
+        self.assertIn('href="/work/the-intern/"', fr)
+        self.assertIn('src="/work/media/le-stagiaire.vtt" default', fr)
+        self.assertEqual(fr.count('href="/work/projet/?work=the-intern"'), 3)
+        self.assertIn("['the-intern',['Le stagiaire','editing','fr/']]", (WORK / 'projet/projet.js').read_text())
+        for mark in ('#cinestudy #framelinestv', 'Edited by SignalFeed', 'Special Thanks to SMALLRIG',
+                     'Produced by John Fromes', '© Copyright Sonnyboo', 'Peter John Ross'):
+            self.assertIn(mark, fr)
+            self.assertIn(mark, en)
+        ticks = lambda stem: [x.split(' line:')[0] for x in (WORK / ('media/' + stem + '.vtt')).read_text().splitlines() if '-->' in x]
+        self.assertEqual(ticks('le-stagiaire'), ticks('the-intern'))
+
+
     def test_alibi_print_and_landscape_art(self):
         page = unescape((WORK / 'alibi/index.html').read_text())
         self.assertIn('topic=design&work=alibi', page)

@@ -237,6 +237,22 @@ class HomePositioningTest(unittest.TestCase):
                     self.assertEqual(content.count('https://mixkit.co/free-stock-video/'), 4)
                     self.assertNotIn('<link rel="alternate"', content)
                     self.assertIn(f'href="{target}"', (ROOT / 'work/first-light/index.html').read_text())
+            elif page.is_relative_to(ROOT / 'work/on-mic/ja'):
+                target = '/work/on-mic/ja/'
+                self.assertIn('<html lang="ja"', content)
+                if page.parent.name == 'request':
+                    self.assertIn('id="projet" method="post"', content)
+                    self.assertIn(f'href="{target}"', content)
+                    self.assertIn('音声編集のご相談', content)
+                    self.assertIn('"sample": "ルーターはどこ？"', content)
+                else:
+                    self.assertEqual(content.count(f'href="{target}request/"'), 3)
+                    self.assertIn('src="/work/media/on-mic-edit.m4a"', content)
+                    self.assertIn('href="/work/media/on-mic-teaser.m4a"', content)
+                    self.assertIn('予告編の日本語訳', content)
+                    self.assertIn('licenses/by/4.0/deed.ja', content)
+                    self.assertIn('media.ccc.de/v/40c3-', content)
+                    self.assertIn(f'href="{target}"', (ROOT / 'work/on-mic/index.html').read_text())
             elif page.is_relative_to(ROOT / 'work/on-mic/es'):
                 target = '/work/on-mic/es/'
                 self.assertIn('<html lang="es"', content, page)

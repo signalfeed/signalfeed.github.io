@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import brief_edits, film_id, films_ja, front_de, quarter_turn, rollwerk, side_note, travel_tw
+from scripts import brief_edits, editing_examples, film_id, films_ja, front_de, quarter_turn, rollwerk, side_note, travel_tw
 import hashlib
 import json
 import re
@@ -164,6 +164,8 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
 </style>"""
     if path in brief_edits.PAGES:
         script += brief_edits.STYLES
+    if path == editing_examples.JA:
+        script += editing_examples.AUDIO_STYLE
     if lang == film_id.LANG:
         script += film_id.STYLES
     if lang == films_ja.LANG:
@@ -300,6 +302,14 @@ def index():
 </section>'''
     first=active[0]
     return shell('/work/','Selected work','Watch interview and event edits, compare two product ads or try a pricing tool. Explore SignalFeed’s video, design, analysis and web projects.',intro,first['image'],first['alt'],True)
+
+INTERN_CREDITS = '''<p>Starring Alex Newman and Peter John Ross<br>Directed by Peter John Ross<br>Written by Alex Newman &amp; Peter John Ross<br>Produced by John Fromes<br>Cinematography by Scott Spears<br>Visual Effects by Joanne Fromes<br>Edited by SignalFeed</p>
+<p>Special Thanks to SMALLRIG<br><a href="https://www.facebook.com/groups/SmallRigStudentSupportSociety">Join their student society</a></p>
+<p>Shot on Location at Production Partners Media</p>
+<p>#cinestudy #framelinestv<br><a href="https://cinestudy.org/">www.cinestudy.org</a></p>
+<p>CINESTUDY is brought to you in part by STUDENT FILMMAKER MAGAZINE (www.studentfilmmakers.com), SmallRig (www.smallrig.com) and Sonnyboo.com</p>
+<p>© Copyright Sonnyboo™ All Rights Reserved ®</p>'''
+
 
 def case(c, lang='en'):
     k=c['id']
@@ -466,12 +476,7 @@ def case(c, lang='en'):
 <p><a href="/work/media/the-intern.vtt" download>Download English captions (VTT)</a></p></details>
 <details class="figures" id="film-credits"><summary>Film credits and footage</summary>
 <p>This independent edit uses an improvised scene from <a href="https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/">Cinestudy’s mockumentary challenge</a>. I edited the interview, mixed the dialogue and made the titles, illustrations and captions.</p>
-<p>Starring Alex Newman and Peter John Ross<br>Directed by Peter John Ross<br>Written by Alex Newman &amp; Peter John Ross<br>Produced by John Fromes<br>Cinematography by Scott Spears<br>Visual Effects by Joanne Fromes<br>Edited by SignalFeed</p>
-<p>Special Thanks to SMALLRIG<br><a href="https://www.facebook.com/groups/SmallRigStudentSupportSociety">Join their student society</a></p>
-<p>Shot on Location at Production Partners Media</p>
-<p>#cinestudy #framelinestv<br><a href="https://cinestudy.org/">www.cinestudy.org</a></p>
-<p>CINESTUDY is brought to you in part by STUDENT FILMMAKER MAGAZINE (www.studentfilmmakers.com), SmallRig (www.smallrig.com) and Sonnyboo.com</p>
-<p>© Copyright Sonnyboo™ All Rights Reserved ®</p></details>'''
+''' + INTERN_CREDITS + '''</details>'''
     if k == 'front-row':
         label = 'Independent edit'
         proof = f'''<details class="figures"><summary>Footage and sound credits</summary>
@@ -835,6 +840,8 @@ def case(c, lang='en'):
 <a href="/work/media/a-roll-of-color.mp4#t=270" data-seconds="270"><time datetime="PT270S">4:30</time>The crater clue</a>
 </div>
 <div role="status"></div></nav>'''
+    if k == 'curva-do-farol':
+        proof = '<a class="proof" href="/work/one-frame-ahead/">Watch the animated finish · 17 seconds <span aria-hidden="true">→</span></a>' + proof
     if k == 'print-run':
         proof = '''<a class="proof" href="#portrait">Try the 15-second quiz <span aria-hidden="true">↓</span></a>
 <details class="figures"><summary>Check the lesson’s numbers</summary>
@@ -974,7 +981,11 @@ def case(c, lang='en'):
     if k in films_ja.FILMS:
         languages = {**(languages or {'en': path}), films_ja.LANG: films_ja.path_for(k)}
         crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{languages["ja"]}">日本語</a>'
+    if k == 'the-intern':
+        languages = {'en': '/work/the-intern/', 'fr': editing_examples.FR}
+        crumb += f' <span aria-hidden="true">/</span> <a lang="fr" hreflang="fr" href="{editing_examples.FR}">Français</a>'
     if k == 'on-mic':
+        crumb += f' <span aria-hidden="true">/</span> <a lang="ja" hreflang="ja" href="{editing_examples.JA}">音声編集（日本語）</a>'
         crumb += f' <span aria-hidden="true">/</span> <a lang="es" hreflang="es" href="{brief_edits.ES}">Humor en español</a>'
     if k == 'first-light':
         crumb += f' <span aria-hidden="true">/</span> <a lang="vi" hreflang="vi" href="{brief_edits.VI}">Phim tổng kết năm</a>'
@@ -1054,6 +1065,7 @@ def build():
     side_note.build(shell, OUT, save, version)
     film_id.build(shell, OUT, save, version, travel_tw.languages)
     brief_edits.build(shell, OUT, save, version)
+    editing_examples.build(shell, OUT, save, version, INTERN_CREDITS)
     validate()
     save(OUT/'index.html',index())
     for k,c in cases.items():
@@ -1080,7 +1092,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/', 'front-row/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES + editing_examples.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/', 'front-row/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')
