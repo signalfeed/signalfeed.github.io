@@ -64,6 +64,24 @@
     service.append(extra);
   }
   if (direct) service.value = topic;
+  // Only published combinations may prefill the editable brief. No checkout or payment.
+  const edits = new Map([
+    ['short', 'One captioned short ($25) · up to 45 seconds from 5 minutes of footage'],
+    ['four', 'Four captioned shorts ($80 total) · up to 45 seconds each from one 45-minute recording with timestamps'],
+    ['creator', 'Creator video ($45) · up to 6 minutes from 30 minutes of single-camera footage'],
+    ['podcast', 'Podcast audio ($75) · up to 35 minutes from one 45-minute mixed recording']
+  ]);
+  const editBrief = direct && topic === 'editing' && edits.get(params.get('edit'));
+  const editPrefix = editBrief ? editBrief + '\n' : '';
+  if (editBrief && !message.value) message.value = editPrefix;
+  service.addEventListener('change', () => {
+    if (!editBrief) return;
+    if (service.value !== 'editing' && message.value.startsWith(editPrefix)) {
+      message.value = message.value.slice(editPrefix.length);
+    } else if (service.value === 'editing' && !message.value) {
+      message.value = editPrefix;
+    }
+  });
   get('service-offer').hidden = false;
   if (requested === 'other' && !topic && !message.value) {
     const field = (name, max) => (params.get(name) || '').replace(/[\x00-\x09\x0b-\x1f<>\x7f]/g, ' ').trim().slice(0,max);
@@ -148,6 +166,7 @@
       websiteTopics.has(key) || ['report','preflight','partner','pdf'].includes(key) ? 'Send request' : 'Request a quote';
     message.required = messageRequired(key);
     get('message-label').textContent = key === 'other' ? 'What would you like to accomplish?' : message.required ? 'What do you need?' : 'Additional details (optional)';
+    if (key === 'editing' && editBrief) get('message-label').textContent = 'What should the edit include? Add your footage length and goal.';
     source.required = !message.required;
     get('optional').hidden = source.required;
     get('link-label').textContent = websiteTopics.has(key) ? 'Public website address' : key === 'report' ? 'Public PDF link' : 'Public link';
@@ -169,6 +188,12 @@
       const title = document.createElement('strong');
       title.textContent = terms;
       scope.append(title,description);
+      if (key === 'editing') {
+        const rates = document.createElement('a');
+        rates.href = '/film-editing/#rates';
+        rates.textContent = 'See editing rates and footage limits';
+        scope.append(' ', rates);
+      }
     }
   }
   form.addEventListener('change', e => {

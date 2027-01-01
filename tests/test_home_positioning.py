@@ -16,14 +16,14 @@ STAR = "Your information, made useful."
 INTRO = [
     ("Research & analysis", "to guide decisions."),
     ("Websites & tools", "to simplify your work."),
-    ("Design & film", "to tell your story."),
+    ("Design & film editing", "for your story."),
 ]
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
             "to nonprofits and businesses.")
 TITLE = "SignalFeed — Your information, made useful."
-DESC = "Market research, data analysis, pricing and business planning. Get the numbers on their own or share the insights in a dashboard, deck, website or animation."
+DESC = "Get help with research, pricing and analysis, or tell your story through design, film and podcast editing. Watch examples and see rates for your project."
 
 
 def plain(fragment):
@@ -430,15 +430,17 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_film_editing_has_its_own_quote_and_example(self):
         link = 'href="request.html?service=other&amp;topic=editing"'
-        self.assertIn(link + '>Film editing</a>', HOME)
+        self.assertIn(link + '>Video and podcast quotes</a>', HOME)
         editing = HOME.split('id="film-editing"', 1)[1].split('</article>', 1)[0]
         self.assertIn('your footage', editing)
-        self.assertIn('href="/work/front-row/"', editing)
+        self.assertIn('href="/film-editing/"', editing)
+        self.assertIn('href="/work/on-mic/#episode"', editing)
         self.assertIn(link, editing)
-        self.assertNotIn('$', editing)
+        self.assertIn('From $25', editing)
+        self.assertIn('href="/film-editing/#rates"', HOME)
         catalog = (ROOT / 'offerings.html').read_text()
-        self.assertIn(link + ' aria-labelledby="offering-editing"', catalog)
-        self.assertIn('id="offering-editing-status">WRITTEN QUOTE', catalog)
+        self.assertIn('href="/film-editing/" aria-labelledby="offering-editing"', catalog)
+        self.assertIn('id="offering-editing-status">FROM $25', catalog)
 
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
         labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
@@ -446,7 +448,7 @@ class HomePositioningTest(unittest.TestCase):
             ('By quote', 'Custom analysis'), ('By quote', 'Business planning'),
             ('By quote', 'Process improvement'), ('By quote', 'Web project'),
             ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief'),
-            ('By quote', 'Your footage')
+            ('From $25', 'One short')
         ])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
@@ -463,7 +465,7 @@ class HomePositioningTest(unittest.TestCase):
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
         self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', hero.split('class="hero-stage"', 1)[0]),
-                         ['request.html', 'request.html?mode=services', '/work/'])
+                         ['request.html', 'request.html?mode=services', '/work/', '/film-editing/'])
         self.assertIn('<section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">', hero)
         self.assertNotIn('<details class="shop"', hero)
         self.assertIn('data-theatre', hero)

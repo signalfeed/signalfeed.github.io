@@ -245,6 +245,25 @@ for (const [id,price,days,scope] of [
   assert(details.includes('$'+price+' USD package') && details.includes(days+' calendar days'));
   assert.match(details.split('</details>')[0],scope);
 }
+for (const [edit,price] of [['short',25],['four',80],['creator',45],['podcast',75]]) {
+  const query='other&topic=editing&edit='+edit;
+  const a=app(query,true,'');
+  assert.equal(a.controls.service.value,'editing');
+  assert(a.controls.message.value.includes('($'+price));
+  assert.equal(a.calls.length,0);
+  assert.equal(app(query,true,'Keep this draft').controls.message.value,'Keep this draft');
+  const {service,message}=a.controls;
+  message.value+='Here is my goal.';
+  service.value='other';
+  service.events.change();
+  assert.equal(message.value,'Here is my goal.');
+  service.value='editing';
+  service.events.change();
+  assert.equal(message.value,'Here is my goal.');
+}
+for (const query of ['other&topic=editing&edit=__proto__','other&topic=editing&edit=unknown','dashboard&edit=short','pdf&topic=editing&edit=creator']) {
+  assert.equal(app(query,true,'').controls.message.value,'');
+}
 for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
   const a=app(service+'&topic='+topic,true);
   assert.equal(a.controls.service.value,topic);
@@ -266,7 +285,13 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
     } else {
       assert.equal(first.textContent,'Written quote');
       assert.match(second,scopeCheck);
-      assert.doesNotMatch(second,/[$]|USD ?[0-9]/);
+      if (topic === 'editing') {
+        assert.match(second,/\$25 or four for \$80/);
+        assert.match(second,/videos start at \$45 and podcast audio at \$75/);
+        assert.equal(a.node('request-scope').children.at(-1).href,'/film-editing/#rates');
+      } else {
+        assert.doesNotMatch(second,/[$]|USD ?[0-9]/);
+      }
     }
     assert.match(a.controls.message.placeholder,hintCheck);
     assert.match(a.controls.message.placeholder,/\?/);

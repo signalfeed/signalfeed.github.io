@@ -128,3 +128,23 @@
 @media(prefers-reduced-motion:no-preference){
   #signal-demo.illustrated [data-chart] button i b {transition:height .56s cubic-bezier(.37,0,.2,1)}
 }
+
+/* Direct route to the editing samples without preloading any video. */
+#top .edit-preview{display:flex;align-items:center;gap:.88rem;padding:.85rem 0 .12rem;margin-top:1rem;border-top:1px solid #bfcecb;text-decoration:none;color:#0a242d;max-width:27.5rem}
+#top .edit-preview .still{position:relative;flex:0 0 clamp(5.75rem,8.5vw,7.5rem);border-radius:5px;overflow:hidden;background:#102c34}
+#top .edit-preview img{width:100%;display:block;height:auto;aspect-ratio:16/9;object-fit:cover}
+#top .edit-preview b,#top .edit-preview small{display:block;line-height:1.38}
+#top .edit-preview b{font-size:1.04rem;font-weight:600;letter-spacing:-.02em}
+#top .edit-preview small{color:#135c5a;font-weight:500;font-size:.88rem;margin-top:.15rem}
+#top .edit-preview:hover small,#top .edit-preview:focus-visible small{text-decoration:underline;text-underline-offset:.21em}
+#top .edit-preview:focus-visible{outline:3px solid #135c5a;outline-offset:4px}
+#top .edit-preview .still::after{content:"";border:.38rem solid transparent;border-left:.62rem solid #ffbf49;position:absolute;left:.48rem;bottom:.32rem;filter:drop-shadow(1px 1px 2px #0a242d)}
+@media(max-width:820px){
+ #top .edit-preview{margin:.7rem 0 .6rem;max-width:none;padding:.78rem 0 .2rem}
+}
+@media(max-width:365px){
+ #top .edit-preview{gap:.6rem}
+ #top .edit-preview .still{flex-basis:4.8rem}
+ #top .edit-preview b{font-size:.93rem}
+ #top .edit-preview small{font-size:.81rem}
+}
