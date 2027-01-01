@@ -26,6 +26,20 @@ class SelectedWork(unittest.TestCase):
         self.assertTrue(pdf.startswith(b'%PDF-'))
         self.assertIn(b'/MediaBox [ 0 0 1944 2880 ]', pdf)
 
+    def test_print_run_prices_and_formats(self):
+        page = unescape((WORK / 'print-run/index.html').read_text())
+        self.assertIn('topic=editing&work=print-run', page)
+        self.assertIn('href="#portrait"', page)
+        self.assertIn('id="quiz-story"', page)
+        self.assertIn('src="/work/media/print-run-quiz.mp4"', page)
+        self.assertIn('poster="/work/media/print-run-quiz.webp"', page)
+        self.assertIn('15 seconds · Silent · 9:16', page)
+        for qty in (25, 50, 51, 80):
+            self.assertIn(f'<th scope="row">{qty}</th><td>${4*qty}</td><td>${100 + 2*qty}</td>', page)
+        self.assertIn('Shop A wins by $20.', page)
+        self.assertIn('At 80, B saves $60.', page)
+
+
     def test_window_seat(self):
         page = unescape((WORK / 'window-seat/index.html').read_text())
         self.assertIn('topic=editing&work=window-seat', page)
@@ -88,26 +102,6 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("<summary>Compare all five estimates</summary>", page)
                 self.assertEqual(re.findall(r"<td>([0-9]+)</td>", page), ["578","590","649","664","782"])
                 self.assertIn('href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025"', page)
-            elif key == "watch-the-edges/":
-                self.assertIn("Independent edit", page)
-                self.assertNotIn("Fictional example", page)
-                self.assertIn('src="/work/media/watch-the-edges.mp4"', page)
-                self.assertIn('src="/work/media/watch-the-edges.vtt"', page)
-                self.assertIn('topic=editing&work=watch-the-edges', unescape(page))
-                self.assertIn('Video courtesy of NOAA Ocean Exploration, Windows to the Deep 2019.', page)
-                self.assertIn('NOAA later identified it as a wreckfish', page)
-                scenes = re.findall(r'watch-the-edges.mp4#t=([0-9.]+)" data-seconds="([0-9.]+)"', page)
-                self.assertEqual([a for a,b in scenes if a == b], ['23.292','236','667.917','796.875'])
-                cues = (WORK / 'media/watch-the-edges.vtt').read_text().strip().split('\n\n')
-                self.assertEqual(cues[0], 'WEBVTT')
-                self.assertGreater(len(cues),300)
-                last = '00:00:00.000'
-                for cue in cues[1:]:
-                    stamp, *lines = cue.splitlines()
-                    start, stop = stamp.split(' --> ')
-                    self.assertTrue(last <= start < stop <= '00:15:50.834', stamp)
-                    self.assertTrue(1 <= len(lines) <= 2 and all(0 < len(t) <= 42 for t in lines))
-                    last = stop
             elif key == "milwaukee-sunset/":
                 self.assertIn("Independent study of public data", page)
                 self.assertNotIn("Fictional example", page)
@@ -439,6 +433,19 @@ class SelectedWork(unittest.TestCase):
         groups = set(re.findall(r'data-group="(\w+)"', GALLERY))
         self.assertEqual(groups, {"all"} | {g for c in CASES if not c.get("archive") for g in c["tags"].split()})
 
+    def test_retired_film_leaves_a_working_link(self):
+        old = 'watch-the-edges'
+        for listing in [GALLERY, (ROOT / "sitemap.xml").read_text(), (WORK / "references.js").read_text()]:
+            self.assertNotIn(old, listing)
+        page = (WORK / old / 'index.html').read_text()
+        self.assertIn('name="robots" content="noindex"', page)
+        self.assertIn('Watch the Edges has been retired', page)
+        self.assertIn('rel="canonical" href="https://signalfeed.dev/work/first-light/"', page)
+        self.assertIn('src="/work/media/first-light.mp4"', page)
+        self.assertNotIn(old, page)
+        self.assertNotIn('autoplay', page)
+        self.assertFalse(list((WORK / 'media').glob(old + '.*')))
+
     def test_filters_and_existing_buyer_links(self):
         subprocess.run(["node", "tests/work-filters.mjs"], cwd=ROOT, check=True, timeout=20)
         active = [c for c in CASES if not c.get("archive")]
@@ -660,6 +667,10 @@ class SelectedWork(unittest.TestCase):
                 self.assertEqual(extra.count("<video "), 1)
                 self.assertIn('controls playsinline preload="none" width="1080" height="1080" src="/work/media/ligne-or-square.mp4"', extra)
                 self.assertIn('poster="/work/media/ligne-or-square.webp"', extra)
+            elif case['id'] == 'print-run':
+                self.assertEqual(extra.count('<video '), 1)
+                self.assertIn('width="720" height="1280" src="/work/media/print-run-quiz.mp4"', extra)
+                self.assertIn('class="player tall"', extra)
             elif case['id'] == 'the-intern':
                 self.assertEqual(extra.count("<video "), 1)
                 self.assertIn('class="player tall"', extra)

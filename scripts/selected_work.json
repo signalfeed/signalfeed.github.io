@@ -158,27 +158,26 @@
     "captions": "on-mic-phone.vtt"
   },
   {
-    "id": "watch-the-edges",
-    "name": "Watch the Edges",
-    "kind": "Wildlife documentary",
-    "tags": "editing design",
+    "id": "print-run",
+    "name": "Print Run",
+    "kind": "Course video editing",
+    "tags": "editing analysis design",
     "formats": "motion",
-    "teaser": "“Zoom out!” Four other cameras are already rolling.",
-    "story": "A crew searching for a shipwreck off South Carolina finds a dead swordfish and at least eleven hungry sharks. Then something happens just outside the frame.",
-    "detail": "I let you hear the crew react before you see why. At 13:17, I replay the same few seconds from four angles, first at full speed and then at half speed. Look along the lower edge.",
-    "alt": "An illustrated shark swims past the title Watch the Edges on a dark blue chart.",
+    "teaser": "When is $4 a copy cheaper than $2?",
+    "story": "Two shops can print the same poster. One charges $4 a copy. The other charges $2 a copy and a $100 setup fee. For a run of 51, which would you choose?",
+    "detail": "I drew a koi poster for the lesson. Each tiny print on the grid saves $2 at the second shop. Watch the last space fill up, then see what happens when the order grows by one.",
+    "alt": "A red and teal koi on a Night Swim poster beside two quotes for 51 copies.",
     "topic": "editing",
-    "related": "the-intern on-mic",
-    "length": "15:51 · English audio and captions · 16:9",
-    "description": "A deep-sea crew nearly misses a surprise at the edge of the frame. An independent wildlife film with five camera feeds, radio audio and a moving map.",
+    "related": "table-eleven light-bench",
+    "length": "44 seconds · Silent · 16:9",
+    "description": "A 44-second lesson and a 15-second vertical quiz use one illustrated poster to show when a lower price per copy covers a setup fee.",
     "frame": [
       1280,
       720
     ],
-    "image": "watch-the-edges.webp",
-    "film": "/work/media/watch-the-edges.mp4",
-    "poster": "watch-the-edges.webp",
-    "captions": "watch-the-edges.vtt"
+    "image": "print-run.webp",
+    "film": "/work/media/print-run.mp4",
+    "poster": "print-run.webp"
   },
   {
     "id": "sunnow",

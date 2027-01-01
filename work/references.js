@@ -7,7 +7,7 @@ window.sfWork = Object.freeze({
   "inventory-plan": "Three days late · Inventory planning",
   "before-we-go": "Before we go · Wedding reel editing",
   "on-mic": "On mic · Podcast editing",
-  "watch-the-edges": "Watch the Edges · Wildlife documentary",
+  "print-run": "Print Run · Course video editing",
   "sunnow": "Sunnow · Packaging & film",
   "volume": "The price of volume · Pricing & presentation",
   "fold": "Fold · Product catalogue & video ads",

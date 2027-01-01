@@ -139,8 +139,6 @@ def shell(path, title, desc, content, image, alt, filtering=False, lang="en", bi
         script+=f'<link rel="stylesheet" href="{version(path+"seats.css")}">'
     if path in rollwerk.LANGS.values():
         script+=f'<link rel="stylesheet" href="{version(rollwerk.ROOT+"model.css")}">\n<script defer src="{version(rollwerk.ROOT+"model.js")}"></script>'
-    if path == '/work/watch-the-edges/':
-        script+=f'<link rel="stylesheet" href="{version(path+"scenes.css")}">\n<script defer src="{version(path+"scenes.js")}"></script>\n'
     if path == '/work/on-mic/':
         script+=f'<link rel="stylesheet" href="{version("/work/on-mic/episode.css")}">\n<script defer src="{version("/work/on-mic/episode.js")}"></script>\n'
     if path == '/work/kite-brook/':
@@ -346,14 +344,6 @@ def case(c, lang='en'):
         label='Exemple fictif'
     if k in ('duck-pier', 'getting-there'):
         label = 'Independent study of public data'
-    if k == 'watch-the-edges':
-        label = 'Independent edit'
-        proof = '''<details id="film-credits" class="figures"><summary>Footage, credits and field notes</summary>
-<p>Video courtesy of NOAA Ocean Exploration, Windows to the Deep 2019. The images, radio conversations and vehicle positions come from <a href="https://oceanexplorer.noaa.gov/ex1903-dailyupdates-june28/">the June 28 dive at Shark Rock</a>. I used the <a href="https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ex1903l2/">expedition archive</a> to track the route and line up the views from the overhead camera and four cameras on the vehicle.</p>
-<p>The crew says “grouper” over the radio. <a href="https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-1-grouper/">NOAA later identified it as a wreckfish</a>. You can see the shark’s tail in its mouth. The bite itself is out of sight in these views.</p>
-<p>Map outlines from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>. I edited this independently. NOAA didn’t commission or endorse the film.</p>
-<p><a href="/work/media/watch-the-edges.vtt" download>Download English captions (VTT)</a></p>
-</details>'''
     if k == 'milwaukee-sunset':
         label = 'Independent study of public data'
         proof = '''<details class="figures"><summary>Sunrise and sunset times</summary>
@@ -625,17 +615,6 @@ def case(c, lang='en'):
 </details></details>'''
     if c.get('length'):
         preview+=f'<p class="duration">{esc(c["length"])}</p>'
-    if k == 'watch-the-edges':
-        preview += '''<nav class="dive-scenes" aria-label="Play a scene">
-<p class="dive-note">Contains real footage of sharks feeding. You’ll hear some static on the radio.</p>
-<div class="dive-list">
-<a href="/work/media/watch-the-edges.mp4#t=23.292" data-seconds="23.292"><time datetime="PT23S">0:23</time>The dive map</a>
-<a href="/work/media/watch-the-edges.mp4#t=236" data-seconds="236"><time datetime="PT236S">3:56</time>Who eats first?</a>
-<a href="/work/media/watch-the-edges.mp4#t=667.917" data-seconds="667.917"><time datetime="PT668S">11:08</time>“Zoom out!”</a>
-<a href="/work/media/watch-the-edges.mp4#t=796.875" data-seconds="796.875"><time datetime="PT797S">13:17</time>The replay</a>
-</div>
-<p class="dive-message" role="status"></p>
-</nav>'''
     companion=''
     if k=='sixth-editor':
         label='Public prices, fictional production'
@@ -837,6 +816,33 @@ def case(c, lang='en'):
 <script src="/work/the-intern/players.js" defer></script>
 '''
         play += (ROOT / 'scripts' / 'on-mic-episode.inc').read_text(encoding='utf-8')
+    if k == 'print-run':
+        proof = '''<a class="proof" href="#portrait">Try the 15-second quiz <span aria-hidden="true">↓</span></a>
+<details class="figures"><summary>Check the lesson’s numbers</summary>
+<table><caption>Total cost in US dollars</caption>
+<thead><tr><th scope="col">Posters</th><th scope="col">Shop A</th><th scope="col">Shop B</th></tr></thead>
+<tbody><tr><th scope="row">25</th><td>$100</td><td>$150</td></tr>
+<tr><th scope="row">50</th><td>$200</td><td>$200</td></tr>
+<tr><th scope="row">51</th><td>$204</td><td>$202</td></tr>
+<tr><th scope="row">80</th><td>$320</td><td>$260</td></tr></tbody></table>
+<p>Shop B saves $2 a copy on printing. It takes 50 copies to cover the $100 fee. At 51, B saves $2 overall. At 80, B saves $60.</p></details>'''
+        play = '''<section class="study related" id="portrait" aria-labelledby="quiz-title">
+<div class="summary">
+<p class="tag">Print Run · Vertical quiz</p>
+<div class="next"><h2 id="quiz-title">What if you only need 40?</h2></div></div>
+<div class="stage"><div class="player tall">
+<video controls playsinline preload="none" width="720" height="1280" src="/work/media/print-run-quiz.mp4" poster="/work/media/print-run-quiz.webp" aria-label="Print Run. A 15-second silent quiz on the cost of 40 posters." aria-describedby="quiz-story"></video>
+</div><p class="duration">15 seconds · Silent · 9:16</p></div>
+<div class="response">
+<p id="quiz-story">Shop A still charges $4 a copy. Shop B still charges $2 a copy plus $100. Pick the cheaper shop before the four posters fill in.</p>
+<p>I changed the order size for the vertical edit. Anyone who watched the lesson has to make a fresh choice.</p>
+<div class="actions">
+<details class="figures"><summary>Check your answer</summary><p>Shop A wins by $20. A charges $160. At B, the $80 print bill plus $100 for setup comes to $180.</p></details>
+<a class="proof" href="#main">Back to the lesson <span aria-hidden="true">↑</span></a></div>
+</div></section>
+<script src="/work/the-intern/players.js" defer></script>
+'''
+
     if k == 'the-intern':
         proof = '<a class="proof" href="#portrait">Watch the 11-second vertical cut <span aria-hidden="true">↓</span></a>' + proof
         play = '''<section class="study related" id="portrait" aria-labelledby="reel-title">
@@ -1037,6 +1043,15 @@ def build():
                 save(OUT/k/suffix_for(k,lang)/'index.html',case(c,lang))
         else:
             save(OUT/k/'index.html',case(c))
+    # A few proposals link to a retired film. Keep the address useful without
+    # publishing the old footage or silently attributing its credits to a new film.
+    replacement = 'first-light'
+    updated = (OUT/replacement/'index.html').read_text(encoding='utf-8')
+    updated = updated.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
+    notice = ('<p class="duration">Watch the Edges has been retired. '
+              f'<a href="/work/{replacement}/">Watch {esc(cases[replacement]["name"])}</a> below.</p>')
+    updated = updated.replace('<nav class="crumb"', notice+'\n<nav class="crumb"', 1)
+    save(OUT/'watch-the-edges'/'index.html', updated)
     refs={k:c['name']+' · '+c['kind'] for k,c in cases.items()}
     save(OUT/'references.js','// Generated by scripts/build_work.py\nwindow.sfWork = Object.freeze('+json.dumps(refs,indent=2,ensure_ascii=False)+');\n')
     # Curate in one place. Keep existing dates and older shared links intact.
