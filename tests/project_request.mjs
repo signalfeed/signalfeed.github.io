@@ -117,7 +117,7 @@ function app(key, outcome, initialMessage=' Test only ') {
         return JSON.stringify([true,'true','http','rate'].includes(outcome)?{inlineMessage:'Thank you'}:{success:false});
       }};
     }});
-  for (const path of ['catalog.js','request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
+  for (const path of ['catalog.js','film-editing/length.js','request.js','studio-entry.js','request-send.js']) vm.runInContext(read(path),context);
   return {submit:()=>handlers.submit({preventDefault(){}}),controls,calls,handlers,node,form,boxes};
 }
 {
@@ -261,6 +261,32 @@ for (const [edit,price] of [['short',25],['four',80],['creator',45],['podcast',7
   service.events.change();
   assert.equal(message.value,'Here is my goal.');
 }
+for (const [duration,price,finished,source] of [
+  [1,45,'1 minute','30 minutes'],[6,45,'6 minutes','30 minutes'],
+  [7,50,'7 minutes','30 minutes'],[15,90,'15 minutes','30 minutes'],
+  [30,165,'30 minutes','1 hour'],[60,315,'1 hour','2 hours'],
+  [61,320,'1 hour 1 minute','2 hours 2 minutes'],[120,615,'2 hours','4 hours'],
+  [240,'1,215','4 hours','8 hours']
+]) {
+  const query='other&topic=editing&edit=video&minutes='+duration+'&price=0';
+  const a=app(query,true,'');
+  const {message,service}=a.controls;
+  assert.equal(service.value,'editing');
+  assert.equal(message.value,'Video edit ($'+price+' USD estimate) · '+finished+
+    ' finished, up to '+source+' of camera and screen footage combined\n');
+  assert.equal(a.node('request-scope').children.at(-1).href,'/film-editing/#long-form');
+  assert.equal(a.calls.length,0);
+  assert.equal(app(query,true,'Existing brief').controls.message.value,'Existing brief');
+  message.value+='Keep this detail.';
+  service.value='other'; service.events.change();
+  assert.equal(message.value,'Keep this detail.');
+  service.value='editing'; service.events.change();
+  assert.equal(message.value,'Keep this detail.');
+}
+for (const bad of ['','0','-1','0.5','5e3','+15','15&minutes=60','3%3C','10000000000000000000']) {
+  assert.equal(app('other&topic=editing&edit=video&minutes='+bad,true,'').controls.message.value,'');
+}
+assert.equal(app('pricing&edit=video&minutes=20',true,'').controls.message.value,'');
 for (const query of ['other&topic=editing&edit=__proto__','other&topic=editing&edit=unknown','dashboard&edit=short','pdf&topic=editing&edit=creator']) {
   assert.equal(app(query,true,'').controls.message.value,'');
 }
@@ -287,7 +313,8 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
       assert.match(second,scopeCheck);
       if (topic === 'editing') {
         assert.match(second,/\$25 or four for \$80/);
-        assert.match(second,/videos start at \$45 and podcast audio at \$75/);
+        assert.match(second,/videos cost \$45 for up to 6 finished minutes, then \$5 per additional minute/);
+        assert.match(second,/Podcast audio starts at \$75/);
         assert.equal(a.node('request-scope').children.at(-1).href,'/film-editing/#rates');
       } else {
         assert.doesNotMatch(second,/[$]|USD ?[0-9]/);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Film &amp; podcast editing rates | SignalFeed</title>
-<meta name="description" content="Watch interview cuts, hear a podcast edit and see prices for your footage. Captioned shorts from $25, creator videos from $45 and podcast audio from $75.">
+<meta name="description" content="Watch examples and estimate the cost of your video, from a $25 short to a multi-hour interview. Creator videos from $45. Podcast audio from $75.">
 <meta name="theme-color" content="#f8f6f0">
 <link rel="canonical" href="https://signalfeed.dev/film-editing/">
 <meta property="og:type" content="website">
@@ -37,7 +37,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap">
-<link rel="stylesheet" href="/film-editing/rates.css?v=78b9548c">
+<link rel="stylesheet" href="/film-editing/rates.css?v=64dd7ccf">
+<script defer src="/film-editing/length.js?v=0675a1f5"></script>
+<script defer src="/film-editing/calculator.js?v=1819d135"></script>
 <script src="/analytics.js?v=84c305d7" defer></script>
 </head>
 <body>
@@ -55,8 +57,8 @@
       <p class="label"><i aria-hidden="true"></i> SignalFeed <span aria-hidden="true">/</span> Editing rates</p>
       <h1 id="headline">Film &amp; podcast <span>editing.</span></h1>
       <p class="hook">Cut the false starts. Keep the pause before the punchline.</p>
-      <p class="promise">Turn your footage into a captioned short, a video for your channel or a podcast episode.</p>
-      <div class="actions"><a class="button" href="#rates">See rates from $25 <span aria-hidden="true">↓</span></a><a href="#examples">More edits</a></div>
+      <p class="promise">Watch a sample, compare short and long edits, or price your video by its finished length.</p>
+      <div class="actions"><a class="button" href="#rates">See rates from $25 <span aria-hidden="true">↓</span></a><a href="#long-form">Long-form rates</a></div>
     </div>
     <figure>
       <a class="screen" href="/work/the-intern/" aria-label="Watch The Intern, a 40-second interview in two cuts, with credits">
@@ -86,7 +88,7 @@
       </article>
       <article id="creator">
         <div class="name"><h3>Creator video</h3><p>Widescreen MP4 · Up to 6 minutes</p></div>
-        <p class="scope">Send up to 30 minutes from one camera. Get a tighter story with clean cuts, balanced sound and simple titles.</p>
+        <p class="scope">Send up to 30 minutes from one camera, a screen recording or both. Includes cuts, sound and titles. <a href="#long-form">Estimate a longer edit ↓</a></p>
         <div class="order"><b>$45</b><a href="/request.html?service=other&amp;topic=editing&amp;edit=creator" aria-label="Request a creator video for $45">Request <span aria-hidden="true">↗</span></a></div>
       </article>
       <article id="podcast">
@@ -95,7 +97,38 @@
         <div class="order"><b>$75</b><a href="/request.html?service=other&amp;topic=editing&amp;edit=podcast" aria-label="Request podcast audio editing for $75">Request <span aria-hidden="true">↗</span></a></div>
       </article>
     </div>
-    <p class="smallprint">Use material you have permission to share. Longer recordings, multiple cameras, custom graphics and new narration are quoted separately.</p>
+    <p class="smallprint">Use material you have permission to share. Extra source footage, multiple cameras, custom graphics and new narration are quoted separately.</p>
+  </section>
+  <section id="long-form" class="length" aria-labelledby="long-title">
+    <div class="length-copy">
+      <h2 id="long-title">Long-form video</h2>
+      <p class="lead-rate"><strong>$45 for the first 6 minutes</strong>, then <strong>$5 per additional minute</strong> of finished video. Round partial minutes up.</p>
+      <p class="episode-copy">Send footage from one camera, a screen recording or both. Hour-long interviews and multi-hour video podcasts are welcome. You’ll get a widescreen MP4 with clean cuts, balanced dialogue, simple titles and sound effects.</p>
+      <p class="paper-only extended">The same rate applies to hour-long interviews and multi-hour videos.</p>
+      <p class="allowance">The rate covers up to 30 minutes of footage or twice the finished length, whichever is longer. Count camera and screen time together.</p>
+      <div class="length-examples" role="group" aria-label="Example video estimates in US dollars">
+        <a href="/request.html?service=other&amp;topic=editing&amp;edit=video&amp;minutes=15" data-length="15"><span>15 min</span> <b>$90</b></a>
+        <a href="/request.html?service=other&amp;topic=editing&amp;edit=video&amp;minutes=30" data-length="30"><span>30 min</span> <b>$165</b></a>
+        <a href="/request.html?service=other&amp;topic=editing&amp;edit=video&amp;minutes=60" data-length="60"><span>1 hour</span> <b>$315</b></a>
+        <a href="/request.html?service=other&amp;topic=editing&amp;edit=video&amp;minutes=120" data-length="120"><span>2 hours</span> <b>$615</b></a>
+      </div>
+    </div>
+    <div class="duration-controls" hidden>
+      <fieldset>
+        <legend>Finished video length</legend>
+        <div class="fields">
+          <label><input type="text" inputmode="numeric" id="hours" value="0" autocomplete="off" aria-describedby="rounding"> Hours</label>
+          <label><input type="text" inputmode="numeric" id="minutes" value="15" autocomplete="off" aria-describedby="rounding"> Minutes</label>
+        </div>
+      </fieldset>
+      <p id="rounding">Enter whole minutes, or choose an example.</p>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p class="label">Estimate in USD</p>
+        <div class="result"><strong id="estimate"></strong><span id="run-time"></span></div>
+        <p id="allowance"></p>
+      </div>
+      <a class="button" id="ask-video" href="/request.html?service=other&amp;topic=editing">Request this edit <span aria-hidden="true">→</span></a>
+    </div>
   </section>
   <section class="evidence" id="examples" aria-labelledby="examples-title">
     <h2 id="examples-title">See what makes the cut.</h2>
@@ -111,7 +144,7 @@
   <section class="next" aria-labelledby="next-title">
     <div>
       <h2 id="next-title">What are you making?</h2>
-      <p>Tell us how much you recorded, the length you want and where it will play. A description is enough. Keep private files off the form.</p>
+      <p>Tell us how much you recorded, your target length and where it will play. For recurring work, include how often you publish. Keep private files off the form.</p>
       <p>We’ll reply within two business days. You’ll get the price and delivery date in writing before you decide.</p>
     </div>
     <a class="button" href="/request.html?service=other&amp;topic=editing">Get an editing quote <span aria-hidden="true">→</span></a>

@@ -68,10 +68,15 @@
   const edits = new Map([
     ['short', 'One captioned short ($25) · up to 45 seconds from 5 minutes of footage'],
     ['four', 'Four captioned shorts ($80 total) · up to 45 seconds each from one 45-minute recording with timestamps'],
-    ['creator', 'Creator video ($45) · up to 6 minutes from 30 minutes of single-camera footage'],
+    ['creator', 'Creator video ($45) · up to 6 minutes from 30 minutes of camera and screen footage combined'],
     ['podcast', 'Podcast audio ($75) · up to 35 minutes from one 45-minute mixed recording']
   ]);
-  const editBrief = direct && topic === 'editing' && edits.get(params.get('edit'));
+  const video = direct && topic === 'editing' && params.get('edit') === 'video' &&
+    params.getAll('minutes').length === 1 && window.sfVideoEstimate?.(params.get('minutes'));
+  const editBrief = video
+    ? 'Video edit (' + video.amount + ' USD estimate) · ' + video.runtime +
+      ' finished, up to ' + video.footage + ' of camera and screen footage combined'
+    : direct && topic === 'editing' && edits.get(params.get('edit'));
   const editPrefix = editBrief ? editBrief + '\n' : '';
   if (editBrief && !message.value) message.value = editPrefix;
   service.addEventListener('change', () => {
@@ -190,8 +195,8 @@
       scope.append(title,description);
       if (key === 'editing') {
         const rates = document.createElement('a');
-        rates.href = '/film-editing/#rates';
-        rates.textContent = 'See editing rates and footage limits';
+        rates.href = video ? '/film-editing/#long-form' : '/film-editing/#rates';
+        rates.textContent = video ? 'See rates by finished length' : 'See editing rates and footage limits';
         scope.append(' ', rates);
       }
     }

@@ -38,3 +38,20 @@ class EditingRates(unittest.TestCase):
         for slug, target in [('the-intern', 'portrait'), ('on-mic', 'episode')]:
             self.assertIn(f'href="/work/{slug}/#{target}"', PAGE)
             self.assertIn(f'id="{target}"', (ROOT / 'work' / slug / 'index.html').read_text())
+
+    def test_by_length_examples_and_estimator(self):
+        rows = re.findall(r'<a href="([^"]+)" data-length="(\d+)"><span>([^<]+)</span> <b>\$(\d+)</b></a>', PAGE)
+        self.assertEqual([t[2] for t in rows], ['15 min','30 min','1 hour','2 hours'])
+        for uri, minutes, _, amount in rows:
+            self.assertEqual(int(amount), 45 + 5 * max(int(minutes) - 6, 0))
+            self.assertEqual(unescape(uri), '/request.html?service=other&topic=editing&edit=video&minutes=' + minutes)
+        self.assertIn('id="long-form"', PAGE)
+        self.assertIn('multi-hour', PAGE)
+        self.assertIn('twice the finished length', PAGE)
+        self.assertIn('Round partial minutes up', PAGE)
+        self.assertLess(PAGE.index('length.js?'), PAGE.index('calculator.js?'))
+        target = (ROOT / 'request.html').read_text()
+        self.assertLess(target.index('length.js?'), target.index('request.js?'))
+        for name in ('hours','minutes'):
+            self.assertRegex(PAGE, f'<label><input [^>]*id="{name}"[^>]*> [^<]+</label>')
+        self.assertIn('role="status"', PAGE)

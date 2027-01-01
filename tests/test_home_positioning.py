@@ -430,7 +430,9 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_film_editing_has_its_own_quote_and_example(self):
         link = 'href="request.html?service=other&amp;topic=editing"'
-        self.assertIn(link + '>Video and podcast quotes</a>', HOME)
+        self.assertIn('href="/film-editing/#long-form">Long-form video rates</a>', HOME)
+        self.assertNotIn('id="ask-video"', HOME)
+        self.assertNotIn('calculator.js', HOME)
         editing = HOME.split('id="film-editing"', 1)[1].split('</article>', 1)[0]
         self.assertIn('your footage', editing)
         self.assertIn('href="/film-editing/"', editing)
