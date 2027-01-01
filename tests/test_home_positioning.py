@@ -16,14 +16,14 @@ STAR = "Your information, made useful."
 INTRO = [
     ("Research & analysis", "to guide decisions."),
     ("Websites & tools", "to simplify your work."),
-    ("Design & film editing", "for your story."),
+    ("Design, video and audio editing", "for your story."),
 ]
 STANDARD = ("Every file is checked against PDF/UA before it ships, and you get the report. "
             "We don't offer manual audits or screen-reader testing.")
 AUDIENCE = ("For anyone with a PDF that needs to work for every reader, from public offices and schools "
             "to nonprofits and businesses.")
 TITLE = "SignalFeed — Your information, made useful."
-DESC = "Get help with research, pricing and analysis, or tell your story through design, film and podcast editing. Watch examples and see rates for your project."
+DESC = "Explore research, analysis and design services alongside video and audio editing. See examples and rates, then request a written quote."
 
 
 def plain(fragment):
@@ -46,7 +46,7 @@ class HomePositioningTest(unittest.TestCase):
         lines = re.findall(r"<span><b>(.*?)</b> (.*?)</span>", html.unescape(lede))
         self.assertEqual(lines, INTRO)
         self.assertEqual(plain(html.unescape(lede)), " ".join(f"{a} {b}" for a, b in INTRO))
-        self.assertLessEqual(len(plain(lede).split()), 20)
+        self.assertLessEqual(len(plain(lede).split()), 21)
         self.assertNotRegex(plain(lede), r"(?i)\bwe\b")
         self.assertNotIn('class="mark"', lede)
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
@@ -399,7 +399,7 @@ class HomePositioningTest(unittest.TestCase):
         services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>', services), [
             'Data analysis', 'Strategy, planning and pricing', 'Business processes and automation',
-            'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research', 'Film editing',
+            'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research', 'Video and audio editing',
         ])
         self.assertEqual(re.findall(r'<span class="service-num">([0-9]+)</span>', services),
                          [f'{i:02d}' for i in range(1, 9)])
@@ -439,7 +439,10 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('href="/work/on-mic/#episode"', editing)
         self.assertIn(link, editing)
         self.assertIn('From $25', editing)
-        self.assertIn('href="/film-editing/#rates"', HOME)
+        for anchor, label, limit, price in [('rates', 'Captioned video', '45 sec', 25),
+                                             ('podcast', 'Podcast audio', '35 min', 75)]:
+            row = HOME.split(f'<li><a href="/film-editing/#{anchor}">', 1)[1].split('</li>', 1)[0]
+            self.assertIn(f'<span>{label} <small>Up to {limit}</small></span><strong>${price}</strong>', row)
         catalog = (ROOT / 'offerings.html').read_text()
         self.assertIn('href="/film-editing/" aria-labelledby="offering-editing"', catalog)
         self.assertIn('id="offering-editing-status">FROM $25', catalog)
@@ -450,7 +453,7 @@ class HomePositioningTest(unittest.TestCase):
             ('By quote', 'Custom analysis'), ('By quote', 'Business planning'),
             ('By quote', 'Process improvement'), ('By quote', 'Web project'),
             ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief'),
-            ('From $25', 'One short')
+            ('From $25', 'Short video')
         ])
         css = (ROOT / 'styles.css').read_text()
         rule = re.search(r'\.service-price\s*\{([^}]+)', css).group(1)
@@ -467,7 +470,20 @@ class HomePositioningTest(unittest.TestCase):
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
         self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', hero.split('class="hero-stage"', 1)[0]),
-                         ['request.html', 'request.html?mode=services', '/work/', '/film-editing/'])
+                         ['request.html', 'request.html?mode=services', '/work/', '/film-editing/',
+                          '#animation', 'data-studio.html#research'])
+        picks = hero.split('class="service-picks"', 1)[1].split('</nav>', 1)[0]
+        self.assertIn('aria-labelledby="picks-label"', picks)
+        self.assertIn('id="picks-label">Featured services', picks)
+        self.assertNotIn('Most requested', hero)
+        self.assertEqual(picks.count('<img '), 3)
+        self.assertIn('src="assets/studio/loops/driftleaf.webp"', picks)
+        self.assertIn('href="work/driftleaf/"', HOME.split('id="animation"', 1)[1].split('</article>', 1)[0])
+        self.assertEqual(picks.count('alt=""'), 3)
+        for label, price in [('Video and audio editing', 'See rates'), ('Short animation', '$125'), ('Market research brief', '$125')]:
+            self.assertIn(f'<b>{label}</b><small>{price} ', picks)
+        self.assertIn('id="animation"', HOME)
+        self.assertIn('id="research"', (ROOT / 'data-studio.html').read_text())
         self.assertIn('<section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">', hero)
         self.assertNotIn('<details class="shop"', hero)
         self.assertIn('data-theatre', hero)

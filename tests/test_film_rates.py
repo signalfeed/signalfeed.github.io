@@ -11,6 +11,13 @@ PAGE = (RATES / 'index.html').read_text()
 
 
 class EditingRates(unittest.TestCase):
+    def test_video_and_audio_are_distinct(self):
+        self.assertIn('<title>Video and audio editing rates | SignalFeed</title>', PAGE)
+        self.assertIn('Short video $25 · Podcast audio $75', PAGE)
+        self.assertIn('MP3 · Audio only · Up to 35 minutes', PAGE)
+        for name in ('offerings.html', 'request.js', 'request-send.js', 'catalog.js'):
+            self.assertIn('Video and audio editing', (ROOT / name).read_text())
+
     def test_prices_match_the_offer_and_form(self):
         offers = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', PAGE, re.S)[1])['offers']
         data = [(offer['url'].split('#')[1], offer['price'], offer['priceCurrency']) for offer in offers]

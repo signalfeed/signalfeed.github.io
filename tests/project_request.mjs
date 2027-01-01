@@ -30,7 +30,7 @@ const writtenTopics = {
   strategy: ['Business strategy and planning', /pricing options/i, /decision are you making/i],
   process: ['Business process improvement', /simplify handoffs/i, /what should happen/i],
   motion: ['Short animation', /what you want people to remember/, /viewers see or feel/],
-  editing: ['Film editing', /your footage/, /How much footage/],
+  editing: ['Video and audio editing', /Podcast audio/, /Video or audio/],
   customweb: ['Website or custom tool', /interactive tool/, /Who will use it/],
   design: ['Report or visual design', /in print or on screen/, /who is it for/],
   deck: ['PowerPoint slide deck', /Help an audience/, /audience/],
@@ -250,6 +250,15 @@ for (const [edit,price] of [['short',25],['four',80],['creator',45],['podcast',7
   const a=app(query,true,'');
   assert.equal(a.controls.service.value,'editing');
   assert(a.controls.message.value.includes('($'+price));
+  const audio = edit === 'podcast';
+  assert.equal(a.node('request-scope').children.at(-1).href, '/film-editing/#' + (audio ? 'podcast' : 'rates'));
+  if (audio) {
+    assert.match(a.node('message-label').textContent, /listeners/);
+    assert.match(a.node('request-privacy').textContent, /public links only/);
+    assert.doesNotMatch(a.node('request-privacy').textContent, /columns/);
+    assert.doesNotMatch(a.controls.message.placeholder, /footage|watch|video/i);
+    assert.match(a.controls.message.value, /Podcast audio/);
+  }
   assert.equal(a.calls.length,0);
   assert.equal(app(query,true,'Keep this draft').controls.message.value,'Keep this draft');
   const {service,message}=a.controls;

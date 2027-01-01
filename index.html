@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignalFeed — Your information, made useful.</title>
-<meta name="description" content="Get help with research, pricing and analysis, or tell your story through design, film and podcast editing. Watch examples and see rates for your project.">
+<meta name="description" content="Explore research, analysis and design services alongside video and audio editing. See examples and rates, then request a written quote.">
 <meta name="theme-color" content="#f8f6f0">
 <link rel="canonical" href="https://signalfeed.dev/">
 <meta property="og:site_name" content="SignalFeed.dev">
 <meta property="og:title" content="SignalFeed — Your information, made useful.">
-<meta property="og:description" content="Get help with research, pricing and analysis, or tell your story through design, film and podcast editing. Watch examples and see rates for your project.">
+<meta property="og:description" content="Explore research, analysis and design services alongside video and audio editing. See examples and rates, then request a written quote.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://signalfeed.dev/">
 <meta property="og:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SignalFeed — Your information, made useful.">
-<meta name="twitter:description" content="Get help with research, pricing and analysis, or tell your story through design, film and podcast editing. Watch examples and see rates for your project.">
+<meta name="twitter:description" content="Explore research, analysis and design services alongside video and audio editing. See examples and rates, then request a written quote.">
 <meta name="twitter:image" content="https://signalfeed.dev/assets/og/orbit-studio.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +151,7 @@
   @media(max-width:560px){#services .service{gap:5px 10px;grid-template-columns:25px minmax(0,1fr)}#services .service-buy{margin-top:9px}}
 </style>
 <script defer src="sales-demo.js?v=3"></script>
-<link rel="stylesheet" href="shop-story.css?v=7c19a749">
+<link rel="stylesheet" href="shop-story.css?v=f72965c6">
 <link rel="stylesheet" href="screening.css?v=f697615b">
 <script defer src="lantern.js?v=2"></script>
 <script defer src="vignettes.js?v=2"></script>
@@ -205,7 +205,7 @@
         <p class="lede">
           <span><b>Research &amp; analysis</b> to guide decisions.</span>
           <span><b>Websites &amp; tools</b> to simplify your work.</span>
-          <span><b>Design &amp; film editing</b> for your story.</span>
+          <span><b>Design, video and audio editing</b> for your story.</span>
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="request.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
@@ -213,10 +213,23 @@
           <a class="btn btn-ghost" href="/work/">Portfolio <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-file-note">Get a written quote and delivery date.</p>
-        <a class="edit-preview" href="/film-editing/">
-          <span class="still"><img src="/work/media/the-intern.webp" width="192" height="108" alt=""></span>
-          <span><b>Film editing from $25</b><small>Watch edits and see rates <span aria-hidden="true">→</span></small></span>
-        </a>
+        <nav class="service-picks" aria-labelledby="picks-label">
+          <p id="picks-label">Featured services</p>
+          <div class="picks-links">
+            <a href="/film-editing/">
+              <img src="/work/media/the-intern.webp" width="80" height="45" alt="">
+              <span><b>Video and audio editing</b><small>See rates <span aria-hidden="true">→</span></small></span>
+            </a>
+            <a href="#animation">
+              <img src="assets/studio/loops/driftleaf.webp" width="80" height="45" alt="">
+              <span><b>Short animation</b><small>$125 <span aria-hidden="true">↓</span></small></span>
+            </a>
+            <a href="data-studio.html#research">
+              <img src="assets/studio/item-research.svg" width="80" height="45" alt="">
+              <span><b>Market research brief</b><small>$125 <span aria-hidden="true">→</span></small></span>
+            </a>
+          </div>
+        </nav>
       </div>
       <div class="hero-stage">
         <section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">
@@ -302,7 +315,8 @@
       <div>
         <div class="price-key"><span>Fixed packages</span><span>USD</span></div>
         <ul>
-          <li><a href="/film-editing/#rates"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M2 16h20M7 4v4m5-4v4m5-4v4M7 16v4m5-4v4m5-4v4M10 10l4 2-4 2z"/></svg><span>Film editing <small>Captioned short · Up to 45 sec</small></span><strong>$25</strong></a></li>
+          <li><a href="/film-editing/#rates"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M2 16h20M7 4v4m5-4v4m5-4v4M7 16v4m5-4v4m5-4v4M10 10l4 2-4 2z"/></svg><span>Captioned video <small>Up to 45 sec</small></span><strong>$25</strong></a></li>
+          <li><a href="/film-editing/#podcast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 9v6"/></svg><span>Podcast audio <small>Up to 35 min</small></span><strong>$75</strong></a></li>
           <li><a href="request.html?service=dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18m-11 0v10"/></svg><span>Excel sales dashboard</span><strong>$75</strong></a></li>
           <li><a href="request.html?service=pricing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18M5 16v-4m6 4V5m6 11V9"/></svg><span>Pricing analysis</span><strong>$95</strong></a></li>
           <li><a href="request.html?service=research"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Market research brief</span><strong>$125</strong></a></li>
@@ -486,7 +500,7 @@
             <div class="service-body">
               <h3>Short animation</h3>
               <p>Show how something works, introduce a product or bring a finding to life. We’ll shape the story and write the on-screen copy.</p>
-              <p class="service-example"><a href="work/alder-row/">See a custom illustration for Alder Row <span aria-hidden="true">↗</span></a></p>
+              <p class="service-example"><a href="work/alder-row/">Watch Alder Row <span aria-hidden="true">↗</span></a> or <a href="work/driftleaf/">Driftleaf <span aria-hidden="true">↗</span></a></p>
               <p class="service-detail">The $125 package animates one idea in up to 15 seconds. Two silent MP4s, one wide and one vertical, plus a cover still and one round of written changes. Custom illustration and interactive sites are quoted separately.</p>
             </div>
             <div class="service-buy">
@@ -529,13 +543,13 @@
           <article class="service" id="film-editing">
             <span class="service-num">08</span>
             <div class="service-body">
-              <h3>Film editing</h3>
+              <h3>Video and audio editing</h3>
               <p>Turn your footage into a captioned short for $25 or a video for your channel from $45. See <a href="/film-editing/#long-form">rates by length</a> for longer episodes.</p>
-              <p class="service-example"><a href="/film-editing/">Watch edits and see the rate card <span aria-hidden="true">↗</span></a></p>
-              <p class="service-detail">Podcast audio starts at $75. Hear the <a href="/work/on-mic/#episode">31-minute edit</a> and compare it with the shorts from the same conversation.</p>
+              <p class="service-example"><a href="/film-editing/">See samples and rates <span aria-hidden="true">↗</span></a></p>
+              <p class="service-detail">Podcast audio starts at $75. Hear a <a href="/work/on-mic/#episode">31-minute episode</a>.</p>
             </div>
             <div class="service-buy">
-              <span class="service-price"><strong>From $25</strong> <span>One short</span></span>
+              <span class="service-price"><strong>From $25</strong> <span>Short video</span></span>
               <a class="btn btn-primary service-action" href="request.html?service=other&amp;topic=editing">Get an editing quote <span aria-hidden="true">↗</span></a>
             </div>
           </article>

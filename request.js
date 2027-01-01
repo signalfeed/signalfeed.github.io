@@ -4,6 +4,8 @@
   const { service, message, source } = form.elements;
   const params = new URLSearchParams(location.search);
   const scope = get('request-scope');
+  const privacy = get('request-privacy');
+  const defaultPrivacy = privacy.textContent;
   const catalog = new Map((window.sfCatalog || []).map(item => [item.id, item]));
   // If the catalog fails to load, still let the buyer start a quote.
   const offer = (id, hint) => ['Written quote', catalog.get(id)?.detail ||
@@ -33,7 +35,7 @@
     strategy: project('strategy', 'Business strategy and planning', 'What decision are you making, and what would a good outcome look like?'),
     process: project('process', 'Business process improvement', 'Where does the work get difficult, and what should happen instead?'),
     motion: project('motion', 'Short animation', 'What should viewers see or feel? Tell us where you’ll share it.'),
-    editing: project('editing', 'Film editing', 'How much footage do you have, how long should the edit be and where will people watch it?'),
+    editing: project('editing', 'Video and audio editing', 'Video or audio? How long is the recording and how long should the edit be?'),
     customweb: project('customweb', 'Website or custom tool', 'Who will use it, and what should they be able to do?'),
     deck: project('presentation', 'PowerPoint slide deck', 'Who’s the audience, and what should they take away?'),
     variance: project('variance', 'Budget vs. actuals', 'What did you plan for, and which results do you want to understand?'),
@@ -77,6 +79,7 @@
     ? 'Video edit (' + video.amount + ' USD estimate) · ' + video.runtime +
       ' finished, up to ' + video.footage + ' of camera and screen footage combined'
     : direct && topic === 'editing' && edits.get(params.get('edit'));
+  const podcast = Boolean(editBrief && params.get('edit') === 'podcast');
   const editPrefix = editBrief ? editBrief + '\n' : '';
   if (editBrief && !message.value) message.value = editPrefix;
   service.addEventListener('change', () => {
@@ -167,11 +170,17 @@
     get('brief-hint').hidden = key !== 'other';
     combo.querySelector('summary').textContent = mask ? 'Selected outputs (' + chosen.length + ')' : 'Explore ideas for your project';
     message.placeholder = hint;
+    privacy.textContent = key === 'editing'
+      ? 'Use public links only. Leave out personal, medical and confidential details.'
+      : defaultPrivacy;
     get('send-label').textContent = websiteTopics.has(key) && key.endsWith('details') ? 'Send order details' :
       websiteTopics.has(key) || ['report','preflight','partner','pdf'].includes(key) ? 'Send request' : 'Request a quote';
     message.required = messageRequired(key);
     get('message-label').textContent = key === 'other' ? 'What would you like to accomplish?' : message.required ? 'What do you need?' : 'Additional details (optional)';
-    if (key === 'editing' && editBrief) get('message-label').textContent = 'What should the edit include? Add your footage length and goal.';
+    if (key === 'editing' && editBrief) {
+      get('message-label').textContent = podcast ? 'What should listeners hear?' : 'What should the video include?';
+      message.placeholder = podcast ? 'Which parts of the recording should stay or go?' : 'What should the video show?';
+    }
     source.required = !message.required;
     get('optional').hidden = source.required;
     get('link-label').textContent = websiteTopics.has(key) ? 'Public website address' : key === 'report' ? 'Public PDF link' : 'Public link';
@@ -192,11 +201,14 @@
     } else {
       const title = document.createElement('strong');
       title.textContent = terms;
-      scope.append(title,description);
+      const podcastScope = key === 'editing' && podcast;
+      scope.append(title, podcastScope
+        ? 'One mixed recording up to 45 minutes. Get up to 35 minutes of edited audio as an MP3. $75 includes one revision.'
+        : description);
       if (key === 'editing') {
         const rates = document.createElement('a');
-        rates.href = video ? '/film-editing/#long-form' : '/film-editing/#rates';
-        rates.textContent = video ? 'See rates by finished length' : 'See editing rates and footage limits';
+        rates.href = video ? '/film-editing/#long-form' : podcast ? '/film-editing/#podcast' : '/film-editing/#rates';
+        rates.textContent = video ? 'See rates by finished length' : podcast ? 'See podcast audio rates' : 'See editing rates';
         scope.append(' ', rates);
       }
     }
