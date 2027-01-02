@@ -338,6 +338,32 @@
     "formats": "motion"
   },
   {
+    "id": "drei-etagen",
+    "name": "Ein Toast. Drei Etagen.",
+    "kind": "Recipe reel editing",
+    "topic": "editing",
+    "tags": "editing design",
+    "formats": "motion",
+    "teaser": "One slice of toast. What would you add for a fourth layer?",
+    "story": "The finished toast fills the screen. One cut takes us back to the pan. As the avocado, arugula and tomatoes go on, the little drawing in the corner grows with each layer.",
+    "detail": "I split the overhead shot in two and put the first half at the end. When the reel loops, the camera keeps moving across the plate. Turn on English captions for the German recipe tips.",
+    "image": "drei-etagen-card.webp",
+    "alt": "An illustrated slice of toast beside the finished dish with avocado, arugula and cherry tomatoes.",
+    "related": "before-we-go front-row",
+    "film": "/work/media/drei-etagen.mp4",
+    "poster": "drei-etagen.webp",
+    "length": "16 seconds · German text · Original music · 9:16",
+    "captions": "drei-etagen-en.vtt",
+    "loop": true,
+    "description": "A German recipe reel in 16 seconds. With each layer of avocado, arugula or tomatoes, the illustrated toast grows too. English captions available.",
+    "frame": [
+      1080,
+      1920
+    ],
+    "share_image": "drei-etagen-card.webp",
+    "share_alt": "An illustrated slice of toast beside the finished dish with avocado, arugula and cherry tomatoes."
+  },
+  {
     "id": "three-finishes",
     "name": "Three Finishes",
     "kind": "Basketball highlights",

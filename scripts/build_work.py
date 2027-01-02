@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import urlencode, urlsplit
-from scripts import brief_edits, editing_examples, film_id, films_ja, front_de, quarter_turn, rollwerk, side_note, travel_tw
+from scripts import brief_edits, editing_examples, film_id, films_ja, front_de, quarter_turn, rollwerk, side_note, toast, travel_tw
 import hashlib
 import json
 import re
@@ -444,6 +444,9 @@ def case(c, lang='en'):
 <p>{source} <a href="https://librivox.org/les-fleurs-du-mal-by-charles-baudelaire/" target="_blank" rel="noopener noreferrer">{reading}</a> {'(piste 03, site en anglais)' if fr else '(track 03)'}.</p>
 <p>{footage}{' (site en anglais)' if fr else ''}.</p>
 <p>{links}</p><p>{credit}</p></details>'''
+    if k == toast.KEY:
+        label = 'Independent edit'
+        proof = toast.credits()
     if k == 'before-we-go':
         label = 'Independent edit'
         proof = '''<details class="figures"><summary>Footage and music credits</summary>
@@ -972,6 +975,9 @@ def case(c, lang='en'):
     if k == 'quarter-turn':
         languages = quarter_turn.LANGS
         crumb = '<a href="/work/"><span aria-hidden="true">←</span> All work</a> <span aria-hidden="true">/</span> ' + quarter_turn.switcher(lang)
+    if k == toast.KEY:
+        languages = toast.LANGS
+        crumb += f' <span aria-hidden="true">/</span> <a lang="de" hreflang="de" href="{languages["de"]}">Deutsch</a>'
     if k == 'rollwerk':
         languages = rollwerk.LANGS
         preview = rollwerk.panel()
@@ -1067,6 +1073,7 @@ def build():
     rollwerk.german(shell, OUT, save, version)
     travel_tw.build(shell, OUT, save, version)
     front_de.build(shell, OUT, save, version)
+    toast.build(shell, OUT, save, version)
     films_ja.build(shell, OUT, save, version, travel_tw.languages)
     side_note.build(shell, OUT, save, version)
     film_id.build(shell, OUT, save, version, travel_tw.languages)
@@ -1098,7 +1105,7 @@ def build():
     sitemap = ROOT/'sitemap.xml'
     xml = sitemap.read_text()
     assert xml.count('</urlset>') == 1
-    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES + editing_examples.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/', 'front-row/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
+    for suffix in [url.removeprefix('/work/') for url in brief_edits.PAGES + editing_examples.PAGES] + [film_id.WORK+'/id/', side_note.KEY+'/ja/'] + [k+'/ja/' for k in films_ja.FILMS] + [k+'/'+travel_tw.SLUG+'/' for k in travel_tw.FILMS] + ['', 'cabina-33/es/', 'cabina-33/it/', 'follow-the-light/es/', 'quarter-turn/es/', 'quarter-turn/de/', 'rollwerk/de/', 'front-row/de/', toast.KEY+'/de/'] + [k+'/' for k in cases] + [k+('/en/' if k in french_default else '/fr/') for k in sorted(localised)]:
         loc = '<loc>'+DOMAIN+'/work/'+suffix+'</loc>'
         if loc not in xml:
             xml = xml.replace('</urlset>', '<url>'+loc+'</url>\n</urlset>')

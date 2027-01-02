@@ -201,6 +201,29 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn("© Copyright Sonnyboo™ All Rights Reserved ®", page)
                 self.assertIn("https://cinestudy.org/2020/06/05/edit-challenge-mockumentary/", page)
                 self.assertNotIn("Fictional example", page)
+            elif key == "drei-etagen/":
+                de = (WORK / key / "de/index.html").read_text()
+                form = (WORK / key / "de/projekt/index.html").read_text()
+                self.assertIn("topic=editing&work=drei-etagen", unescape(page))
+                self.assertIn("topic=editing&work=drei-etagen", unescape(form))
+                self.assertIn("Ein Toast. Drei Etagen.", form)
+                self.assertIn("Independent edit", page)
+                self.assertIn("Freie Arbeit", de)
+                self.assertIn('href="/work/drei-etagen/de/projekt/"', de)
+                self.assertIn('<loc>' + url + 'de/</loc>', sitemap)
+                self.assertIn('hreflang="de" href="/work/drei-etagen/de/"', page)
+                self.assertIn('hreflang="en" href="/work/drei-etagen/"', de)
+                for code, view in (("de", de), ("en", page)):
+                    self.assertIn(f'<html lang="{code}"', view)
+                    self.assertIn('src="/work/media/drei-etagen.mp4"', view)
+                    self.assertIn('poster="/work/media/drei-etagen.webp"', view)
+                    self.assertIn(f'src="/work/media/drei-etagen-{code}.vtt"', view)
+                    self.assertTrue((WORK / f'media/drei-etagen-{code}.vtt').read_text().startswith("WEBVTT"))
+                    clips = re.findall(r'href="https://mixkit.co/free-stock-video/[^"]+-(\d+)/"', view)
+                    self.assertCountEqual(clips, ["43907", "43922", "43927"])
+                    self.assertNotIn('autoplay', view)
+                with (WORK / 'media/drei-etagen.mp4').open('rb') as clip:
+                    self.assertEqual(clip.read(8)[4:], b'ftyp')
             elif key == "before-we-go/":
                 self.assertIn("Independent edit", page)
                 self.assertIn("topic=editing&work=before-we-go", unescape(page))
@@ -777,7 +800,7 @@ class SelectedWork(unittest.TestCase):
                 self.assertIn(f'src="{case["film"]}"', en)
             else:
                 self.assertIn(case["length"], page)
-            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte", "pocket-star"})
+            self.assertEqual('aria-describedby="story detail" loop>' in page, case["id"] in {"pelagic", "buttonwood", "demi-jour", "entracte", "pocket-star", "drei-etagen"})
 
     def test_shared_french_portfolio(self):
         sitemap=(ROOT/'sitemap.xml').read_text()
