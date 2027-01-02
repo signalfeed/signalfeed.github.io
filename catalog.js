@@ -40,7 +40,7 @@
   };
   window.sfCatalog = Object.freeze(items.map(([id,title,price,detail,timing,group,ready=false]) =>
     Object.freeze({id,title,price,detail,timing,group,ready,
-      packageScope:packages[id], packagePrice:id === 'motion' ? 125 : price,
+      packageScope:packages[id], packagePrice:id === 'motion' ? 75 : price,
       packageTiming:!packages[id] ? undefined : id === 'motion' ? timing + '.' :
         timing + ' after payment and receipt of agreed materials. Includes one layout or label revision.'})));
 })();

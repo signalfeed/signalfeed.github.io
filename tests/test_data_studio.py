@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Studio(unittest.TestCase):
     def test_offer_to_request(self):
-        home = (ROOT / 'index.html').read_text()
+        pricing = (ROOT / 'pricing.html').read_text()
         studio = (ROOT / 'data-studio.html').read_text()
         catalog = json.loads(studio.split('<script type="application/ld+json">')[1].split('</script>')[0])
         self.assertEqual(len(catalog['itemListElement']), 4)
@@ -18,8 +18,8 @@ class Studio(unittest.TestCase):
             target = urlsplit(offer['url']).fragment
             name = offer['itemOffered']['name']
             price = '$' + offer['price']
-            self.assertIn(f'request.html?service={target}', home)
-            self.assertIn(f'<span>{name}</span><strong>{price}</strong>', home)
+            self.assertIn(f'request.html?service={target}', pricing)
+            self.assertIn(f'<span>{name}</span><strong>{price}</strong>', pricing)
             section = studio.split(f'<section id="{target}"')[1].split('</section>')[0]
             self.assertIn(price + ' USD', section)
             form = urlsplit(re.search(r'class="btn btn-primary" href="([^"]+)"', section)[1])

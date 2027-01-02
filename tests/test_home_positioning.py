@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text()
+PRICING = (ROOT / "pricing.html").read_text()
 PREFLIGHT = (ROOT / "preflight.html").read_text()
 
 STAR = "Your information, made useful."
@@ -52,36 +53,36 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn("lede .mark", (ROOT / "styles.css").read_text())
         self.assertNotIn('barlow-condensed-bold.woff2', HOME)
         self.assertNotIn('white-space:nowrap', (ROOT / 'shop-story.css').read_text().split('#signal-demo', 1)[0])
-        self.assertIn('reports, posters and graphics', HOME.split('id="services"', 1)[1])
+        self.assertIn('reports, posters and graphics', PRICING.split('id="services"', 1)[1])
 
     def test_condensed_font_keeps_its_license(self):
         self.assertTrue((ROOT / 'assets/fonts/barlow-condensed-bold.woff2').read_bytes().startswith(b'wOF2'))
         self.assertIn('SIL OPEN FONT LICENSE', (ROOT / 'assets/fonts/barlow-condensed-OFL.txt').read_text())
 
-    def test_living_home_has_pauses_and_real_static_fallbacks(self):
+    def test_living_pricing_page_has_pauses_and_real_static_fallbacks(self):
         # A poster and ordinary links keep both cases usable without JS.
         for slug in ['alder-row', 'driftleaf']:
-            self.assertIn('href="/work/' + slug + '/"', HOME)
+            self.assertIn('href="/work/' + slug + '/"', PRICING)
             for attr, ext in [('poster', 'webp'), ('data-loop', 'mp4')]:
                 relative = 'assets/studio/loops/' + slug + '.' + ext
-                self.assertIn(attr + '="' + relative + '"', HOME)
+                self.assertIn(attr + '="' + relative + '"', PRICING)
                 self.assertGreater((ROOT / relative).stat().st_size, 1000)
-        self.assertLess(HOME.index('<section id="request"'), HOME.index('<section id="work-in-motion"'))
-        self.assertLess(HOME.index('<div class="projection"'), HOME.index('<h2 id="request-title">'))
-        self.assertIn('Data doesn’t have to be boring.', HOME)
-        self.assertEqual(HOME.count('class="film-switch"'), 3)
-        self.assertEqual(HOME.count('muted loop playsinline preload="none"'), 2)
-        self.assertIn('Two fictional projects', HOME)
-        self.assertNotIn('heron-song', HOME)
-        self.assertNotIn('Heron Song', HOME)
-        self.assertIn('Describe it in your own words', HOME)
+        self.assertLess(PRICING.index('<section id="request"'), PRICING.index('<section id="work-in-motion"'))
+        self.assertLess(PRICING.index('<div class="projection"'), PRICING.index('<h1 id="request-title">'))
+        self.assertIn('Data doesn’t have to be boring.', PRICING)
+        self.assertEqual(PRICING.count('class="film-switch"'), 3)
+        self.assertEqual(PRICING.count('muted loop playsinline preload="none"'), 2)
+        self.assertIn('Two fictional projects', PRICING)
+        self.assertNotIn('heron-song', PRICING)
+        self.assertNotIn('Heron Song', PRICING)
+        self.assertIn('Describe it in your own words', PRICING)
 
     def test_invoice_workbook_and_reorder_tool_in_context(self):
         self.assertNotIn('id="how"', HOME)
         self.assertNotIn('<ol class="steps">', HOME)
         self.assertIn("if (location.hash === '#how') location.replace('invoice-comparison.html');", HOME)
-        self.assertIn('03 — Project terms', HOME)
-        analysis = HOME.split('<h3>Data analysis</h3>', 1)[1].split('</article>', 1)[0]
+        self.assertIn('03 — Project terms', PRICING)
+        analysis = PRICING.split('<h3>Data analysis</h3>', 1)[1].split('</article>', 1)[0]
         self.assertIn('href="invoice-comparison.html"', analysis)
         invoice = (ROOT / 'invoice-comparison.html').read_text()
         self.assertIn('id="compare"', invoice)
@@ -90,14 +91,14 @@ class HomePositioningTest(unittest.TestCase):
         workbook = 'assets/studio/invoice-comparison.xlsx'
         self.assertIn(f'download href="{workbook}"', invoice)
         self.assertGreater((ROOT / workbook).stat().st_size, 1000)
-        process = HOME.split('<h3>Business processes and automation</h3>', 1)[1].split('</article>', 1)[0]
+        process = PRICING.split('<h3>Business processes and automation</h3>', 1)[1].split('</article>', 1)[0]
         self.assertIn('href="request.html?service=other&amp;topic=inventory&amp;example=inventory">See when to reorder stock', process)
 
     def test_analysis_offer_and_two_focused_examples(self):
-        row = HOME.split('id="evidence"', 1)[1].split('<nav class="work-links"', 1)[0]
+        row = PRICING.split('id="evidence"', 1)[1].split('<nav class="work-links"', 1)[0]
         self.assertIn('href="request.html?service=other&amp;topic=analysis"', row)
         self.assertEqual(re.findall(r'class="evidence-art" data-scene="([^"]+)"', row), ['sales', 'price'])
-        self.assertIn('id="june-sales" href="#signal-demo"', row)
+        self.assertIn('id="june-sales" href="/#signal-demo"', row)
         self.assertIn('Moon globe sales more than doubled.', row)
         self.assertIn('That’s $100 more on 10,000 units.', row)
         self.assertIn('href="assets/studio/price-changes.html"', row)
@@ -108,7 +109,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertNotIn('class="book-scale"', HOME)
         self.assertNotIn('If a promised check fails', HOME)
         self.assertNotIn('class="promise"', HOME)
-        self.assertIn('id="scope"', HOME)
+        self.assertIn('id="scope"', PRICING)
         contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
         self.assertIn('Bring us the messy version.', plain(contact.split('</h2>', 1)[0]))
         self.assertIn('aria-labelledby="cta-title"', contact)
@@ -136,9 +137,9 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_work_and_hiring_routes(self):
         contra = 'href="https://contra.com/signal_feed_tgrw4pbs/work" target="_blank" rel="noopener noreferrer"'
-        films = HOME.split('id="work-in-motion"', 1)[1].split('</header>', 1)[0]
+        films = PRICING.split('id="work-in-motion"', 1)[1].split('</header>', 1)[0]
         contact = HOME.split('id="contact"', 1)[1].split('</section>', 1)[0]
-        pricing = HOME.split('class="pricing-heading"', 1)[1].split('</div>', 1)[0]
+        pricing = PRICING.split('class="pricing-heading"', 1)[1].split('</div>', 1)[0]
         self.assertIn('id="request-title">Project pricing', pricing)
         self.assertIn('class="pricing-portfolio" href="/work/">Portfolio', pricing)
         portfolio = (ROOT / 'work/index.html').read_text()
@@ -338,7 +339,7 @@ class HomePositioningTest(unittest.TestCase):
                 self.assertIn(f'href="/work/projet/?work={example}"', content, page)
             else:
                 self.assertIn('href="/request.html?service=other">Start a project', content, page)
-        for page in [HOME, (ROOT / 'request.html').read_text()]:
+        for page in [HOME, PRICING, (ROOT / 'request.html').read_text()]:
             self.assertNotIn('before you pay', page)
         for ext in ('mp4', 'webp'):
             self.assertGreater((ROOT / ('assets/studio/loops/heron-song.' + ext)).stat().st_size, 1000)
@@ -351,27 +352,28 @@ class HomePositioningTest(unittest.TestCase):
     def test_positioning_and_specialist_routes(self):
         primary, footer = HOME.split('<footer class="foot">', 1)
         self.assertNotRegex(plain(primary.split('<body', 1)[1]), r'(?i)\b(?:pdf remediation|pdf accessibility|pdf workbench)\b')
-        self.assertIn('See the work in motion', plain(primary))
+        self.assertIn('See the work in motion', plain(PRICING))
         self.assertNotIn('$495', plain(primary))
-        self.assertIn('Two silent MP4s, one wide and one vertical', plain(primary))
-        self.assertIn('topic=motion', primary)
-        self.assertIn('href="#request">Project pricing', primary)
-        self.assertIn('id="request"', primary)
+        self.assertIn('Two silent MP4s, one wide and one vertical', plain(PRICING))
+        self.assertIn('topic=motion', PRICING)
+        self.assertIn('href="pricing.html">Project pricing', primary)
+        self.assertIn('id="request"', PRICING)
         self.assertNotIn('id="home-planner"', primary)
         self.assertNotIn('inventory-demo.', HOME)
         self.assertNotIn('sfInventoryDemo', HOME)
-        self.assertIn('href="request.html?service=other&amp;topic=inventory&amp;example=inventory"', primary)
-        self.assertIn('example=slides', primary)
-        self.assertIn('href="invoice-comparison.html"', primary)
-        self.assertIn('href="request.html?service=infographic">One editable data slide for $65', primary)
-        self.assertIn('href="request.html?service=other&amp;topic=deck">Request a slide deck', primary)
+        self.assertIn('href="request.html?service=other&amp;topic=inventory&amp;example=inventory"', PRICING)
+        self.assertIn('example=slides', PRICING)
+        self.assertIn('href="invoice-comparison.html"', PRICING)
+        self.assertIn('href="request.html?service=infographic">One editable data slide for $65', PRICING)
+        self.assertIn('href="request.html?service=other&amp;topic=deck">Request a slide deck', PRICING)
         self.assertIn('id="deadline"', footer)
         self.assertIn('id="partner"', footer)
         intro = footer.split('<details class="document-services">', 1)[1].split('</details>', 1)[0]
         self.assertIn('PDF accessibility services', intro)
         self.assertIn('missing heading tags, image descriptions and table headers', intro)
         self.assertIn('href="checker.html">Free PDF accessibility check', intro)
-        self.assertIn('href="preflight.html" data-ga-event="preflight_home">Written report · $49', intro)
+        self.assertIn('href="preflight.html" data-ga-event="preflight_home">Written report</a>', intro)
+        self.assertIn('Written report · $49', PRICING)
         self.assertIn('PDF accessibility check', (ROOT/'checker.html').read_text())
         self.assertIn('PDF accessibility report', PREFLIGHT)
         self.assertIn('Rebuilds are sold separately.', PREFLIGHT)
@@ -394,9 +396,9 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(f'<meta name="twitter:description" content="{DESC}">', HOME)
 
     def test_services_cover_business_and_document_work(self):
-        self.assertIn('What we can do for you', HOME)
-        self.assertIn('A public link to a text-based PDF', HOME)
-        services = HOME.split('id="services"',1)[1].split('</section>',1)[0]
+        self.assertIn('What we can do for you', PRICING)
+        self.assertIn('A public link to a text-based PDF', PRICING)
+        services = PRICING.split('id="services"',1)[1].split('</section>',1)[0]
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>', services), [
             'Data analysis', 'Strategy, planning and pricing', 'Business processes and automation',
             'Websites and custom tools', 'Short animation', 'Presentations and design', 'Market research', 'Video and audio editing',
@@ -411,14 +413,14 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('href="request.html?service=research"', services)
         self.assertIn('href="request.html?service=dashboard"', services)
         self.assertIn('href="request.html?service=pricing"', services)
-        self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', HOME)
+        self.assertIn('href="request.html?service=other&amp;topic=design">Reports and design', PRICING)
         self.assertIn('href="request.html?service=other&amp;topic=customweb">Describe your project', services)
         for href in ['request.html?service=other&amp;topic=deck&amp;example=slides','listen/after-dark/']:
             self.assertIn('href="'+href+'"',services)
-        self.assertIn('We can build with sample rows so customer records stay with you.', HOME)
-        self.assertNotIn('Work involving personal, health or confidential data', HOME)
-        self.assertNotIn('Handling personal or medical records', HOME)
-        self.assertIn('Medical and student records, government IDs and banking credentials', HOME)
+        self.assertIn('We can build with sample rows so customer records stay with you.', PRICING)
+        self.assertNotIn('Work involving personal, health or confidential data', PRICING)
+        self.assertNotIn('Handling personal or medical records', PRICING)
+        self.assertIn('Medical and student records, government IDs and banking credentials', PRICING)
         request = (ROOT / 'request.html').read_text()
         self.assertIn('Use public links only. Leave out personal, medical and confidential details.', request)
         self.assertIn('privacy.html#project-files', request)
@@ -430,10 +432,10 @@ class HomePositioningTest(unittest.TestCase):
 
     def test_film_editing_has_its_own_quote_and_example(self):
         link = 'href="request.html?service=other&amp;topic=editing"'
-        self.assertIn('href="/film-editing/#long-form">Long-form video rates</a>', HOME)
+        self.assertIn('href="/film-editing/#long-form">Long-form video rates</a>', PRICING)
         self.assertNotIn('id="ask-video"', HOME)
         self.assertNotIn('calculator.js', HOME)
-        editing = HOME.split('id="film-editing"', 1)[1].split('</article>', 1)[0]
+        editing = PRICING.split('id="film-editing"', 1)[1].split('</article>', 1)[0]
         self.assertIn('your footage', editing)
         self.assertIn('href="/film-editing/"', editing)
         self.assertIn('href="/work/on-mic/#episode"', editing)
@@ -441,18 +443,26 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('From $25', editing)
         for anchor, label, limit, price in [('rates', 'Captioned video', '45 sec', 25),
                                              ('podcast', 'Podcast audio', '35 min', 75)]:
-            row = HOME.split(f'<li><a href="/film-editing/#{anchor}">', 1)[1].split('</li>', 1)[0]
+            row = PRICING.split(f'<li><a href="/film-editing/#{anchor}">', 1)[1].split('</li>', 1)[0]
             self.assertIn(f'<span>{label} <small>Up to {limit}</small></span><strong>${price}</strong>', row)
         catalog = (ROOT / 'offerings.html').read_text()
         self.assertIn('href="/film-editing/" aria-labelledby="offering-editing"', catalog)
         self.assertIn('id="offering-editing-status">FROM $25', catalog)
 
+    def test_animation_package_and_fixed_price_list_agree(self):
+        row = PRICING.split('<li><a href="#animation">', 1)[1].split('</li>', 1)[0]
+        self.assertIn('Wide + vertical</small></span><strong>$75</strong>', row)
+        details = PRICING.split('<article class="service" id="animation">', 1)[1].split('</article>', 1)[0]
+        self.assertIn('The $75 package animates one idea in up to 15 seconds.', details)
+        self.assertIn('Two silent MP4s, one wide and one vertical', details)
+        self.assertIn('href="request.html?service=other&amp;topic=motion"', details)
+
     def test_service_prices_have_independent_labels_and_word_boundaries(self):
-        labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', HOME)
+        labels = re.findall(r'<span class="service-price"><strong>([^<]+)</strong> +<span>([^<]+)</span></span>', PRICING)
         self.assertEqual(labels, [
             ('By quote', 'Custom analysis'), ('By quote', 'Business planning'),
             ('By quote', 'Process improvement'), ('By quote', 'Web project'),
-            ('$125', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief'),
+            ('$75', 'Both formats'), ('By quote', 'Full deck'), ('$125', 'Research brief'),
             ('From $25', 'Short video')
         ])
         css = (ROOT / 'styles.css').read_text()
@@ -462,35 +472,84 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn('gap: 0.25rem 0.75rem;', rule)
 
     def test_mars_pitch_and_direct_service_selection(self):
-        hero = HOME.split('<section class="hero"',1)[1].split('<section id="request"',1)[0]
+        hero = HOME.split('<section class="hero"',1)[1].split('<section class="selected"',1)[0]
         for link in ('preflight.html', 'pdf-backlog-sizing.html', 'remediation-partners.html'):
             self.assertIn(f'href="{link}"', HOME)
             self.assertNotIn(f'href="{link}"', hero)
-        for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'role="status"', 'href="request.html?mode=services">Choose services']:
+        for needle in ['data-chart', 'data-total', 'data-period', 'data-controls hidden', 'data-table', 'href="request.html?service=dashboard#shop-Jun"', 'role="status"', 'href="#services">Explore work', 'href="pricing.html">Services and pricing']:
             self.assertIn(needle,hero)
         self.assertNotRegex(hero.lower(), r'\blamps?\b|dispatch|<video|<iframe')
         self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', hero.split('class="hero-stage"', 1)[0]),
-                         ['request.html', 'request.html?mode=services', '/work/', '/film-editing/',
-                          '#animation', 'data-studio.html#research'])
+                         ['#services', 'request.html', '/work/', 'pricing.html',
+                          '#edits', '#creative', '#business'])
         picks = hero.split('class="service-picks"', 1)[1].split('</nav>', 1)[0]
         self.assertIn('aria-labelledby="picks-label"', picks)
         self.assertIn('id="picks-label">Featured services', picks)
         self.assertNotIn('Most requested', hero)
         self.assertEqual(picks.count('<img '), 3)
         self.assertIn('src="assets/studio/loops/driftleaf.webp"', picks)
-        self.assertIn('href="work/driftleaf/"', HOME.split('id="animation"', 1)[1].split('</article>', 1)[0])
+        self.assertIn('href="work/driftleaf/"', PRICING.split('id="animation"', 1)[1].split('</article>', 1)[0])
         self.assertEqual(picks.count('alt=""'), 3)
-        for label, price in [('Video and audio editing', 'See rates'), ('Short animation', '$125'), ('Market research brief', '$125')]:
-            self.assertIn(f'<b>{label}</b><small>{price} ', picks)
-        self.assertIn('id="animation"', HOME)
+        for label, action in [('Video and audio editing', 'See edits'), ('Short animation', 'See work'), ('Market research brief', 'See a brief')]:
+            self.assertIn(f'<b>{label}</b><small>{action} ', picks)
+        self.assertIn('id="animation"', PRICING)
         self.assertIn('id="research"', (ROOT / 'data-studio.html').read_text())
         self.assertIn('<section class="shop" id="signal-demo" aria-label="Interactive sales dashboard">', hero)
         self.assertNotIn('<details class="shop"', hero)
         self.assertIn('data-theatre', hero)
         self.assertIn('data-play', hero)
-        self.assertIn('href="#work-in-motion"', HOME)
+        self.assertIn('href="#work-in-motion"', PRICING)
         self.assertNotIn('Build a basket',HOME)
         self.assertNotIn('id="feature-story"',(ROOT/'request.html').read_text())
+
+    def test_services_show_work_before_prices(self):
+        self.assertEqual(HOME.count('href="pricing.html">Project pricing'), 3)
+        self.assertNotIn('class="pricing-heading"', HOME)
+        self.assertNotIn('See rates', HOME)
+        # The fictional shop's revenue figures are evidence, not prices.
+        no_shop = HOME.split('<div class="hero-stage">', 1)[0] + HOME.split('<section class="selected"', 1)[1]
+        self.assertNotRegex(plain(no_shop), r'\$[0-9]')
+        self.assertIn("location.replace('pricing.html' + location.hash)", HOME)
+        self.assertIn('<link rel="canonical" href="https://signalfeed.dev/pricing.html">', PRICING)
+        self.assertIn('https://signalfeed.dev/pricing.html</loc>', (ROOT/'sitemap.xml').read_text())
+        for section in ('request', 'services', 'scope', 'work-in-motion', 'animation', 'film-editing', 'evidence'):
+            self.assertIn(f'id="{section}"', PRICING)
+        for name in ('scope', 'services'):
+            self.assertIn(f'href="pricing.html#{name}"', HOME)
+
+    def test_selected_work_pairs_each_example_with_its_brief(self):
+        from urllib.parse import parse_qs, urlsplit
+        gallery = HOME.split('id="selected-projects"', 1)[1].split('<div class="collection-tail"', 1)[0]
+        pieces = re.findall(r'<article [^>]*data-kind="(.*?)".*?</article>', gallery, re.S)
+        self.assertEqual(len(pieces), 12)
+        for k in ('edits', 'business', 'creative'):
+            self.assertEqual(pieces.count(k), 4)
+            self.assertIn(f'data-filter="{k}" aria-pressed="false"', HOME)
+            self.assertIn(f'id="{k}"', gallery)
+        self.assertIn('data-filter="services" aria-pressed="true"', HOME)
+        self.assertIn('role="status"', HOME)
+        self.assertIn('data-filters hidden', HOME)
+        found = set()
+        for piece in re.findall(r'<article .*?</article>', gallery, re.S):
+            view, intake = [urlsplit(html.unescape(x)) for x in re.findall(r'<a [^>]*href="([^"]+)"', piece)]
+            slug = view.path.split('/')[2]
+            self.assertEqual(view.path, '/work/' + slug + '/')
+            self.assertTrue((ROOT / 'work' / slug / 'index.html').is_file())
+            self.assertTrue((ROOT / re.search(r'<img src="/([^"]+)"', piece).group(1)).is_file())
+            self.assertEqual(intake.path, 'request.html')
+            query = parse_qs(intake.query)
+            self.assertEqual(query['work'], [slug])
+            self.assertEqual(len(query['service']), 1)
+            if query['service'] == ['other']:
+                self.assertIn(query['topic'][0], ('motion', 'design', 'editing', 'analysis'))
+            if slug == 'on-mic':
+                self.assertEqual(query['edit'], ['podcast'])
+                self.assertEqual(view.fragment, 'episode')
+            self.assertNotIn(slug, found)
+            found.add(slug)
+        self.assertIn('on-mic', found)
+        self.assertIn('the-intern', found)
+        self.assertEqual(len(found), 12)
 
     def test_share_card_matches_the_star(self):
         self.assertIn('content="https://signalfeed.dev/assets/og/orbit-studio.jpg"', HOME)
@@ -511,7 +570,7 @@ class HomePositioningTest(unittest.TestCase):
         self.assertIn(STANDARD, PREFLIGHT)
 
     def test_public_intake_and_rebuild_scope(self):
-        pricing = HOME.split('id="request"', 1)[1].split('</section>', 1)[0]
+        pricing = PRICING.split('id="request"', 1)[1].split('</section>', 1)[0]
         self.assertIn('id="brief-privacy">Confidential project? Start with a description. Use public links only and leave out sensitive details.', pricing)
         self.assertIn('href="request.html" aria-describedby="brief-privacy">Get a project quote', pricing)
         self.assertIn("Automated checks for rebuilt PDFs</strong><br>" + STANDARD, HOME)

@@ -12,16 +12,19 @@ assert.match(html,/<a href="https:\/\/docs.google.com\/forms\/[^"?]+viewform" ta
 const home = read('index.html');
 assert.match(html, /id="request-consent" required/);
 assert(home.includes('href="request.html?mode=services">Choose services'));
-// Pricing is a navigation jump only. Both project buttons must open the form.
+const pricingPage = read('pricing.html');
+// Prices are on a separate page. Both project buttons must open the form.
 const header = home.split('</header>',1)[0];
 const body = home.slice(header.length + '</header>'.length);
-assert.equal((header.match(/href="#request">Project pricing/g) || []).length, 2);
-assert(body.includes('<section id="request"'));
+assert.equal((header.match(/href="pricing\.html">Project pricing/g) || []).length, 2);
+assert(!body.includes('<section id="request"'));
+assert(pricingPage.includes('<section id="request"'));
+assert(!body.includes('class="service-price"'));
 assert(!body.includes('href="#request"'));
 assert.equal((home.match(/href="request.html">Start a project/g)||[]).length,2);
 assert(!home.split('</header>')[0].includes('Start a project'));
 assert(home.includes('href="checker.html">Free PDF accessibility check'));
-for(const id of services) assert(home.includes('request.html?service='+id));
+for(const id of services) assert(pricingPage.includes('request.html?service='+id));
 const studio = read('data-studio.html');
 assert(!studio.includes('docs.google'));
 for (const k of services.slice(1,5)) assert.equal(studio.split('href="request.html?service='+k+'"').length,3);
@@ -311,7 +314,7 @@ for (const [service,keys] of Object.entries(topics)) for (const topic of keys) {
       assert.match(first,scopeCheck);
       const [summary,contents,timing]=second.children;
       assert(!second.open);
-      assert.match(summary.textContent,/US\$125/);
+      assert.equal(summary.textContent,'What the US$75 package includes');
       assert.match(contents.textContent,/up to 15 seconds/);
       assert.match(contents.textContent,/two silent MP4s .wide and vertical./);
       assert.match(contents.textContent,/cover still and one round of written changes/);

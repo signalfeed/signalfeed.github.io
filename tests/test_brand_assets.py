@@ -50,10 +50,13 @@ class SignalFeedIdentity(unittest.TestCase):
 
     def test_examples_and_intake(self):
         home = (ROOT/'index.html').read_text()
-        self.assertLess(home.index('id="evidence"'), home.index('id="services"'))
-        for target in ('invoice-comparison.html', 'listen/after-dark/', 'learn/packing/',
-                       'request.html', 'request.html?mode=services'):
-            self.assertIn(f'href="{target}"', home)
+        pricing = (ROOT/'pricing.html').read_text()
+        self.assertLess(pricing.index('id="evidence"'), pricing.index('id="services"'))
+        for target in ('invoice-comparison.html', 'listen/after-dark/', 'learn/packing/'):
+            self.assertIn(f'href="{target}"', pricing)
+        for target in ('request.html', 'request.html?mode=services'):
+            for page in (home, pricing):
+                self.assertIn(f'href="{target}"', page)
         self.assertIn('id="project-request"', (ROOT/'request.html').read_text())
         for file in ('moon', 'price', 'documents'):
             drawing = ElementTree.parse(ROOT/f'assets/brand/{file}.svg')
